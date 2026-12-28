@@ -9,7 +9,7 @@
   <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ELIGIO v1.0.6 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <title>ELIGIO v1.0.7 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -104,7 +104,11 @@
     #mobile-bottom-nav { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
     body.el-anti-capture { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     body.el-anti-capture input, body.el-anti-capture textarea, body.el-anti-capture select, body.el-anti-capture [contenteditable="true"] { user-select: text; -webkit-user-select: text; }
-    body.el-capture-blur #eligio-app-shell, body.el-capture-blur #lock-screen, body.el-capture-blur #modal-container { filter: blur(22px) !important; -webkit-filter: blur(22px) !important; transition: filter 0.04s linear; }
+    body.el-capture-blur #eligio-app-shell, body.el-capture-blur #lock-screen, body.el-capture-blur #modal-container,
+    body.el-manual-blur #eligio-app-shell, body.el-manual-blur #lock-screen, body.el-manual-blur #modal-container, body.el-manual-blur #mob-select-sheet { filter: blur(26px) !important; -webkit-filter: blur(26px) !important; transition: filter 0.04s linear; pointer-events: none !important; }
+    #main-content { overscroll-behavior-y: contain; }
+    @keyframes elSheetUp { from { transform: translateY(28px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+    .el-mob-sheet-panel { animation: elSheetUp 0.16s ease-out; }
     @media print { body.el-anti-capture:not(.el-allow-print) #eligio-app-shell, body.el-anti-capture:not(.el-allow-print) #lock-screen, body.el-anti-capture:not(.el-allow-print) #modal-container { display: none !important; } }
     @media (max-width: 767px) {
       .eligio-grid-wrap { contain: none !important; }
@@ -160,13 +164,14 @@
   </div>
 
   <div id="capture-shield" onclick="hideCaptureShield()" style="position:fixed;inset:0;background:rgba(248,250,252,0.22);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);z-index:10002;display:none;pointer-events:auto;"></div>
+  <div id="manual-blur-shield" style="position:fixed;inset:0;background:rgba(248,250,252,0.26);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);z-index:10003;display:none;pointer-events:auto;touch-action:none;"></div>
 
   <div id="lock-screen" style="position:fixed;inset:0;background:#0f172a;z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;">
     <div style="background:#fff;padding:30px;border-radius:16px;width:100%;max-width:410px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);">
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.0.6</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.0.7</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -205,7 +210,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 class="font-black text-slate-100 leading-tight text-base tracking-tight">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.0.6</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.0.7</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -260,6 +265,8 @@
   </div>
 
   <div id="modal-container" class="fixed inset-0 modal-overlay z-[100] hidden flex items-center justify-center p-4"></div>
+  <div id="mob-select-sheet" class="fixed inset-0 z-[10000] hidden flex-col justify-end bg-slate-900/60 backdrop-blur-[2px]" onclick="if(event.target===this)closeMobileSelectSheet()"></div>
+  <button type="button" id="mob-scroll-top-btn" onclick="scrollMainToTop()" aria-label="Kembali ke atas" style="display:none;" class="lg:hidden fixed right-3.5 bottom-[74px] z-[60] px-3 py-2 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white text-[11px] font-black shadow-lg border border-white/15 items-center gap-1 cursor-pointer">↑ Atas</button>
   <input type="file" id="backupUpload" class="hidden" accept=".json" onchange="handleRestore(event)">
 
   <script>
@@ -306,9 +313,17 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v1.0.6';
+var APP_VERSION = 'v1.0.7';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v1.0.7', date: 'Des 2026', title: 'Mobile Seamless Scroll + Bottom-Sheet Picker, Pemeringkatan Bertahap (Rumpun → Paralel) & Hotkey Layar Buram Kustom',
+    items: [
+      'Memperbaiki scrolling mobile agar mulus (seamless) tanpa kotak scroll sempit yang memotong daftar Borderline di Dashboard, menambahkan tombol kembali cepat "↑ Atas" saat menggulir, tombol "← Kembali" di mode layar penuh, serta mengganti dropdown bawaan Android yang memenuhi layar tanpa tombol kembali menjadi Mobile Bottom-Sheet Picker dengan tombol "← Kembali", "✕", dan pencarian cepat.',
+      'Menambahkan Skema Pemeringkatan Bertahap (Rumpun → Paralel): seleksi murid eligible dilakukan per rumpun terlebih dahulu (dinamis mendukung 2, 3, 4+ rumpun seperti Saintek, Soshum, Kesehatan, Komputer, dll), lalu seluruh murid lolos dari semua rumpun digabung dan diperingkat ulang secara paralel — terintegrasi penuh di Pemeringkatan, Dashboard, Murid Eligible & SK, Export Excel/PDSS, dan Rekap Grid Mapel.',
+      'Menambahkan Fitur Keamanan Tombol Cepat Layar Buram (Panic Blur / Anti-Foto) dengan shortcut keyboard yang dapat dikustomisasi (default: Alt + B) — tekan sekali untuk memburamkan layar penuh dan tekan tombol yang sama kembali untuk membuka.'
+    ]
+  },
   {
     ver: 'v1.0.6', date: 'Des 2026', title: 'Ikon Ubah Rank Ringkas di Pemeringkatan & Tab Kelola Take Out Khusus Murid Take Out',
     items: [
@@ -407,7 +422,7 @@ var DEFAULT_SK_CONFIG = {
   rankDisplay:"NONE", sortBy:"CLASS_NAME"
 };
 
-var yearsList = [], activeYear = null, customAliases = {}, securityConfig = { allowedEmails: '', antiInspect: true, antiScreenshot: true }, linkConfig = { webAppUrl: '', detectedWebAppUrl: '', githubPagesUrl: '', shortLinkUrl: '' }, currentUserEmail = '', syncStatus = 'synced', lastSavedTime = '', isPrintingSK = false;
+var yearsList = [], activeYear = null, customAliases = {}, securityConfig = { allowedEmails: '', antiInspect: true, antiScreenshot: true, blurHotkeyEnabled: true, blurHotkey: 'Alt+B' }, linkConfig = { webAppUrl: '', detectedWebAppUrl: '', githubPagesUrl: '', shortLinkUrl: '' }, currentUserEmail = '', syncStatus = 'synced', lastSavedTime = '', isPrintingSK = false;
 window._eligioAuthPass = '';
 var DEFAULT_RUMPUN_LIST = [
   { id: 'SAINTEK', label: 'SAINTEK', icon: '🔬', color: 'blue', mapelHint: 'FIS, KIM, BIO, MTK TL' },
@@ -500,8 +515,8 @@ var THEME_PRESETS = [
   { id: 'amber', name: 'Amber Gold', primary: '#b45309', secondary: '#9a3412', tabColor: '#b45309', headerTitle: '#451a03', sidebarBg: '#1c1917', sidebarActive: '#fcd34d', gridHighlightColor: '#fbbf24', gridHighlightOpacity: 28 },
   { id: 'slate', name: 'Slate Minimalis', primary: '#334155', secondary: '#0f766e', tabColor: '#334155', headerTitle: '#0f172a', sidebarBg: '#0f172a', sidebarActive: '#e2e8f0', gridHighlightColor: '#38bdf8', gridHighlightOpacity: 26 }
 ];
-var appState = { students:[], classes:[], subjects:JSON.parse(JSON.stringify(MASTER_SUBJECTS)), curriculum:{name:'Kurikulum Merdeka',labelFaseE:'Fase E (Kelas X)',labelFaseF:'Fase F (Kelas XI–XII)',faseESemLimit:2,faseE:[],faseFWajib:[],faseFPilihan:{}}, settings:{quotaPercent:40,quotaRounding:'floor',calcMethod:'pure',semMode:'auto',appAcronym:APP_ACRONYM_DEFAULT,themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)),rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST))}, sortConfig:{key:null,direction:'asc'}, skConfig:JSON.parse(JSON.stringify(DEFAULT_SK_CONFIG)) };
-var currentTab = 'dashboard', dashFilterRumpun = 'PARALEL', rankingSubTab = 'ranking', rankingShowTakeOut = true, takeOutFilter = 'ALL', studentMutasiFilter = 'ALL', settingsSubTab = 'calc', currSubTab = 'core', currClassFilter = 'ALL', gridSubTab = 'single', gridParallelFilter = 'ALL', gridParallelSort = 'RANK', gridParallelShowLegend = false, gridFullScreen = false, showHighlightNotes = false, showClassBreakdown = false, studentFullScreen = false, legerParseState = null, tempStudentData = [], currentQuotaCount = 0;
+var appState = { students:[], classes:[], subjects:JSON.parse(JSON.stringify(MASTER_SUBJECTS)), curriculum:{name:'Kurikulum Merdeka',labelFaseE:'Fase E (Kelas X)',labelFaseF:'Fase F (Kelas XI–XII)',faseESemLimit:2,faseE:[],faseFWajib:[],faseFPilihan:{}}, settings:{quotaPercent:40,quotaRounding:'floor',rankingScheme:'direct_parallel',calcMethod:'pure',semMode:'auto',appAcronym:APP_ACRONYM_DEFAULT,themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)),rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST))}, sortConfig:{key:null,direction:'asc'}, skConfig:JSON.parse(JSON.stringify(DEFAULT_SK_CONFIG)) };
+var currentTab = 'dashboard', dashFilterRumpun = 'PARALEL', dashShowAllMissing = false, rankingSubTab = 'ranking', rankingShowTakeOut = true, rankingOnlyStage1Eligible = false, takeOutFilter = 'ALL', studentMutasiFilter = 'ALL', settingsSubTab = 'calc', currSubTab = 'core', currClassFilter = 'ALL', gridSubTab = 'single', gridParallelFilter = 'ALL', gridParallelSort = 'RANK', gridParallelShowLegend = false, gridFullScreen = false, showHighlightNotes = false, showClassBreakdown = false, studentFullScreen = false, legerParseState = null, tempStudentData = [], currentQuotaCount = 0;
 var gridCrosshair = { enabled: true, mode: 'click', singleRow: '', singleCol: -1, parRow: '', parCol: -1, genTableId: '', genRowIdx: -1, genColIdx: -1 };
 var mobileViewMode = (function() {
   try { return localStorage.getItem('ELIGIO_MOB_VIEW') === 'table' ? 'table' : 'card'; } catch (e) { return 'card'; }
@@ -631,6 +646,294 @@ function formatQuotaPct(qp) {
   if (isNaN(n)) return '40';
   return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100).replace('.', ',');
 }
+
+function getRankingScheme() {
+  return (appState.settings && appState.settings.rankingScheme === 'rumpun_then_parallel')
+    ? 'rumpun_then_parallel'
+    : 'direct_parallel';
+}
+
+window.setRankingSchemeQuick = function(mode) {
+  if (!appState.settings) appState.settings = {};
+  appState.settings.rankingScheme = (mode === 'rumpun_then_parallel') ? 'rumpun_then_parallel' : 'direct_parallel';
+  scheduleCloudSave(false);
+  if (currentTab === 'ranking') renderRanking(document.getElementById('main-content'));
+  else if (currentTab === 'eligible') renderEligible(document.getElementById('main-content'));
+  else if (currentTab === 'dashboard') renderDashboard(document.getElementById('main-content'));
+  else if (currentTab === 'gridmapel') renderGridMapel(document.getElementById('main-content'));
+  else if (currentTab === 'settings') renderSettings(document.getElementById('main-content'));
+};
+
+window.toggleRankingOnlyStage1 = function() {
+  rankingOnlyStage1Eligible = !rankingOnlyStage1Eligible;
+  renderRanking(document.getElementById('main-content'));
+};
+
+function computeTwoStageEligibility() {
+  var activeSchool = getActiveSchoolStudents();
+  var validPool = activeSchool.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
+    .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
+
+  var rList = getRumpunList().slice();
+  var knownIds = {};
+  rList.forEach(function(r) { knownIds[r.id] = true; });
+  activeSchool.forEach(function(s) {
+    var rid = String(s.rumpun || 'UMUM').trim().toUpperCase() || 'UMUM';
+    if (!knownIds[rid]) {
+      knownIds[rid] = true;
+      rList.push({ id: rid, label: rid, icon: '🎓', color: 'slate', mapelHint: '' });
+    }
+  });
+
+  var rumpunSummaries = [];
+  var rumpunById = {};
+  var stage1Map = {};
+  var stage1EligibleAll = [];
+  var stage1NonEligibleAll = [];
+  var totalQuota = 0;
+
+  rList.forEach(function(rm) {
+    var rActive = activeSchool.filter(function(s) { return (String(s.rumpun || 'UMUM').trim().toUpperCase() || 'UMUM') === rm.id; });
+    if (rActive.length === 0) return;
+    var rQuota = calcQuotaCount(rActive.length);
+    var rPool = validPool.filter(function(s) { return (String(s.rumpun || 'UMUM').trim().toUpperCase() || 'UMUM') === rm.id; });
+    var rElig = rQuota > 0 ? rPool.slice(0, rQuota) : [];
+    var rNon = rQuota > 0 ? rPool.slice(rQuota) : rPool.slice();
+    var rCutoffStu = (rQuota > 0 && rElig.length >= rQuota) ? rElig[rQuota - 1] : (rElig.length ? rElig[rElig.length - 1] : null);
+    totalQuota += rQuota;
+
+    rPool.forEach(function(s, idx) {
+      var isElig1 = rQuota > idx;
+      var isCut1 = Boolean(rCutoffStu && s.id === rCutoffStu.id);
+      stage1Map[s.id] = {
+        rumpunId: rm.id,
+        rumpunLabel: rm.label,
+        rumpunIcon: rm.icon,
+        rankInRumpun: idx + 1,
+        rumpunQuota: rQuota,
+        rumpunActiveCount: rActive.length,
+        eligibleStage1: isElig1,
+        isRumpunCutoff: isCut1
+      };
+    });
+
+    stage1EligibleAll = stage1EligibleAll.concat(rElig);
+    stage1NonEligibleAll = stage1NonEligibleAll.concat(rNon);
+
+    var sumObj = {
+      id: rm.id,
+      label: rm.label,
+      icon: rm.icon,
+      color: rm.color,
+      activeCount: rActive.length,
+      validCount: rPool.length,
+      quota: rQuota,
+      eligibleCount: rElig.length,
+      cutoffStu: rCutoffStu,
+      cutoffScore: rCutoffStu ? rCutoffStu.calc.final : 0,
+      eligibleList: rElig,
+      nonEligibleList: rNon,
+      pool: rPool
+    };
+    rumpunSummaries.push(sumObj);
+    rumpunById[rm.id] = sumObj;
+  });
+
+  // Tahap 2: Re-ranking paralel dari hasil eligible masing-masing rumpun
+  stage1EligibleAll.sort(function(a, b) {
+    return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || '');
+  });
+  var stage2RankMap = {};
+  stage1EligibleAll.forEach(function(s, idx) {
+    stage2RankMap[s.id] = idx + 1;
+  });
+
+  stage1NonEligibleAll.sort(function(a, b) {
+    return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || '');
+  });
+
+  var combinedPool = stage1EligibleAll.concat(stage1NonEligibleAll);
+  var finalCutoffStu = stage1EligibleAll.length ? stage1EligibleAll[stage1EligibleAll.length - 1] : null;
+  var finalCutoffScore = finalCutoffStu ? finalCutoffStu.calc.final : 0;
+
+  return {
+    scheme: getRankingScheme(),
+    activeSchoolCount: activeSchool.length,
+    rumpunSummaries: rumpunSummaries,
+    rumpunById: rumpunById,
+    stage1Map: stage1Map,
+    stage2Eligible: stage1EligibleAll,
+    stage2NonEligible: stage1NonEligibleAll,
+    stage2RankMap: stage2RankMap,
+    combinedPool: combinedPool,
+    totalQuota: totalQuota,
+    finalCutoffStu: finalCutoffStu,
+    finalCutoffScore: finalCutoffScore
+  };
+}
+
+// ==================== MOBILE BOTTOM-SHEET SELECT PICKER & SCROLL-TO-TOP ====================
+var _activeMobSelectEl = null;
+
+function inferSelectSheetTitle(sel) {
+  if (!sel) return 'Pilih Opsi';
+  var idMap = {
+    'year-selector': 'Pilih Tahun Ajaran',
+    'stuClassFilter': 'Filter Kelas Murid',
+    'rankFilter': 'Filter Pemeringkatan',
+    'eligRumpun': 'Skema / Rumpun Eligible',
+    'gridSem': 'Pilih Semester',
+    'gridClass': 'Pilih Kelas',
+    'gridParFilter': 'Filter Grid Paralel',
+    'gridParSort': 'Urutkan Grid Paralel',
+    'tmplClass': 'Pilih Kelas Template',
+    'tmplSem': 'Pilih Semester Template',
+    'targetSemOverride': 'Target Semester Leger',
+    'set-quota-preset': 'Preset Kuota Akreditasi',
+    'set-quota-rounding': 'Pembulatan Kuota',
+    'set-semMode': 'Mode Deteksi Semester',
+    'sk_rankDisplay': 'Tampilan Ranking di SK',
+    'sk_sortBy': 'Urutan Daftar SK',
+    'hl-color': 'Warna Highlight',
+    'mut-tipe': 'Status Murid'
+  };
+  if (sel.id && idMap[sel.id]) return idMap[sel.id];
+  var lbl = sel.getAttribute('aria-label') || sel.getAttribute('title');
+  if (lbl) return lbl;
+  if (sel.previousElementSibling && sel.previousElementSibling.tagName === 'LABEL') {
+    var t = String(sel.previousElementSibling.textContent || '').trim();
+    if (t) return t.replace(/:$/, '');
+  }
+  return 'Pilih Opsi';
+}
+
+window.closeMobileSelectSheet = function() {
+  var sh = document.getElementById('mob-select-sheet');
+  if (sh) {
+    sh.classList.add('hidden');
+    sh.classList.remove('flex');
+    sh.innerHTML = '';
+  }
+  _activeMobSelectEl = null;
+};
+
+window.pickMobileSelectOption = function(idx) {
+  var sel = _activeMobSelectEl;
+  if (!sel || !sel.options || !sel.options[idx]) {
+    closeMobileSelectSheet();
+    return;
+  }
+  if (sel.options[idx].disabled) return;
+  var changed = sel.selectedIndex !== idx;
+  sel.selectedIndex = idx;
+  closeMobileSelectSheet();
+  if (changed) {
+    try { sel.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {
+      if (typeof sel.onchange === 'function') sel.onchange();
+    }
+  }
+};
+
+window.filterMobileSelectSheet = function(q) {
+  var term = String(q || '').toLowerCase().trim();
+  document.querySelectorAll('#mob-select-list [data-opt-txt]').forEach(function(btn) {
+    var txt = btn.getAttribute('data-opt-txt') || '';
+    btn.style.display = (!term || txt.indexOf(term) !== -1) ? 'flex' : 'none';
+  });
+};
+
+window.openMobileSelectSheet = function(sel) {
+  if (!sel || !sel.options || !sel.options.length) return;
+  var sh = document.getElementById('mob-select-sheet');
+  if (!sh) return;
+  _activeMobSelectEl = sel;
+  var title = inferSelectSheetTitle(sel);
+  var curIdx = sel.selectedIndex;
+  var opts = Array.from(sel.options);
+  var showSearch = opts.length >= 8;
+
+  var listHtml = opts.map(function(op, idx) {
+    var isSel = idx === curIdx;
+    var isDis = Boolean(op.disabled);
+    var txt = String(op.textContent || op.label || op.value || '').trim();
+    return '\x3cbutton type="button" data-opt-txt="' + escHtml(txt.toLowerCase()) + '" onclick="pickMobileSelectOption(' + idx + ')"' + (isDis ? ' disabled' : '') + ' class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 rounded-xl transition-colors cursor-pointer ' +
+      (isSel ? 'bg-emerald-50 text-emerald-900 font-black border border-emerald-300' : (isDis ? 'text-slate-300' : 'text-slate-700 font-bold hover:bg-slate-50 active:bg-slate-100 border border-transparent')) + '">' +
+      '\x3cspan class="text-sm leading-snug break-words">' + escHtml(txt) + '\x3c/span>' +
+      (isSel ? '\x3cspan class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-black flex items-center justify-center shrink-0">✓\x3c/span>' : '\x3cspan class="w-5 h-5 rounded-full border-2 border-slate-300 shrink-0">\x3c/span>') +
+    '\x3c/button>';
+  }).join('');
+
+  sh.innerHTML =
+    '\x3cdiv class="el-mob-sheet-panel bg-white rounded-t-3xl shadow-2xl w-full flex flex-col overflow-hidden" style="max-height:78dvh;" onclick="event.stopPropagation()">' +
+      '\x3cdiv class="w-10 h-1 bg-slate-300 rounded-full mx-auto mt-2.5 mb-1 shrink-0">\x3c/div>' +
+      '\x3cdiv class="px-3.5 py-2.5 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">' +
+        '\x3cbutton type="button" onclick="closeMobileSelectSheet()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black shrink-0 cursor-pointer">← Kembali\x3c/button>' +
+        '\x3ch4 class="font-black text-sm text-slate-800 truncate text-center flex-1">' + escHtml(title) + '\x3c/h4>' +
+        '\x3cbutton type="button" onclick="closeMobileSelectSheet()" aria-label="Tutup" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-black flex items-center justify-center shrink-0 cursor-pointer">✕\x3c/button>' +
+      '\x3c/div>' +
+      (showSearch ? '\x3cdiv class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 shrink-0">\x3cinput type="text" oninput="filterMobileSelectSheet(this.value)" placeholder="🔍 Cari pilihan..." class="w-full h-9 px-3 bg-white border border-slate-300 rounded-xl text-xs font-semibold focus:outline-none focus:border-emerald-500">\x3c/div>' : '') +
+      '\x3cdiv id="mob-select-list" class="flex-1 overflow-y-auto p-2.5 space-y-1 bg-white custom-scrollbar" style="overscroll-behavior:contain;padding-bottom:max(14px,env(safe-area-inset-bottom));">' + listHtml + '\x3c/div>' +
+    '\x3c/div>';
+  sh.classList.remove('hidden');
+  sh.classList.add('flex');
+};
+
+window.scrollMainToTop = function() {
+  var mc = document.getElementById('main-content');
+  if (mc) mc.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+(function initMobileSelectAndScrollHelpers() {
+  var tStartX = 0, tStartY = 0, tMoved = false, tSel = null;
+  document.addEventListener('touchstart', function(e) {
+    if (!isMobileScreenNow() || !e.touches || e.touches.length !== 1) { tSel = null; return; }
+    var sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (sel && !sel.disabled && !sel.multiple) {
+      tSel = sel; tMoved = false;
+      tStartX = e.touches[0].clientX;
+      tStartY = e.touches[0].clientY;
+    } else {
+      tSel = null;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function(e) {
+    if (!tSel || !e.touches || !e.touches.length) return;
+    if (Math.abs(e.touches[0].clientX - tStartX) > 10 || Math.abs(e.touches[0].clientY - tStartY) > 10) {
+      tMoved = true;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', function(e) {
+    if (!tSel) return;
+    var sel = tSel; tSel = null;
+    if (tMoved || !isMobileScreenNow() || sel.disabled) return;
+    e.preventDefault();
+    try { sel.blur(); } catch (err) {}
+    openMobileSelectSheet(sel);
+  }, { passive: false });
+
+  document.addEventListener('mousedown', function(e) {
+    if (!isMobileScreenNow()) return;
+    var sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (sel && !sel.disabled && !sel.multiple) {
+      e.preventDefault();
+      try { sel.blur(); } catch (err) {}
+      openMobileSelectSheet(sel);
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', function() {
+    var mc = document.getElementById('main-content');
+    var topBtn = document.getElementById('mob-scroll-top-btn');
+    if (mc && topBtn) {
+      mc.addEventListener('scroll', function() {
+        var show = isMobileScreenNow() && mc.scrollTop > 300;
+        topBtn.style.display = show ? 'inline-flex' : 'none';
+      }, { passive: true });
+    }
+  });
+})();
 var lockMode = 'setup', hasAppPassword = false;
 window.currentStudentData = []; window.currentRankingData = []; window.currentEligibleData = [];
 
@@ -1165,11 +1468,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.0.6\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.0.7\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.0.6",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.0.7",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv>' +
           '\x3clabel class="block font-bold text-slate-700 mb-1">URL Deployment Web App (/exec) Aktif:\x3c/label>' +
           '\x3cinput id="diag-api-url" value="' + escHtml(curUrl) + '" class="w-full p-2 border rounded-lg font-mono text-[11px]" placeholder="https://script.google.com/macros/s/.../exec">' +
@@ -1243,7 +1546,7 @@ function applyYearData(yd) {
     faseFPilihan: rawCur.faseFPilihan || {}
   };
   appState.subjects = (yd.subjects && yd.subjects.length) ? yd.subjects : JSON.parse(JSON.stringify(MASTER_SUBJECTS));
-  appState.settings = Object.assign({ quotaPercent:40, quotaRounding:'floor', calcMethod:'pure', semMode:'auto', appAcronym:APP_ACRONYM_DEFAULT, themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)), rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST)) }, yd.settings || {});
+  appState.settings = Object.assign({ quotaPercent:40, quotaRounding:'floor', rankingScheme:'direct_parallel', calcMethod:'pure', semMode:'auto', appAcronym:APP_ACRONYM_DEFAULT, themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)), rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST)) }, yd.settings || {});
   appState.settings.themeConfig = Object.assign({}, DEFAULT_THEME_CONFIG, appState.settings.themeConfig || {});
   if (!Array.isArray(appState.settings.rumpunList) || !appState.settings.rumpunList.length) appState.settings.rumpunList = JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST));
   lastSavedTime = appState.settings.lastSyncedAt || lastSavedTime || formatLocalDateTimeWib();
@@ -1279,6 +1582,139 @@ function isAntiScreenshotActive() {
   } catch (e) {}
   return true;
 }
+
+function isBlurHotkeyEnabled() {
+  if (securityConfig && securityConfig.blurHotkeyEnabled !== undefined) {
+    return securityConfig.blurHotkeyEnabled !== false;
+  }
+  try {
+    var sv = localStorage.getItem('ELIGIO_BLUR_HK_EN');
+    if (sv === 'FALSE') return false;
+    if (sv === 'TRUE') return true;
+  } catch (e) {}
+  return true;
+}
+
+function getBlurHotkeyStr() {
+  var hk = (securityConfig && securityConfig.blurHotkey) ? String(securityConfig.blurHotkey).trim() : '';
+  if (!hk) {
+    try { hk = String(localStorage.getItem('ELIGIO_BLUR_HK') || '').trim(); } catch (e) {}
+  }
+  return hk || 'Alt+B';
+}
+
+function parseBlurHotkeyStr(str) {
+  var raw = String(str || 'Alt+B').trim();
+  var parts = raw.split('+').map(function(p) { return p.trim(); }).filter(Boolean);
+  var obj = { ctrl: false, alt: false, shift: false, main: 'B', raw: raw };
+  parts.forEach(function(p) {
+    var up = p.toUpperCase();
+    if (up === 'CTRL' || up === 'CONTROL') obj.ctrl = true;
+    else if (up === 'ALT' || up === 'OPTION') obj.alt = true;
+    else if (up === 'SHIFT') obj.shift = true;
+    else obj.main = p;
+  });
+  return obj;
+}
+
+function formatBlurHotkeyDisplay(str) {
+  var p = parseBlurHotkeyStr(str);
+  var out = [];
+  if (p.ctrl) out.push('Ctrl');
+  if (p.alt) out.push('Alt');
+  if (p.shift) out.push('Shift');
+  out.push(p.main === ' ' ? 'Space' : (p.main.length === 1 ? p.main.toUpperCase() : p.main));
+  return out.join(' + ');
+}
+
+function eventToHotkeyStr(e) {
+  var code = String(e.code || '');
+  var key = String(e.key || '');
+  var kUp = key.toUpperCase();
+  if (['CONTROL', 'SHIFT', 'ALT', 'META', 'OS', 'ALTGRAPH'].indexOf(kUp) !== -1) return '';
+  var main = '';
+  if (/^Key([A-Z])$/.test(code)) main = code.slice(3);
+  else if (/^Digit([0-9])$/.test(code)) main = code.slice(5);
+  else if (/^F([1-9]|1[0-2])$/.test(code)) main = code;
+  else if (code === 'Backquote') main = '`';
+  else if (code === 'Space') main = 'Space';
+  else if (code === 'Escape') main = 'Escape';
+  else if (code === 'Pause') main = 'Pause';
+  else if (code === 'ScrollLock') main = 'ScrollLock';
+  else if (code === 'Insert') main = 'Insert';
+  else if (code === 'Home') main = 'Home';
+  else if (code === 'End') main = 'End';
+  else if (key && key.length === 1) main = key.toUpperCase();
+  else main = code || key;
+  if (!main) return '';
+  var parts = [];
+  if (e.ctrlKey) parts.push('Ctrl');
+  if (e.altKey) parts.push('Alt');
+  if (e.shiftKey) parts.push('Shift');
+  parts.push(main);
+  return parts.join('+');
+}
+
+function matchesBlurHotkey(e, hkStr) {
+  var p = parseBlurHotkeyStr(hkStr);
+  if (Boolean(e.ctrlKey) !== p.ctrl) return false;
+  if (Boolean(e.altKey) !== p.alt) return false;
+  if (Boolean(e.shiftKey) !== p.shift) return false;
+  var mUp = String(p.main || '').toUpperCase();
+  var code = String(e.code || '');
+  var keyUp = String(e.key || '').toUpperCase();
+  if (mUp === 'SPACE') return code === 'Space' || e.key === ' ';
+  if (mUp === '`' || mUp === 'BACKQUOTE') return code === 'Backquote' || e.key === '`' || e.key === '~';
+  if (/^[A-Z]$/.test(mUp)) return code === ('Key' + mUp) || keyUp === mUp;
+  if (/^[0-9]$/.test(mUp)) return code === ('Digit' + mUp) || keyUp === mUp;
+  return code.toUpperCase() === mUp || keyUp === mUp;
+}
+
+var manualBlurLocked = false;
+var isRecordingBlurHotkey = false;
+
+window.setManualBlurLock = function(active) {
+  manualBlurLocked = Boolean(active);
+  if (document.body) document.body.classList.toggle('el-manual-blur', manualBlurLocked);
+  var sh = document.getElementById('manual-blur-shield');
+  if (sh) sh.style.display = manualBlurLocked ? 'block' : 'none';
+};
+
+window.toggleManualBlurLock = function() {
+  setManualBlurLock(!manualBlurLocked);
+};
+
+window.startRecordBlurHotkey = function() {
+  isRecordingBlurHotkey = true;
+  var badge = document.getElementById('sec-blurHk-display');
+  var btn = document.getElementById('sec-blurHk-rec-btn');
+  if (badge) {
+    badge.textContent = '⌨️ Tekan tombol di keyboard sekarang...';
+    badge.className = 'flex-1 px-3 py-2 rounded-lg border-2 border-amber-400 bg-amber-50 text-amber-900 font-black text-xs text-center animate-pulse';
+  }
+  if (btn) btn.textContent = '⏳ Menunggu...';
+};
+
+window.resetBlurHotkeyDefault = function() {
+  isRecordingBlurHotkey = false;
+  var inp = document.getElementById('sec-blurHotkey');
+  var badge = document.getElementById('sec-blurHk-display');
+  var btn = document.getElementById('sec-blurHk-rec-btn');
+  if (inp) inp.value = 'Alt+B';
+  if (badge) {
+    badge.textContent = formatBlurHotkeyDisplay('Alt+B');
+    badge.className = 'flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 font-black text-xs text-center font-mono';
+  }
+  if (btn) btn.textContent = '⌨️ Ganti Tombol';
+};
+
+window.testManualBlurNow = function() {
+  var inp = document.getElementById('sec-blurHotkey');
+  var curHk = (inp && inp.value.trim()) ? inp.value.trim() : getBlurHotkeyStr();
+  securityConfig.blurHotkey = curHk;
+  securityConfig.blurHotkeyEnabled = true;
+  setManualBlurLock(true);
+};
 
 var _captureShieldTimer = null;
 var _lastFileInputClickAt = 0;
@@ -1389,6 +1825,44 @@ window.recheckDevToolsShield = function() {
 
   document.addEventListener('keydown', function(e) {
     var k = String(e.key || '').toUpperCase();
+    if (isRecordingBlurHotkey) {
+      e.preventDefault();
+      e.stopPropagation();
+      var recStr = eventToHotkeyStr(e);
+      if (!recStr) return false;
+      isRecordingBlurHotkey = false;
+      var hkInp = document.getElementById('sec-blurHotkey');
+      var hkDisp = document.getElementById('sec-blurHk-display');
+      var hkBtn = document.getElementById('sec-blurHk-rec-btn');
+      if (hkInp) hkInp.value = recStr;
+      if (hkDisp) {
+        hkDisp.textContent = formatBlurHotkeyDisplay(recStr);
+        hkDisp.className = 'flex-1 px-3 py-2 rounded-lg border-2 border-emerald-400 bg-emerald-50 text-emerald-900 font-black text-xs text-center font-mono';
+      }
+      if (hkBtn) hkBtn.textContent = '⌨️ Ganti Tombol';
+      return false;
+    }
+    if (isBlurHotkeyEnabled() && !e.repeat) {
+      var curHkStr = getBlurHotkeyStr();
+      if (matchesBlurHotkey(e, curHkStr)) {
+        var parsedHk = parseBlurHotkeyStr(curHkStr);
+        var hasModOrFn = parsedHk.ctrl || parsedHk.alt || /^F([1-9]|1[0-2])$/i.test(parsedHk.main) || ['ESCAPE','PAUSE','SCROLLLOCK','INSERT'].indexOf(String(parsedHk.main || '').toUpperCase()) !== -1;
+        var tgtTag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        var inTypingField = (tgtTag === 'INPUT' || tgtTag === 'TEXTAREA' || tgtTag === 'SELECT' || (e.target && e.target.isContentEditable));
+        if (manualBlurLocked || hasModOrFn || !inTypingField) {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleManualBlurLock();
+          return false;
+        }
+      }
+    }
+    if (manualBlurLocked) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+    if (k === 'ESCAPE' && _activeMobSelectEl) { closeMobileSelectSheet(); return; }
     if (k === 'ESCAPE' && studentFullScreen && currentTab === 'students') { toggleStudentFullscreen(false); return; }
     if (k === 'ESCAPE' && gridFullScreen && currentTab === 'gridmapel') { toggleGridFullscreen(false); return; }
     if (isAntiScreenshotActive() && !isPrintingSK && isWinMetaKey(e)) {
@@ -1481,11 +1955,27 @@ function hydrateAuthenticatedBoot(boot) {
   customAliases = boot.customAliases || {};
   if (boot.hasPassword !== undefined) hasAppPassword = Boolean(boot.hasPassword);
   if (boot.securityConfig) {
-    var localSsPref = null;
-    try { localSsPref = localStorage.getItem('ELIGIO_ANTI_SS_PREF'); } catch (e) {}
-    securityConfig = Object.assign({ allowedEmails: '', antiInspect: true, antiScreenshot: localSsPref === 'FALSE' ? false : true }, boot.securityConfig);
+    var localSsPref = null, localHkEn = null, localHk = '';
+    try {
+      localSsPref = localStorage.getItem('ELIGIO_ANTI_SS_PREF');
+      localHkEn = localStorage.getItem('ELIGIO_BLUR_HK_EN');
+      localHk = localStorage.getItem('ELIGIO_BLUR_HK') || '';
+    } catch (e) {}
+    securityConfig = Object.assign({
+      allowedEmails: '',
+      antiInspect: true,
+      antiScreenshot: localSsPref === 'FALSE' ? false : true,
+      blurHotkeyEnabled: localHkEn === 'FALSE' ? false : true,
+      blurHotkey: localHk || 'Alt+B'
+    }, boot.securityConfig);
     if (boot.securityConfig.antiScreenshot !== undefined) {
       try { localStorage.setItem('ELIGIO_ANTI_SS_PREF', boot.securityConfig.antiScreenshot ? 'TRUE' : 'FALSE'); } catch (e) {}
+    }
+    if (boot.securityConfig.blurHotkeyEnabled !== undefined) {
+      try { localStorage.setItem('ELIGIO_BLUR_HK_EN', boot.securityConfig.blurHotkeyEnabled ? 'TRUE' : 'FALSE'); } catch (e) {}
+    }
+    if (boot.securityConfig.blurHotkey) {
+      try { localStorage.setItem('ELIGIO_BLUR_HK', boot.securityConfig.blurHotkey); } catch (e) {}
     }
   }
   applyAntiScreenshotBodyClass();
@@ -1783,6 +2273,14 @@ window.showForgotPassHelp = function() {
             securityConfig.antiScreenshot = meta.antiScreenshot !== false;
             try { localStorage.setItem('ELIGIO_ANTI_SS_PREF', securityConfig.antiScreenshot ? 'TRUE' : 'FALSE'); } catch (e) {}
           }
+          if (meta.blurHotkeyEnabled !== undefined) {
+            securityConfig.blurHotkeyEnabled = meta.blurHotkeyEnabled !== false;
+            try { localStorage.setItem('ELIGIO_BLUR_HK_EN', securityConfig.blurHotkeyEnabled ? 'TRUE' : 'FALSE'); } catch (e) {}
+          }
+          if (meta.blurHotkey) {
+            securityConfig.blurHotkey = String(meta.blurHotkey).trim() || 'Alt+B';
+            try { localStorage.setItem('ELIGIO_BLUR_HK', securityConfig.blurHotkey); } catch (e) {}
+          }
           applyAntiScreenshotBodyClass();
           hasAppPassword = Boolean(meta.hasPassword);
           showLockScreen(hasAppPassword ? 'login' : 'setup', hasAppPassword
@@ -1951,26 +2449,37 @@ window.openNewYearModal = async function() {
 };
 
 window.saveSecurityPanelSettings = async function() {
+  isRecordingBlurHotkey = false;
   var emEl = document.getElementById('sec-allowedEmails');
   var aiEl = document.getElementById('sec-antiInspect');
   var assEl = document.getElementById('sec-antiScreenshot');
+  var bhEnEl = document.getElementById('sec-blurHotkeyEnabled');
+  var bhEl = document.getElementById('sec-blurHotkey');
   var emails = emEl ? emEl.value.trim() : '';
   var ai = aiEl ? aiEl.checked : true;
   var ass = assEl ? assEl.checked : true;
-  try { localStorage.setItem('ELIGIO_ANTI_SS_PREF', ass ? 'TRUE' : 'FALSE'); } catch (e) {}
+  var bhEn = bhEnEl ? bhEnEl.checked : true;
+  var bh = (bhEl && bhEl.value.trim()) ? bhEl.value.trim() : 'Alt+B';
+  try {
+    localStorage.setItem('ELIGIO_ANTI_SS_PREF', ass ? 'TRUE' : 'FALSE');
+    localStorage.setItem('ELIGIO_BLUR_HK_EN', bhEn ? 'TRUE' : 'FALSE');
+    localStorage.setItem('ELIGIO_BLUR_HK', bh);
+  } catch (e) {}
   setLoader(true, 'Menyimpan pengaturan keamanan...');
   try {
-    var res = await gasCall('saveSecuritySettings', [emails, ai, ass]);
+    var res = await gasCall('saveSecuritySettings', [emails, ai, ass, bhEn, bh]);
     if (res && res.securityConfig) {
-      securityConfig = Object.assign({ allowedEmails: emails, antiInspect: ai, antiScreenshot: ass }, res.securityConfig);
+      securityConfig = Object.assign({ allowedEmails: emails, antiInspect: ai, antiScreenshot: ass, blurHotkeyEnabled: bhEn, blurHotkey: bh }, res.securityConfig);
       if (res.securityConfig.antiScreenshot === undefined) securityConfig.antiScreenshot = ass;
+      if (res.securityConfig.blurHotkeyEnabled === undefined) securityConfig.blurHotkeyEnabled = bhEn;
+      if (!res.securityConfig.blurHotkey) securityConfig.blurHotkey = bh;
     } else {
-      securityConfig = { allowedEmails: emails, antiInspect: ai, antiScreenshot: ass };
+      securityConfig = { allowedEmails: emails, antiInspect: ai, antiScreenshot: ass, blurHotkeyEnabled: bhEn, blurHotkey: bh };
     }
     applyAntiScreenshotBodyClass();
     renderSettings(document.getElementById('main-content'));
     setLoader(false);
-    showAlert('Tersimpan!', 'Proteksi Inspect Element & Anti-Screenshot (' + (securityConfig.antiScreenshot ? 'AKTIF' : 'NONAKTIF') + ') berhasil disimpan.', 'success');
+    showAlert('Tersimpan!', 'Pengaturan keamanan & Tombol Buram Cepat (' + formatBlurHotkeyDisplay(securityConfig.blurHotkey) + ') berhasil disimpan.', 'success');
   } catch (e) {
     setLoader(false);
     showAlert('Gagal', e.message, 'error');
@@ -2211,12 +2720,20 @@ window.handleRestore = function(e) {
 window.setDashFilter = function(f) { dashFilterRumpun = f; renderDashboard(document.getElementById('main-content')); };
 function computeDashboardEligibleByClass(scopeRumpun) {
   var activeSchool = getActiveSchoolStudents();
-  var pool = activeSchool.filter(function(s) { return s.calc && s.calc.final > 0 && !s.excluded; })
-    .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
-  var scopedPool = scopeRumpun === 'PARALEL' ? pool : pool.filter(function(s) { return s.rumpun === scopeRumpun; });
+  var isTwoStage = getRankingScheme() === 'rumpun_then_parallel';
   var scopedActive = scopeRumpun === 'PARALEL' ? activeSchool : activeSchool.filter(function(s) { return s.rumpun === scopeRumpun; });
-  var quota = calcQuotaCount(scopedActive.length);
-  var eligList = scopedPool.slice(0, quota);
+  var quota = 0, eligList = [];
+  if (scopeRumpun === 'PARALEL' && isTwoStage) {
+    var ts = computeTwoStageEligibility();
+    quota = ts.totalQuota;
+    eligList = ts.stage2Eligible;
+  } else {
+    var pool = activeSchool.filter(function(s) { return s.calc && s.calc.final > 0 && !s.excluded; })
+      .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
+    var scopedPool = scopeRumpun === 'PARALEL' ? pool : pool.filter(function(s) { return s.rumpun === scopeRumpun; });
+    quota = calcQuotaCount(scopedActive.length);
+    eligList = scopedPool.slice(0, quota);
+  }
 
   var eligByCls = {}, activeByCls = {};
   eligList.forEach(function(s) {
@@ -2286,20 +2803,33 @@ window.openEligiblePerClassModal = function(focusClassId) {
   document.getElementById('modal-container').classList.remove('hidden');
 };
 
+window.toggleDashShowAllMissing = function() {
+  dashShowAllMissing = !dashShowAllMissing;
+  renderDashboard(document.getElementById('main-content'));
+};
+
 function renderDashboard(c) {
   var rList = getRumpunList();
   if (dashFilterRumpun !== 'PARALEL' && !rList.some(function(r) { return r.id === dashFilterRumpun; })) dashFilterRumpun = 'PARALEL';
   var activeSchool = getActiveSchoolStudents();
   var leftSchoolCnt = appState.students.length - activeSchool.length;
   var undurEligCnt = activeSchool.filter(function(s) { return isStudentEligibleWithdrawn(s); }).length;
-  var tot = activeSchool.length, qp = appState.settings.quotaPercent || 40, qc = calcQuotaCount(tot);
+  var tot = activeSchool.length, qp = appState.settings.quotaPercent || 40;
+  var isTwoStage = getRankingScheme() === 'rumpun_then_parallel';
+  var tsDash = isTwoStage ? computeTwoStageEligibility() : null;
+  var qc = isTwoStage ? tsDash.totalQuota : calcQuotaCount(tot);
   var inc = activeSchool.filter(function(s) { return s.calc && s.calc.missingCount > 0; });
   var pool = activeSchool.filter(function(s) { return s.calc && s.calc.final > 0 && !s.excluded; }).sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
-  var cur = dashFilterRumpun === 'PARALEL' ? pool : pool.filter(function(s) { return s.rumpun === dashFilterRumpun; });
+  var cur = dashFilterRumpun === 'PARALEL' ? (isTwoStage ? tsDash.combinedPool : pool) : pool.filter(function(s) { return s.rumpun === dashFilterRumpun; });
   var baseTot = dashFilterRumpun === 'PARALEL' ? tot : activeSchool.filter(function(s) { return s.rumpun === dashFilterRumpun; }).length;
-  var pq = calcQuotaCount(baseTot), jk = pq > 0 && cur.length >= pq ? cur[pq - 1] : null, cut = jk ? jk.calc.final : 0;
-  var bord = cur.slice(pq, pq + 5);
+  var pq = (dashFilterRumpun === 'PARALEL' && isTwoStage) ? tsDash.totalQuota : calcQuotaCount(baseTot);
+  var jk = (dashFilterRumpun === 'PARALEL' && isTwoStage) ? tsDash.finalCutoffStu : (pq > 0 && cur.length >= pq ? cur[pq - 1] : null);
+  var cut = jk ? jk.calc.final : 0;
+  var bord = (dashFilterRumpun === 'PARALEL' && isTwoStage) ? tsDash.stage2NonEligible.slice(0, 5) : cur.slice(pq, pq + 5);
   var nPar = pool[0] ? pool[0].name : '-', cPar = pool[0] ? pool[0].classId : '-', vPar = pool[0] ? pool[0].calc.final.toFixed(2) : '0.00';
+  var twoStageQuotaSub = isTwoStage && tsDash.rumpunSummaries.length
+    ? '\x3cp class="text-[10px] font-bold text-indigo-700 mt-0.5">🧬 Bertahap: ' + tsDash.rumpunSummaries.map(function(rs) { return escHtml(rs.label) + ' ' + rs.quota; }).join(' + ') + '\x3c/p>'
+    : '';
 
   var eligDist = computeDashboardEligibleByClass(dashFilterRumpun);
   var eligClassPillsHtml = eligDist.rows.length
@@ -2334,16 +2864,23 @@ function renderDashboard(c) {
       return '\x3cbutton onclick="setDashFilter(\'' + escHtml(rm.id) + '\')" class="pb-2 text-xs whitespace-nowrap ' + (dashFilterRumpun===rm.id?'dash-tab-active':'dash-tab') + '">' + escHtml(rm.label.toUpperCase()) + '\x3c/button>';
     }).join('');
 
+  var isMobNow = isMobileScreenNow();
+  var incRender = (isMobNow && !dashShowAllMissing && inc.length > 6) ? inc.slice(0, 6) : inc;
+  var incToggleBtn = (isMobNow && inc.length > 6)
+    ? '\x3cdiv class="p-2.5 border-t bg-slate-50/80 text-center">\x3cbutton type="button" onclick="toggleDashShowAllMissing()" class="w-full py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs font-black cursor-pointer">' + (dashShowAllMissing ? '▲ Ringkas Daftar Nilai Kosong' : '▼ Lihat Semua Nilai Kosong (' + inc.length + ' murid)') + '\x3c/button>\x3c/div>'
+    : '';
+  var cutOffLabel = (dashFilterRumpun === 'PARALEL' && isTwoStage) ? 'CUT-OFF BERTAHAP (RUMPUN → PARALEL)' : ('CUT-OFF ' + dashFilterRumpun);
+
   c.innerHTML =
     '\x3cdiv class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5 mb-4 md:mb-5 shrink-0">' +
       '\x3cdiv class="bg-white rounded-2xl border p-3.5 md:p-5 flex items-center">\x3cdiv class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mr-3 md:mr-4 text-xl md:text-2xl shrink-0">👥\x3c/div>\x3cdiv class="min-w-0">\x3cp class="text-[11px] md:text-xs font-bold text-slate-500 uppercase">Total Murid Aktif\x3c/p>\x3ch3 class="text-2xl md:text-3xl font-black leading-tight">' + tot + '\x3c/h3>' + (leftSchoolCnt > 0 ? '\x3cp class="text-[10.5px] font-bold text-rose-500 mt-0.5">🚪 ' + leftSchoolCnt + ' keluar/pindah sekolah\x3c/p>' : '') + '\x3c/div>\x3c/div>' +
-      '\x3cdiv class="bg-white rounded-2xl border p-3.5 md:p-5 flex items-center justify-between gap-2">\x3cdiv class="flex items-center min-w-0">\x3cdiv class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mr-3 md:mr-4 text-xl md:text-2xl shrink-0">✅\x3c/div>\x3cdiv class="min-w-0">\x3cp class="text-[11px] md:text-xs font-bold text-slate-500 uppercase">Kuota Eligible (' + formatQuotaPct(qp) + '%)\x3c/p>\x3ch3 class="text-2xl md:text-3xl font-black leading-tight">' + qc + '\x3c/h3>' + (undurEligCnt > 0 ? '\x3cp class="text-[10.5px] font-bold text-orange-600 mt-0.5">📝 ' + undurEligCnt + ' undur diri eligible (kursi diganti)\x3c/p>' : '') + '\x3c/div>\x3c/div>\x3cbutton type="button" onclick="openEligiblePerClassModal(\'\')" title="Lihat rincian jumlah murid eligible per kelas" class="h-8 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-[11px] font-black shrink-0 whitespace-nowrap cursor-pointer transition-colors">🏫 Per Kelas\x3c/button>\x3c/div>' +
+      '\x3cdiv class="bg-white rounded-2xl border p-3.5 md:p-5 flex items-center justify-between gap-2">\x3cdiv class="flex items-center min-w-0">\x3cdiv class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mr-3 md:mr-4 text-xl md:text-2xl shrink-0">✅\x3c/div>\x3cdiv class="min-w-0">\x3cp class="text-[11px] md:text-xs font-bold text-slate-500 uppercase">Kuota Eligible (' + formatQuotaPct(qp) + '%)\x3c/p>\x3ch3 class="text-2xl md:text-3xl font-black leading-tight">' + qc + '\x3c/h3>' + twoStageQuotaSub + (undurEligCnt > 0 ? '\x3cp class="text-[10.5px] font-bold text-orange-600 mt-0.5">📝 ' + undurEligCnt + ' undur diri eligible (kursi diganti)\x3c/p>' : '') + '\x3c/div>\x3c/div>\x3cbutton type="button" onclick="openEligiblePerClassModal(\'\')" title="Lihat rincian jumlah murid eligible per kelas" class="h-8 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-[11px] font-black shrink-0 whitespace-nowrap cursor-pointer transition-colors">🏫 Per Kelas\x3c/button>\x3c/div>' +
       '\x3cdiv class="bg-white rounded-2xl border p-3.5 md:p-5 flex items-center">\x3cdiv class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mr-3 md:mr-4 text-xl md:text-2xl shrink-0">⚠️\x3c/div>\x3cdiv class="min-w-0">\x3cp class="text-[11px] md:text-xs font-bold text-slate-500 uppercase">Nilai Kosong / Invalid\x3c/p>\x3ch3 class="text-2xl md:text-3xl font-black text-rose-600 leading-tight">' + inc.length + '\x3c/h3>\x3c/div>\x3c/div>' +
     '\x3c/div>' +
-    '\x3cdiv class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 flex-1 min-h-[430px] pb-6">' +
-      '\x3cdiv class="bg-white rounded-2xl border flex flex-col overflow-hidden min-h-[300px] lg:min-h-[380px]">' +
-        '\x3cdiv class="px-5 py-3.5 border-b bg-slate-50 font-black shrink-0">🏆 Peringkat Tertinggi\x3c/div>' +
-        '\x3cdiv class="p-4 space-y-2.5 flex-1 min-h-0 overflow-y-auto custom-scrollbar">' +
+    '\x3cdiv class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 lg:flex-1 lg:min-h-[430px] pb-8 lg:pb-6">' +
+      '\x3cdiv class="bg-white rounded-2xl border flex flex-col lg:overflow-hidden lg:min-h-[380px]">' +
+        '\x3cdiv class="px-4 md:px-5 py-3 md:py-3.5 border-b bg-slate-50 font-black text-sm md:text-base rounded-t-2xl shrink-0">🏆 Peringkat Tertinggi\x3c/div>' +
+        '\x3cdiv class="p-3.5 md:p-4 space-y-2.5 lg:flex-1 lg:min-h-0 lg:overflow-y-auto custom-scrollbar">' +
           '\x3cdiv class="bg-amber-50 rounded-xl px-3.5 py-3 border border-amber-200 flex justify-between items-center">\x3cdiv class="min-w-0 pr-2">\x3cp class="text-[10px] font-black text-amber-700">JUARA PARALEL\x3c/p>\x3cp class="text-sm font-bold truncate">' + escHtml(nPar) + '\x3c/p>\x3cp class="text-[11px] text-slate-500">' + escHtml(cPar) + '\x3c/p>\x3c/div>\x3cdiv class="text-xl sm:text-2xl font-black text-amber-600">' + vPar + '\x3c/div>\x3c/div>' +
           topRumpunCards +
           '\x3cdiv class="pt-2.5 mt-1 border-t border-slate-200/80">' +
@@ -2358,27 +2895,27 @@ function renderDashboard(c) {
           '\x3c/div>' +
         '\x3c/div>' +
       '\x3c/div>' +
-      '\x3cdiv class="bg-white rounded-2xl border flex flex-col overflow-hidden min-h-[300px] lg:min-h-[380px]">' +
-        '\x3cdiv class="px-4 md:px-5 py-3 md:py-3.5 border-b bg-slate-50 font-black text-sm md:text-base shrink-0">📈 Analisis Garis Batas\x3c/div>' +
+      '\x3cdiv class="bg-white rounded-2xl border flex flex-col lg:overflow-hidden lg:min-h-[380px]">' +
+        '\x3cdiv class="px-4 md:px-5 py-3 md:py-3.5 border-b bg-slate-50 font-black text-sm md:text-base rounded-t-2xl shrink-0">📈 Analisis Garis Batas\x3c/div>' +
         '\x3cdiv class="flex px-4 pt-2 border-b gap-4 shrink-0 overflow-x-auto custom-scrollbar">' + dashTabsHtml + '\x3c/div>' +
-        '\x3cdiv class="p-4 flex-1 min-h-0 flex flex-col">' +
-          '\x3cdiv class="mb-3 shrink-0">\x3cp class="text-[10px] font-black text-slate-400">CUT-OFF ' + dashFilterRumpun + '\x3c/p>\x3ch2 class="text-3xl font-black text-emerald-600">' + (cut > 0 ? cut.toFixed(2) : '0.00') + '\x3c/h2>\x3c/div>' +
+        '\x3cdiv class="p-3.5 md:p-4 lg:flex-1 lg:min-h-0 flex flex-col">' +
+          '\x3cdiv class="mb-3 shrink-0">\x3cp class="text-[10px] font-black text-slate-400">' + escHtml(cutOffLabel) + '\x3c/p>\x3ch2 class="text-3xl font-black text-emerald-600">' + (cut > 0 ? cut.toFixed(2) : '0.00') + '\x3c/h2>\x3c/div>' +
           '\x3cdiv class="bg-slate-50 border rounded-xl p-3 mb-3 flex justify-between items-center gap-2 shrink-0">\x3cdiv class="min-w-0 pr-1">\x3cp class="text-[9px] font-black text-slate-400">JURU KUNCI (AMAN)\x3c/p>\x3cp class="font-bold text-sm text-slate-800 truncate">' + escHtml(jk ? jk.name : '-') + '\x3c/p>' + (jk ? '\x3cp class="text-[11px] font-bold text-slate-500 mt-0.5">' + escHtml(jk.classId || '-') + ' • ' + escHtml(jk.rumpun || '-') + '\x3c/p>' : '') + '\x3c/div>\x3cspan class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg font-black text-xs shrink-0">Rank ' + (jk ? pq : '-') + '\x3c/span>\x3c/div>' +
-          '\x3cdiv class="border rounded-xl flex-1 min-h-[170px] overflow-hidden flex flex-col">\x3cdiv class="bg-slate-50 px-3 py-1.5 border-b text-[11px] font-black text-rose-600 shrink-0 flex justify-between items-center">\x3cspan>⭕ Borderline\x3c/span>\x3cspan class="text-[10px] text-slate-400 font-bold">' + bord.length + ' murid\x3c/span>\x3c/div>\x3cdiv class="flex-1 min-h-0 overflow-y-auto custom-scrollbar">' + (bord.length ? bord.map(function(s, bIdx) { return '\x3cdiv class="flex justify-between items-center px-3 py-2 border-b text-xs hover:bg-rose-50/40">\x3cspan class="font-bold truncate pr-2">\x3cspan class="text-[10px] text-slate-400 mr-1">#' + (pq + bIdx + 1) + '\x3c/span>' + escHtml(s.name) + ' (' + escHtml(s.classId) + ')\x3c/span>\x3cspan class="font-black text-rose-500 shrink-0">' + s.calc.final.toFixed(2) + '\x3c/span>\x3c/div>'; }).join('') : '\x3cp class="text-xs text-slate-400 p-4 text-center">Belum ada data.\x3c/p>') + '\x3c/div>\x3c/div>' +
+          '\x3cdiv class="border rounded-xl lg:flex-1 lg:min-h-[170px] overflow-hidden flex flex-col">\x3cdiv class="bg-slate-50 px-3 py-2 border-b text-[11px] font-black text-rose-600 shrink-0 flex justify-between items-center">\x3cspan>⭕ Borderline\x3c/span>\x3cspan class="text-[10px] text-slate-400 font-bold">' + bord.length + ' murid\x3c/span>\x3c/div>\x3cdiv class="lg:flex-1 lg:min-h-0 lg:overflow-y-auto custom-scrollbar divide-y divide-slate-100">' + (bord.length ? bord.map(function(s, bIdx) { var bTag = (dashFilterRumpun === 'PARALEL' && isTwoStage && tsDash && tsDash.stage1Map[s.id]) ? (' [' + tsDash.stage1Map[s.id].rumpunLabel + ' #' + tsDash.stage1Map[s.id].rankInRumpun + ']') : ''; return '\x3cdiv class="flex justify-between items-center px-3 py-2.5 text-xs hover:bg-rose-50/40 gap-2">\x3cspan class="font-bold text-slate-800 break-words leading-snug">\x3cspan class="text-[10px] text-slate-400 font-black mr-1">#' + (pq + bIdx + 1) + '\x3c/span>' + escHtml(s.name) + ' \x3cspan class="text-slate-500 font-semibold">(' + escHtml(s.classId) + escHtml(bTag) + ')\x3c/span>\x3c/span>\x3cspan class="font-black text-rose-500 shrink-0">' + s.calc.final.toFixed(2) + '\x3c/span>\x3c/div>'; }).join('') : '\x3cp class="text-xs text-slate-400 p-4 text-center">Belum ada data.\x3c/p>') + '\x3c/div>\x3c/div>' +
         '\x3c/div>' +
       '\x3c/div>' +
-      '\x3cdiv class="bg-white rounded-2xl border border-rose-200 flex flex-col overflow-hidden min-h-[300px] lg:min-h-[380px]">' +
-        '\x3cdiv class="px-4 py-3 border-b border-rose-200/80 bg-rose-50/90 flex items-center justify-between gap-2 shrink-0">' +
+      '\x3cdiv class="bg-white rounded-2xl border border-rose-200 flex flex-col lg:overflow-hidden lg:min-h-[380px]">' +
+        '\x3cdiv class="px-4 py-3 border-b border-rose-200/80 bg-rose-50/90 rounded-t-2xl flex items-center justify-between gap-2 shrink-0">' +
           '\x3cdiv class="flex items-center gap-2 min-w-0">' +
             '\x3cspan class="font-black text-rose-900 text-sm truncate">⚠️ Nilai Kosong\x3c/span>' +
             '\x3cspan class="bg-rose-200/90 text-rose-900 px-2 py-0.5 rounded-full text-[11px] font-black shrink-0">' + inc.length + '\x3c/span>' +
           '\x3c/div>' +
           (inc.length > 0 ? '\x3cbutton type="button" onclick="runAutoHealAllData()" title="Satukan kode mapel sinonim, gabungkan murid duplikat, & sinkronkan Master Kelas" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-[11px] font-bold shadow-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors">🩺 Perbaiki\x3c/button>' : '') +
         '\x3c/div>' +
-        '\x3cdiv class="flex-1 min-h-0 overflow-y-auto custom-scrollbar">' +
+        '\x3cdiv class="lg:flex-1 lg:min-h-0 lg:overflow-y-auto custom-scrollbar">' +
           (inc.length === 0
             ? '\x3cdiv class="p-8 text-center text-sm font-bold text-emerald-600">🎉 Semua nilai murid sudah lengkap!\x3c/div>'
-            : '\x3cul class="divide-y divide-slate-100">' + inc.map(function(s) {
+            : '\x3cul class="divide-y divide-slate-100">' + incRender.map(function(s) {
                 var mb = s.mutasiType ? ' \x3cspan class="px-1.5 py-0.5 bg-purple-100 text-purple-700 rounded text-[9px] font-black shrink-0">' + (s.mutasiType === 'UNDUR_DIRI' ? 'UNDUR DIRI' : (s.mutasiType === 'KELUAR' ? 'KELUAR' : 'MUTASI')) + '\x3c/span>' : '';
                 var det = (s.calc.missingDetails && s.calc.missingDetails.length) ? s.calc.missingDetails.join(' | ') : ('Kosong Sem: ' + s.calc.missingSemesters.join(', '));
                 return '\x3cli class="px-4 py-2.5 hover:bg-rose-50/30 transition-colors flex items-center justify-between gap-3">' +
@@ -2391,7 +2928,7 @@ function renderDashboard(c) {
                   '\x3c/div>' +
                   '\x3cbutton type="button" onclick="editStudentManual(\'' + escHtml(s.id) + '\')" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-[11px] font-black shrink-0 cursor-pointer">✏️ -' + s.calc.missingCount + '\x3c/button>' +
                 '\x3c/li>';
-              }).join('') + '\x3c/ul>') +
+              }).join('') + '\x3c/ul>' + incToggleBtn) +
         '\x3c/div>' +
       '\x3c/div>' +
     '\x3c/div>';
@@ -2584,7 +3121,7 @@ function renderStudents(c) {
     '\x3cdiv class="' + shellCls + '">' +
       '\x3cdiv class="px-3 md:px-5 bg-white border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">' +
         '\x3cdiv class="mob-scroll-strip items-center gap-0.5 md:gap-1 flex-1 min-w-0">' +
-          (studentFullScreen ? '\x3cspan class="font-black text-xs md:text-sm text-slate-800 mr-2 md:mr-3 whitespace-nowrap shrink-0">👥 Murid\x3c/span>' : '') +
+          (studentFullScreen ? '\x3cbutton type="button" onclick="toggleStudentFullscreen(false)" class="px-2.5 py-1.5 mr-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-black whitespace-nowrap shrink-0 cursor-pointer">← Kembali\x3c/button>' : '') +
           underlineTab('ALL', 'Aktif', totActive) +
           underlineTab('REGULER', 'Reguler', totReg) +
           underlineTab('MUTASI', 'Mutasi', totMutMasuk) +
@@ -4259,6 +4796,28 @@ function renderRanking(c) {
     '\x3cdiv id="ranking-sub-content" class="flex-1 flex flex-col md:min-h-0">\x3c/div>';
   var sub = document.getElementById('ranking-sub-content');
   if (rankingSubTab === 'ranking') {
+    var rkScheme = getRankingScheme();
+    var isTwoStageRk = rkScheme === 'rumpun_then_parallel';
+    var tsRkMeta = isTwoStageRk ? computeTwoStageEligibility() : null;
+    var schemeBannerHtml = '';
+    if (isTwoStageRk && tsRkMeta) {
+      var rPills = tsRkMeta.rumpunSummaries.map(function(rs) {
+        var st = getRumpunStyle(rs.id);
+        return '\x3cspan class="px-2 py-0.5 rounded-md text-[10.5px] font-black border ' + st.badge + ' whitespace-nowrap">' + escHtml(rs.icon + ' ' + rs.label) + ': ' + rs.eligibleCount + '/' + rs.quota + ' (dari ' + rs.activeCount + ')\x3c/span>';
+      }).join('');
+      schemeBannerHtml =
+        '\x3cdiv class="px-3 md:px-3.5 py-2 border-b bg-indigo-50/85 flex flex-wrap items-center justify-between gap-2 text-[11px]">' +
+          '\x3cdiv class="flex flex-wrap items-center gap-1.5 min-w-0">' +
+            '\x3cspan class="font-black text-indigo-950">🧬 Mode Bertahap (Rumpun → Paralel):\x3c/span>' +
+            rPills +
+            '\x3cspan class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10.5px] font-black whitespace-nowrap">→ Total ' + tsRkMeta.stage2Eligible.length + ' Eligible di-Ranking Paralel\x3c/span>' +
+          '\x3c/div>' +
+          '\x3cdiv class="flex items-center gap-1.5 shrink-0">' +
+            '\x3cbutton type="button" onclick="toggleRankingOnlyStage1()" class="h-7 px-2.5 rounded-lg text-[10.5px] font-black border cursor-pointer whitespace-nowrap ' + (rankingOnlyStage1Eligible ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-indigo-700 border-indigo-300 hover:bg-indigo-100') + '">' + (rankingOnlyStage1Eligible ? '🎯 Tampil: Hanya Lolos Rumpun' : '👥 Tampil: Semua Murid') + '\x3c/button>' +
+            '\x3cbutton type="button" onclick="switchTab(\'classes\')" title="Tambah atau atur rumpun (misal Kesehatan, Komputer, dll) di Master Kelas" class="h-7 px-2.5 rounded-lg text-[10.5px] font-bold bg-white hover:bg-purple-50 text-purple-700 border border-purple-200 cursor-pointer whitespace-nowrap">🧭 Kelola Rumpun\x3c/button>' +
+          '\x3c/div>' +
+        '\x3c/div>';
+    }
     sub.innerHTML =
       '\x3cdiv class="bg-white rounded-2xl border flex flex-col md:h-full md:overflow-hidden shadow-sm">' +
         '\x3cdiv class="p-3 md:p-3.5 border-b bg-slate-50 flex flex-col md:flex-row md:flex-wrap gap-2 md:justify-between md:items-center">' +
@@ -4267,12 +4826,17 @@ function renderRanking(c) {
             '\x3cselect id="rankFilter" onchange="updateRankingView()" class="h-9 px-2 md:px-3 border border-slate-300 rounded-lg text-[11.5px] sm:text-xs font-bold bg-white max-w-[135px] sm:max-w-none cursor-pointer">\x3coption value="ALL">🌟 Paralel\x3c/option>' + getRumpunList().map(function(rm) { return '\x3coption value="' + escHtml(rm.id) + '">' + escHtml(rm.icon + ' ' + rm.label) + '\x3c/option>'; }).join('') + appState.classes.map(function(k) { return '\x3coption value="' + escHtml(k.id) + '">' + escHtml(k.name) + '\x3c/option>'; }).join('') + '\x3c/select>' +
           '\x3c/div>' +
           '\x3cdiv class="mob-scroll-strip md:flex items-center gap-1.5 shrink-0">' +
+            '\x3cdiv class="inline-flex flex-nowrap items-center bg-white border border-indigo-200 rounded-lg p-0.5 shrink-0 whitespace-nowrap" title="Pilih skema pemeringkatan: Paralel Langsung atau Bertahap (Rumpun dulu lalu Paralel)">' +
+              '\x3cbutton type="button" onclick="setRankingSchemeQuick(\'direct_parallel\')" class="px-2 py-1 rounded-md text-[10.5px] leading-none font-black transition-colors cursor-pointer whitespace-nowrap ' + (!isTwoStageRk ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-100') + '">🌐 Paralel\x3c/button>' +
+              '\x3cbutton type="button" onclick="setRankingSchemeQuick(\'rumpun_then_parallel\')" class="px-2 py-1 rounded-md text-[10.5px] leading-none font-black transition-colors cursor-pointer whitespace-nowrap ' + (isTwoStageRk ? 'bg-indigo-600 text-white shadow-sm' : 'text-indigo-700 hover:bg-indigo-50') + '">🧬 Rumpun → Paralel\x3c/button>' +
+            '\x3c/div>' +
             (isMobCard ? '' : '\x3cdiv class="md:hidden shrink-0">' + buildCrosshairToolbarHtml() + '\x3c/div>') +
             '\x3cbutton type="button" id="btnJumpRankCutoff" onclick="jumpRankingToCutoff()" class="hidden h-8 md:h-9 px-2.5 rounded-lg text-[11px] font-black border bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-300 cursor-pointer transition-colors shrink-0 whitespace-nowrap">🔑 Juru Kunci\x3c/button>' +
             (outCount > 0 ? '\x3cbutton type="button" onclick="toggleRankingShowTakeOut()" class="h-8 md:h-9 px-2.5 rounded-lg text-[11px] font-bold border whitespace-nowrap shrink-0 cursor-pointer ' + (rankingShowTakeOut ? 'bg-rose-50 text-rose-700 border-rose-300' : 'bg-white text-slate-600 border-slate-300') + '">' + (rankingShowTakeOut ? '👁️ Take Out (' + outCount + ')' : '🙈 Take Out (' + outCount + ')') + '\x3c/button>' : '') +
             '\x3cbutton type="button" onclick="exportRankingExcel()" class="h-8 md:h-9 px-3 md:px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] md:text-xs font-black shrink-0 whitespace-nowrap cursor-pointer">📥 Export Excel 5 Sem\x3c/button>' +
           '\x3c/div>' +
         '\x3c/div>' +
+        schemeBannerHtml +
         '\x3cdiv class="md:flex-1 md:overflow-auto overflow-x-auto custom-scrollbar mob-touch-scroll">' +
           '\x3cdiv id="rankingCardList" class="' + (isMobCard ? 'md:hidden p-2.5 space-y-2.5 bg-slate-50/70' : 'hidden') + '">\x3c/div>' +
           '\x3cdiv class="' + (isMobCard ? 'hidden md:block' : 'block') + '">' +
@@ -4328,21 +4892,32 @@ window.updateRankingView = function() {
   var f = fEl ? fEl.value : 'ALL';
   var qEl = document.getElementById('rankSearch');
   var q = (qEl ? qEl.value : '').toLowerCase();
+  var isTwoStage = getRankingScheme() === 'rumpun_then_parallel';
+  var tsMeta = isTwoStage ? computeTwoStageEligibility() : null;
+  window.currentRankingTwoStageMeta = tsMeta;
+
   var scoped = getActiveSchoolStudents().filter(function(s) { return s.excluded || (s.calc && s.calc.final > 0); });
   if (isKnownRumpun(f)) scoped = scoped.filter(function(s) { return s.rumpun === f; });
   else if (f !== 'ALL') scoped = scoped.filter(function(s) { return s.classId === f; });
 
-  // Murid aktif mendapat urutan peringkat berurutan 1..N; jika ada yang di-Take Out, peringkat bawah otomatis naik mengisi!
-  var activePool = scoped.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
-    .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
-  activePool.forEach(function(s, i) { s.rank = i + 1; });
+  var activePool;
+  if (isTwoStage && f === 'ALL' && tsMeta) {
+    // Tahap 1: Eligible tiap rumpun -> Tahap 2: Re-ranking paralel di urutan teratas, diikuti non-eligible rumpun
+    activePool = rankingOnlyStage1Eligible ? tsMeta.stage2Eligible.slice() : tsMeta.combinedPool.slice();
+    activePool.forEach(function(s, i) { s.rank = i + 1; });
+  } else {
+    // Murid aktif mendapat urutan peringkat berurutan 1..N; jika ada yang di-Take Out, peringkat bawah otomatis naik mengisi!
+    activePool = scoped.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
+      .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
+    activePool.forEach(function(s, i) { s.rank = i + 1; });
+  }
 
   var outPool = scoped.filter(function(s) { return s.excluded; })
     .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
   outPool.forEach(function(s) { s.rank = null; });
 
   window.currentRankingActivePool = activePool;
-  var combined = rankingShowTakeOut ? activePool.concat(outPool) : activePool.slice();
+  var combined = (rankingShowTakeOut && !(isTwoStage && f === 'ALL' && rankingOnlyStage1Eligible)) ? activePool.concat(outPool) : activePool.slice();
   if (q) {
     combined = combined.filter(function(s) {
       return (s.name || '').toLowerCase().indexOf(q) !== -1 || String(s.nisn || '').indexOf(q) !== -1;
@@ -4409,13 +4984,20 @@ window.renderRankingRows = function() {
   if (tb) {
     tb.innerHTML = window.currentRankingData.map(function(s) {
       var cutInfo = cutMap[s.id] || null;
+      var tsS1 = (window.currentRankingTwoStageMeta && curScope === 'ALL' && !s.excluded) ? (window.currentRankingTwoStageMeta.stage1Map[s.id] || null) : null;
+      var isNonEligRmp = Boolean(tsS1 && !tsS1.eligibleStage1);
+      var rmpStageTag = tsS1
+        ? (tsS1.eligibleStage1
+            ? ' \x3cspan class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-black ' + getRumpunStyle(tsS1.rumpunId).pill + '" title="Lolos Tahap 1 Rumpun ' + escHtml(tsS1.rumpunLabel) + ' (Peringkat #' + tsS1.rankInRumpun + ' dari kuota ' + tsS1.rumpunQuota + ')">' + escHtml(tsS1.rumpunLabel) + ' #' + tsS1.rankInRumpun + '\x3c/span>'
+            : ' \x3cspan class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-100 text-slate-500 border border-slate-200" title="Tidak masuk kuota Tahap 1 Rumpun ' + escHtml(tsS1.rumpunLabel) + ' (#' + tsS1.rankInRumpun + '/' + tsS1.rumpunQuota + ')">Non-Elig ' + escHtml(tsS1.rumpunLabel) + ' #' + tsS1.rankInRumpun + '\x3c/span>')
+        : '';
       var hasManual = s.manualScore !== undefined && s.manualScore !== null;
       var mutTag = s.mutasiType === 'UNDUR_DIRI' ? ' \x3cspan class="text-[9px] bg-orange-100 text-orange-800 px-1 rounded">UNDUR DIRI ELIGIBLE\x3c/span>' : (s.mutasiType === 'MASUK' ? ' \x3cspan class="text-[9px] bg-purple-100 text-purple-700 px-1 rounded">MUTASI\x3c/span>' : '');
       var manTag = (!s.excluded && hasManual) ? ' \x3cspan class="text-[9px] bg-amber-100 text-amber-800 border border-amber-200 px-1 rounded" title="Peringkat manual: ' + escHtml(s.manualReason || 'Penyesuaian manual') + '">📌 MANUAL\x3c/span>' : '';
       var cutTag = cutInfo ? ' \x3cspan class="ml-1 px-1.5 py-0.5 bg-rose-600 text-white rounded text-[9px] font-black shadow-sm inline-block align-middle" title="' + escHtml(cutInfo.fullLabel) + '">' + escHtml(cutInfo.tag) + '\x3c/span>' : '';
       var nm = (s.excluded
         ? '\x3cspan class="line-through text-slate-400">' + escHtml(s.name) + '\x3c/span> \x3cspan class="text-[9px] bg-rose-100 text-rose-700 px-1 rounded" title="' + escHtml(s.excludeReason || 'Take Out') + '">TAKE OUT\x3c/span>' + (s.excludeReason ? '\x3cdiv class="text-[10px] text-rose-500 font-normal">' + escHtml(s.excludeReason) + '\x3c/div>' : '')
-        : (cutInfo ? '\x3cspan class="font-black text-amber-950">' + escHtml(s.name) + '\x3c/span>' : escHtml(s.name))) + cutTag + mutTag + manTag;
+        : (cutInfo ? '\x3cspan class="font-black text-amber-950">' + escHtml(s.name) + '\x3c/span>' : (isNonEligRmp ? '\x3cspan class="text-slate-500">' + escHtml(s.name) + '\x3c/span>' : escHtml(s.name)))) + cutTag + rmpStageTag + mutTag + manTag;
       var rkCell = s.excluded
         ? '\x3cspan class="px-1.5 py-0.5 bg-rose-100 text-rose-700 rounded text-[10px] font-black">OUT\x3c/span>'
         : (cutInfo ? ('🔑' + String(s.rank || '-')) : String(s.rank || '-'));
@@ -4458,6 +5040,12 @@ window.renderRankingRows = function() {
       var mutTag = s.mutasiType === 'UNDUR_DIRI' ? '\x3cspan class="px-1.5 py-0.5 bg-orange-100 text-orange-800 rounded text-[9.5px] font-black">UNDUR DIRI ELIGIBLE\x3c/span>' : (s.mutasiType === 'MASUK' ? '\x3cspan class="px-1.5 py-0.5 bg-purple-100 text-purple-700 rounded text-[9.5px] font-black">MUTASI\x3c/span>' : '');
       var outTag = isOut ? '\x3cspan class="px-1.5 py-0.5 bg-rose-100 text-rose-700 rounded text-[9.5px] font-black">TAKE OUT\x3c/span>' : '';
       var manTag = hasManual ? '\x3cspan class="px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded text-[9.5px] font-black">📌 RANK MANUAL\x3c/span>' : '';
+      var tsS1Mob = (window.currentRankingTwoStageMeta && curScope === 'ALL' && !isOut) ? (window.currentRankingTwoStageMeta.stage1Map[s.id] || null) : null;
+      var rmpTagMob = tsS1Mob
+        ? (tsS1Mob.eligibleStage1
+            ? '\x3cspan class="px-1.5 py-0.5 rounded text-[9.5px] font-black ' + getRumpunStyle(tsS1Mob.rumpunId).pill + '">' + escHtml(tsS1Mob.rumpunLabel) + ' #' + tsS1Mob.rankInRumpun + '\x3c/span>'
+            : '\x3cspan class="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-slate-100 text-slate-500">Non-Elig ' + escHtml(tsS1Mob.rumpunLabel) + ' #' + tsS1Mob.rankInRumpun + '\x3c/span>')
+        : '';
       var cutTagMob = cutInfo ? '\x3cspan class="px-1.5 py-0.5 bg-rose-600 text-white rounded text-[9.5px] font-black shadow-sm">' + escHtml(cutInfo.tag) + '\x3c/span>' : '';
       var semGrid = [1,2,3,4,5].map(function(idx) {
         var pv = fmtSemPlain(s, idx);
@@ -4486,7 +5074,7 @@ window.renderRankingRows = function() {
                 '\x3cspan class="text-slate-300">•\x3c/span>' +
                 '\x3cspan class="text-indigo-700 font-black">Jml: ' + ((s.calc && s.calc.sem5Sum) || 0).toFixed(2) + '\x3c/span>' +
               '\x3c/div>' +
-              (cutTagMob || outTag || mutTag || manTag ? '\x3cdiv class="flex flex-wrap gap-1 mt-1">' + cutTagMob + outTag + mutTag + manTag + '\x3c/div>' : '') +
+              (cutTagMob || rmpTagMob || outTag || mutTag || manTag ? '\x3cdiv class="flex flex-wrap gap-1 mt-1">' + cutTagMob + rmpTagMob + outTag + mutTag + manTag + '\x3c/div>' : '') +
               (isOut && s.excludeReason ? '\x3cp class="text-[10.5px] text-rose-600 font-semibold mt-0.5">Alasan: ' + escHtml(s.excludeReason) + '\x3c/p>' : '') +
             '\x3c/div>' +
           '\x3c/div>' +
@@ -4507,12 +5095,30 @@ window.exportRankingExcel = async function() {
   var wb = XLSX.utils.book_new();
   var fEl = document.getElementById('rankFilter');
   var curScope = fEl ? fEl.value : 'ALL';
+  var isTwoStage = getRankingScheme() === 'rumpun_then_parallel';
+  var tsMeta = isTwoStage ? computeTwoStageEligibility() : null;
   var cutMeta = typeof getGridCutoffMeta === 'function' ? getGridCutoffMeta() : null;
   var gv = function(s, idx) { var v = s.calc && s.calc.sem && s.calc.sem[idx]; return (v !== undefined && v !== null && v > 0) ? Number(v.toFixed(2)) : ''; };
-  var rows = [['Rank', 'NISN', 'Nama Murid', 'Kelas', 'Rumpun', 'Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Jumlah Nilai 5 Sem', 'Jumlah Mapel', 'Nilai Akhir', 'Status']].concat(
+  var header = isTwoStage
+    ? ['Rank Paralel Final', 'NISN', 'Nama Murid', 'Kelas', 'Rumpun', 'Rank Rumpun', 'Tahap 1 (Rumpun)', 'Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Jumlah Nilai 5 Sem', 'Jumlah Mapel', 'Nilai Akhir', 'Status']
+    : ['Rank', 'NISN', 'Nama Murid', 'Kelas', 'Rumpun', 'Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Jumlah Nilai 5 Sem', 'Jumlah Mapel', 'Nilai Akhir', 'Status'];
+  var rows = [header].concat(
     window.currentRankingData.map(function(s) {
       var cInfo = (!s.excluded && cutMeta) ? getStudentCutoffBadgeInfo(s, curScope, cutMeta) : null;
       var st = s.excluded ? ('TAKE OUT: ' + (s.excludeReason || '')) : (cInfo ? ('JURU KUNCI (CUT-OFF) • ' + ((s.calc && s.calc.status) || 'LENGKAP')) : ((s.calc && s.calc.status) || 'LENGKAP'));
+      if (isTwoStage) {
+        var s1 = tsMeta && tsMeta.stage1Map[s.id];
+        return [
+          s.excluded ? 'OUT' : s.rank, s.nisn || '', s.name || '', s.classId || '', s.rumpun || '',
+          s1 ? s1.rankInRumpun : '-',
+          s.excluded ? 'TAKE OUT' : (s1 && s1.eligibleStage1 ? 'LOLOS ELIGIBLE RUMPUN' : 'TIDAK LOLOS RUMPUN'),
+          gv(s, 1), gv(s, 2), gv(s, 3), gv(s, 4), gv(s, 5),
+          Number(((s.calc && s.calc.sem5Sum) || 0).toFixed(2)),
+          (s.calc && s.calc.sem5MapelCount) || 0,
+          Number(((s.calc && s.calc.final) || 0).toFixed(2)),
+          st
+        ];
+      }
       return [
         s.excluded ? 'OUT' : s.rank, s.nisn || '', s.name || '', s.classId || '', s.rumpun || '',
         gv(s, 1), gv(s, 2), gv(s, 3), gv(s, 4), gv(s, 5),
@@ -4524,7 +5130,7 @@ window.exportRankingExcel = async function() {
     })
   );
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Pemeringkatan 5 Sem');
-  XLSX.writeFile(wb, 'Eligio_Pemeringkatan_5_Semester.xlsx');
+  XLSX.writeFile(wb, isTwoStage ? 'Eligio_Pemeringkatan_Bertahap_Rumpun_Paralel.xlsx' : 'Eligio_Pemeringkatan_5_Semester.xlsx');
 };
 
 window.openEditRankModal = async function(id) {
@@ -4659,7 +5265,7 @@ function renderEligible(c) {
   c.innerHTML =
     '\x3cdiv class="mb-3 md:mb-4 flex flex-col gap-2.5 bg-white p-3 md:p-4 rounded-2xl border shrink-0 shadow-sm">' +
       '\x3cdiv class="flex items-start justify-between gap-2">' +
-        '\x3cdiv class="min-w-0">\x3ch3 class="font-black text-sm sm:text-lg leading-tight">Daftar Murid Eligible SNBP\x3c/h3>\x3cp class="text-[11px] sm:text-xs text-slate-500 font-bold mt-0.5">Hanya Murid Lolos Kuota ' + formatQuotaPct(appState.settings.quotaPercent || 40) + '% • ' + (getActiveSemesterInfo().isFullSNBP ? 'Final 5/5 Sem' : 'Sementara ' + getActiveSemesterInfo().activeSem + '/5 Sem') + '\x3c/p>\x3c/div>' +
+        '\x3cdiv class="min-w-0">\x3ch3 class="font-black text-sm sm:text-lg leading-tight">Daftar Murid Eligible SNBP\x3c/h3>\x3cp class="text-[11px] sm:text-xs text-slate-500 font-bold mt-0.5">' + (getRankingScheme() === 'rumpun_then_parallel' ? '🧬 Skema Bertahap (Rumpun → Paralel)' : '🌐 Skema Paralel Langsung') + ' • Kuota ' + formatQuotaPct(appState.settings.quotaPercent || 40) + '% • ' + (getActiveSemesterInfo().isFullSNBP ? 'Final 5/5 Sem' : 'Sementara ' + getActiveSemesterInfo().activeSem + '/5 Sem') + '\x3c/p>\x3c/div>' +
         '\x3cdiv class="flex items-center gap-1.5 shrink-0">' +
           '\x3cdiv class="hidden md:block">' + buildCrosshairToolbarHtml() + '\x3c/div>' +
           buildMobileViewToggleHtml() +
@@ -4710,13 +5316,20 @@ window.calcEligibleView = function() {
   var rmp = document.getElementById('eligRumpun').value, qEl = document.getElementById('eligSearch'), q = (qEl ? qEl.value : '').toLowerCase();
   var sk = appState.skConfig || DEFAULT_SK_CONFIG;
   var showRk = sk.rankDisplay && sk.rankDisplay !== 'NONE';
+  var isTwoStage = getRankingScheme() === 'rumpun_then_parallel';
   var base = getActiveSchoolStudents(); if (rmp !== 'ALL') base = base.filter(function(s) { return s.rumpun === rmp; });
-  currentQuotaCount = calcQuotaCount(base.length);
-  var pool = base.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; }).sort(function(a,b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name||'').localeCompare(b.name||''); });
-  pool.forEach(function(s, i) { s.rank = i + 1; });
-
-  // Khusus halaman Murid Eligible & SK: HANYA menampilkan murid yang lolos kuota Eligible saja!
-  var eligOnly = currentQuotaCount > 0 ? pool.slice(0, currentQuotaCount) : [];
+  var eligOnly = [];
+  if (rmp === 'ALL' && isTwoStage) {
+    var tsE = computeTwoStageEligibility();
+    currentQuotaCount = tsE.totalQuota;
+    eligOnly = tsE.stage2Eligible.slice();
+    eligOnly.forEach(function(s, i) { s.rank = i + 1; });
+  } else {
+    currentQuotaCount = calcQuotaCount(base.length);
+    var pool = base.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; }).sort(function(a,b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name||'').localeCompare(b.name||''); });
+    pool.forEach(function(s, i) { s.rank = i + 1; });
+    eligOnly = currentQuotaCount > 0 ? pool.slice(0, currentQuotaCount) : [];
+  }
   var cut = eligOnly.length > 0 ? eligOnly[eligOnly.length - 1].calc.final : 0;
   var cutRankNum = eligOnly.length > 0 ? eligOnly[eligOnly.length - 1].rank : 0;
   var displayed = q
@@ -4952,13 +5565,22 @@ function fmtNisn10(raw) {
 function getPdssStudentPool(eligibleOnly, sortByRank, filterByClass, selectedClasses) {
   var rmpEl = document.getElementById('eligRumpun');
   var rmp = rmpEl ? rmpEl.value : 'ALL';
-  var base = getActiveSchoolStudents();
-  if (rmp !== 'ALL') base = base.filter(function(s) { return s.rumpun === rmp; });
-  var qt = calcQuotaCount(base.length);
-  var pool = base.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
-    .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
-  pool.forEach(function(s, idx) { s._pdssRank = idx + 1; });
-  var list = eligibleOnly ? pool.slice(0, qt) : pool.slice();
+  var isTwoStage = getRankingScheme() === 'rumpun_then_parallel';
+  var list = [];
+  if (rmp === 'ALL' && isTwoStage) {
+    var tsP = computeTwoStageEligibility();
+    var fullPool = tsP.combinedPool.slice();
+    fullPool.forEach(function(s, idx) { s._pdssRank = idx + 1; });
+    list = eligibleOnly ? tsP.stage2Eligible.slice() : fullPool;
+  } else {
+    var base = getActiveSchoolStudents();
+    if (rmp !== 'ALL') base = base.filter(function(s) { return s.rumpun === rmp; });
+    var qt = calcQuotaCount(base.length);
+    var pool = base.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
+      .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
+    pool.forEach(function(s, idx) { s._pdssRank = idx + 1; });
+    list = eligibleOnly ? pool.slice(0, qt) : pool.slice();
+  }
   if (filterByClass && selectedClasses) {
     var chosen = Object.keys(selectedClasses).filter(function(k) { return selectedClasses[k]; });
     if (chosen.length) list = list.filter(function(s) { return chosen.indexOf(s.classId) !== -1; });
@@ -5519,12 +6141,23 @@ function buildSkDocumentData(sk) {
     rankMap[s.id] = { paralel: i + 1, rumpun: rumpunCnt[rm], kelas: kelasCnt[cl] };
   });
 
-  var base = getActiveSchoolStudents();
-  if (rmp !== 'ALL') base = base.filter(function(s) { return s.rumpun === rmp; });
-  var qt = calcQuotaCount(base.length);
-  var elig = base.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
-    .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); })
-    .slice(0, qt);
+  var isTwoStageSk = getRankingScheme() === 'rumpun_then_parallel';
+  var elig = [];
+  if (rmp === 'ALL' && isTwoStageSk) {
+    var tsSk = computeTwoStageEligibility();
+    elig = tsSk.stage2Eligible.slice();
+    elig.forEach(function(s, idx) {
+      if (!rankMap[s.id]) rankMap[s.id] = { paralel: idx + 1, rumpun: '-', kelas: '-' };
+      else rankMap[s.id].paralel = idx + 1;
+    });
+  } else {
+    var base = getActiveSchoolStudents();
+    if (rmp !== 'ALL') base = base.filter(function(s) { return s.rumpun === rmp; });
+    var qt = calcQuotaCount(base.length);
+    elig = base.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
+      .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); })
+      .slice(0, qt);
+  }
 
   var rkDisp = sk.rankDisplay || 'NONE';
   var srtBy = sk.sortBy || 'CLASS_NAME';
@@ -5741,10 +6374,16 @@ var gridParState = { list: [], semSpecs: [], isSingleCls: false, pilMap: {}, act
 
 function getGridCutoffMeta() {
   var activeSchool = getActiveSchoolStudents();
+  var isTwoStage = getRankingScheme() === 'rumpun_then_parallel';
   var parPool = activeSchool.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
     .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
   var parQuota = calcQuotaCount(activeSchool.length);
   var parStu = (parQuota > 0 && parPool.length >= parQuota) ? parPool[parQuota - 1] : null;
+  if (isTwoStage) {
+    var tsG = computeTwoStageEligibility();
+    parQuota = tsG.totalQuota;
+    parStu = tsG.finalCutoffStu;
+  }
   var rumpunCutoffs = {};
   getRumpunList().forEach(function(rm) {
     var rActive = activeSchool.filter(function(s) { return s.rumpun === rm.id; });
@@ -5756,6 +6395,7 @@ function getGridCutoffMeta() {
     }
   });
   return {
+    isTwoStage: isTwoStage,
     parQuota: parQuota,
     parCutoffId: parStu ? parStu.id : '',
     parCutoffStu: parStu,
@@ -6030,15 +6670,25 @@ function getMaxPilihanSlotCount() {
 function getParallelGridStudents() {
   var qEl = document.getElementById('gridParSearch');
   var q = (qEl ? qEl.value : '').toLowerCase();
-  var pool = getActiveSchoolStudents().filter(function(s) { return !s.excluded; });
-  if (isKnownRumpun(gridParallelFilter)) {
-    pool = pool.filter(function(s) { return s.rumpun === gridParallelFilter; });
-  } else if (gridParallelFilter !== 'ALL') {
-    pool = pool.filter(function(s) { return s.classId === gridParallelFilter; });
+  var pool;
+  if (gridParallelFilter === 'ALL' && getRankingScheme() === 'rumpun_then_parallel') {
+    var tsGP = computeTwoStageEligibility();
+    var activeAll = getActiveSchoolStudents().filter(function(s) { return !s.excluded; });
+    var inComb = {};
+    tsGP.combinedPool.forEach(function(s) { inComb[s.id] = true; });
+    var noScore = activeAll.filter(function(s) { return !inComb[s.id]; });
+    pool = tsGP.combinedPool.concat(noScore);
+  } else {
+    pool = getActiveSchoolStudents().filter(function(s) { return !s.excluded; });
+    if (isKnownRumpun(gridParallelFilter)) {
+      pool = pool.filter(function(s) { return s.rumpun === gridParallelFilter; });
+    } else if (gridParallelFilter !== 'ALL') {
+      pool = pool.filter(function(s) { return s.classId === gridParallelFilter; });
+    }
+    pool.sort(function(a, b) {
+      return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || '');
+    });
   }
-  pool.sort(function(a, b) {
-    return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || '');
-  });
   pool.forEach(function(s, i) { s._gridRank = i + 1; });
   if (gridParallelSort === 'CLASS_NAME') {
     pool.sort(function(a, b) {
@@ -6367,7 +7017,7 @@ function renderGridMapel(c) {
   var topTabsHtml =
     '\x3cdiv class="px-2.5 md:px-4 bg-white border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">' +
       '\x3cdiv class="mob-scroll-strip items-center gap-0.5 md:gap-1 flex-1 min-w-0">' +
-        (gridFullScreen ? '\x3cspan class="font-black text-xs md:text-sm text-slate-800 mr-2 md:mr-3 whitespace-nowrap shrink-0">📊 Grid\x3c/span>' : '') +
+        (gridFullScreen ? '\x3cbutton type="button" onclick="toggleGridFullscreen(false)" class="px-2.5 py-1.5 mr-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-black whitespace-nowrap shrink-0 cursor-pointer">← Kembali\x3c/button>' : '') +
         gTab('single', '📋', 'Per Sem') +
         gTab('parallel', '🌐', 'Paralel 5 Sem') +
       '\x3c/div>' +
@@ -7844,7 +8494,23 @@ window.updateQuotaLivePreview = function() {
   var raw = tot * (pct / 100);
   var mode = rndEl ? rndEl.value : 'floor';
   var res = mode === 'ceil' ? Math.ceil(raw) : (mode === 'round' ? Math.round(raw) : Math.floor(raw));
-  el.innerHTML = '📊 \x3cb>Simulasi Kuota:\x3c/b> ' + formatQuotaPct(pct) + '% × ' + tot + ' murid aktif = \x3cspan class="font-black text-emerald-700">' + res + ' murid eligible\x3c/span> \x3cspan class="text-slate-400">(hitungan mentah: ' + raw.toFixed(2).replace('.', ',') + (leftCnt > 0 ? '; ' + leftCnt + ' keluar sekolah tidak dihitung' : '') + ')\x3c/span>';
+  var schEl = document.querySelector('input[name="rankingScheme"]:checked');
+  var schMode = schEl ? schEl.value : getRankingScheme();
+  var calcOne = function(n) { var r = n * (pct / 100); return mode === 'ceil' ? Math.ceil(r) : (mode === 'round' ? Math.round(r) : Math.floor(r)); };
+  if (schMode === 'rumpun_then_parallel') {
+    var rParts = [], sumR = 0;
+    getRumpunList().forEach(function(rm) {
+      var cnt = activeSch.filter(function(s) { return s.rumpun === rm.id; }).length;
+      if (cnt > 0) {
+        var qR = calcOne(cnt);
+        sumR += qR;
+        rParts.push(escHtml(rm.label) + ': ' + qR + '/' + cnt);
+      }
+    });
+    el.innerHTML = '🧬 \x3cb>Simulasi Skema Bertahap (Rumpun → Paralel):\x3c/b> ' + (rParts.length ? rParts.join(' + ') + ' = ' : '') + '\x3cspan class="font-black text-indigo-700">' + sumR + ' murid eligible\x3c/span> \x3cspan class="text-slate-400">(di-ranking ulang secara paralel)\x3c/span>';
+  } else {
+    el.innerHTML = '📊 \x3cb>Simulasi Kuota Paralel:\x3c/b> ' + formatQuotaPct(pct) + '% × ' + tot + ' murid aktif = \x3cspan class="font-black text-emerald-700">' + res + ' murid eligible\x3c/span> \x3cspan class="text-slate-400">(hitungan mentah: ' + raw.toFixed(2).replace('.', ',') + (leftCnt > 0 ? '; ' + leftCnt + ' keluar sekolah tidak dihitung' : '') + ')\x3c/span>';
+  }
 };
 
 window.previewThemeField = function(field, val) {
@@ -7981,6 +8647,22 @@ function renderSettings(c) {
             '\x3c/div>' +
           '\x3c/div>' +
           '\x3cdiv id="quota-live-preview" class="px-3.5 py-2 bg-white border border-emerald-200 rounded-lg text-xs text-slate-700">\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/40 space-y-2.5">' +
+          '\x3cdiv class="flex flex-wrap items-center justify-between gap-2">' +
+            '\x3cspan class="text-xs font-black text-indigo-950 uppercase tracking-wide">🧬 Skema Pemeringkatan &amp; Penentuan Eligible\x3c/span>' +
+            '\x3cbutton type="button" onclick="switchTab(\'classes\')" class="px-2.5 py-1 bg-white hover:bg-purple-50 text-purple-700 border border-purple-200 rounded-lg text-[11px] font-bold cursor-pointer">🧭 Kelola Daftar Rumpun (' + getRumpunList().length + ' Rumpun)\x3c/button>' +
+          '\x3c/div>' +
+          '\x3cdiv class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">' +
+            '\x3clabel class="p-3 rounded-xl border-2 cursor-pointer flex items-start gap-2.5 ' + (getRankingScheme()!=='rumpun_then_parallel' ? 'border-emerald-600 bg-white shadow-xs' : 'border-slate-200 bg-white/80 hover:border-slate-300') + '">' +
+              '\x3cinput type="radio" name="rankingScheme" value="direct_parallel" onchange="updateQuotaLivePreview()" class="mt-0.5"' + (getRankingScheme()!=='rumpun_then_parallel' ? ' checked' : '') + '>' +
+              '\x3cdiv>\x3cdiv class="font-black text-slate-800">🌐 Paralel Langsung (Default)\x3c/div>\x3cp class="text-[11px] text-slate-500 mt-0.5">Seluruh murid aktif langsung diurutkan secara paralel berdasarkan nilai akhir, lalu diambil kuota total dari peringkat 1.\x3c/p>\x3c/div>' +
+            '\x3c/label>' +
+            '\x3clabel class="p-3 rounded-xl border-2 cursor-pointer flex items-start gap-2.5 ' + (getRankingScheme()==='rumpun_then_parallel' ? 'border-indigo-600 bg-white shadow-xs' : 'border-slate-200 bg-white/80 hover:border-slate-300') + '">' +
+              '\x3cinput type="radio" name="rankingScheme" value="rumpun_then_parallel" onchange="updateQuotaLivePreview()" class="mt-0.5"' + (getRankingScheme()==='rumpun_then_parallel' ? ' checked' : '') + '>' +
+              '\x3cdiv>\x3cdiv class="font-black text-indigo-900">🧬 Bertahap: Rumpun Dulu → Re-Ranking Paralel\x3c/div>\x3cp class="text-[11px] text-slate-600 mt-0.5">Tiap rumpun (mendukung 2, 3, 4+ rumpun seperti Saintek, Soshum, Kesehatan, Komputer, dll) diambil kuota eligible-nya dulu, lalu seluruh murid lolos digabung dan diperingkat ulang secara paralel.\x3c/p>\x3c/div>' +
+            '\x3c/label>' +
+          '\x3c/div>' +
         '\x3c/div>' +
         '\x3cdiv>' +
           '\x3clabel class="block text-xs font-bold mb-1">Mode Deteksi Semester SNBP\x3c/label>' +
@@ -8244,7 +8926,9 @@ function renderSettings(c) {
           (isOn ? 'bg-emerald-600 text-white' : 'bg-slate-300 text-slate-700') + '">' + (isOn ? activeTxt : offTxt) + '\x3c/span>' +
       '\x3c/div>';
     };
-    var activeSecCount = (isMultiAccSafe ? 1 : 0) + (hasAppPassword ? 1 : 0) + (aiChecked ? 1 : 0) + (assChecked ? 1 : 0);
+    var bhChecked = isBlurHotkeyEnabled();
+    var bhCur = getBlurHotkeyStr();
+    var activeSecCount = (isMultiAccSafe ? 1 : 0) + (hasAppPassword ? 1 : 0) + (aiChecked ? 1 : 0) + (assChecked ? 1 : 0) + (bhChecked ? 1 : 0);
     bodyHtml =
       '\x3cdiv class="bg-white rounded-2xl border p-3.5 sm:p-5 md:p-6 space-y-4">' +
         '\x3cdiv class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">' +
@@ -8252,23 +8936,24 @@ function renderSettings(c) {
             '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">🛡️ Keamanan, Whitelist Email &amp; Password\x3c/h3>' +
             '\x3cp class="text-[11px] text-emerald-700 font-semibold">Akun Google aktif: ' + escHtml(currentUserEmail || 'Tidak terdeteksi (Mode Publik)') + '\x3c/p>' +
           '\x3c/div>' +
-          '\x3cspan class="px-2.5 py-1 rounded-full text-[11px] font-black ' + (activeSecCount >= 3 ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-amber-100 text-amber-800 border border-amber-200') + '">🔔 ' + activeSecCount + '/4 Fitur Keamanan Aktif\x3c/span>' +
+          '\x3cspan class="px-2.5 py-1 rounded-full text-[11px] font-black ' + (activeSecCount >= 4 ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-amber-100 text-amber-800 border border-amber-200') + '">🔔 ' + activeSecCount + '/5 Fitur Keamanan Aktif\x3c/span>' +
         '\x3c/div>' +
         '\x3cdiv class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">' +
           '\x3cdiv class="flex flex-wrap items-center justify-between gap-1.5">' +
             '\x3cspan class="text-[11px] font-black uppercase tracking-wide text-slate-600">Status Fitur Keamanan Saat Ini\x3c/span>' +
             '\x3cspan class="text-[10px] text-slate-400 font-semibold">Sinkron otomatis dengan Google Sheets\x3c/span>' +
           '\x3c/div>' +
-          '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">' +
-            secPill(isMultiAccSafe, '🛡️', 'Mode Anti Multi-Akun', 'AKTIF', 'APPS SCRIPT') +
-            secPill(hasAppPassword, '🔐', 'Password Zero-Data-Leak', 'AKTIF', 'BELUM DIATUR') +
-            secPill(aiChecked, '🖱️', 'Kunci Inspect &amp; Klik Kanan', 'AKTIF', 'NONAKTIF') +
-            secPill(assChecked, '🌫️', 'Anti-Screenshot (Buram)', 'AKTIF', 'NONAKTIF') +
+          '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">' +
+            secPill(isMultiAccSafe, '🛡️', 'Anti Multi-Akun', 'AKTIF', 'APPS SCRIPT') +
+            secPill(hasAppPassword, '🔐', 'Zero-Data-Leak', 'AKTIF', 'BELUM DIATUR') +
+            secPill(aiChecked, '🖱️', 'Kunci Inspect', 'AKTIF', 'NONAKTIF') +
+            secPill(assChecked, '🌫️', 'Anti-Screenshot', 'AKTIF', 'NONAKTIF') +
+            secPill(bhChecked, '🕶️', 'Buram (' + escHtml(formatBlurHotkeyDisplay(bhCur)) + ')', 'AKTIF', 'NONAKTIF') +
           '\x3c/div>' +
         '\x3c/div>' +
         '\x3cdiv class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">' +
           '\x3cdiv class="p-4 rounded-xl border bg-slate-50/70 space-y-3">' +
-            '\x3ch4 class="font-black text-sm text-slate-800">1. Proteksi Akses, Inspect &amp; Anti-Screenshot\x3c/h4>' +
+            '\x3ch4 class="font-black text-sm text-slate-800">1. Proteksi Akses, Inspect, Anti-Screenshot &amp; Hotkey Buram\x3c/h4>' +
             '\x3clabel class="flex items-start gap-2.5 p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl cursor-pointer">' +
               '\x3cinput type="checkbox" id="sec-antiInspect" class="mt-0.5"' + (aiChecked ? ' checked' : '') + '>' +
               '\x3cdiv class="flex-1">' +
@@ -8286,9 +8971,28 @@ function renderSettings(c) {
                   '\x3cb class="text-slate-800">Proteksi Anti-Screenshot &amp; Anti-Capture (Layar Buram)\x3c/b>' +
                   '\x3cspan class="px-1.5 py-0.5 rounded text-[9.5px] font-black ' + (assChecked ? 'bg-indigo-600 text-white' : 'bg-slate-300 text-slate-700') + '">' + (assChecked ? 'AKTIF' : 'NONAKTIF') + '\x3c/span>' +
                 '\x3c/div>' +
-                '\x3cp class="text-[11px] text-slate-600 mt-0.5">Otomatis mengaburkan layar secara instan (efek blur tanpa watermark) saat tombol PrintScreen, Windows+PrintScreen, Win+Shift+S, Ctrl+P ditekan, jendela kehilangan fokus, atau berpindah tab/aplikasi. Hapus centang jika ingin menonaktifkan.\x3c/p>' +
+                '\x3cp class="text-[11px] text-slate-600 mt-0.5">Otomatis mengaburkan layar secara instan (efek blur tanpa watermark) saat tombol PrintScreen, Windows+PrintScreen, Win+Shift+S, Ctrl+P ditekan, jendela kehilangan fokus, atau berpindah tab/aplikasi.\x3c/p>' +
               '\x3c/div>' +
             '\x3c/label>' +
+            '\x3cdiv class="p-3 ' + (bhChecked ? 'bg-purple-50/70 border-purple-200' : 'bg-slate-100/80 border-slate-200') + ' border rounded-xl space-y-2.5">' +
+              '\x3clabel class="flex items-start gap-2.5 cursor-pointer">' +
+                '\x3cinput type="checkbox" id="sec-blurHotkeyEnabled" class="mt-0.5"' + (bhChecked ? ' checked' : '') + '>' +
+                '\x3cdiv class="flex-1">' +
+                  '\x3cdiv class="flex items-center justify-between gap-2">' +
+                    '\x3cb class="text-slate-800">🕶️ Tombol Cepat Layar Buram (Anti-Foto / Anti-Intip)\x3c/b>' +
+                    '\x3cspan class="px-1.5 py-0.5 rounded text-[9.5px] font-black ' + (bhChecked ? 'bg-purple-600 text-white' : 'bg-slate-300 text-slate-700') + '">' + (bhChecked ? 'AKTIF' : 'NONAKTIF') + '\x3c/span>' +
+                  '\x3c/div>' +
+                  '\x3cp class="text-[11px] text-slate-600 mt-0.5">Tekan tombol shortcut sekali untuk memburamkan seluruh konten aplikasi secara instan (tidak hilang oleh klik mouse). Tekan tombol yang sama kembali untuk membuka.\x3c/p>' +
+                '\x3c/div>' +
+              '\x3c/label>' +
+              '\x3cinput type="hidden" id="sec-blurHotkey" value="' + escHtml(bhCur) + '">' +
+              '\x3cdiv class="flex flex-wrap items-center gap-1.5">' +
+                '\x3cdiv id="sec-blurHk-display" class="flex-1 min-w-[120px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 font-black text-xs text-center font-mono">' + escHtml(formatBlurHotkeyDisplay(bhCur)) + '\x3c/div>' +
+                '\x3cbutton type="button" id="sec-blurHk-rec-btn" onclick="startRecordBlurHotkey()" class="h-8 px-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-[11px] font-black cursor-pointer whitespace-nowrap">⌨️ Ganti Tombol\x3c/button>' +
+                '\x3cbutton type="button" onclick="resetBlurHotkeyDefault()" title="Kembalikan ke default Alt + B" class="h-8 px-2.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-[11px] font-bold cursor-pointer whitespace-nowrap">↺ Default\x3c/button>' +
+                '\x3cbutton type="button" onclick="testManualBlurNow()" title="Uji coba layar buram sekarang (tekan shortcut untuk membuka kembali)" class="h-8 px-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-[11px] font-bold cursor-pointer whitespace-nowrap">🧪 Uji\x3c/button>' +
+              '\x3c/div>' +
+            '\x3c/div>' +
             '\x3cdiv>' +
               '\x3clabel class="block font-bold text-slate-700 mb-1">Whitelist Email Akun Google (Opsional, pisah koma):\x3c/label>' +
               '\x3ctextarea id="sec-allowedEmails" rows="3" class="w-full p-2.5 border rounded-lg font-mono text-xs bg-white" placeholder="Contoh: admin@sman10bekasi.sch.id, gurubk@gmail.com">' + escHtml(sec.allowedEmails || '') + '\x3c/textarea>' +
@@ -8451,6 +9155,8 @@ window.saveSystemSettings = function() {
   appState.settings.quotaPercent = Math.round(qVal * 100) / 100;
   var rndEl = document.getElementById('set-quota-rounding');
   appState.settings.quotaRounding = rndEl ? rndEl.value : 'floor';
+  var schEl = document.querySelector('input[name="rankingScheme"]:checked');
+  if (schEl) appState.settings.rankingScheme = schEl.value;
   appState.settings.semMode = (document.getElementById('set-semMode') ? document.getElementById('set-semMode').value : 'auto');
   var cmEl = document.querySelector('input[name="calcMethod"]:checked');
   if (cmEl) appState.settings.calcMethod = cmEl.value;
