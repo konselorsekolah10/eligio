@@ -9,7 +9,7 @@
   <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ELIGIO v1.0.1 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <title>ELIGIO v1.0.2 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -102,6 +102,7 @@
     #mobile-bottom-nav { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
     body.el-anti-capture { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     body.el-anti-capture input, body.el-anti-capture textarea, body.el-anti-capture select, body.el-anti-capture [contenteditable="true"] { user-select: text; -webkit-user-select: text; }
+    body.el-capture-blur #eligio-app-shell, body.el-capture-blur #lock-screen, body.el-capture-blur #modal-container { filter: blur(22px) !important; -webkit-filter: blur(22px) !important; transition: filter 0.04s linear; }
     @media print { body.el-anti-capture:not(.el-allow-print) #eligio-app-shell, body.el-anti-capture:not(.el-allow-print) #lock-screen, body.el-anti-capture:not(.el-allow-print) #modal-container { display: none !important; } }
     @media (max-width: 767px) {
       .gp-col-rank { width: 34px; }
@@ -148,14 +149,14 @@
     </div>
   </div>
 
-  <div id="capture-shield" onclick="hideCaptureShield()" style="position:fixed;inset:0;background:#020617;z-index:10002;display:none;pointer-events:auto;"></div>
+  <div id="capture-shield" onclick="hideCaptureShield()" style="position:fixed;inset:0;background:rgba(248,250,252,0.22);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);z-index:10002;display:none;pointer-events:auto;"></div>
 
   <div id="lock-screen" style="position:fixed;inset:0;background:#0f172a;z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;">
     <div style="background:#fff;padding:30px;border-radius:16px;width:100%;max-width:410px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);">
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.0.1</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.0.2</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -172,12 +173,12 @@
         </div>
         <button id="btn-lock-action" type="button" onclick="handleLockSubmit()" style="width:100%;padding:13px;background:#059669;color:#fff;border:none;border-radius:12px;font-weight:900;font-size:14px;cursor:pointer;">Lanjutkan</button>
         <button id="btn-bypass-lock" type="button" onclick="bypassLockForSession()" style="display:none;width:100%;padding:10px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer;">Masuk Langsung (Tanpa Password)</button>
-        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px;">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <button type="button" onclick="showForgotPassHelp()" style="background:none;border:none;color:#2563eb;font-size:12px;font-weight:700;cursor:pointer;padding:0;">Lupa Password?</button>
-            <button type="button" id="btn-api-diag" onclick="openApiDiagnosticsModal()" style="display:none;background:none;border:none;color:#64748b;font-size:11px;font-weight:700;cursor:pointer;padding:0;">⚙️ Cek Server</button>
-          </div>
-          <span style="font-size:10px;font-weight:800;color:#94a3b8;">Dikembangkan oleh <span style="color:#059669;">onnino</span></span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:6px;">
+          <button type="button" onclick="showForgotPassHelp()" style="background:none;border:none;color:#2563eb;font-size:12px;font-weight:700;cursor:pointer;padding:2px 0;">Lupa Password?</button>
+          <button type="button" id="btn-api-diag" onclick="openApiDiagnosticsModal()" style="display:none;background:none;border:none;color:#64748b;font-size:12px;font-weight:700;cursor:pointer;padding:2px 0;">⚙️ Cek Server</button>
+        </div>
+        <div style="margin-top:6px;padding-top:10px;border-top:1px solid #f1f5f9;font-size:11px;font-weight:700;color:#94a3b8;letter-spacing:0.2px;">
+          by <span style="color:#059669;font-weight:800;">onnino</span> &copy; 2026
         </div>
       </div>
     </div>
@@ -194,7 +195,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 class="font-black text-slate-100 leading-tight text-base tracking-tight">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.0.1</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.0.2</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -229,8 +230,8 @@
     <div class="p-4 border-t border-slate-800 shrink-0 space-y-2">
       <a id="btn-open-sheet" href="#" target="_blank" class="w-full py-2 bg-slate-800 hover:bg-emerald-900/60 text-emerald-400 rounded-lg text-xs font-bold flex items-center justify-center gap-2 border border-slate-700"><span>📗</span> Buka Spreadsheet Tahun Ini</a>
       <button type="button" onclick="handleLogout()" class="w-full py-2 bg-rose-950/70 hover:bg-rose-900 text-rose-300 hover:text-white rounded-lg text-xs font-black flex items-center justify-center gap-2 border border-rose-800/70 cursor-pointer transition-colors"><span>🚪</span> Keluar / Log Out</button>
-      <div class="text-center text-[10px] font-bold text-slate-500 pt-0.5">
-        Dikembangkan oleh <span class="text-emerald-400 font-black">onnino</span>
+      <div class="text-center text-[10.5px] font-bold text-slate-400 pt-0.5">
+        by <span class="text-emerald-400 font-black">onnino</span> &copy; 2026
       </div>
     </div>
   </aside>
@@ -295,9 +296,17 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v1.0.1';
+var APP_VERSION = 'v1.0.2';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v1.0.2', date: 'Des 2026', title: 'Layar Buram Anti-Screenshot (+ Win+PrintScreen), Notifikasi Keamanan Aktif & Footer Login Ringkas',
+    items: [
+      'Mengubah tampilan proteksi Anti-Screenshot dari layar hitam solid menjadi efek layar buram (blur tanpa watermark) serta menambahkan pemblokiran tombol Windows + PrintScreen (termasuk pra-blur saat tombol Windows ditekan).',
+      'Menghilangkan keterangan "Mode Anti Multi-Akun aktif" dari halaman login agar lebih bersih, dan memindahkannya ke kotak Notifikasi Status Fitur Keamanan Aktif di menu Pengaturan Sistem → Keamanan & Password bersama status Kunci Inspect/Klik Kanan & Anti-Screenshot.',
+      'Merapikan jarak tombol "⚙️ Cek Server" dan kredit pengembang di layar login menjadi format ringkas "by onnino © 2026" pada baris terpisah agar tidak saling berdempetan di layar HP.'
+    ]
+  },
   {
     ver: 'v1.0.1', date: 'Des 2026', title: 'Pesan Error Login Ringkas (? Bantuan) & Proteksi Anti-Screenshot (On/Off)',
     items: [
@@ -1114,11 +1123,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.0.1\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.0.2\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.0.1",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.0.2",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv>' +
           '\x3clabel class="block font-bold text-slate-700 mb-1">URL Deployment Web App (/exec) Aktif:\x3c/label>' +
           '\x3cinput id="diag-api-url" value="' + escHtml(curUrl) + '" class="w-full p-2 border rounded-lg font-mono text-[11px]" placeholder="https://script.google.com/macros/s/.../exec">' +
@@ -1231,6 +1240,8 @@ function isAntiScreenshotActive() {
 
 var _captureShieldTimer = null;
 var _lastFileInputClickAt = 0;
+var _winKeyHeld = false;
+var _prtscHoldUntil = 0;
 
 function applyAntiScreenshotBodyClass() {
   if (!document.body) return;
@@ -1241,18 +1252,23 @@ function applyAntiScreenshotBodyClass() {
 
 function showCaptureShield(autoHideMs) {
   if (!isAntiScreenshotActive() || isPrintingSK) return;
+  if (document.body) document.body.classList.add('el-capture-blur');
   var sh = document.getElementById('capture-shield');
   if (sh) sh.style.display = 'block';
   if (_captureShieldTimer) { clearTimeout(_captureShieldTimer); _captureShieldTimer = null; }
   if (autoHideMs && autoHideMs > 0) {
+    _prtscHoldUntil = Math.max(_prtscHoldUntil, Date.now() + autoHideMs);
     _captureShieldTimer = setTimeout(function() {
-      if (!document.hidden && document.hasFocus()) hideCaptureShield();
+      _captureShieldTimer = null;
+      if (!document.hidden && document.hasFocus() && !_winKeyHeld) hideCaptureShield();
     }, autoHideMs);
   }
 }
 
 window.hideCaptureShield = function() {
   if (_captureShieldTimer) { clearTimeout(_captureShieldTimer); _captureShieldTimer = null; }
+  _prtscHoldUntil = 0;
+  if (document.body) document.body.classList.remove('el-capture-blur');
   var sh = document.getElementById('capture-shield');
   if (sh) sh.style.display = 'none';
 };
@@ -1302,19 +1318,26 @@ window.recheckDevToolsShield = function() {
     }
   });
 
+  var isWinMetaKey = function(e) {
+    var k = String(e.key || '').toUpperCase();
+    var kc = e.keyCode || 0;
+    return k === 'META' || k === 'OS' || kc === 91 || kc === 92;
+  };
+
   var triggerPrintScreenGuard = function(e) {
     if (!isAntiScreenshotActive() || isPrintingSK) return false;
     var k = String(e.key || '').toUpperCase();
     var kc = e.keyCode || 0;
     var isPrtSc = k === 'PRINTSCREEN' || kc === 44;
-    var isWinSnip = e.metaKey && e.shiftKey && (k === 'S' || k === '3' || k === '4' || k === '5');
+    var isWinPrtSc = (e.metaKey || _winKeyHeld) && isPrtSc;
+    var isWinSnip = (e.metaKey || _winKeyHeld) && e.shiftKey && (k === 'S' || k === '3' || k === '4' || k === '5');
     var isEdgeCap = e.ctrlKey && e.shiftKey && k === 'S';
     var isPrintKey = (e.ctrlKey || e.metaKey) && k === 'P';
-    if (isPrtSc || isWinSnip || isEdgeCap || isPrintKey) {
+    if (isPrtSc || isWinPrtSc || isWinSnip || isEdgeCap || isPrintKey) {
       e.preventDefault();
       e.stopPropagation();
-      showCaptureShield(1600);
-      if (isPrtSc && navigator.clipboard && navigator.clipboard.writeText) {
+      showCaptureShield(1800);
+      if ((isPrtSc || isWinPrtSc) && navigator.clipboard && navigator.clipboard.writeText) {
         try { navigator.clipboard.writeText('').catch(function() {}); } catch (err) {}
       }
       return true;
@@ -1326,6 +1349,10 @@ window.recheckDevToolsShield = function() {
     var k = String(e.key || '').toUpperCase();
     if (k === 'ESCAPE' && studentFullScreen && currentTab === 'students') { toggleStudentFullscreen(false); return; }
     if (k === 'ESCAPE' && gridFullScreen && currentTab === 'gridmapel') { toggleGridFullscreen(false); return; }
+    if (isAntiScreenshotActive() && !isPrintingSK && isWinMetaKey(e)) {
+      _winKeyHeld = true;
+      showCaptureShield(0);
+    }
     if (triggerPrintScreenGuard(e)) return false;
     if (!isAntiInspectActive()) return;
     var ctrlOrMeta = e.ctrlKey || e.metaKey;
@@ -1344,7 +1371,13 @@ window.recheckDevToolsShield = function() {
   }, true);
 
   document.addEventListener('keyup', function(e) {
-    triggerPrintScreenGuard(e);
+    if (triggerPrintScreenGuard(e)) return;
+    if (isWinMetaKey(e)) {
+      _winKeyHeld = false;
+      if (Date.now() >= _prtscHoldUntil && !document.hidden && document.hasFocus()) {
+        hideCaptureShield();
+      }
+    }
   }, true);
 
   document.addEventListener('visibilitychange', function() {
@@ -1359,7 +1392,7 @@ window.recheckDevToolsShield = function() {
     showCaptureShield(0);
   });
 
-  window.addEventListener('focus', function() { hideCaptureShield(); });
+  window.addEventListener('focus', function() { _winKeyHeld = false; if (Date.now() >= _prtscHoldUntil) hideCaptureShield(); });
   window.addEventListener('pageshow', function() { hideCaptureShield(); });
   window.addEventListener('pagehide', function() {
     if (isAntiScreenshotActive() && !isPrintingSK) showCaptureShield(0);
@@ -1698,7 +1731,7 @@ window.showForgotPassHelp = function() {
     } else if (getActiveApiUrl()) {
       var diagBtn = document.getElementById('btn-api-diag');
       if (diagBtn) diagBtn.style.display = 'inline-block';
-      document.getElementById('lock-desc').textContent = 'Menghubungkan ke server ELIGIO (Mode Anti Multi-Akun)...';
+      document.getElementById('lock-desc').textContent = 'Menghubungkan ke server ELIGIO...';
       document.getElementById('btn-lock-action').disabled = true;
       gasCall('getPublicLockMeta', [], 25000).then(function(meta) {
         document.getElementById('btn-lock-action').disabled = false;
@@ -1711,8 +1744,8 @@ window.showForgotPassHelp = function() {
           applyAntiScreenshotBodyClass();
           hasAppPassword = Boolean(meta.hasPassword);
           showLockScreen(hasAppPassword ? 'login' : 'setup', hasAppPassword
-            ? '🛡️ Mode Anti Multi-Akun aktif. Masukkan password untuk membuka ELIGIO.'
-            : '🛡️ Mode Anti Multi-Akun aktif. Buat password atau klik Masuk Langsung.');
+            ? 'Masukkan password untuk membuka ELIGIO.'
+            : 'Buat password pertama kali (min. 4 karakter) atau klik Masuk Langsung.');
         } else {
           showLockScreen('login');
         }
@@ -1915,6 +1948,7 @@ window.saveNewPasswordFromSettings = async function() {
     hasAppPassword = true;
     if (oldEl) oldEl.value = '';
     if (newEl) newEl.value = '';
+    if (currentTab === 'settings' && settingsSubTab === 'security') renderSettings(document.getElementById('main-content'));
     setLoader(false);
     showAlert('Berhasil', 'Password login diperbarui!', 'success');
   } catch (e) {
@@ -7881,6 +7915,16 @@ function renderSettings(c) {
         '\x3c/div>' +
       '\x3c/div>';
   } else if (settingsSubTab === 'security') {
+    var isMultiAccSafe = isStandaloneApiMode();
+    var secPill = function(isOn, icon, label, activeTxt, offTxt) {
+      return '\x3cdiv class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ' +
+        (isOn ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900' : 'bg-slate-100 border-slate-200 text-slate-600') + '">' +
+        '\x3cspan class="font-bold text-[11.5px] truncate">' + icon + ' ' + label + '\x3c/span>' +
+        '\x3cspan class="px-2 py-0.5 rounded-full text-[9.5px] font-black shrink-0 ' +
+          (isOn ? 'bg-emerald-600 text-white' : 'bg-slate-300 text-slate-700') + '">' + (isOn ? activeTxt : offTxt) + '\x3c/span>' +
+      '\x3c/div>';
+    };
+    var activeSecCount = (isMultiAccSafe ? 1 : 0) + (hasAppPassword ? 1 : 0) + (aiChecked ? 1 : 0) + (assChecked ? 1 : 0);
     bodyHtml =
       '\x3cdiv class="bg-white rounded-2xl border p-6 space-y-4">' +
         '\x3cdiv class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">' +
@@ -7888,22 +7932,41 @@ function renderSettings(c) {
             '\x3ch3 class="font-black text-base text-slate-800">🛡️ Keamanan, Whitelist Email &amp; Password\x3c/h3>' +
             '\x3cp class="text-[11px] text-emerald-700 font-semibold">Akun Google aktif: ' + escHtml(currentUserEmail || 'Tidak terdeteksi (Mode Publik)') + '\x3c/p>' +
           '\x3c/div>' +
+          '\x3cspan class="px-2.5 py-1 rounded-full text-[11px] font-black ' + (activeSecCount >= 3 ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-amber-100 text-amber-800 border border-amber-200') + '">🔔 ' + activeSecCount + '/4 Fitur Keamanan Aktif\x3c/span>' +
+        '\x3c/div>' +
+        '\x3cdiv class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">' +
+          '\x3cdiv class="flex items-center justify-between gap-2">' +
+            '\x3cspan class="text-[11px] font-black uppercase tracking-wide text-slate-600">Status Fitur Keamanan Saat Ini\x3c/span>' +
+            '\x3cspan class="text-[10.5px] text-slate-400 font-semibold">Otomatis sinkron dengan Google Sheets\x3c/span>' +
+          '\x3c/div>' +
+          '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">' +
+            secPill(isMultiAccSafe, '🛡️', 'Mode Anti Multi-Akun', 'AKTIF', 'APPS SCRIPT') +
+            secPill(hasAppPassword, '🔐', 'Password Zero-Data-Leak', 'AKTIF', 'BELUM DIATUR') +
+            secPill(aiChecked, '🖱️', 'Kunci Inspect &amp; Klik Kanan', 'AKTIF', 'NONAKTIF') +
+            secPill(assChecked, '🌫️', 'Anti-Screenshot (Buram)', 'AKTIF', 'NONAKTIF') +
+          '\x3c/div>' +
         '\x3c/div>' +
         '\x3cdiv class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">' +
           '\x3cdiv class="p-4 rounded-xl border bg-slate-50/70 space-y-3">' +
             '\x3ch4 class="font-black text-sm text-slate-800">1. Proteksi Akses, Inspect &amp; Anti-Screenshot\x3c/h4>' +
             '\x3clabel class="flex items-start gap-2.5 p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl cursor-pointer">' +
               '\x3cinput type="checkbox" id="sec-antiInspect" class="mt-0.5"' + (aiChecked ? ' checked' : '') + '>' +
-              '\x3cdiv>\x3cb class="text-slate-800">Kunci Inspect Element, Klik Kanan &amp; View Source\x3c/b>\x3cp class="text-[11px] text-slate-600 mt-0.5">Memblokir klik kanan, F12, Ctrl+Shift+I/J/C, Ctrl+U, serta layar blokir otomatis jika DevTools terbuka.\x3c/p>\x3c/div>' +
+              '\x3cdiv class="flex-1">' +
+                '\x3cdiv class="flex items-center justify-between gap-2">' +
+                  '\x3cb class="text-slate-800">Kunci Inspect Element, Klik Kanan &amp; View Source\x3c/b>' +
+                  '\x3cspan class="px-1.5 py-0.5 rounded text-[9.5px] font-black ' + (aiChecked ? 'bg-emerald-600 text-white' : 'bg-slate-300 text-slate-700') + '">' + (aiChecked ? 'AKTIF' : 'NONAKTIF') + '\x3c/span>' +
+                '\x3c/div>' +
+                '\x3cp class="text-[11px] text-slate-600 mt-0.5">Memblokir klik kanan, F12, Ctrl+Shift+I/J/C, Ctrl+U, serta layar blokir otomatis jika DevTools terbuka.\x3c/p>' +
+              '\x3c/div>' +
             '\x3c/label>' +
             '\x3clabel class="flex items-start gap-2.5 p-3 ' + (assChecked ? 'bg-indigo-50/70 border-indigo-200' : 'bg-slate-100/80 border-slate-200') + ' border rounded-xl cursor-pointer">' +
               '\x3cinput type="checkbox" id="sec-antiScreenshot" class="mt-0.5"' + (assChecked ? ' checked' : '') + '>' +
               '\x3cdiv class="flex-1">' +
                 '\x3cdiv class="flex items-center justify-between gap-2">' +
-                  '\x3cb class="text-slate-800">Proteksi Anti-Screenshot &amp; Anti-Capture\x3c/b>' +
+                  '\x3cb class="text-slate-800">Proteksi Anti-Screenshot &amp; Anti-Capture (Layar Buram)\x3c/b>' +
                   '\x3cspan class="px-1.5 py-0.5 rounded text-[9.5px] font-black ' + (assChecked ? 'bg-indigo-600 text-white' : 'bg-slate-300 text-slate-700') + '">' + (assChecked ? 'AKTIF' : 'NONAKTIF') + '\x3c/span>' +
                 '\x3c/div>' +
-                '\x3cp class="text-[11px] text-slate-600 mt-0.5">Otomatis menggelapkan layar secara instan (tanpa watermark) saat PrintScreen / Snipping Tool / Ctrl+P ditekan, jendela kehilangan fokus, atau berpindah tab/aplikasi. Hapus centang jika ingin menonaktifkan.\x3c/p>' +
+                '\x3cp class="text-[11px] text-slate-600 mt-0.5">Otomatis mengaburkan layar secara instan (efek blur tanpa watermark) saat tombol PrintScreen, Windows+PrintScreen, Win+Shift+S, Ctrl+P ditekan, jendela kehilangan fokus, atau berpindah tab/aplikasi. Hapus centang jika ingin menonaktifkan.\x3c/p>' +
               '\x3c/div>' +
             '\x3c/label>' +
             '\x3cdiv>' +
