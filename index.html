@@ -6,10 +6,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='38'%3EE%3C/text%3E%3C/svg%3E">
-  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfl6RHqsXmw7cVvjPY4SGDKcuUmIRWIWezgxggsf7T0-tK4_yb/exec";</script>
+  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ELIGIO v1.0.0 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <title>ELIGIO v1.0.1 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -100,6 +100,9 @@
     .mob-scroll-strip::-webkit-scrollbar { display: none; }
     .mob-touch-scroll { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
     #mobile-bottom-nav { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+    body.el-anti-capture { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    body.el-anti-capture input, body.el-anti-capture textarea, body.el-anti-capture select, body.el-anti-capture [contenteditable="true"] { user-select: text; -webkit-user-select: text; }
+    @media print { body.el-anti-capture:not(.el-allow-print) #eligio-app-shell, body.el-anti-capture:not(.el-allow-print) #lock-screen, body.el-anti-capture:not(.el-allow-print) #modal-container { display: none !important; } }
     @media (max-width: 767px) {
       .gp-col-rank { width: 34px; }
       .gp-col-name { width: 132px; }
@@ -145,15 +148,21 @@
     </div>
   </div>
 
+  <div id="capture-shield" onclick="hideCaptureShield()" style="position:fixed;inset:0;background:#020617;z-index:10002;display:none;pointer-events:auto;"></div>
+
   <div id="lock-screen" style="position:fixed;inset:0;background:#0f172a;z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;">
     <div style="background:#fff;padding:30px;border-radius:16px;width:100%;max-width:410px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);">
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.0.0</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.0.1</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
-      <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 18px;">Memuat status keamanan...</p>
+      <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
+      <div id="lock-err-bar" style="display:none;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:10px;padding:7px 10px;margin:0 0 14px;font-size:11.5px;font-weight:700;">
+        <span id="lock-err-text">Gagal terhubung ke server.</span>
+        <button type="button" onclick="showApiConnectionHelp()" style="background:#dc2626;color:#fff;border:none;border-radius:9999px;padding:3px 10px;font-size:10.5px;font-weight:900;cursor:pointer;">? Bantuan</button>
+      </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div id="app-password-wrap" style="position:relative;width:100%;">
           <input type="password" id="app-password" onkeydown="if(event.key==='Enter')handleLockSubmit()" style="width:100%;box-sizing:border-box;padding:13px 44px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;text-align:center;font-size:20px;font-weight:900;letter-spacing:6px;" placeholder="••••" autocomplete="new-password">
@@ -185,7 +194,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 class="font-black text-slate-100 leading-tight text-base tracking-tight">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.0.0</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.0.1</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -286,9 +295,17 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v1.0.0';
+var APP_VERSION = 'v1.0.1';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v1.0.1', date: 'Des 2026', title: 'Pesan Error Login Ringkas (? Bantuan) & Proteksi Anti-Screenshot (On/Off)',
+    items: [
+      'Menyederhanakan pesan error koneksi server di layar login & pop-up Error Login menjadi 1 baris ringkas dilengkapi tombol "? Bantuan" agar tampilan login tetap bersih dan minimalis.',
+      'Menambahkan fitur Proteksi Anti-Screenshot & Anti-Capture (tanpa watermark) yang menggelapkan layar otomatis saat PrintScreen / Snipping Tool / Ctrl+P ditekan, jendela kehilangan fokus, atau berpindah tab/aplikasi.',
+      'Proteksi Anti-Screenshot dapat diaktifkan atau dinonaktifkan secara fleksibel kapan saja melalui Pengaturan Sistem → Keamanan & Password dan tersimpan otomatis di Google Sheets.'
+    ]
+  },
   {
     ver: 'v1.0.0', date: 'Des 2026', title: 'Rilis Resmi Pertama — Stabil, Mobile-Friendly & Siap Produksi',
     items: [
@@ -339,7 +356,7 @@ var DEFAULT_SK_CONFIG = {
   rankDisplay:"NONE", sortBy:"CLASS_NAME"
 };
 
-var yearsList = [], activeYear = null, customAliases = {}, securityConfig = { allowedEmails: '', antiInspect: true }, linkConfig = { webAppUrl: '', detectedWebAppUrl: '', githubPagesUrl: '', shortLinkUrl: '' }, currentUserEmail = '', syncStatus = 'synced', lastSavedTime = '', isPrintingSK = false;
+var yearsList = [], activeYear = null, customAliases = {}, securityConfig = { allowedEmails: '', antiInspect: true, antiScreenshot: true }, linkConfig = { webAppUrl: '', detectedWebAppUrl: '', githubPagesUrl: '', shortLinkUrl: '' }, currentUserEmail = '', syncStatus = 'synced', lastSavedTime = '', isPrintingSK = false;
 window._eligioAuthPass = '';
 var DEFAULT_RUMPUN_LIST = [
   { id: 'SAINTEK', label: 'SAINTEK', icon: '🔬', color: 'blue', mapelHint: 'FIS, KIM, BIO, MTK TL' },
@@ -906,6 +923,10 @@ function ensurePdfJsLoaded() {
 function getActiveApiUrl() {
   try {
     var saved = localStorage.getItem('ELIGIO_CUSTOM_API_URL');
+    if (saved && saved.indexOf('Umfl6RHqsXmw7cVvjPY4SGDKcuUmIRWIWezgxggsf7T0') !== -1) {
+      localStorage.removeItem('ELIGIO_CUSTOM_API_URL');
+      saved = '';
+    }
     if (saved && saved.indexOf('https://script.google.com/macros/s/') === 0) return saved.trim();
   } catch (e) {}
   return String(window.ELIGIO_API_URL || '').trim();
@@ -959,12 +980,39 @@ function formatApiNetworkError_(rawMsg) {
   var m = String(rawMsg || '');
   var isNet = /failed to fetch|load failed|networkerror|network request failed|abort/i.test(m);
   if (!isNet) return m;
-  return 'Gagal terhubung ke Server Apps Script (Failed to fetch — bukan salah password).\n\n' +
-    'Periksa 3 hal ini di Google Apps Script:\n' +
-    '1) Kode.gs sudah diperbarui ke v1.0.0 lalu klik Terapkan → Kelola deployment → Edit (ikon pensil) → pilih "Versi baru" → Terapkan.\n' +
-    '2) Pada setelan deployment, "Yang memiliki akses" WAJIB dipilih "Siapa saja" (BUKAN "Siapa saja yang memiliki Akun Google").\n' +
-    '3) Jika Anda sempat membuat "Deployment baru" (URL /exec berubah), klik "⚙️ Cek Server" di bawah tombol login untuk menempelkan URL /exec baru.';
+  return 'Gagal terhubung ke server API (bukan salah password).';
 }
+
+window.showApiConnectionHelp = function() {
+  var msgText =
+    '1. Pastikan Kode.gs terbaru sudah di-deploy (Terapkan → Kelola deployment → Edit → Versi baru → Terapkan).\n' +
+    '2. Setelan "Yang memiliki akses" WAJIB dipilih "Siapa saja" (Anyone).\n' +
+    '3. Jika URL /exec berubah karena Deployment baru, klik "⚙️ Cek Server" untuk menempelkan URL /exec aktif.';
+  if (typeof Swal === 'undefined') {
+    alert('Bantuan Koneksi Server\n\n' + msgText);
+    return;
+  }
+  Swal.fire({
+    title: '❓ Bantuan Koneksi Server',
+    html:
+      '\x3cdiv class="text-left space-y-2.5 text-xs text-slate-700 mt-1">' +
+        '\x3cp class="text-slate-500">Error ini disebabkan koneksi ke server Apps Script terputus atau URL /exec tidak aktif (\x3cb>bukan salah password\x3c/b>).\x3c/p>' +
+        '\x3col class="list-decimal pl-4 space-y-1.5">' +
+          '\x3cli>Di Google Apps Script, tempel \x3cb>Kode.gs ' + escHtml(APP_VERSION) + '\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+          '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
+          '\x3cli>Jika URL /exec berubah karena membuat Deployment baru, klik \x3cb>⚙️ Cek Server\x3c/b> untuk menempelkan URL aktif.\x3c/li>' +
+        '\x3c/ol>' +
+      '\x3c/div>',
+    icon: 'info',
+    showCancelButton: true,
+    confirmButtonColor: '#2563eb',
+    cancelButtonColor: '#64748b',
+    confirmButtonText: '⚙️ Buka Cek Server',
+    cancelButtonText: 'Tutup'
+  }).then(function(r) {
+    if (r && r.isConfirmed && typeof openApiDiagnosticsModal === 'function') openApiDiagnosticsModal();
+  });
+};
 
 function gasCall(fn, args, timeoutMs) {
   args = args || [];
@@ -991,7 +1039,7 @@ function gasCall(fn, args, timeoutMs) {
       var parsed = null;
       try { parsed = JSON.parse(txt); } catch (e) {}
       if (!parsed || typeof parsed !== 'object') {
-        throw new Error('Server mengembalikan halaman non-JSON. Pastikan Kode.gs sudah di-deploy Versi Baru (v1.0.0) dengan akses "Siapa saja (Anyone)".');
+        throw new Error('Respon server tidak valid. Klik "? Bantuan" atau "⚙️ Cek Server".');
       }
       if (!parsed.ok) throw new Error(parsed.error || 'Permintaan API ditolak server.');
       return parsed.result;
@@ -1066,11 +1114,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.0.0\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.0.1\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.0.0",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.0.1",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv>' +
           '\x3clabel class="block font-bold text-slate-700 mb-1">URL Deployment Web App (/exec) Aktif:\x3c/label>' +
           '\x3cinput id="diag-api-url" value="' + escHtml(curUrl) + '" class="w-full p-2 border rounded-lg font-mono text-[11px]" placeholder="https://script.google.com/macros/s/.../exec">' +
@@ -1169,6 +1217,46 @@ function isAntiInspectActive() {
   return !(securityConfig && securityConfig.antiInspect === false);
 }
 
+function isAntiScreenshotActive() {
+  if (securityConfig && securityConfig.antiScreenshot !== undefined) {
+    return securityConfig.antiScreenshot !== false;
+  }
+  try {
+    var saved = localStorage.getItem('ELIGIO_ANTI_SS_PREF');
+    if (saved === 'FALSE') return false;
+    if (saved === 'TRUE') return true;
+  } catch (e) {}
+  return true;
+}
+
+var _captureShieldTimer = null;
+var _lastFileInputClickAt = 0;
+
+function applyAntiScreenshotBodyClass() {
+  if (!document.body) return;
+  var on = isAntiScreenshotActive();
+  document.body.classList.toggle('el-anti-capture', on);
+  if (!on) hideCaptureShield();
+}
+
+function showCaptureShield(autoHideMs) {
+  if (!isAntiScreenshotActive() || isPrintingSK) return;
+  var sh = document.getElementById('capture-shield');
+  if (sh) sh.style.display = 'block';
+  if (_captureShieldTimer) { clearTimeout(_captureShieldTimer); _captureShieldTimer = null; }
+  if (autoHideMs && autoHideMs > 0) {
+    _captureShieldTimer = setTimeout(function() {
+      if (!document.hidden && document.hasFocus()) hideCaptureShield();
+    }, autoHideMs);
+  }
+}
+
+window.hideCaptureShield = function() {
+  if (_captureShieldTimer) { clearTimeout(_captureShieldTimer); _captureShieldTimer = null; }
+  var sh = document.getElementById('capture-shield');
+  if (sh) sh.style.display = 'none';
+};
+
 function showDevToolsShield(show) {
   var sh = document.getElementById('devtools-shield');
   if (sh) sh.style.display = show ? 'flex' : 'none';
@@ -1189,15 +1277,57 @@ window.recheckDevToolsShield = function() {
 };
 
 (function initAntiInspectGuard() {
+  applyAntiScreenshotBodyClass();
+
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+    if (t && t.tagName === 'INPUT' && t.type === 'file') {
+      _lastFileInputClickAt = Date.now();
+    }
+  }, true);
+
   document.addEventListener('contextmenu', function(e) {
     if (isAntiInspectActive()) e.preventDefault();
   });
 
+  document.addEventListener('dragstart', function(e) {
+    if (isAntiScreenshotActive()) e.preventDefault();
+  });
+
+  document.addEventListener('copy', function(e) {
+    if (!isAntiScreenshotActive()) return;
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+    if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+      e.preventDefault();
+    }
+  });
+
+  var triggerPrintScreenGuard = function(e) {
+    if (!isAntiScreenshotActive() || isPrintingSK) return false;
+    var k = String(e.key || '').toUpperCase();
+    var kc = e.keyCode || 0;
+    var isPrtSc = k === 'PRINTSCREEN' || kc === 44;
+    var isWinSnip = e.metaKey && e.shiftKey && (k === 'S' || k === '3' || k === '4' || k === '5');
+    var isEdgeCap = e.ctrlKey && e.shiftKey && k === 'S';
+    var isPrintKey = (e.ctrlKey || e.metaKey) && k === 'P';
+    if (isPrtSc || isWinSnip || isEdgeCap || isPrintKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      showCaptureShield(1600);
+      if (isPrtSc && navigator.clipboard && navigator.clipboard.writeText) {
+        try { navigator.clipboard.writeText('').catch(function() {}); } catch (err) {}
+      }
+      return true;
+    }
+    return false;
+  };
+
   document.addEventListener('keydown', function(e) {
-    if (!isAntiInspectActive()) return;
     var k = String(e.key || '').toUpperCase();
     if (k === 'ESCAPE' && studentFullScreen && currentTab === 'students') { toggleStudentFullscreen(false); return; }
     if (k === 'ESCAPE' && gridFullScreen && currentTab === 'gridmapel') { toggleGridFullscreen(false); return; }
+    if (triggerPrintScreenGuard(e)) return false;
+    if (!isAntiInspectActive()) return;
     var ctrlOrMeta = e.ctrlKey || e.metaKey;
     if (k === 'F12' || e.keyCode === 123) {
       e.preventDefault(); e.stopPropagation(); return false;
@@ -1213,8 +1343,45 @@ window.recheckDevToolsShield = function() {
     }
   }, true);
 
-  window.addEventListener('beforeprint', function() { isPrintingSK = true; showDevToolsShield(false); });
-  window.addEventListener('afterprint', function() { isPrintingSK = false; });
+  document.addEventListener('keyup', function(e) {
+    triggerPrintScreenGuard(e);
+  }, true);
+
+  document.addEventListener('visibilitychange', function() {
+    if (!isAntiScreenshotActive() || isPrintingSK) return;
+    if (document.hidden) showCaptureShield(0);
+    else hideCaptureShield();
+  });
+
+  window.addEventListener('blur', function() {
+    if (!isAntiScreenshotActive() || isPrintingSK) return;
+    if (2000 > (Date.now() - _lastFileInputClickAt)) return;
+    showCaptureShield(0);
+  });
+
+  window.addEventListener('focus', function() { hideCaptureShield(); });
+  window.addEventListener('pageshow', function() { hideCaptureShield(); });
+  window.addEventListener('pagehide', function() {
+    if (isAntiScreenshotActive() && !isPrintingSK) showCaptureShield(0);
+  });
+  window.addEventListener('pointerdown', function() {
+    var sh = document.getElementById('capture-shield');
+    if (sh && sh.style.display === 'block' && !document.hidden) hideCaptureShield();
+  });
+
+  window.addEventListener('beforeprint', function() {
+    if (isPrintingSK) {
+      if (document.body) document.body.classList.add('el-allow-print');
+      showDevToolsShield(false);
+      hideCaptureShield();
+    } else if (isAntiScreenshotActive()) {
+      showCaptureShield(1600);
+    }
+  });
+  window.addEventListener('afterprint', function() {
+    isPrintingSK = false;
+    if (document.body) document.body.classList.remove('el-allow-print');
+  });
 
   setInterval(function() {
     if (!isAntiInspectActive() || isPrintingSK || isMobileOrTouchDevice()) {
@@ -1238,7 +1405,15 @@ function hydrateAuthenticatedBoot(boot) {
   activeYear = boot.activeYear;
   customAliases = boot.customAliases || {};
   if (boot.hasPassword !== undefined) hasAppPassword = Boolean(boot.hasPassword);
-  if (boot.securityConfig) securityConfig = boot.securityConfig;
+  if (boot.securityConfig) {
+    var localSsPref = null;
+    try { localSsPref = localStorage.getItem('ELIGIO_ANTI_SS_PREF'); } catch (e) {}
+    securityConfig = Object.assign({ allowedEmails: '', antiInspect: true, antiScreenshot: localSsPref === 'FALSE' ? false : true }, boot.securityConfig);
+    if (boot.securityConfig.antiScreenshot !== undefined) {
+      try { localStorage.setItem('ELIGIO_ANTI_SS_PREF', boot.securityConfig.antiScreenshot ? 'TRUE' : 'FALSE'); } catch (e) {}
+    }
+  }
+  applyAntiScreenshotBodyClass();
   if (boot.linkConfig) linkConfig = Object.assign({}, linkConfig, boot.linkConfig);
   if (window.ELIGIO_API_URL && !linkConfig.webAppUrl) linkConfig.webAppUrl = window.ELIGIO_API_URL;
   if (boot.currentUserEmail) currentUserEmail = boot.currentUserEmail;
@@ -1247,11 +1422,22 @@ function hydrateAuthenticatedBoot(boot) {
   renderYearSelector();
 }
 
-function showLockScreen(mode, customMsg) {
+function showLockScreen(mode, customMsg, isConnErr) {
   lockMode = mode;
   var lock = document.getElementById('lock-screen'), title = document.getElementById('lock-title'), desc = document.getElementById('lock-desc'), btn = document.getElementById('btn-lock-action'), input = document.getElementById('app-password'), bypass = document.getElementById('btn-bypass-lock');
+  var errBar = document.getElementById('lock-err-bar'), errTxt = document.getElementById('lock-err-text');
   input.value = '';
   lock.style.display = 'flex';
+  if (errBar) {
+    if (isConnErr) {
+      errBar.style.display = 'flex';
+      if (errTxt) errTxt.textContent = customMsg || 'Gagal terhubung ke server API.';
+      if (desc) desc.style.display = 'none';
+    } else {
+      errBar.style.display = 'none';
+      if (desc) desc.style.display = 'block';
+    }
+  }
   if (typeof setLoginPassVisible === 'function') setLoginPassVisible(false);
   var pwWrap = document.getElementById('app-password-wrap');
   if (mode === 'denied') {
@@ -1363,7 +1549,22 @@ window.handleLockSubmit = async function() {
         input.value = '';
       }
     } catch (e) {
-      showAlert('Error Login', e.message, 'error');
+      if (typeof Swal !== 'undefined') {
+        Swal.fire({
+          title: 'Error Login',
+          text: e.message || 'Gagal terhubung ke server API.',
+          icon: 'error',
+          showDenyButton: true,
+          confirmButtonColor: '#059669',
+          denyButtonColor: '#2563eb',
+          confirmButtonText: 'OK',
+          denyButtonText: '? Bantuan'
+        }).then(function(r) {
+          if (r && r.isDenied) showApiConnectionHelp();
+        });
+      } else {
+        showAlert('Error Login', e.message, 'error');
+      }
     } finally {
       btn.disabled = false; btn.textContent = 'Buka Eligio';
     }
@@ -1470,7 +1671,7 @@ window.handleLogout = async function() {
 };
 
 window.showForgotPassHelp = function() {
-  showAlert('Bantuan Lupa Password / Whitelist', '1. Buka file Spreadsheet Master ELIGIO di Google Drive.\n2. Buka tab Config_Global.\n3. Cek baris appPassword (password), allowedEmails (whitelist email), atau antiInspect (TRUE/FALSE).', 'info');
+  showAlert('Bantuan Lupa Password / Keamanan', '1. Buka file Spreadsheet Master ELIGIO di Google Drive.\n2. Buka tab Config_Global.\n3. Cek baris appPassword, allowedEmails, antiInspect, atau antiScreenshot (TRUE/FALSE).', 'info');
 };
 
 (function bootEligio() {
@@ -1480,7 +1681,8 @@ window.showForgotPassHelp = function() {
     if (rawB64 && rawB64.indexOf('bootB64') === -1 && rawB64.length > 20) {
       var boot = decodeBootB64(rawB64);
       if (boot.initError) throw new Error(boot.initError);
-      if (boot.securityConfig) securityConfig = boot.securityConfig;
+      if (boot.securityConfig) securityConfig = Object.assign({ allowedEmails: '', antiInspect: true, antiScreenshot: true }, boot.securityConfig);
+      applyAntiScreenshotBodyClass();
       if (boot.currentUserEmail) currentUserEmail = boot.currentUserEmail;
       if (boot.accessDenied) {
         showLockScreen('denied', boot.accessDeniedReason);
@@ -1502,6 +1704,11 @@ window.showForgotPassHelp = function() {
         document.getElementById('btn-lock-action').disabled = false;
         if (meta) {
           securityConfig.antiInspect = meta.antiInspect !== false;
+          if (meta.antiScreenshot !== undefined) {
+            securityConfig.antiScreenshot = meta.antiScreenshot !== false;
+            try { localStorage.setItem('ELIGIO_ANTI_SS_PREF', securityConfig.antiScreenshot ? 'TRUE' : 'FALSE'); } catch (e) {}
+          }
+          applyAntiScreenshotBodyClass();
           hasAppPassword = Boolean(meta.hasPassword);
           showLockScreen(hasAppPassword ? 'login' : 'setup', hasAppPassword
             ? '🛡️ Mode Anti Multi-Akun aktif. Masukkan password untuk membuka ELIGIO.'
@@ -1511,7 +1718,7 @@ window.showForgotPassHelp = function() {
         }
       }).catch(function(err) {
         document.getElementById('btn-lock-action').disabled = false;
-        showLockScreen('login', 'Gagal menghubungi server API: ' + (err && err.message ? err.message : String(err)));
+        showLockScreen('login', (err && err.message) ? err.message : 'Gagal terhubung ke server API.', true);
       });
     } else {
       showLockScreen('setup');
@@ -1671,14 +1878,24 @@ window.openNewYearModal = async function() {
 window.saveSecurityPanelSettings = async function() {
   var emEl = document.getElementById('sec-allowedEmails');
   var aiEl = document.getElementById('sec-antiInspect');
+  var assEl = document.getElementById('sec-antiScreenshot');
   var emails = emEl ? emEl.value.trim() : '';
   var ai = aiEl ? aiEl.checked : true;
+  var ass = assEl ? assEl.checked : true;
+  try { localStorage.setItem('ELIGIO_ANTI_SS_PREF', ass ? 'TRUE' : 'FALSE'); } catch (e) {}
   setLoader(true, 'Menyimpan pengaturan keamanan...');
   try {
-    var res = await gasCall('saveSecuritySettings', [emails, ai]);
-    if (res && res.securityConfig) securityConfig = res.securityConfig;
+    var res = await gasCall('saveSecuritySettings', [emails, ai, ass]);
+    if (res && res.securityConfig) {
+      securityConfig = Object.assign({ allowedEmails: emails, antiInspect: ai, antiScreenshot: ass }, res.securityConfig);
+      if (res.securityConfig.antiScreenshot === undefined) securityConfig.antiScreenshot = ass;
+    } else {
+      securityConfig = { allowedEmails: emails, antiInspect: ai, antiScreenshot: ass };
+    }
+    applyAntiScreenshotBodyClass();
+    renderSettings(document.getElementById('main-content'));
     setLoader(false);
-    showAlert('Tersimpan!', 'Pengaturan proteksi & kunci Inspect Element berhasil diperbarui di Google Sheets.', 'success');
+    showAlert('Tersimpan!', 'Proteksi Inspect Element & Anti-Screenshot (' + (securityConfig.antiScreenshot ? 'AKTIF' : 'NONAKTIF') + ') berhasil disimpan.', 'success');
   } catch (e) {
     setLoader(false);
     showAlert('Gagal', e.message, 'error');
@@ -7336,8 +7553,9 @@ function renderSettings(c) {
   var qRnd = (appState.settings && appState.settings.quotaRounding) || 'floor';
   var isPresetQ = [40, 45, 25, 5].indexOf(q) !== -1;
   var cm = appState.settings.calcMethod || 'pure';
-  var sec = securityConfig || { allowedEmails: '', antiInspect: true };
+  var sec = securityConfig || { allowedEmails: '', antiInspect: true, antiScreenshot: true };
   var aiChecked = sec.antiInspect !== false;
+  var assChecked = isAntiScreenshotActive();
 
   var sTab = function(key, icon, label) {
     var act = settingsSubTab === key;
@@ -7673,10 +7891,20 @@ function renderSettings(c) {
         '\x3c/div>' +
         '\x3cdiv class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">' +
           '\x3cdiv class="p-4 rounded-xl border bg-slate-50/70 space-y-3">' +
-            '\x3ch4 class="font-black text-sm text-slate-800">1. Proteksi Akses &amp; Kunci Inspect Element\x3c/h4>' +
+            '\x3ch4 class="font-black text-sm text-slate-800">1. Proteksi Akses, Inspect &amp; Anti-Screenshot\x3c/h4>' +
             '\x3clabel class="flex items-start gap-2.5 p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl cursor-pointer">' +
               '\x3cinput type="checkbox" id="sec-antiInspect" class="mt-0.5"' + (aiChecked ? ' checked' : '') + '>' +
               '\x3cdiv>\x3cb class="text-slate-800">Kunci Inspect Element, Klik Kanan &amp; View Source\x3c/b>\x3cp class="text-[11px] text-slate-600 mt-0.5">Memblokir klik kanan, F12, Ctrl+Shift+I/J/C, Ctrl+U, serta layar blokir otomatis jika DevTools terbuka.\x3c/p>\x3c/div>' +
+            '\x3c/label>' +
+            '\x3clabel class="flex items-start gap-2.5 p-3 ' + (assChecked ? 'bg-indigo-50/70 border-indigo-200' : 'bg-slate-100/80 border-slate-200') + ' border rounded-xl cursor-pointer">' +
+              '\x3cinput type="checkbox" id="sec-antiScreenshot" class="mt-0.5"' + (assChecked ? ' checked' : '') + '>' +
+              '\x3cdiv class="flex-1">' +
+                '\x3cdiv class="flex items-center justify-between gap-2">' +
+                  '\x3cb class="text-slate-800">Proteksi Anti-Screenshot &amp; Anti-Capture\x3c/b>' +
+                  '\x3cspan class="px-1.5 py-0.5 rounded text-[9.5px] font-black ' + (assChecked ? 'bg-indigo-600 text-white' : 'bg-slate-300 text-slate-700') + '">' + (assChecked ? 'AKTIF' : 'NONAKTIF') + '\x3c/span>' +
+                '\x3c/div>' +
+                '\x3cp class="text-[11px] text-slate-600 mt-0.5">Otomatis menggelapkan layar secara instan (tanpa watermark) saat PrintScreen / Snipping Tool / Ctrl+P ditekan, jendela kehilangan fokus, atau berpindah tab/aplikasi. Hapus centang jika ingin menonaktifkan.\x3c/p>' +
+              '\x3c/div>' +
             '\x3c/label>' +
             '\x3cdiv>' +
               '\x3clabel class="block font-bold text-slate-700 mb-1">Whitelist Email Akun Google (Opsional, pisah koma):\x3c/label>' +
