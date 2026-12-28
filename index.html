@@ -6,10 +6,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='38'%3EE%3C/text%3E%3C/svg%3E">
-  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec";</script>
+  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfl6RHqsXmw7cVvjPY4SGDKcuUmIRWIWezgxggsf7T0-tK4_yb/exec";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ELIGIO v5.10 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <title>ELIGIO v1.0.0 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -91,6 +91,28 @@
     table.gp-table tbody tr.gp-cutoff-row > td.gp-miss { background-color: #fee2e2 !important; color: #e11d48 !important; }
     .gp-preview-hl { background-image: linear-gradient(var(--el-grid-hl-bg), var(--el-grid-hl-bg)); }
     .gp-preview-active { background-color: #ffffff !important; background-image: none !important; box-shadow: inset 0 0 0 2px var(--el-grid-hl-border); font-weight: 900; color: #0f172a; }
+    .gp-col-rank { width: 46px; }
+    .gp-col-name { width: 224px; }
+    .gs-st0 { width: 44px; min-width: 44px; left: 0; z-index: 12; }
+    .gs-st1 { min-width: 200px; left: 44px; z-index: 12; box-shadow: 3px 0 6px -3px rgba(15,23,42,0.16); }
+    table.gs-table thead .gs-st0, table.gs-table thead .gs-st1 { z-index: 30 !important; }
+    .mob-scroll-strip { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .mob-scroll-strip::-webkit-scrollbar { display: none; }
+    .mob-touch-scroll { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    #mobile-bottom-nav { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+    @media (max-width: 767px) {
+      .gp-col-rank { width: 34px; }
+      .gp-col-name { width: 132px; }
+      table.gp-table .gp-st0 { font-size: 9.5px; padding: 2px 2px; }
+      table.gp-table .gp-st1 { left: 34px !important; max-width: 132px !important; font-size: 10px; padding: 2px 4px; }
+      table.gp-table td { height: 36px; padding: 2px 4px; font-size: 10.5px; }
+      table.gp-table thead tr.gp-r1 th { font-size: 9.5px; padding: 4px 4px !important; }
+      table.gp-table thead tr.gp-r2 th { font-size: 9px; padding: 4px 3px !important; }
+      .gs-st0 { width: 34px; min-width: 34px; max-width: 34px; padding: 6px 3px !important; font-size: 10px; }
+      .gs-st1 { left: 34px !important; min-width: 130px !important; max-width: 130px !important; padding: 6px 6px !important; white-space: normal !important; line-height: 1.18; font-size: 10.5px; }
+      table.gs-table thead th.gs-st1 { white-space: nowrap !important; }
+      table.gs-table td { font-size: 11px; }
+    }
   </style>
   <style id="el-grid-crosshair-style"></style>
   <script>
@@ -128,7 +150,7 @@
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v5.10</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.0.0</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 18px;">Memuat status keamanan...</p>
@@ -163,7 +185,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 class="font-black text-slate-100 leading-tight text-base tracking-tight">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v5.10</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.0.0</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -206,7 +228,7 @@
 
   <main class="flex-1 flex flex-col h-full min-w-0 bg-slate-50 relative">
     <header class="min-h-[60px] md:h-20 py-2 md:py-0 bg-white border-b border-slate-200 flex items-center justify-between px-3 md:px-8 shrink-0 z-10 shadow-sm gap-2 md:gap-3" id="top-header"></header>
-    <div class="flex-1 overflow-y-auto p-3 sm:p-4 md:p-8 custom-scrollbar relative flex flex-col min-h-0" id="main-content"></div>
+    <div class="flex-1 overflow-y-auto p-2.5 sm:p-4 md:p-8 custom-scrollbar relative flex flex-col min-h-0 mob-touch-scroll" id="main-content"></div>
     <nav id="mobile-bottom-nav" class="lg:hidden bg-white border-t border-slate-200 grid grid-cols-5 px-1 py-1 shrink-0 z-20 shadow-[0_-2px_10px_rgba(15,23,42,0.06)]">
       <button type="button" id="mnav-dashboard" onclick="switchTab('dashboard')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-500 cursor-pointer"><span class="text-base leading-none mb-0.5">⏱️</span><span>Home</span></button>
       <button type="button" id="mnav-students" onclick="switchTab('students')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-500 cursor-pointer"><span class="text-base leading-none mb-0.5">👥</span><span>Murid</span></button>
@@ -264,261 +286,19 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v5.10';
+var APP_VERSION = 'v1.0.0';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
   {
-    ver: 'v5.10', date: 'Des 2026', title: 'Perbaikan Login GitHub (3-Lapis Anti Failed to Fetch), Show Password 1,5 Detik & Sebaran Eligible per Kelas',
+    ver: 'v1.0.0', date: 'Des 2026', title: 'Rilis Resmi Pertama — Stabil, Mobile-Friendly & Siap Produksi',
     items: [
-      'Memperkuat koneksi API Mode Standalone / GitHub Pages dengan 3 lapis otomatis (POST tanpa preflight → GET API fallback → JSONP fallback) serta menambahkan tombol "⚙️ Cek Koneksi / URL Server" langsung di layar login untuk tes koneksi (?ping=1) atau mengganti URL /exec tanpa upload ulang GitHub.',
-      'Mempersingkat durasi tampil otomatis (auto-hide) ikon mata intip password di layar login dari 2,5 detik menjadi 1,5 detik.',
-      'Menambahkan informasi ringkas "🏫 Sebaran Eligible per Kelas" langsung di Dashboard (di bagian bawah kartu Peringkat Tertinggi yang mengikuti filter Paralel / Rumpun) lengkap dengan modal rincian progres bar & persentase per kelas tanpa membuat Dashboard penuh.'
-    ]
-  },
-  {
-    ver: 'v5.9', date: 'Des 2026', title: 'Penanda & Highlight Juru Kunci (Batas Cut-Off) pada Rekap Grid Mapel',
-    items: [
-      'Menambahkan highlight baris khusus (latar kuning keemasan, garis batas cut-off merah tegas di bawah baris, serta lencana "🔑 CUT-OFF") untuk murid Juru Kunci / Batas Cut-Off pada Rekap Grid Mapel — baik di mode Paralel 5 Semester maupun Per Semester & Kelas.',
-      'Menambahkan tombol lompat cepat "🔑 Juru Kunci" pada Rekap Grid Paralel 5 Semester untuk langsung menggulir vertikal tepat ke baris murid batas cut-off.',
-      'Menambahkan kolom Status (ELIGIBLE / JURU KUNCI (CUT-OFF) / TIDAK LOLOS) pada file Export Excel Rekap Nilai Paralel 5 Semester.'
-    ]
-  },
-  {
-    ver: 'v5.8', date: 'Des 2026', title: 'Ikon Mata Intip Password Login & Pemisahan Status Keluar Sekolah vs Undur Diri Eligible',
-    items: [
-      'Menambahkan ikon mata (👁️) pada kotak input password layar login: tekan-tahan untuk mengintip sejenak atau klik cepat untuk menampilkan selama 2,5 detik lalu otomatis tertutup kembali.',
-      'Memisahkan tegas 2 kondisi keluar/undur diri sesuai aturan SNPMB/PDSS: (a) Keluar / Pindah / Undur Diri dari Sekolah otomatis mengurangi Total Murid Aktif, Populasi, Kuota Eligible (40%), Nilai Kosong, Master Kelas, Pemeringkatan, SK & PDSS; (b) Mengundurkan Diri dari Eligible SNBP tetap dihitung dalam Total Murid & Kuota sekolah, tetapi dikeluarkan dari daftar Eligible sehingga kursinya otomatis turun ke peringkat di bawahnya.',
-      'Memisahkan tab filter di Data Murid menjadi "Undur Diri Eligible" dan "Keluar Sekolah" agar pemantauan jauh lebih jelas.'
-    ]
-  },
-  {
-    ver: 'v5.7', date: 'Des 2026', title: 'Generator Link Anti-Gagal Multi-Akun (Standalone API) & Auto-Isi Template Resmi PDSS',
-    items: [
-      'Menambahkan arsitektur Dual-Mode API (credentials: omit) agar ELIGIO di GitHub Pages 100% bebas error multi-akun Google ("Sorry, unable to open the file at this time") di HP Android/iOS maupun Chrome multi-Gmail.',
-      'Menambahkan tab "🔗 Link & Akses Mobile" di Pengaturan Sistem: 1-klik generate & download file index.html Anti Multi-Akun untuk GitHub Pages, generator Short Link (is.gd), serta QR Code langsung siap scan di HP.',
-      'Merombak total fitur Template PDSS: (1) Upload & Auto-Isi Template Resmi PDSS (CSV pemisah ";" maupun Excel — otomatis memetakan IPA/IPS Terpadu Tkt 10, mengisi tanda "X" untuk mapel tidak diambil, menjaga header asli & NISN 10 digit, serta panel koreksi mapping jika format PDSS berubah tiap tahun); (2) Mode Buat Template Baru serba Checkbox (pilih semester, format CSV resmi PDSS / Excel, pembulatan, urutan, & filter kelas).'
-    ]
-  },
-  {
-    ver: 'v5.6', date: 'Des 2026', title: 'Pratinjau Cetak SK A4, Tanggal & Waktu Sinkron Otomatis, + Navigasi Mobile HP',
-    items: [
-      'Memperbaiki keterangan sinkronisasi agar selalu langsung menampilkan Tanggal & Waktu (otomatis membaca waktu terakhir update Google Sheets sejak halaman pertama kali dibuka).',
-      'Menambahkan fitur Pratinjau Cetak SK Eligible (A4) langsung di dalam modal Cetak SK — lengkap dengan pratinjau halaman 1 (SK Penetapan) & halaman 2+ (Lampiran Daftar Murid), kontrol Zoom, serta tombol Cetak / Simpan PDF langsung dari pratinjau.',
-      'Meningkatkan kenyamanan akses lewat HP: menggunakan viewport dinamis 100dvh (anti terpotong bar alamat HP), menambahkan bilah navigasi cepat di bagian bawah khusus layar HP, serta layout header & kartu statistik yang lebih rapi di layar kecil.'
-    ]
-  },
-  {
-    ver: 'v5.5', date: 'Des 2026', title: 'Kustomisasi Penjurusan / Program Studi Dinamis, Tanggal & Waktu Sinkron, & Optimasi Mobile',
-    items: [
-      'Menambahkan informasi Tanggal & Waktu lengkap pada keterangan status sinkronisasi (tersimpan di Google Sheets sehingga langsung tampil saat aplikasi dibuka kembali).',
-      'Menyederhanakan penamaan versi resmi aplikasi menjadi ELIGIO v5.5 di seluruh tampilan.',
-      'Menambahkan fitur Kustomisasi Penjurusan / Program Studi (Rumpun) secara penuh di Kurikulum & Mapel (tab 🧭 Penjurusan / Prodi) dan pintasan di Master Kelas — bebas menambah, mengubah, memilih warna/ikon, mengatur kata kunci mapel deteksi otomatis, atau memakai preset (SAINTEK/SOSHUM, IPA/IPS/BAHASA).',
-      'Seluruh halaman (Dashboard, Kurikulum, Master Kelas, Pemeringkatan, Murid Eligible & SK, serta Rekap Grid Paralel) kini otomatis mengikuti daftar Penjurusan / Program Studi yang dikonfigurasi.',
-      'Optimasi penggunaan di HP: menonaktifkan false-positive proteksi DevTools saat keyboard/address bar HP berubah serta merapikan header responsif pada layar kecil.'
-    ]
-  },
-  {
-    ver: 'v5.4.2', date: 'Des 2026', title: 'Dashboard Lebih Bersih, Kurikulum Berbasis Tab Simpel & Reading Layout Highlight Rekap Grid',
-    items: [
-      'Menghilangkan banner panjang "Mode Lengkap SNBP (5 Semester)" di Dashboard agar tampilan lebih lega dan fokus pada ringkasan angka & daftar analisis.',
-      'Konfigurasi Kurikulum ditata ulang menjadi 4 tab ringkas (Mapel Inti, Pilihan Per Kelas dengan filter rumpun, Master Mapel & Alias dengan pencarian, serta Profil & Preset) tanpa mengurangi satu pun fitur.',
-      'Menambahkan fitur Crosshair Highlight / Reading Layout (sorot 1 baris + 1 kolom penuh + bingkai sel aktif ala Excel Kutools) pada Rekap Grid Mapel (mode Per Semester & Paralel 5 Semester) dengan pilihan mode Klik atau Hover.',
-      'Menambahkan pengaturan Warna Highlight Grid & slider Opacity (5%–80%) lengkap dengan pratinjau grid langsung di Pengaturan Sistem → Tema & Warna (tersimpan otomatis di Google Sheets).'
-    ]
-  },
-  {
-    ver: 'v5.4.1', date: 'Des 2026', title: 'Rekap Grid 60 FPS Anti-Lag (Virtual Scroll) + Kolom Jumlah Nilai 5 Semester',
-    items: [
-      'Menambahkan kolom "Jumlah 5 Sem" pada Rekap Grid Paralel 5 Semester (dan pada file Export Excel DATA NILAI PARALEL dengan rumus =SUM) serta pada Rekap Per Semester & Kelas.',
-      'Menerapkan Virtual Scrolling (Row Windowing) + border-separate GPU-accelerated pada Rekap Grid Paralel sehingga menggulir 393+ murid × 85 kolom terasa sangat ringan & halus (tanpa lag).',
-      'Memperbaiki header sticky "Identitas Murid" agar tidak lagi menimpa kolom mapel saat digeser ke kanan, serta menambahkan tombol lompat cepat antar Semester & Hasil Akhir + dukungan Drag-to-Scroll.'
-    ]
-  },
-  {
-    ver: 'v5.4', date: 'Des 2026', title: 'Kuota Eligible Kustom, Tema & Warna Aplikasi Kustomisasi, + Rekap Grid Paralel 5 Semester',
-    items: [
-      'Pengaturan Kuota kini fleksibel & dapat dikustomisasi bebas (persentase kustom 0,1%–100% + pilihan aturan pembulatan ke bawah/ke atas/terdekat + simulasi jumlah murid langsung) sehingga cepat menyesuaikan jika regulasi berubah.',
-      'Tab baru "🎨 Tema & Warna" di Pengaturan Sistem: 7 preset tema (termasuk palet hangat Terracotta, Rose Berry, Amber Gold, Plum, Indigo, Slate, & Emerald) plus 6 Color Picker kustom (Tombol Utama, Tombol Sekunder, Warna Judul Tab, Warna Judul Halaman, Latar Sidebar, & Aksen Sidebar) tersimpan di Google Sheets.',
-      'Warna tombol semantik diperjelas di seluruh halaman (Utama, Sekunder/Info, Ekspor Excel, Highlight, Status, & Bahaya) serta warna judul tab konsisten mengikuti tema aktif.',
-      'Rekap Grid Mapel kini memiliki 2 mode tampilan: Per Semester & Kelas serta mode baru "🌐 Paralel 5 Semester (Format Leger Paralel)" lengkap dengan legenda mapel pilihan per kelas, layar penuh, dan Export Excel 6 Sheet (DATA NILAI PARALEL dengan rumus =AVERAGE + SEM 1 s.d. SEM 5).'
-    ]
-  },
-  {
-    ver: 'v5.3', date: 'Des 2026', title: 'Penataan Menu Alur Kerja, Data Murid Layar Penuh + Highlight, Tab Pengaturan & Template PDSS',
-    items: [
-      'Sidebar ditata ulang: Dashboard berdiri sendiri di atas seperti blok Tahun Ajaran, serta menu persiapan data disusun berurutan (1. Kurikulum & Mapel → 2. Master Kelas → 3. Data Murid → 4. Input & Smart Leger).',
-      'Halaman Data Murid dibuat jauh lebih bersih & simpel: tab underline terpisah tegas dari tombol aksi, bilah aksi massal kontekstual saat dicentang, plus tombol ⛶ Layar Penuh (ESC untuk keluar).',
-      'Fitur Status Murid lengkap: Reguler, Mutasi Masuk, Murid Keluar, dan Mengundurkan Diri (otomatis Take Out), serta fitur Highlight Warna + Catatan Kustom yang hanya tampil saat toggle 👁️ Catatan diaktifkan.',
-      'Pengaturan Sistem kini menggunakan tab horizontal yang dapat digeser/di-scroll (Kuota & Rumus, Keamanan & Password, Arsip Tahun Ajaran, Backup & Reset).',
-      'Fitur Download Template PDSS (Excel) bagi Murid Eligible dengan pilihan susunan Per Semester (Sem 1–5 + Daftar NISN) maupun Per Kelas serta opsi pembulatan nilai.',
-      'Dashboard diperbaiki: tombol 🩺 Perbaiki & daftar Nilai Kosong lebih rapi, info Kelas & Rumpun tampil pada kartu Juru Kunci, dan seluruh istilah "murid" diseragamkan menjadi "murid".'
-    ]
-  },
-  {
-    ver: 'v5.1.1', date: 'Des 2026', title: 'Penyederhanaan Tampilan & Ramping — Bebas Tombol Ganda, Tetap Pertahankan Ubah Rank Manual',
-    items: [
-      'Top Header lebih lega & bebas terpotong: Backup/Restore JSON dipindah ke Pengaturan Sistem dan tombol Keluar cukup 1 titik di Sidebar bawah.',
-      'Dashboard lebih bersih tanpa strip duplikat di atas; akses Riwayat Versi diringkas menjadi 1 titik pada badge versi di Sidebar.',
-      'Menu Keamanan & Password digabung langsung ke dalam halaman Pengaturan Sistem agar Sidebar lebih ringkas.',
-      'Sub-tab Kelola Take Out & Rekap Di-Take Out digabung menjadi 1 tab dengan filter cepat (Semua | Aktif | Di-Take Out), sementara fitur Ubah Rank Manual & Reset tetap dipertahankan penuh.',
-      'Tombol destruktif Kosongkan Data Murid & Master Kelas dipindah ke zona Pemeliharaan di Pengaturan Sistem agar area kerja harian aman dari salah klik.',
-      'Menghapus tombol duplikat di halaman Kurikulum (Tarik GSheet, Buka GSheet, Deteksi Mapel) serta membersihkan kode lama yang tidak terpakai.',
-      'Hotfix v5.1.1: Mengisolasi layout utama ke wadah #eligio-app-shell (fixed fullscreen) dan menyembunyikan iframe internal Google Apps Script agar tampilan tidak lagi tergeser saat login.'
-    ]
-  },
-  {
-    ver: 'v5.0', date: 'Des 2026', title: 'Smart Leger Reader V5.0 + Mesin Auto-Heal (Anti Nilai Kosong & Anti Murid Ganda)',
-    items: [
-      'Mesin Kanonisasi Mapel Universal: Otomatis menyatukan kode sinonim lintas semester (mis. SEJARAH TL ↔ SEJ. TL ↔ SEJ TL, B.SUNDA ↔ B.SUN, SENI MUSIK/RUPA/TEATER ↔ S.RUPA, PAI/PAIDBP/PAKDBP/PEN.HINDU ↔ P.AGAMA) di Kurikulum, Master Mapel, Alias, & seluruh nilai Sem 1–5.',
-      'Pencocokan Murid 5-Lapis (NISN → NIS → Nama Persis → Levenshtein Typo 1–2 Huruf → Inisial M./Muhammad): Otomatis menggabungkan murid yang NISN-nya berubah atau ada salah ketik 1 huruf (seperti M. Fachturrahman vs M. Fathurrahman dengan NIS sama), sekaligus aman untuk murid kembar di kelas berbeda.',
-      'Auto-Isi Nilai IPA/IPS Terpadu (Mutasi Fase E): Jika murid pindahan Sem 1–2 memiliki nilai RATA-RATA IPA / RATA-RATA IPS namun Fis/Kim/Bio atau Sos/Eko/Sej/Geo kosong, sistem otomatis mengisikannya dengan opsi centang.',
-      'Pembaca Header Multi-Baris (Merge Cell 2–3 Baris) & Subkolom Nilai/Predikat untuk format leger e-Rapor, Dapodik, maupun Excel buatan guru.',
-      'Tombol 1-Klik "🩺 Perbaiki & Rapikan Otomatis" di Dashboard (Daftar Nilai Kosong) & Smart Leger, plus tampilan nama mapel spesifik yang kosong langsung pada daftar.'
-    ]
-  },
-  {
-    ver: 'v4.5', date: 'Des 2026', title: 'Smart Leger Reader V4.5: Disambiguasi Kode Kembar e-Rapor (BI / S) & Singkatan 1 Huruf',
-    items: [
-      'Memperbaiki pembacaan leger berkode mentah e-Rapor (seperti XII.5 Sem 5) di mana kode "BI" muncul 2 kali (BI ke-1 → B.INDO, BI ke-2 → B.ING) dan "S" muncul 2 kali (S ke-1 → SEJ, S ke-2 → SOS) agar tidak saling menimpa.',
-      'Menambahkan dukungan penuh singkatan 1–4 huruf e-Rapor (B→BIO, F→FIS, K→KIM, I→INFOR, E→EKO, G→GEO, PP→PPKN, MU→MTK, SM→S.RUPA, MTL→MTK TL, PDK→PKWU, MLBD→B.SUN, BITL→B.ING TL, STL→SEJ TL, BJ→B.JEP, PEN.HINDU→P.AGAMA) meski tanpa blok KETERANGAN MAPEL.',
-      'Pembacaan blok KETERANGAN MAPEL kini memindai per-kolom (kiri lalu kanan) dan menyimpan daftar berurutan untuk kode yang sama.',
-      'Ringkasan preview Smart Leger kini menampilkan deteksi Kelas, Semester, Jumlah Murid, dan Jumlah Mapel per file/sheet secara jelas sebelum disimpan.'
-    ]
-  },
-  {
-    ver: 'v4.4', date: 'Des 2026', title: 'Sinkronisasi 3-Arah Otomatis: Master Kelas ↔ Data Murid ↔ Kurikulum',
-    items: [
-      'Menambahkan tombol "🔄 Sinkronkan dari Data Murid & Kurikulum" beserta deteksi otomatis kelas belum terdaftar di halaman Master Kelas.',
-      'Auto-daftar kelas baru ke Master Kelas & Kurikulum secara otomatis saat Import Excel Murid maupun saat Apply Smart Leger (termasuk deteksi Rumpun SAINTEK/SOSHUM dari mapel pilihan Sem 3–5).',
-      'Menambahkan fitur ✏️ Edit Nama Kelas & klik-cepat ubah Rumpun di Master Kelas yang langsung menyinkronkan seluruh Data Murid terkait dan memindahkan daftar Mapel Pilihan Kurikulum secara otomatis.',
-      'Menampilkan rincian jumlah murid (L/P) dan daftar mapel pilihan kurikulum pada setiap kartu Master Kelas, serta konfirmasi aman saat hapus/kosongkan kelas.'
-    ]
-  },
-  {
-    ver: 'v4.3', date: 'Des 2026', title: 'Smart Leger Reader V5.0 AI-Smart (Excel, CSV & PDF + Multi-File + Auto-Kurikulum)',
-    items: [
-      'Mendukung unggah multi-file sekaligus (Excel .xlsx/.xls, .csv, serta file Leger .pdf teks dari e-Rapor/Excel).',
-      'Memperbaiki pemotongan kolom akibat kolom RATA-RATA IPA / RATA-RATA IPS di tengah tabel (kini dilewati secara cerdas tanpa memutus pembacaan mapel di sebelah kanannya).',
-      'Deteksi cerdas kolom KELAS SEKARANG vs KELAS lama (X/XI), sehingga murid langsung dipetakan ke kelas XII aktual.',
-      'Deteksi otomatis Semester 1–5 dari nama sheet, nama file, maupun kombinasi Tingkat Kelas (X/XI/XII) + Ganjil/Genap pada judul leger.',
-      'Kamus alias e-Rapor lengkap (multi-agama PAIDBP/PAKDBP/PEN.BUNDHA, Rupa/Teater/Seni Musik, MTK Wajib, B.Jp, Sejarah TL) + pembacaan otomatis blok KETERANGAN MAPEL di bawah tabel.',
-      'Fitur Auto-Sesuaikan Kurikulum dari Leger & tombol Deteksi Kurikulum dari Nilai Murid untuk mempermudah pengujian/pengolahan lintas Tahun Ajaran.'
-    ]
-  },
-  {
-    ver: 'v4.2.2', date: 'Des 2026', title: 'Perbaikan Simpan Alias & Tambah Mapel Baru Langsung di Smart Leger',
-    items: [
-      'Memperbaiki tombol Simpan Alias pada Smart Leger Reader agar menampilkan notifikasi jelas, indikator proses, serta pesan error jika koneksi gagal.',
-      'Menambahkan opsi "➕ Buat Mapel Baru" langsung di dropdown kolom baru (seperti Sejarah TL, Antropologi, dll.) sehingga otomatis masuk ke Master Mapel & tersimpan sebagai alias.',
-      'Menambahkan opsi "🚫 Abaikan Kolom Ini" agar kolom yang tidak ingin diimpor dapat dibersihkan dari kotak peringatan.'
-    ]
-  },
-  {
-    ver: 'v4.2.1', date: 'Des 2026', title: 'Percepatan Buat & Hapus Tahun Ajaran (Anti-Timeout)',
-    items: [
-      'Menambahkan cache koneksi Spreadsheet Master di server serta pemuatan konfigurasi ringan (tanpa memuat ulang ratusan data murid) saat membuat Tahun Ajaran baru — proses 4–5x lebih cepat.',
-      'Menghapus Tahun Ajaran non-aktif kini berlangsung instan tanpa perlu memuat ulang seluruh data murid Tahun Ajaran yang sedang dibuka.',
-      'Menaikkan batas waktu tunggu server dari 25 detik menjadi 90 detik agar proses pembuatan/penghapusan Spreadsheet di Google Drive tidak lagi terputus prematur.'
-    ]
-  },
-  {
-    ver: 'v4.2', date: 'Des 2026', title: 'Fitur Log Out Aman (Auto-Simpan & Zero-Data-Leak Wipe)',
-    items: [
-      'Menambahkan tombol Log Out / Keluar di Sidebar bawah dan Header kanan atas untuk mengunci kembali aplikasi kapan saja.',
-      'Otomatis menyelesaikan sinkronisasi perubahan yang belum tersimpan ke Google Sheets sebelum keluar.',
-      'Membersihkan seluruh data murid, nilai, dan memori DOM browser saat Log Out (Zero-Data-Leak) lalu kembali ke layar kunci password.'
-    ]
-  },
-  {
-    ver: 'v4.1.3', date: 'Des 2026', title: 'Perbaikan Sinkronisasi Hapus Tahun Ajaran & Tarik GSheet',
-    items: [
-      'Memperbaiki fungsi Hapus Tahun Ajaran agar otomatis menyinkronkan layar bila Tahun Ajaran target ternyata sudah terhapus di Google Sheets (tidak lagi memunculkan error keliru).',
-      'Tombol Tarik GSheet kini ikut memperbarui daftar Tahun Ajaran (Registry_TahunAjaran) beserta Tahun Ajaran aktif secara otomatis.'
-    ]
-  },
-  {
-    ver: 'v4.1.2', date: 'Des 2026', title: 'Tabel Daftar Pemeringkatan 5 Semester & Penghapusan Tab Jumlah Nilai',
-    items: [
-      'Menghilangkan tab terpisah Jumlah Nilai Semester agar navigasi Pemeringkatan Murid lebih ringkas.',
-      'Tabel Daftar Pemeringkatan kini menampilkan kolom lengkap Sem 1 s.d. Sem 5, Jumlah 5 Sem, Nilai Akhir, serta tombol Export Excel 5 Sem.',
-      'Saat baru 4 semester yang diinput, kolom Sem 1–4, Jumlah 5 Sem, dan Nilai Akhir otomatis menampilkan hasil sementara 4 semester (Sem 5 tampil "-"), lalu otomatis terakumulasi 5 semester penuh begitu nilai Sem 5 diinput.'
-    ]
-  },
-  {
-    ver: 'v4.1.1', date: 'Des 2026', title: 'Perbaikan Scroll Borderline & Kartu Dashboard',
-    items: [
-      'Memperbaiki tinggi minimum kartu Analisis Garis Batas dan daftar Borderline di Dashboard agar tidak terjepit pada layar laptop dan dapat di-scroll dengan mulus.',
-      'Menampilkan nomor peringkat dan jumlah murid pada daftar Borderline serta memastikan kartu Peringkat Tertinggi dan Daftar Nilai Kosong tampil penuh tanpa terpotong.'
-    ]
-  },
-  {
-    ver: 'v4.1', date: 'Des 2026', title: 'Proteksi Berlapis: Zero-Data-Leak Login, Whitelist Email & Kunci Inspect Element',
-    items: [
-      'Zero Data Leak sebelum login: Data murid & nilai kini tidak lagi disisipkan ke HTML awal dan baru dikirim dari server setelah password terverifikasi.',
-      'Whitelist Akun Google (Email Diizinkan): Batasi akses aplikasi hanya untuk email admin/panitia tertentu yang tersimpan di tab Config_Global.',
-      'Kunci Inspect Element: Blokir klik kanan, shortcut DevTools (F12, Ctrl+Shift+I/J/C, Ctrl+U), dan layar proteksi otomatis saat panel DevTools terdeteksi terbuka.'
-    ]
-  },
-  {
-    ver: 'v4.0.2', date: 'Des 2026', title: 'Status Kelengkapan 5 Semester & Keterangan Rumus Penuh SNBP',
-    items: [
-      'Status murid di Master Data Murid otomatis menampilkan BELUM LENGKAP jika nilai Semester 5 belum diinput (meski Sem 1–4 sudah lengkap), dan baru berubah menjadi LENGKAP saat seluruh 5 semester terisi penuh.',
-      'Keterangan metode perhitungan & tabel perbandingan di Pengaturan Sistem kini menampilkan rumus penuh hingga Semester 5 (beserta info semester berjalan saat ini).'
-    ]
-  },
-  {
-    ver: 'v4.0.1', date: 'Des 2026', title: 'Pembaruan Kepanjangan Resmi ELIGIO',
-    items: [
-      'Memperbarui kepanjangan resmi aplikasi menjadi ELIGIO (Eligible SNBP Analytics & Governance) pada Layar Login, Sidebar, Dashboard, dan Pengaturan Sistem.',
-      'Auto-sinkronisasi otomatis apabila kepanjangan sebelumnya sempat tersimpan di Google Sheets.'
-    ]
-  },
-  {
-    ver: 'v4.0', date: 'Des 2026', title: 'Kurikulum & Master Mapel Dinamis 2-Arah + Riwayat Versi',
-    items: [
-      'Pengaturan Profil Kurikulum (Nama Kurikulum, Label Fase/Tingkat, Batas Semester Fase E, & Preset Kurikulum Merdeka / K13).',
-      'Master Daftar Mapel & Alias Leger (CRUD penuh) tersinkron ke tab Master_Mapel & Kurikulum (format ramah edit koma di Google Sheets).',
-      'Tombol Tarik Perubahan dari GSheet (2-Arah) agar edit langsung di Google Sheets langsung terbaca di aplikasi.',
-      'Menampilkan versi aktif (v4.0), Riwayat Pembaruan (Changelog), serta kepanjangan resmi ELIGIO.'
-    ]
-  },
-  {
-    ver: 'v3.9', date: 'Des 2026', title: 'Deteksi Semester Pintar (4 Sem → 5 Sem Otomatis)',
-    items: [
-      'Otomatis menghitung 4 semester saat Sem 5 belum diinput, dan otomatis beralih ke 5 semester penuh begitu Leger Sem 5 masuk.',
-      'Mode kunci 4/5 semester di Pengaturan Sistem & status semester aktif pada Header serta Dashboard.'
-    ]
-  },
-  {
-    ver: 'v3.8', date: 'Des 2026', title: '3 Metode Perhitungan Nilai Akhir & Tabel Simulasi',
-    items: [
-      'Menambahkan metode Excel Manual (=AVERAGE Semua Kolom) agar hasil 100% sama dengan hitungan manual Excel.',
-      'Tabel perbandingan rumus, jumlah mapel, pembagi, dan simulasi live langsung dari data murid.'
-    ]
-  },
-  {
-    ver: 'v3.7', date: 'Des 2026', title: 'Jumlah Nilai 5 Semester di Pemeringkatan',
-    items: [
-      'Menambahkan kolom Jumlah Semester langsung pada tabel Daftar Pemeringkatan dan tab Rekap Jumlah Nilai.'
-    ]
-  },
-  {
-    ver: 'v3.5', date: 'Des 2026', title: 'Penyempurnaan Cetak SK & Kustom Ranking',
-    items: [
-      'Menambahkan ruang kosong tanda tangan Kepala Sekolah, menghilangkan header/footer cetak browser, serta opsi tampil/sembunyi Ranking di SK.'
-    ]
-  },
-  {
-    ver: 'v3.4', date: 'Des 2026', title: 'Rekap Jumlah Murid Per Kelas & Deteksi Mutasi Otomatis',
-    items: [
-      'Baris filter & ringkasan jumlah murid per kelas (L/P) di Master Data Murid.',
-      'Deteksi otomatis murid mutasi dari nama, tahun masuk NIS, & pola semester awal (v3.3).'
-    ]
-  },
-  {
-    ver: 'v3.0', date: 'Des 2026', title: 'Arsitektur Cloud Multi-Spreadsheet & Smart Leger V3',
-    items: [
-      'Database Google Sheets terpisah per Tahun Ajaran, Smart Leger Reader V3 auto-learn alias mapel, & keamanan password.'
+      'Skema penomoran versi resmi dimulai dari v1.0.0 (Major.Minor.Patch — pembaruan besar naik ke v2.0.0, fitur baru naik Minor hingga .10 lalu lanjut ke Major berikutnya).',
+      'Tampilan Responsif HP (Mode Kartu Ringkas & tombol alih cepat "▦ Kartu / ☰ Tabel") pada Data Murid, Pemeringkatan, Kelola Take Out, Murid Eligible, & Rekap Grid Mapel, plus tab Sem 1–5 di Edit Nilai Manual HP.',
+      'Koneksi Dual-Mode Standalone API 3-Lapis (POST → GET → JSONP) anti multi-akun Google untuk GitHub Pages lengkap dengan tombol "⚙️ Cek Server" & ikon mata intip password (auto-hide 1,5 detik).',
+      'Dashboard Analisis lengkap: Kartu statistik, Peringkat Tertinggi, Sebaran Eligible per Kelas, Analisis Garis Batas / Juru Kunci / Borderline, serta pemantau Nilai Kosong dengan 1-klik Auto-Heal.',
+      'Smart Leger Reader AI-Smart (Excel, CSV, & PDF multi-file), kanonisasi mapel & alias lintas semester, pencocokan murid 5-lapis, serta sinkronisasi 3-arah Master Kelas ↔ Data Murid ↔ Kurikulum.',
+      'Pemisahan status Keluar Sekolah (mengurangi total murid & kuota) vs Undur Diri Eligible SNBP (kuota tetap, kursi otomatis turun), pemeringkatan 5 semester + ubah rank manual, serta kelola Take Out.',
+      'Auto-Isi Template Resmi PDSS (CSV ";" & Excel, otomatis IPA/IPS Terpadu Tkt 10 & tanda "X"), Pratinjau & Cetak SK A4, Rekap Grid Paralel 5 Semester (Virtual Scroll 60 FPS + penanda Juru Kunci + Reading Layout), serta kustomisasi Penjurusan, Kuota, Tema & Keamanan Zero-Data-Leak.'
     ]
   }
 ];
@@ -655,6 +435,62 @@ var THEME_PRESETS = [
 var appState = { students:[], classes:[], subjects:JSON.parse(JSON.stringify(MASTER_SUBJECTS)), curriculum:{name:'Kurikulum Merdeka',labelFaseE:'Fase E (Kelas X)',labelFaseF:'Fase F (Kelas XI–XII)',faseESemLimit:2,faseE:[],faseFWajib:[],faseFPilihan:{}}, settings:{quotaPercent:40,quotaRounding:'floor',calcMethod:'pure',semMode:'auto',appAcronym:APP_ACRONYM_DEFAULT,themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)),rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST))}, sortConfig:{key:null,direction:'asc'}, skConfig:JSON.parse(JSON.stringify(DEFAULT_SK_CONFIG)) };
 var currentTab = 'dashboard', dashFilterRumpun = 'PARALEL', rankingSubTab = 'ranking', takeOutFilter = 'ALL', studentMutasiFilter = 'ALL', settingsSubTab = 'calc', currSubTab = 'core', currClassFilter = 'ALL', gridSubTab = 'single', gridParallelFilter = 'ALL', gridParallelSort = 'RANK', gridParallelShowLegend = false, gridFullScreen = false, showHighlightNotes = false, showClassBreakdown = false, studentFullScreen = false, legerParseState = null, tempStudentData = [], currentQuotaCount = 0;
 var gridCrosshair = { enabled: true, mode: 'click', singleRow: '', singleCol: -1, parRow: '', parCol: -1 };
+var mobileViewMode = (function() {
+  try { return localStorage.getItem('ELIGIO_MOB_VIEW') === 'table' ? 'table' : 'card'; } catch (e) { return 'card'; }
+})();
+var gridParMobileLimit = 40;
+var selectedStuIds = {};
+var manualGradeDraft = {};
+var manualActiveSemMob = 1;
+
+function isMobileScreenNow() {
+  return Boolean(window.innerWidth && 768 > window.innerWidth);
+}
+window.setMobileViewMode = function(mode) {
+  mobileViewMode = (mode === 'table') ? 'table' : 'card';
+  try { localStorage.setItem('ELIGIO_MOB_VIEW', mobileViewMode); } catch (e) {}
+  if (currentTab === 'students') renderStudents(document.getElementById('main-content'));
+  else if (currentTab === 'ranking') renderRanking(document.getElementById('main-content'));
+  else if (currentTab === 'eligible') renderEligible(document.getElementById('main-content'));
+  else if (currentTab === 'gridmapel') renderGridMapel(document.getElementById('main-content'));
+};
+function buildMobileViewToggleHtml() {
+  var isCard = mobileViewMode !== 'table';
+  return '\x3cdiv class="md:hidden inline-flex items-center bg-slate-100 border border-slate-300 rounded-lg p-0.5 shrink-0" role="group" aria-label="Mode tampilan HP">' +
+    '\x3cbutton type="button" onclick="setMobileViewMode(\'card\')" class="px-2 py-1 rounded-md text-[10.5px] font-black transition-colors cursor-pointer ' + (isCard ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500') + '">▦ Kartu\x3c/button>' +
+    '\x3cbutton type="button" onclick="setMobileViewMode(\'table\')" class="px-2 py-1 rounded-md text-[10.5px] font-black transition-colors cursor-pointer ' + (!isCard ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500') + '">☰ Tabel\x3c/button>' +
+  '\x3c/div>';
+}
+function getSelectedStudentIds() {
+  return Object.keys(selectedStuIds).filter(function(k) { return selectedStuIds[k]; });
+}
+window.onStuChkToggle = function(id, checked) {
+  if (checked) selectedStuIds[id] = true;
+  else delete selectedStuIds[id];
+  document.querySelectorAll('input[data-stu-chk="' + String(id).replace(/"/g, '') + '"]').forEach(function(el) { el.checked = Boolean(checked); });
+  updateStuBulkBar();
+};
+window.handleMobileStudentSort = function(val) {
+  if (!val) return;
+  var arr = window.currentStudentData || [];
+  if (val === 'NAME_ASC') {
+    appState.sortConfig = { key: 'name', direction: 'asc' };
+    arr.sort(function(a, b) { return (a.name || '').localeCompare(b.name || ''); });
+  } else if (val === 'SCORE_DESC') {
+    appState.sortConfig = { key: 'calc.final', direction: 'desc' };
+    arr.sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
+  } else if (val === 'SCORE_ASC') {
+    appState.sortConfig = { key: 'calc.final', direction: 'asc' };
+    arr.sort(function(a, b) { return (getStudentScore(a) - getStudentScore(b)) || (a.name || '').localeCompare(b.name || ''); });
+  } else if (val === 'CLASS_ASC') {
+    appState.sortConfig = { key: 'classId', direction: 'asc' };
+    arr.sort(function(a, b) { return (a.classId || '').localeCompare(b.classId || '', 'id', { numeric: true, sensitivity: 'base' }) || (a.name || '').localeCompare(b.name || ''); });
+  } else if (val === 'MISSING_DESC') {
+    appState.sortConfig = { key: 'calc.status', direction: 'asc' };
+    arr.sort(function(a, b) { return ((b.calc && b.calc.missingAll5Count) || 0) - ((a.calc && a.calc.missingAll5Count) || 0) || (a.name || '').localeCompare(b.name || ''); });
+  }
+  renderStudentRows();
+};
 
 function hexToRgba(hex, alpha) {
   var h = String(hex || '').replace('#', '').trim();
@@ -1125,7 +961,7 @@ function formatApiNetworkError_(rawMsg) {
   if (!isNet) return m;
   return 'Gagal terhubung ke Server Apps Script (Failed to fetch — bukan salah password).\n\n' +
     'Periksa 3 hal ini di Google Apps Script:\n' +
-    '1) Kode.gs sudah diperbarui ke v5.10 lalu klik Terapkan → Kelola deployment → Edit (ikon pensil) → pilih "Versi baru" → Terapkan.\n' +
+    '1) Kode.gs sudah diperbarui ke v1.0.0 lalu klik Terapkan → Kelola deployment → Edit (ikon pensil) → pilih "Versi baru" → Terapkan.\n' +
     '2) Pada setelan deployment, "Yang memiliki akses" WAJIB dipilih "Siapa saja" (BUKAN "Siapa saja yang memiliki Akun Google").\n' +
     '3) Jika Anda sempat membuat "Deployment baru" (URL /exec berubah), klik "⚙️ Cek Server" di bawah tombol login untuk menempelkan URL /exec baru.';
 }
@@ -1155,7 +991,7 @@ function gasCall(fn, args, timeoutMs) {
       var parsed = null;
       try { parsed = JSON.parse(txt); } catch (e) {}
       if (!parsed || typeof parsed !== 'object') {
-        throw new Error('Server mengembalikan halaman non-JSON. Pastikan Kode.gs sudah di-deploy Versi Baru (v5.10) dengan akses "Siapa saja (Anyone)".');
+        throw new Error('Server mengembalikan halaman non-JSON. Pastikan Kode.gs sudah di-deploy Versi Baru (v1.0.0) dengan akses "Siapa saja (Anyone)".');
       }
       if (!parsed.ok) throw new Error(parsed.error || 'Permintaan API ditolak server.');
       return parsed.result;
@@ -1230,11 +1066,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v5.10\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.0.0\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v5.10",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.0.0",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv>' +
           '\x3clabel class="block font-bold text-slate-700 mb-1">URL Deployment Web App (/exec) Aktif:\x3c/label>' +
           '\x3cinput id="diag-api-url" value="' + escHtml(curUrl) + '" class="w-full p-2 border rounded-lg font-mono text-[11px]" placeholder="https://script.google.com/macros/s/.../exec">' +
@@ -2392,17 +2228,27 @@ window.selectStudentClassQuick = function(clsId) {
 };
 
 window.updateStuBulkBar = function() {
-  var checked = document.querySelectorAll('.stu-chk:checked').length;
+  var ids = getSelectedStudentIds();
+  var checked = ids.length;
   var bar = document.getElementById('stuBulkBar');
   var cnt = document.getElementById('stuBulkCount');
   if (cnt) cnt.textContent = checked + ' murid dipilih';
   if (bar) bar.classList.toggle('hidden', checked === 0);
+  var allMob = document.getElementById('selectAllStuMob');
+  var allDesk = document.getElementById('selectAllStu');
+  var visLen = (window.currentStudentData || []).length;
+  var allVisChecked = visLen > 0 && window.currentStudentData.every(function(s) { return Boolean(selectedStuIds[s.id]); });
+  if (allMob) allMob.checked = allVisChecked;
+  if (allDesk) allDesk.checked = allVisChecked;
 };
 
 window.clearStuSelection = function() {
+  selectedStuIds = {};
   var all = document.getElementById('selectAllStu');
   if (all) all.checked = false;
-  document.querySelectorAll('.stu-chk').forEach(function(x) { x.checked = false; });
+  var allM = document.getElementById('selectAllStuMob');
+  if (allM) allM.checked = false;
+  document.querySelectorAll('.stu-chk, .stu-chk-mob').forEach(function(x) { x.checked = false; });
   updateStuBulkBar();
 };
 
@@ -2413,32 +2259,40 @@ function renderStudents(c) {
   var totKeluarSek = appState.students.filter(function(s) { return s.mutasiType === 'KELUAR'; }).length;
   var totReg = appState.students.filter(function(s) { return !s.mutasiType; }).length;
   var totHl = appState.students.filter(function(s) { return Boolean(s.highlightColor); }).length;
+  var isMobCard = mobileViewMode !== 'table';
 
   var underlineTab = function(key, label, count) {
     var isAct = studentMutasiFilter === key;
-    return '\x3cbutton type="button" onclick="setStudentMutasiFilter(\'' + key + '\')" class="px-3.5 py-3 text-xs whitespace-nowrap -mb-px rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer ' +
+    return '\x3cbutton type="button" onclick="setStudentMutasiFilter(\'' + key + '\')" class="px-3 md:px-3.5 py-2.5 md:py-3 text-[11.5px] md:text-xs whitespace-nowrap -mb-px rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ' +
       (isAct ? 'el-tab-active' : 'el-tab-inactive') + '">' +
       label + ' \x3cspan class="px-1.5 py-0.5 rounded-full text-[10px] font-black ' + (isAct ? 'el-tab-badge-active' : 'bg-slate-200/80 text-slate-600') + '">' + count + '\x3c/span>\x3c/button>';
   };
 
   var shellCls = studentFullScreen
     ? 'fixed inset-0 z-[85] bg-white flex flex-col overflow-hidden'
-    : 'bg-white rounded-2xl border border-slate-200 flex flex-col h-full overflow-hidden shadow-sm';
+    : 'bg-white rounded-2xl border border-slate-200 flex flex-col md:h-full md:overflow-hidden shadow-sm';
+
+  var bodyScrollCls = studentFullScreen
+    ? 'flex-1 min-h-0 overflow-auto custom-scrollbar mob-touch-scroll'
+    : 'md:flex-1 md:min-h-0 md:overflow-auto overflow-x-auto custom-scrollbar mob-touch-scroll';
+
+  var tblWrapCls = isMobCard ? 'hidden md:block' : 'block';
+  var cardWrapCls = isMobCard ? 'md:hidden p-2.5 space-y-2.5 bg-slate-50/70' : 'hidden';
 
   c.innerHTML =
     '\x3cdiv class="' + shellCls + '">' +
-      '\x3cdiv class="px-4 md:px-5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">' +
-        '\x3cdiv class="flex items-center gap-1 overflow-x-auto custom-scrollbar">' +
-          (studentFullScreen ? '\x3cspan class="font-black text-sm text-slate-800 mr-3 whitespace-nowrap">👥 Data Murid\x3c/span>' : '') +
-          underlineTab('ALL', 'Aktif Sekolah', totActive) +
+      '\x3cdiv class="px-3 md:px-5 bg-white border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">' +
+        '\x3cdiv class="mob-scroll-strip items-center gap-0.5 md:gap-1 flex-1 min-w-0">' +
+          (studentFullScreen ? '\x3cspan class="font-black text-xs md:text-sm text-slate-800 mr-2 md:mr-3 whitespace-nowrap shrink-0">👥 Murid\x3c/span>' : '') +
+          underlineTab('ALL', 'Aktif', totActive) +
           underlineTab('REGULER', 'Reguler', totReg) +
-          underlineTab('MUTASI', 'Mutasi Masuk', totMutMasuk) +
-          underlineTab('UNDUR_DIRI', 'Undur Diri Eligible', totUndurElig) +
+          underlineTab('MUTASI', 'Mutasi', totMutMasuk) +
+          underlineTab('UNDUR_DIRI', 'Undur Eligible', totUndurElig) +
           underlineTab('KELUAR', 'Keluar Sekolah', totKeluarSek) +
           underlineTab('HIGHLIGHT', '🌟 Ditandai', totHl) +
         '\x3c/div>' +
-        '\x3cdiv class="flex items-center gap-2 py-2 shrink-0">' +
-          '\x3cspan id="stuGenderSummary" class="hidden sm:inline-block text-[11px] font-bold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200">\x3c/span>' +
+        '\x3cdiv class="hidden md:flex items-center gap-2 py-2 shrink-0">' +
+          '\x3cspan id="stuGenderSummary" class="text-[11px] font-bold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200">\x3c/span>' +
           '\x3cbutton type="button" onclick="toggleStudentFullscreen()" title="' + (studentFullScreen ? 'Keluar dari mode layar penuh (ESC)' : 'Lihat tabel Data Murid dalam layar penuh') + '" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ' +
             (studentFullScreen ? 'bg-slate-900 hover:bg-slate-800 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300') + '">' +
             (studentFullScreen ? '✕ Tutup Layar Penuh' : '⛶ Layar Penuh') +
@@ -2446,53 +2300,76 @@ function renderStudents(c) {
         '\x3c/div>' +
       '\x3c/div>' +
 
-      '\x3cdiv class="px-4 py-2.5 border-b border-slate-200 bg-slate-50/90 flex flex-wrap gap-2 justify-between items-center shrink-0">' +
-        '\x3cdiv class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">' +
-          '\x3cinput type="text" id="stuSearch" onkeyup="filterStudents()" placeholder="🔍 Cari Nama / NISN..." class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm flex-1 min-w-[160px] max-w-xs focus:outline-none focus:border-emerald-500">' +
-          '\x3cselect id="stuClassFilter" onchange="filterStudents()" class="px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-bold bg-white text-slate-700 cursor-pointer">\x3coption value="">Semua Kelas\x3c/option>\x3c/select>' +
-          '\x3cbutton type="button" onclick="toggleClassBreakdown()" title="Tampilkan atau sembunyikan rincian jumlah murid per kelas" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ' +
+      '\x3cdiv class="px-3 md:px-4 py-2 md:py-2.5 border-b border-slate-200 bg-slate-50/90 flex flex-col md:flex-row md:flex-wrap gap-2 md:justify-between md:items-center shrink-0">' +
+        '\x3cdiv class="flex items-center gap-1.5 md:gap-2 flex-1 min-w-0">' +
+          '\x3cinput type="text" id="stuSearch" onkeyup="filterStudents()" placeholder="🔍 Cari Nama / NISN..." class="px-3 py-2 md:py-1.5 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm flex-1 min-w-0 md:max-w-xs focus:outline-none focus:border-emerald-500">' +
+          '\x3cselect id="stuClassFilter" onchange="filterStudents()" class="px-2 md:px-2.5 py-2 md:py-1.5 border border-slate-300 rounded-lg text-[11.5px] md:text-xs font-bold bg-white text-slate-700 cursor-pointer max-w-[138px] md:max-w-none">\x3coption value="">Semua Kelas\x3c/option>\x3c/select>' +
+          '\x3cbutton type="button" onclick="toggleClassBreakdown()" title="Tampilkan atau sembunyikan rincian jumlah murid per kelas" class="hidden md:inline-block px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ' +
             (showClassBreakdown ? 'bg-blue-600 text-white border-blue-600' : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-300') + '">📊 Per Kelas\x3c/button>' +
-          '\x3cbutton type="button" onclick="toggleShowHighlightNotes()" title="Tampilkan atau sembunyikan keterangan kustom pada murid yang diberi highlight" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ' +
+          '\x3cbutton type="button" onclick="toggleShowHighlightNotes()" title="Tampilkan atau sembunyikan keterangan kustom pada murid yang diberi highlight" class="hidden md:inline-block px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ' +
             (showHighlightNotes ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-white hover:bg-amber-50 text-slate-600 border-slate-300') + '">' +
             (showHighlightNotes ? '👁️ Catatan: Tampil' : '🙈 Catatan: Tersembunyi') +
           '\x3c/button>' +
         '\x3c/div>' +
-        '\x3cdiv class="flex flex-wrap items-center gap-1.5 shrink-0">' +
-          '\x3cbutton type="button" onclick="autoDetectAllMutasiStudents(true)" title="Deteksi otomatis murid pindahan dari nama, NIS, & pola rapor" class="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-bold shadow-sm cursor-pointer">🔍 Deteksi Mutasi\x3c/button>' +
-          '\x3cbutton type="button" onclick="exportFilteredStudentsExcel()" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-bold shadow-sm cursor-pointer">📥 Export Excel\x3c/button>' +
-          '\x3cbutton type="button" onclick="showImportModal()" class="el-btn-primary px-3.5 py-1.5 rounded-lg text-xs font-black shadow-sm cursor-pointer">+ Import Excel\x3c/button>' +
+        '\x3cdiv class="mob-scroll-strip md:flex items-center gap-1.5 shrink-0 pb-0.5 md:pb-0">' +
+          buildMobileViewToggleHtml() +
+          '\x3cselect onchange="handleMobileStudentSort(this.value)" class="md:hidden px-2 py-1 border border-slate-300 rounded-lg text-[11px] font-bold bg-white text-slate-700 shrink-0">' +
+            '\x3coption value="">↕ Urutkan\x3c/option>' +
+            '\x3coption value="NAME_ASC">Nama A–Z\x3c/option>' +
+            '\x3coption value="SCORE_DESC">Nilai Tertinggi\x3c/option>' +
+            '\x3coption value="SCORE_ASC">Nilai Terendah\x3c/option>' +
+            '\x3coption value="CLASS_ASC">Urut Kelas\x3c/option>' +
+            '\x3coption value="MISSING_DESC">Nilai Kosong\x3c/option>' +
+          '\x3c/select>' +
+          '\x3cbutton type="button" onclick="toggleClassBreakdown()" class="md:hidden px-2.5 py-1 rounded-lg text-[11px] font-bold border shrink-0 whitespace-nowrap ' + (showClassBreakdown ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-300') + '">📊 Kelas\x3c/button>' +
+          '\x3cbutton type="button" onclick="toggleShowHighlightNotes()" class="md:hidden px-2.5 py-1 rounded-lg text-[11px] font-bold border shrink-0 whitespace-nowrap ' + (showHighlightNotes ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-600 border-slate-300') + '">' + (showHighlightNotes ? '👁️ Catatan' : '🙈 Catatan') + '\x3c/button>' +
+          '\x3cbutton type="button" onclick="autoDetectAllMutasiStudents(true)" title="Deteksi otomatis murid pindahan dari nama, NIS, & pola rapor" class="px-2.5 md:px-3 py-1 md:py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-[11px] md:text-xs font-bold shadow-sm cursor-pointer shrink-0 whitespace-nowrap">🔍 Deteksi Mutasi\x3c/button>' +
+          '\x3cbutton type="button" onclick="exportFilteredStudentsExcel()" class="px-2.5 md:px-3 py-1 md:py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-[11px] md:text-xs font-bold shadow-sm cursor-pointer shrink-0 whitespace-nowrap">📥 Export\x3cspan class="hidden sm:inline"> Excel\x3c/span>\x3c/button>' +
+          '\x3cbutton type="button" onclick="showImportModal()" class="el-btn-primary px-3 md:px-3.5 py-1 md:py-1.5 rounded-lg text-[11px] md:text-xs font-black shadow-sm cursor-pointer shrink-0 whitespace-nowrap">+ Import\x3cspan class="hidden sm:inline"> Excel\x3c/span>\x3c/button>' +
+          '\x3cbutton type="button" onclick="toggleStudentFullscreen()" class="md:hidden px-2.5 py-1 rounded-lg text-[11px] font-bold border shrink-0 whitespace-nowrap ' + (studentFullScreen ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300') + '">' + (studentFullScreen ? '✕ Tutup' : '⛶ Full') + '\x3c/button>' +
         '\x3c/div>' +
       '\x3c/div>' +
 
-      '\x3cdiv id="stuClassSummaryBar" class="' + (showClassBreakdown ? 'px-4 py-2 border-b bg-white flex flex-wrap items-center gap-1.5 shrink-0' : 'hidden') + '">\x3c/div>' +
+      '\x3cdiv id="stuClassSummaryBar" class="' + (showClassBreakdown ? 'px-3 md:px-4 py-2 border-b bg-white mob-scroll-strip md:flex-wrap items-center gap-1.5 shrink-0' : 'hidden') + '">\x3c/div>' +
 
-      '\x3cdiv id="stuBulkBar" class="hidden px-4 py-2 bg-indigo-50 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-2 shrink-0">' +
+      '\x3cdiv id="stuMobMetaBar" class="md:hidden px-3 py-1.5 bg-white border-b border-slate-200 flex items-center justify-between gap-2 text-[11px] shrink-0">' +
+        '\x3clabel class="inline-flex items-center gap-1.5 font-bold text-slate-600 cursor-pointer ' + (isMobCard ? '' : 'invisible') + '">' +
+          '\x3cinput type="checkbox" id="selectAllStuMob" onclick="toggleSelectAllStu(true)" class="w-4 h-4 accent-emerald-600">' +
+          '\x3cspan>Pilih Semua\x3c/span>' +
+        '\x3c/label>' +
+        '\x3cspan id="stuGenderSummaryMob" class="font-bold text-slate-500 truncate">\x3c/span>' +
+      '\x3c/div>' +
+
+      '\x3cdiv id="stuBulkBar" class="hidden px-3 md:px-4 py-2 bg-indigo-50 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-2 shrink-0">' +
         '\x3cspan id="stuBulkCount" class="text-xs font-black text-indigo-900">0 murid dipilih\x3c/span>' +
         '\x3cdiv class="flex flex-wrap items-center gap-1.5">' +
-          '\x3cbutton type="button" onclick="bulkHighlightStudents()" class="px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-xs font-bold cursor-pointer">🌟 Atur Highlight\x3c/button>' +
-          '\x3cbutton type="button" onclick="bulkMutasiStudents()" class="px-2.5 py-1 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-bold cursor-pointer">🔄 Status / Keluar\x3c/button>' +
-          '\x3cbutton type="button" onclick="bulkDeleteStudents()" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-bold cursor-pointer">🗑️ Hapus\x3c/button>' +
-          '\x3cbutton type="button" onclick="clearStuSelection()" class="px-2 py-1 bg-white text-slate-600 border rounded-lg text-xs font-bold cursor-pointer">✕ Batal\x3c/button>' +
+          '\x3cbutton type="button" onclick="bulkHighlightStudents()" class="px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-[11px] md:text-xs font-bold cursor-pointer">🌟 Highlight\x3c/button>' +
+          '\x3cbutton type="button" onclick="bulkMutasiStudents()" class="px-2.5 py-1 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-[11px] md:text-xs font-bold cursor-pointer">🔄 Status\x3c/button>' +
+          '\x3cbutton type="button" onclick="bulkDeleteStudents()" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[11px] md:text-xs font-bold cursor-pointer">🗑️ Hapus\x3c/button>' +
+          '\x3cbutton type="button" onclick="clearStuSelection()" class="px-2 py-1 bg-white text-slate-600 border rounded-lg text-[11px] md:text-xs font-bold cursor-pointer">✕\x3c/button>' +
         '\x3c/div>' +
       '\x3c/div>' +
 
-      '\x3cdiv class="flex-1 min-h-0 overflow-auto custom-scrollbar">' +
-        '\x3ctable class="w-full text-left border-collapse whitespace-nowrap">' +
-          '\x3cthead class="bg-slate-800 text-[11px] uppercase text-slate-200 font-black sticky top-0 z-10">' +
-            '\x3ctr>' +
-              '\x3cth class="px-3 py-3 text-center w-10 !pr-3">\x3cinput type="checkbox" id="selectAllStu" onclick="toggleSelectAllStu()">\x3c/th>' +
-              '\x3cth class="px-3 py-3" onclick="handleSort(\'nisn\',window.currentStudentData,window.renderStudentRows)">NISN ' + getSortIcon('nisn') + '\x3c/th>' +
-              '\x3cth class="px-3 py-3" onclick="handleSort(\'name\',window.currentStudentData,window.renderStudentRows)">NAMA MURID ' + getSortIcon('name') + '\x3c/th>' +
-              '\x3cth class="px-3 py-3 text-center" onclick="handleSort(\'gender\',window.currentStudentData,window.renderStudentRows)">L/P ' + getSortIcon('gender') + '\x3c/th>' +
-              '\x3cth class="px-3 py-3 text-center" onclick="handleSort(\'classId\',window.currentStudentData,window.renderStudentRows)">KELAS ' + getSortIcon('classId') + '\x3c/th>' +
-              '\x3cth class="px-3 py-3 text-center" onclick="handleSort(\'mutasiType\',window.currentStudentData,window.renderStudentRows)">STATUS MURID ' + getSortIcon('mutasiType') + '\x3c/th>' +
-              '\x3cth class="px-3 py-3 text-center" onclick="handleSort(\'calc.final\',window.currentStudentData,window.renderStudentRows)">N.AKHIR ' + getSortIcon('calc.final') + '\x3c/th>' +
-              '\x3cth class="px-3 py-3 text-center" onclick="handleSort(\'calc.status\',window.currentStudentData,window.renderStudentRows)">KELENGKAPAN ' + getSortIcon('calc.status') + '\x3c/th>' +
-              '\x3cth class="px-3 py-3 text-center !pr-3">AKSI\x3c/th>' +
-            '\x3c/tr>' +
-          '\x3c/thead>' +
-          '\x3ctbody id="stuTbody" class="divide-y divide-slate-100 text-sm bg-white">\x3c/tbody>' +
-        '\x3c/table>' +
+      '\x3cdiv class="' + bodyScrollCls + '">' +
+        '\x3cdiv id="stuCardList" class="' + cardWrapCls + '">\x3c/div>' +
+        '\x3cdiv class="' + tblWrapCls + '">' +
+          '\x3ctable class="w-full text-left border-collapse whitespace-nowrap">' +
+            '\x3cthead class="bg-slate-800 text-[11px] uppercase text-slate-200 font-black sticky top-0 z-10">' +
+              '\x3ctr>' +
+                '\x3cth class="px-3 py-3 text-center w-10 !pr-3">\x3cinput type="checkbox" id="selectAllStu" onclick="toggleSelectAllStu(false)">\x3c/th>' +
+                '\x3cth class="px-3 py-3" onclick="handleSort(\'nisn\',window.currentStudentData,window.renderStudentRows)">NISN ' + getSortIcon('nisn') + '\x3c/th>' +
+                '\x3cth class="px-3 py-3" onclick="handleSort(\'name\',window.currentStudentData,window.renderStudentRows)">NAMA MURID ' + getSortIcon('name') + '\x3c/th>' +
+                '\x3cth class="px-3 py-3 text-center" onclick="handleSort(\'gender\',window.currentStudentData,window.renderStudentRows)">L/P ' + getSortIcon('gender') + '\x3c/th>' +
+                '\x3cth class="px-3 py-3 text-center" onclick="handleSort(\'classId\',window.currentStudentData,window.renderStudentRows)">KELAS ' + getSortIcon('classId') + '\x3c/th>' +
+                '\x3cth class="px-3 py-3 text-center" onclick="handleSort(\'mutasiType\',window.currentStudentData,window.renderStudentRows)">STATUS MURID ' + getSortIcon('mutasiType') + '\x3c/th>' +
+                '\x3cth class="px-3 py-3 text-center" onclick="handleSort(\'calc.final\',window.currentStudentData,window.renderStudentRows)">N.AKHIR ' + getSortIcon('calc.final') + '\x3c/th>' +
+                '\x3cth class="px-3 py-3 text-center" onclick="handleSort(\'calc.status\',window.currentStudentData,window.renderStudentRows)">KELENGKAPAN ' + getSortIcon('calc.status') + '\x3c/th>' +
+                '\x3cth class="px-3 py-3 text-center !pr-3">AKSI\x3c/th>' +
+              '\x3c/tr>' +
+            '\x3c/thead>' +
+            '\x3ctbody id="stuTbody" class="divide-y divide-slate-100 text-xs md:text-sm bg-white">\x3c/tbody>' +
+          '\x3c/table>' +
+        '\x3c/div>' +
       '\x3c/div>' +
     '\x3c/div>';
   filterStudents();
@@ -2522,15 +2399,15 @@ function updateStudentClassStats(baseByMutasi, selectedCls) {
     sel.innerHTML = '\x3coption value="">Semua Kelas (' + baseByMutasi.length + ')\x3c/option>' +
       classOrder.map(function(k) {
         var cNum = counts[k.id] || 0;
-        return '\x3coption value="' + escHtml(k.id) + '"' + (prevVal === k.id ? ' selected' : '') + '>' + escHtml(k.name) + ' (' + cNum + ' murid)\x3c/option>';
+        return '\x3coption value="' + escHtml(k.id) + '"' + (prevVal === k.id ? ' selected' : '') + '>' + escHtml(k.name) + ' (' + cNum + ')\x3c/option>';
       }).join('');
   }
 
   var bar = document.getElementById('stuClassSummaryBar');
   if (bar && showClassBreakdown) {
     var allAct = !selectedCls;
-    var pills = ['\x3cspan class="text-[11px] font-black text-slate-400 uppercase mr-1">Per Kelas:\x3c/span>'];
-    pills.push('\x3cbutton type="button" onclick="selectStudentClassQuick(\'\')" class="px-2.5 py-1 rounded-lg text-[11px] font-black transition-all cursor-pointer ' + (allAct ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200') + '">Semua (' + baseByMutasi.length + ')\x3c/button>');
+    var pills = ['\x3cspan class="text-[10.5px] font-black text-slate-400 uppercase mr-1 shrink-0">Kelas:\x3c/span>'];
+    pills.push('\x3cbutton type="button" onclick="selectStudentClassQuick(\'\')" class="px-2.5 py-1 rounded-lg text-[11px] font-black transition-all cursor-pointer shrink-0 ' + (allAct ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200') + '">Semua (' + baseByMutasi.length + ')\x3c/button>');
     classOrder.forEach(function(k) {
       var cNum = counts[k.id] || 0;
       var d = detail[k.id] || { L: 0, P: 0, mut: 0 };
@@ -2539,7 +2416,7 @@ function updateStudentClassStats(baseByMutasi, selectedCls) {
       var clsStyle = isAct
         ? 'bg-blue-600 text-white shadow-sm ring-2 ring-blue-300'
         : (cNum === 0 ? 'bg-slate-50 text-slate-400 border border-slate-200' : 'bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-700 border border-slate-200');
-      pills.push('\x3cbutton type="button" title="' + tip + '" onclick="selectStudentClassQuick(\'' + escHtml(k.id) + '\')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ' + clsStyle + '">' + escHtml(k.name) + ': \x3cspan class="font-black">' + cNum + '\x3c/span>\x3c/button>');
+      pills.push('\x3cbutton type="button" title="' + tip + '" onclick="selectStudentClassQuick(\'' + escHtml(k.id) + '\')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer shrink-0 ' + clsStyle + '">' + escHtml(k.name) + ': \x3cspan class="font-black">' + cNum + '\x3c/span>\x3c/button>');
     });
     bar.innerHTML = pills.join('');
   }
@@ -2564,18 +2441,22 @@ window.filterStudents = function() {
     return matchText && matchCls;
   });
 
+  var cntL = 0, cntP = 0;
+  window.currentStudentData.forEach(function(s) { if (s.gender === 'L') cntL++; else if (s.gender === 'P') cntP++; });
+  var sumText = (cls ? cls + ': ' : '') + window.currentStudentData.length + ' murid • L: ' + cntL + ' | P: ' + cntP;
   var gSum = document.getElementById('stuGenderSummary');
-  if (gSum) {
-    var cntL = 0, cntP = 0;
-    window.currentStudentData.forEach(function(s) { if (s.gender === 'L') cntL++; else if (s.gender === 'P') cntP++; });
-    gSum.textContent = (cls ? cls + ': ' : '') + window.currentStudentData.length + ' murid • L: ' + cntL + ' | P: ' + cntP;
-  }
+  if (gSum) gSum.textContent = sumText;
+  var gSumMob = document.getElementById('stuGenderSummaryMob');
+  if (gSumMob) gSumMob.textContent = sumText;
   renderStudentRows();
 };
 
 window.renderStudentRows = function() {
-  var tb = document.getElementById('stuTbody'); if (!tb) return;
-  tb.innerHTML = window.currentStudentData.map(function(s) {
+  var tb = document.getElementById('stuTbody');
+  var cardsEl = document.getElementById('stuCardList');
+  if (!tb && !cardsEl) return;
+
+  var buildMeta = function(s) {
     var badge = '\x3cspan class="px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded text-[10px] font-black" title="Nilai lengkap Sem 1 s.d. Sem 5">LENGKAP\x3c/span>';
     if (s.calc && s.calc.missingAll5Count > 0) {
       if (s.calc.missingCount > 0) {
@@ -2592,7 +2473,6 @@ window.renderStudentRows = function() {
     } else if (s.mutasiType === 'MASUK') {
       tipeBadge = '\x3cspan class="px-2 py-0.5 bg-purple-100 text-purple-700 border border-purple-200 rounded text-[10px] font-black" title="' + escHtml(s.mutasiNote || 'Mutasi Masuk') + '">MUTASI MASUK\x3c/span>';
     }
-
     var hl = s.highlightColor && HIGHLIGHT_STYLES[s.highlightColor] ? HIGHLIGHT_STYLES[s.highlightColor] : null;
     var rowCls = hl ? (hl.rowBg + ' hover:brightness-95') : ('hover:bg-slate-50 ' + (s.mutasiType === 'KELUAR' || s.mutasiType === 'UNDUR_DIRI' ? 'bg-rose-50/20' : ''));
     var pinDot = hl ? '\x3cspan class="inline-block w-2 h-2 rounded-full ' + hl.dot + ' mr-1.5 align-middle" title="' + (s.highlightNote ? 'Murid ditandai (aktifkan tombol Catatan untuk melihat keterangan)' : 'Murid ditandai') + '">\x3c/span>' : '';
@@ -2601,26 +2481,68 @@ window.renderStudentRows = function() {
       : '';
     var mutNoteSub = s.mutasiNote ? '\x3cdiv class="text-[10px] text-slate-500 font-semibold">' + escHtml(s.mutasiNote) + '\x3c/div>' : '';
     var nameStyle = (s.mutasiType === 'KELUAR' || s.mutasiType === 'UNDUR_DIRI') ? 'line-through text-slate-400' : 'text-slate-800';
+    return { badge: badge, tipeBadge: tipeBadge, hl: hl, rowCls: rowCls, pinDot: pinDot, hlNoteHtml: hlNoteHtml, mutNoteSub: mutNoteSub, nameStyle: nameStyle, isChk: Boolean(selectedStuIds[s.id]) };
+  };
 
-    return '\x3ctr class="' + rowCls + ' transition-colors">' +
-      '\x3ctd class="px-3 py-2 text-center">\x3cinput type="checkbox" class="stu-chk" value="' + escHtml(s.id) + '" onchange="updateStuBulkBar()">\x3c/td>' +
-      '\x3ctd class="px-3 py-2 text-slate-500 text-xs font-mono">' + escHtml(s.nisn) + '\x3c/td>' +
-      '\x3ctd class="px-3 py-2 font-bold">' + pinDot + '\x3cspan class="' + nameStyle + '">' + escHtml(s.name) + '\x3c/span>' + mutNoteSub + hlNoteHtml + '\x3c/td>' +
-      '\x3ctd class="px-3 py-2 text-center text-xs">' + escHtml(s.gender||'-') + '\x3c/td>' +
-      '\x3ctd class="px-3 py-2 text-center font-bold text-xs">' + escHtml(s.classId) + '\x3c/td>' +
-      '\x3ctd class="px-3 py-2 text-center">' + tipeBadge + '\x3c/td>' +
-      '\x3ctd class="px-3 py-2 text-center font-black text-blue-600">' + ((s.calc&&s.calc.final)||0).toFixed(2) + '\x3c/td>' +
-      '\x3ctd class="px-3 py-2 text-center">' + badge + '\x3c/td>' +
-      '\x3ctd class="px-3 py-2 text-center">' +
-        '\x3cdiv class="inline-flex items-center gap-1">' +
-          '\x3cbutton type="button" onclick="openHighlightModal(\'' + escHtml(s.id) + '\')" class="w-7 h-7 rounded-lg flex items-center justify-center border cursor-pointer ' + (hl ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-white hover:bg-amber-50 border-slate-200 text-slate-500') + '" title="Highlight & Catatan Kustom">🌟\x3c/button>' +
-          '\x3cbutton type="button" onclick="openMutasiModal(\'' + escHtml(s.id) + '\')" class="w-7 h-7 rounded-lg flex items-center justify-center bg-white hover:bg-purple-50 border border-slate-200 text-purple-700 cursor-pointer" title="Atur Status (Reguler / Mutasi / Keluar / Undur Diri)">🔄\x3c/button>' +
-          '\x3cbutton type="button" onclick="editStudentManual(\'' + escHtml(s.id) + '\')" class="w-7 h-7 rounded-lg flex items-center justify-center bg-white hover:bg-blue-50 border border-slate-200 text-blue-600 cursor-pointer" title="Edit Nilai Rapor">✏️\x3c/button>' +
-          '\x3cbutton type="button" onclick="deleteStudent(\'' + escHtml(s.id) + '\')" class="w-7 h-7 rounded-lg flex items-center justify-center bg-white hover:bg-rose-50 border border-slate-200 text-rose-600 cursor-pointer" title="Hapus Murid">🗑️\x3c/button>' +
+  if (tb) {
+    tb.innerHTML = window.currentStudentData.map(function(s) {
+      var m = buildMeta(s);
+      return '\x3ctr class="' + m.rowCls + ' transition-colors">' +
+        '\x3ctd class="px-3 py-2 text-center">\x3cinput type="checkbox" class="stu-chk" data-stu-chk="' + escHtml(s.id) + '" value="' + escHtml(s.id) + '"' + (m.isChk ? ' checked' : '') + ' onchange="onStuChkToggle(\'' + escHtml(s.id) + '\',this.checked)">\x3c/td>' +
+        '\x3ctd class="px-3 py-2 text-slate-500 text-xs font-mono">' + escHtml(s.nisn) + '\x3c/td>' +
+        '\x3ctd class="px-3 py-2 font-bold">' + m.pinDot + '\x3cspan class="' + m.nameStyle + '">' + escHtml(s.name) + '\x3c/span>' + m.mutNoteSub + m.hlNoteHtml + '\x3c/td>' +
+        '\x3ctd class="px-3 py-2 text-center text-xs">' + escHtml(s.gender||'-') + '\x3c/td>' +
+        '\x3ctd class="px-3 py-2 text-center font-bold text-xs">' + escHtml(s.classId) + '\x3c/td>' +
+        '\x3ctd class="px-3 py-2 text-center">' + m.tipeBadge + '\x3c/td>' +
+        '\x3ctd class="px-3 py-2 text-center font-black text-blue-600">' + ((s.calc&&s.calc.final)||0).toFixed(2) + '\x3c/td>' +
+        '\x3ctd class="px-3 py-2 text-center">' + m.badge + '\x3c/td>' +
+        '\x3ctd class="px-3 py-2 text-center">' +
+          '\x3cdiv class="inline-flex items-center gap-1">' +
+            '\x3cbutton type="button" onclick="openHighlightModal(\'' + escHtml(s.id) + '\')" class="w-7 h-7 rounded-lg flex items-center justify-center border cursor-pointer ' + (m.hl ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-white hover:bg-amber-50 border-slate-200 text-slate-500') + '" title="Highlight & Catatan Kustom">🌟\x3c/button>' +
+            '\x3cbutton type="button" onclick="openMutasiModal(\'' + escHtml(s.id) + '\')" class="w-7 h-7 rounded-lg flex items-center justify-center bg-white hover:bg-purple-50 border border-slate-200 text-purple-700 cursor-pointer" title="Atur Status (Reguler / Mutasi / Keluar / Undur Diri)">🔄\x3c/button>' +
+            '\x3cbutton type="button" onclick="editStudentManual(\'' + escHtml(s.id) + '\')" class="w-7 h-7 rounded-lg flex items-center justify-center bg-white hover:bg-blue-50 border border-slate-200 text-blue-600 cursor-pointer" title="Edit Nilai Rapor">✏️\x3c/button>' +
+            '\x3cbutton type="button" onclick="deleteStudent(\'' + escHtml(s.id) + '\')" class="w-7 h-7 rounded-lg flex items-center justify-center bg-white hover:bg-rose-50 border border-slate-200 text-rose-600 cursor-pointer" title="Hapus Murid">🗑️\x3c/button>' +
+          '\x3c/div>' +
+        '\x3c/td>' +
+      '\x3c/tr>';
+    }).join('') || '\x3ctr>\x3ctd colspan="9" class="p-10 text-center text-slate-400">Tidak ada data murid pada kategori ini.\x3c/td>\x3c/tr>';
+  }
+
+  if (cardsEl) {
+    cardsEl.innerHTML = window.currentStudentData.map(function(s) {
+      var m = buildMeta(s);
+      var cardBg = m.hl ? (m.hl.rowBg + ' border border-slate-200/80') : ((s.mutasiType === 'KELUAR' || s.mutasiType === 'UNDUR_DIRI') ? 'bg-rose-50/40 border border-rose-200/70' : 'bg-white border border-slate-200');
+      var missInfo = (s.calc && s.calc.missingCount > 0) ? (' \x3cspan class="text-[10px] font-bold text-rose-600">(-' + s.calc.missingCount + ')\x3c/span>') : '';
+      return '\x3cdiv class="' + cardBg + ' rounded-xl p-3 shadow-xs space-y-2">' +
+        '\x3cdiv class="flex items-start justify-between gap-2">' +
+          '\x3cdiv class="flex items-start gap-2 min-w-0 flex-1">' +
+            '\x3cinput type="checkbox" class="stu-chk-mob mt-1 w-4 h-4 accent-emerald-600 shrink-0" data-stu-chk="' + escHtml(s.id) + '" value="' + escHtml(s.id) + '"' + (m.isChk ? ' checked' : '') + ' onchange="onStuChkToggle(\'' + escHtml(s.id) + '\',this.checked)">' +
+            '\x3cdiv class="min-w-0 flex-1">' +
+              '\x3cdiv class="font-bold text-[13.5px] leading-snug break-words">' + m.pinDot + '\x3cspan class="' + m.nameStyle + '">' + escHtml(s.name) + '\x3c/span>\x3c/div>' +
+              '\x3cdiv class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500 font-semibold">' +
+                '\x3cspan class="px-1.5 py-0.5 bg-slate-100 text-slate-800 rounded font-black text-[10px]">' + escHtml(s.classId || '-') + '\x3c/span>' +
+                '\x3cspan>' + escHtml(s.gender || '-') + '\x3c/span>' +
+                '\x3cspan class="text-slate-300">•\x3c/span>' +
+                '\x3cspan class="font-mono text-[10.5px]">' + escHtml(s.nisn || '-') + '\x3c/span>' +
+              '\x3c/div>' +
+            '\x3c/div>' +
+          '\x3c/div>' +
+          '\x3cdiv class="text-right shrink-0 pl-1">' +
+            '\x3cdiv class="text-[9px] font-bold text-slate-400 uppercase leading-none">N.Akhir\x3c/div>' +
+            '\x3cdiv class="text-base font-black text-blue-600 leading-tight mt-0.5">' + ((s.calc && s.calc.final) || 0).toFixed(2) + '\x3c/div>' +
+          '\x3c/div>' +
         '\x3c/div>' +
-      '\x3c/td>' +
-    '\x3c/tr>';
-  }).join('') || '\x3ctr>\x3ctd colspan="9" class="p-10 text-center text-slate-400">Tidak ada data murid pada kategori ini.\x3c/td>\x3c/tr>';
+        '\x3cdiv class="flex flex-wrap items-center gap-1.5 pl-6">' + m.tipeBadge + m.badge + missInfo + '\x3c/div>' +
+        (m.mutNoteSub || m.hlNoteHtml ? '\x3cdiv class="pl-6 space-y-0.5">' + m.mutNoteSub + m.hlNoteHtml + '\x3c/div>' : '') +
+        '\x3cdiv class="grid grid-cols-4 gap-1.5 pt-2 border-t border-slate-100">' +
+          '\x3cbutton type="button" onclick="openHighlightModal(\'' + escHtml(s.id) + '\')" class="py-1.5 rounded-lg text-[11px] font-bold border flex items-center justify-center gap-1 cursor-pointer ' + (m.hl ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-slate-50 border-slate-200 text-slate-600') + '">🌟\x3cspan>Tanda\x3c/span>\x3c/button>' +
+          '\x3cbutton type="button" onclick="openMutasiModal(\'' + escHtml(s.id) + '\')" class="py-1.5 rounded-lg text-[11px] font-bold border bg-purple-50/70 border-purple-200 text-purple-700 flex items-center justify-center gap-1 cursor-pointer">🔄\x3cspan>Status\x3c/span>\x3c/button>' +
+          '\x3cbutton type="button" onclick="editStudentManual(\'' + escHtml(s.id) + '\')" class="py-1.5 rounded-lg text-[11px] font-bold border bg-blue-50/70 border-blue-200 text-blue-700 flex items-center justify-center gap-1 cursor-pointer">✏️\x3cspan>Nilai\x3c/span>\x3c/button>' +
+          '\x3cbutton type="button" onclick="deleteStudent(\'' + escHtml(s.id) + '\')" class="py-1.5 rounded-lg text-[11px] font-bold border bg-rose-50/70 border-rose-200 text-rose-600 flex items-center justify-center gap-1 cursor-pointer">🗑️\x3cspan>Hapus\x3c/span>\x3c/button>' +
+        '\x3c/div>' +
+      '\x3c/div>';
+    }).join('') || '\x3cdiv class="p-8 text-center text-xs text-slate-400 bg-white rounded-xl border">Tidak ada data murid pada kategori ini.\x3c/div>';
+  }
   updateStuBulkBar();
 };
 
@@ -2680,7 +2602,7 @@ window.openHighlightModal = async function(id) {
 };
 
 window.bulkHighlightStudents = async function() {
-  var ids = Array.from(document.querySelectorAll('.stu-chk:checked')).map(function(x) { return x.value; });
+  var ids = getSelectedStudentIds();
   if (!ids.length) return showAlert('Pilih Murid', 'Centang minimal 1 murid terlebih dahulu.', 'info');
   var opts = Object.keys(HIGHLIGHT_STYLES).map(function(k) {
     return '\x3coption value="' + k + '">● ' + escHtml(HIGHLIGHT_STYLES[k].label) + '\x3c/option>';
@@ -2756,7 +2678,7 @@ window.openMutasiModal = async function(id) {
 };
 
 window.bulkMutasiStudents = async function() {
-  var ids = Array.from(document.querySelectorAll('.stu-chk:checked')).map(function(x) { return x.value; });
+  var ids = getSelectedStudentIds();
   if (!ids.length) return showAlert('Pilih Murid', 'Centang minimal 1 murid terlebih dahulu.', 'info');
   var out = await Swal.fire({
     title: 'Ubah Status (' + ids.length + ' Murid)',
@@ -2806,13 +2728,21 @@ window.exportFilteredStudentsExcel = async function() {
   XLSX.writeFile(wb, 'Eligio_' + sheetLabel.replace(/[^A-Za-z0-9]+/g, '_') + '.xlsx');
 };
 
-window.toggleSelectAllStu = function() {
-  var ck = document.getElementById('selectAllStu').checked;
-  document.querySelectorAll('.stu-chk').forEach(function(x) { x.checked = ck; });
+window.toggleSelectAllStu = function(isMob) {
+  var srcEl = document.getElementById(isMob ? 'selectAllStuMob' : 'selectAllStu');
+  var ck = Boolean(srcEl && srcEl.checked);
+  (window.currentStudentData || []).forEach(function(s) {
+    if (ck) selectedStuIds[s.id] = true;
+    else delete selectedStuIds[s.id];
+  });
+  document.querySelectorAll('.stu-chk, .stu-chk-mob').forEach(function(x) {
+    var id = x.getAttribute('data-stu-chk') || x.value;
+    x.checked = Boolean(selectedStuIds[id]);
+  });
   updateStuBulkBar();
 };
-window.deleteStudent = function(id) { Swal.fire({title:'Hapus Murid?',icon:'warning',showCancelButton:true,confirmButtonColor:'#ef4444'}).then(function(r) { if (r.isConfirmed) { appState.students = appState.students.filter(function(s) { return s.id !== id; }); forceCalculateAndRender(true); } }); };
-window.bulkDeleteStudents = function() { var ids = Array.from(document.querySelectorAll('.stu-chk:checked')).map(function(x) { return x.value; }); if (!ids.length) return showAlert('Pilih Murid','Centang murid dulu.','info'); appState.students = appState.students.filter(function(s) { return ids.indexOf(s.id) === -1; }); forceCalculateAndRender(true); };
+window.deleteStudent = function(id) { Swal.fire({title:'Hapus Murid?',icon:'warning',showCancelButton:true,confirmButtonColor:'#ef4444'}).then(function(r) { if (r.isConfirmed) { delete selectedStuIds[id]; appState.students = appState.students.filter(function(s) { return s.id !== id; }); forceCalculateAndRender(true); } }); };
+window.bulkDeleteStudents = function() { var ids = getSelectedStudentIds(); if (!ids.length) return showAlert('Pilih Murid','Centang murid dulu.','info'); Swal.fire({title:'Hapus ' + ids.length + ' Murid?',icon:'warning',showCancelButton:true,confirmButtonColor:'#ef4444'}).then(function(r) { if (r.isConfirmed) { selectedStuIds = {}; appState.students = appState.students.filter(function(s) { return ids.indexOf(s.id) === -1; }); forceCalculateAndRender(true); } }); };
 window.clearAllStudents = function() { Swal.fire({title:'Kosongkan Semua Murid?',icon:'error',showCancelButton:true,confirmButtonColor:'#ef4444'}).then(function(r) { if (r.isConfirmed) { appState.students = []; forceCalculateAndRender(true); } }); };
 
 function normalizeClassId(raw) {
@@ -3877,25 +3807,111 @@ window.applyLegerToDatabase = function() {
   showAlert('Berhasil!', app + ' baris nilai diterapkan' + (add ? ', ' + add + ' murid baru ditambahkan' : '') + '.' + extraMsg, 'success');
 };
 
+window.updateManualGradeDraft = function(sem, mp, val) {
+  var key = sem + '||' + mp;
+  manualGradeDraft[key] = val;
+  document.querySelectorAll('.manual-grade-inp[data-sem="' + sem + '"][data-mp="' + String(mp).replace(/"/g, '') + '"]').forEach(function(el) {
+    if (el.value !== val) el.value = val;
+  });
+};
+
+window.switchManualSemMob = function(semNum) {
+  manualActiveSemMob = semNum;
+  for (var i = 1; 5 >= i; i++) {
+    var btn = document.getElementById('mg-sem-tab-' + i);
+    var panel = document.getElementById('mg-sem-panel-' + i);
+    if (btn) {
+      btn.className = 'flex-1 py-1.5 rounded-lg text-[11px] font-black transition-colors cursor-pointer ' +
+        (i === semNum ? 'bg-slate-900 text-white shadow-sm' : 'bg-slate-100 text-slate-600');
+    }
+    if (panel) panel.classList.toggle('hidden', i !== semNum);
+  }
+};
+
 window.editStudentManual = function(id) {
   var s = appState.students.find(function(x) { return x.id === id; }); if (!s) return;
   var mps = Array.from(new Set([].concat(appState.curriculum.faseE||[], appState.curriculum.faseFWajib||[], appState.curriculum.faseFPilihan[s.classId]||[])));
+  var si = getActiveSemesterInfo();
+  manualActiveSemMob = Math.min(5, Math.max(1, si.activeSem || 1));
+  manualGradeDraft = {};
+  mps.forEach(function(m) {
+    for (var sm = 1; 5 >= sm; sm++) {
+      var v = (s.grades && s.grades['sem' + sm] && s.grades['sem' + sm][m] !== undefined) ? String(s.grades['sem' + sm][m]) : '';
+      manualGradeDraft[sm + '||' + m] = v;
+    }
+  });
+
+  var mobTabs = [1,2,3,4,5].map(function(i) {
+    return '\x3cbutton type="button" id="mg-sem-tab-' + i + '" onclick="switchManualSemMob(' + i + ')" class="flex-1 py-1.5 rounded-lg text-[11px] font-black transition-colors cursor-pointer ' +
+      (i === manualActiveSemMob ? 'bg-slate-900 text-white shadow-sm' : 'bg-slate-100 text-slate-600') + '">Sem ' + i + '\x3c/button>';
+  }).join('');
+
+  var fLim = getFaseESemLimit();
+  var mobPanels = [1,2,3,4,5].map(function(i) {
+    var allowed = fLim >= i
+      ? (appState.curriculum.faseE || [])
+      : [].concat(appState.curriculum.faseFWajib || [], (appState.curriculum.faseFPilihan && appState.curriculum.faseFPilihan[s.classId]) || []);
+    var rowsMob = mps.map(function(m) {
+      var isReq = allowed.indexOf(m) !== -1;
+      var val = manualGradeDraft[i + '||' + m] || '';
+      var fn = getSubjectFullName(m);
+      return '\x3cdiv class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ' + (val ? 'bg-white border-slate-200' : (isReq ? 'bg-rose-50/70 border-rose-200' : 'bg-slate-50 border-slate-200/70 opacity-75')) + '">' +
+        '\x3cdiv class="min-w-0 flex-1">' +
+          '\x3cdiv class="text-xs font-black text-slate-800 truncate">' + escHtml(m) + (isReq && !val ? ' \x3cspan class="text-[9px] text-rose-600 font-black">• Kosong\x3c/span>' : '') + '\x3c/div>' +
+          (fn && fn !== m ? '\x3cdiv class="text-[10px] text-slate-400 truncate">' + escHtml(fn) + '\x3c/div>' : '') +
+        '\x3c/div>' +
+        '\x3cinput type="number" inputmode="decimal" step="0.01" data-sem="' + i + '" data-mp="' + escHtml(m) + '" value="' + escHtml(val) + '" oninput="updateManualGradeDraft(' + i + ',\'' + escHtml(m).replace(/'/g, "\\'") + '\',this.value)" placeholder="-" class="manual-grade-inp w-20 py-2 px-2 border border-slate-300 rounded-lg text-center font-black text-sm bg-white focus:outline-none focus:border-blue-500">' +
+      '\x3c/div>';
+    }).join('');
+    return '\x3cdiv id="mg-sem-panel-' + i + '" class="space-y-1.5 ' + (i === manualActiveSemMob ? '' : 'hidden') + '">' + rowsMob + '\x3c/div>';
+  }).join('');
+
+  var deskTable = '\x3ctable class="w-full text-xs border">\x3cthead>\x3ctr class="bg-slate-200">\x3cth class="p-2 text-left">Mapel\x3c/th>\x3cth class="p-2">Sem 1\x3c/th>\x3cth class="p-2">Sem 2\x3c/th>\x3cth class="p-2">Sem 3\x3c/th>\x3cth class="p-2">Sem 4\x3c/th>\x3cth class="p-2">Sem 5\x3c/th>\x3c/tr>\x3c/thead>\x3ctbody>' +
+    mps.map(function(m) {
+      return '\x3ctr>\x3ctd class="p-2 font-bold border">' + escHtml(m) + '\x3c/td>' +
+        [1,2,3,4,5].map(function(i) {
+          var val = manualGradeDraft[i + '||' + m] || '';
+          return '\x3ctd class="p-1 border text-center">\x3cinput type="number" inputmode="decimal" step="0.01" data-sem="' + i + '" data-mp="' + escHtml(m) + '" value="' + escHtml(val) + '" oninput="updateManualGradeDraft(' + i + ',\'' + escHtml(m).replace(/'/g, "\\'") + '\',this.value)" class="manual-grade-inp w-16 p-1 border rounded text-center">\x3c/td>';
+        }).join('') + '\x3c/tr>';
+    }).join('') + '\x3c/tbody>\x3c/table>';
+
   document.getElementById('modal-container').innerHTML =
-    '\x3cdiv class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl flex flex-col overflow-hidden" style="max-height:90vh;">' +
-      '\x3cdiv class="bg-slate-900 p-4 flex justify-between items-center text-white">\x3cdiv>\x3ch3 class="font-black">' + escHtml(s.name) + '\x3c/h3>\x3cp class="text-xs text-slate-400">' + escHtml(s.nisn) + ' • ' + escHtml(s.classId) + '\x3c/p>\x3c/div>\x3cbutton onclick="closeModal()" class="font-bold px-2">✕\x3c/button>\x3c/div>' +
-      '\x3cdiv class="flex-1 overflow-auto p-4">\x3ctable class="w-full text-xs border">\x3cthead>\x3ctr class="bg-slate-200">\x3cth class="p-2 text-left">Mapel\x3c/th>\x3cth class="p-2">Sem 1\x3c/th>\x3cth class="p-2">Sem 2\x3c/th>\x3cth class="p-2">Sem 3\x3c/th>\x3cth class="p-2">Sem 4\x3c/th>\x3cth class="p-2">Sem 5\x3c/th>\x3c/tr>\x3c/thead>\x3ctbody>' + mps.map(function(m) { return '\x3ctr>\x3ctd class="p-2 font-bold border">' + escHtml(m) + '\x3c/td>' + [1,2,3,4,5].map(function(i) { return '\x3ctd class="p-1 border text-center">\x3cinput type="number" step="0.01" data-sem="' + i + '" data-mp="' + escHtml(m) + '" value="' + ((s.grades&&s.grades['sem'+i]&&s.grades['sem'+i][m])||'') + '" class="manual-grade-inp w-16 p-1 border rounded text-center">\x3c/td>'; }).join('') + '\x3c/tr>'; }).join('') + '\x3c/tbody>\x3c/table>\x3c/div>' +
-      '\x3cdiv class="p-4 border-t">\x3cbutton onclick="saveManualGrades(\'' + escHtml(s.id) + '\')" class="w-full py-3 bg-blue-600 text-white font-black rounded-xl">💾 Simpan Nilai\x3c/button>\x3c/div>' +
+    '\x3cdiv class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl flex flex-col overflow-hidden" style="max-height:92dvh;">' +
+      '\x3cdiv class="bg-slate-900 px-4 py-3.5 flex justify-between items-center text-white shrink-0">\x3cdiv class="min-w-0 pr-2">\x3ch3 class="font-black text-sm md:text-base truncate">' + escHtml(s.name) + '\x3c/h3>\x3cp class="text-[11px] text-slate-400">' + escHtml(s.nisn) + ' • ' + escHtml(s.classId) + '\x3c/p>\x3c/div>\x3cbutton type="button" onclick="closeModal()" class="font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 shrink-0 cursor-pointer">✕\x3c/button>\x3c/div>' +
+      '\x3cdiv class="md:hidden px-3 pt-2.5 pb-2 border-b bg-white flex items-center gap-1 shrink-0">' + mobTabs + '\x3c/div>' +
+      '\x3cdiv class="flex-1 overflow-auto p-3 md:p-4 bg-slate-50 md:bg-white custom-scrollbar mob-touch-scroll">' +
+        '\x3cdiv class="md:hidden">' + mobPanels + '\x3c/div>' +
+        '\x3cdiv class="hidden md:block">' + deskTable + '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-3 md:p-4 border-t bg-white shrink-0">\x3cbutton type="button" onclick="saveManualGrades(\'' + escHtml(s.id) + '\')" class="w-full py-2.5 md:py-3 bg-blue-600 hover:bg-blue-700 text-white font-black text-sm rounded-xl cursor-pointer">💾 Simpan Nilai\x3c/button>\x3c/div>' +
     '\x3c/div>';
   document.getElementById('modal-container').classList.remove('hidden');
 };
 
 window.saveManualGrades = function(id) {
   var s = appState.students.find(function(x) { return x.id === id; }); if (!s) return; if (!s.grades) s.grades = {};
-  document.querySelectorAll('.manual-grade-inp').forEach(function(inp) {
-    var sm = inp.getAttribute('data-sem'), mp = inp.getAttribute('data-mp');
-    if (!s.grades['sem'+sm]) s.grades['sem'+sm] = {};
-    if (inp.value.trim() !== '') s.grades['sem'+sm][mp] = parseFloat(inp.value); else delete s.grades['sem'+sm][mp];
-  });
+  var keys = Object.keys(manualGradeDraft || {});
+  if (keys.length > 0) {
+    keys.forEach(function(k) {
+      var sepIdx = k.indexOf('||');
+      if (sepIdx === -1) return;
+      var sm = k.slice(0, sepIdx), mp = k.slice(sepIdx + 2);
+      var raw = String(manualGradeDraft[k] || '').trim();
+      if (!s.grades['sem' + sm]) s.grades['sem' + sm] = {};
+      if (raw !== '') {
+        var num = parseFloat(raw.replace(',', '.'));
+        if (!isNaN(num)) s.grades['sem' + sm][mp] = num;
+      } else {
+        delete s.grades['sem' + sm][mp];
+      }
+    });
+  } else {
+    document.querySelectorAll('.manual-grade-inp').forEach(function(inp) {
+      var sm = inp.getAttribute('data-sem'), mp = inp.getAttribute('data-mp');
+      if (!s.grades['sem'+sm]) s.grades['sem'+sm] = {};
+      if (inp.value.trim() !== '') s.grades['sem'+sm][mp] = parseFloat(inp.value); else delete s.grades['sem'+sm][mp];
+    });
+  }
   closeModal(); forceCalculateAndRender(true);
 };
   </script>
@@ -3912,43 +3928,50 @@ function computeAllRanks() {
 function renderRanking(c) {
   if (rankingSubTab !== 'ranking' && rankingSubTab !== 'takeout') rankingSubTab = 'ranking';
   var outCount = getActiveSchoolStudents().filter(function(s) { return s.excluded; }).length;
+  var isMobCard = mobileViewMode !== 'table';
   c.innerHTML =
-    '\x3cdiv class="mb-4 flex border-b shrink-0 overflow-x-auto">' +
-      '\x3cbutton onclick="switchRankingSubTab(\'ranking\')" class="px-4 py-2.5 text-sm rounded-t-xl -mb-px ' + (rankingSubTab==='ranking'?'el-tab-active':'el-tab-inactive') + '">🏆 Daftar Pemeringkatan\x3c/button>' +
-      '\x3cbutton onclick="switchRankingSubTab(\'takeout\')" class="px-4 py-2.5 text-sm rounded-t-xl -mb-px ' + (rankingSubTab==='takeout'?'border-b-[3px] border-rose-600 text-rose-700 bg-rose-50/70 font-black':'el-tab-inactive') + '">🚫 Kelola Take Out' + (outCount > 0 ? ' \x3cspan class="ml-1.5 px-1.5 py-0.5 bg-rose-600 text-white rounded-full text-[10px] font-black">' + outCount + '\x3c/span>' : '') + '\x3c/button>' +
+    '\x3cdiv class="mb-3 md:mb-4 flex items-center justify-between gap-2 border-b shrink-0">' +
+      '\x3cdiv class="mob-scroll-strip items-center">' +
+        '\x3cbutton type="button" onclick="switchRankingSubTab(\'ranking\')" class="px-3 md:px-4 py-2.5 text-xs sm:text-sm rounded-t-xl -mb-px whitespace-nowrap shrink-0 ' + (rankingSubTab==='ranking'?'el-tab-active':'el-tab-inactive') + '">🏆 Pemeringkatan\x3c/button>' +
+        '\x3cbutton type="button" onclick="switchRankingSubTab(\'takeout\')" class="px-3 md:px-4 py-2.5 text-xs sm:text-sm rounded-t-xl -mb-px whitespace-nowrap shrink-0 ' + (rankingSubTab==='takeout'?'border-b-[3px] border-rose-600 text-rose-700 bg-rose-50/70 font-black':'el-tab-inactive') + '">🚫 Take Out' + (outCount > 0 ? ' \x3cspan class="ml-1 px-1.5 py-0.5 bg-rose-600 text-white rounded-full text-[10px] font-black">' + outCount + '\x3c/span>' : '') + '\x3c/button>' +
+      '\x3c/div>' +
+      '\x3cdiv class="pb-1.5 shrink-0">' + buildMobileViewToggleHtml() + '\x3c/div>' +
     '\x3c/div>' +
-    '\x3cdiv id="ranking-sub-content" class="flex-1 flex flex-col min-h-0">\x3c/div>';
+    '\x3cdiv id="ranking-sub-content" class="flex-1 flex flex-col md:min-h-0">\x3c/div>';
   var sub = document.getElementById('ranking-sub-content');
   if (rankingSubTab === 'ranking') {
     sub.innerHTML =
-      '\x3cdiv class="bg-white rounded-2xl border flex flex-col h-full overflow-hidden">' +
-        '\x3cdiv class="p-4 border-b bg-slate-50 flex flex-wrap gap-2 justify-between items-center">' +
-          '\x3cdiv class="flex flex-wrap gap-2 flex-1 min-w-[220px]">' +
-            '\x3cinput type="text" id="rankSearch" onkeyup="updateRankingView()" placeholder="🔍 Cari Nama / NISN..." class="px-3 py-2 border rounded-lg text-sm flex-1 max-w-xs">' +
-            '\x3cselect id="rankFilter" onchange="updateRankingView()" class="px-3 py-2 border rounded-lg text-sm font-bold bg-white">\x3coption value="ALL">🌟 Paralel Semua\x3c/option>' + getRumpunList().map(function(rm) { return '\x3coption value="' + escHtml(rm.id) + '">' + escHtml(rm.icon + ' ' + rm.label) + '\x3c/option>'; }).join('') + appState.classes.map(function(k) { return '\x3coption value="' + escHtml(k.id) + '">' + escHtml(k.name) + '\x3c/option>'; }).join('') + '\x3c/select>' +
+      '\x3cdiv class="bg-white rounded-2xl border flex flex-col md:h-full md:overflow-hidden shadow-sm">' +
+        '\x3cdiv class="p-3 md:p-4 border-b bg-slate-50 flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:justify-between sm:items-center">' +
+          '\x3cdiv class="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0">' +
+            '\x3cinput type="text" id="rankSearch" onkeyup="updateRankingView()" placeholder="🔍 Cari Nama / NISN..." class="px-3 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm flex-1 min-w-0 sm:max-w-xs bg-white">' +
+            '\x3cselect id="rankFilter" onchange="updateRankingView()" class="px-2 md:px-3 py-2 border border-slate-300 rounded-lg text-[11.5px] sm:text-sm font-bold bg-white max-w-[140px] sm:max-w-none">\x3coption value="ALL">🌟 Paralel\x3c/option>' + getRumpunList().map(function(rm) { return '\x3coption value="' + escHtml(rm.id) + '">' + escHtml(rm.icon + ' ' + rm.label) + '\x3c/option>'; }).join('') + appState.classes.map(function(k) { return '\x3coption value="' + escHtml(k.id) + '">' + escHtml(k.name) + '\x3c/option>'; }).join('') + '\x3c/select>' +
           '\x3c/div>' +
-          '\x3cbutton onclick="exportRankingExcel()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-black">📥 Export Excel 5 Sem\x3c/button>' +
+          '\x3cbutton type="button" onclick="exportRankingExcel()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-black shrink-0 cursor-pointer">📥 Export Excel 5 Sem\x3c/button>' +
         '\x3c/div>' +
-        '\x3cdiv class="flex-1 overflow-auto custom-scrollbar">' +
-          '\x3ctable class="w-full text-left text-sm whitespace-nowrap">' +
-            '\x3cthead class="bg-slate-800 text-slate-200 sticky top-0 text-[11px] uppercase z-10">' +
-              '\x3ctr>' +
-                '\x3cth class="px-2.5 py-3 text-center" onclick="handleSort(\'rank\',window.currentRankingData,window.renderRankingRows)">Rank ' + getSortIcon('rank') + '\x3c/th>' +
-                '\x3cth class="px-2.5 py-3" onclick="handleSort(\'nisn\',window.currentRankingData,window.renderRankingRows)">NISN ' + getSortIcon('nisn') + '\x3c/th>' +
-                '\x3cth class="px-2.5 py-3" onclick="handleSort(\'name\',window.currentRankingData,window.renderRankingRows)">Nama ' + getSortIcon('name') + '\x3c/th>' +
-                '\x3cth class="px-2.5 py-3 text-center" onclick="handleSort(\'classId\',window.currentRankingData,window.renderRankingRows)">Kelas ' + getSortIcon('classId') + '\x3c/th>' +
-                '\x3cth class="px-2 py-3 text-right" onclick="handleSort(\'calc.sem.1\',window.currentRankingData,window.renderRankingRows)">Sem 1 ' + getSortIcon('calc.sem.1') + '\x3c/th>' +
-                '\x3cth class="px-2 py-3 text-right" onclick="handleSort(\'calc.sem.2\',window.currentRankingData,window.renderRankingRows)">Sem 2 ' + getSortIcon('calc.sem.2') + '\x3c/th>' +
-                '\x3cth class="px-2 py-3 text-right" onclick="handleSort(\'calc.sem.3\',window.currentRankingData,window.renderRankingRows)">Sem 3 ' + getSortIcon('calc.sem.3') + '\x3c/th>' +
-                '\x3cth class="px-2 py-3 text-right" onclick="handleSort(\'calc.sem.4\',window.currentRankingData,window.renderRankingRows)">Sem 4 ' + getSortIcon('calc.sem.4') + '\x3c/th>' +
-                '\x3cth class="px-2 py-3 text-right" onclick="handleSort(\'calc.sem.5\',window.currentRankingData,window.renderRankingRows)">Sem 5 ' + getSortIcon('calc.sem.5') + '\x3c/th>' +
-                '\x3cth class="px-2.5 py-3 text-right" onclick="handleSort(\'calc.sem5Sum\',window.currentRankingData,window.renderRankingRows)">Jumlah 5 Sem ' + getSortIcon('calc.sem5Sum') + '\x3c/th>' +
-                '\x3cth class="px-2.5 py-3 text-right" onclick="handleSort(\'calc.final\',window.currentRankingData,window.renderRankingRows)">Nilai Akhir ' + getSortIcon('calc.final') + '\x3c/th>' +
-                '\x3cth class="px-2.5 py-3 text-center !pr-2.5">Aksi\x3c/th>' +
-              '\x3c/tr>' +
-            '\x3c/thead>' +
-            '\x3ctbody id="rankingTbody" class="divide-y bg-white">\x3c/tbody>' +
-          '\x3c/table>' +
+        '\x3cdiv class="md:flex-1 md:overflow-auto overflow-x-auto custom-scrollbar mob-touch-scroll">' +
+          '\x3cdiv id="rankingCardList" class="' + (isMobCard ? 'md:hidden p-2.5 space-y-2.5 bg-slate-50/70' : 'hidden') + '">\x3c/div>' +
+          '\x3cdiv class="' + (isMobCard ? 'hidden md:block' : 'block') + '">' +
+            '\x3ctable class="w-full text-left text-xs md:text-sm whitespace-nowrap">' +
+              '\x3cthead class="bg-slate-800 text-slate-200 sticky top-0 text-[11px] uppercase z-10">' +
+                '\x3ctr>' +
+                  '\x3cth class="px-2.5 py-3 text-center" onclick="handleSort(\'rank\',window.currentRankingData,window.renderRankingRows)">Rank ' + getSortIcon('rank') + '\x3c/th>' +
+                  '\x3cth class="px-2.5 py-3" onclick="handleSort(\'nisn\',window.currentRankingData,window.renderRankingRows)">NISN ' + getSortIcon('nisn') + '\x3c/th>' +
+                  '\x3cth class="px-2.5 py-3" onclick="handleSort(\'name\',window.currentRankingData,window.renderRankingRows)">Nama ' + getSortIcon('name') + '\x3c/th>' +
+                  '\x3cth class="px-2.5 py-3 text-center" onclick="handleSort(\'classId\',window.currentRankingData,window.renderRankingRows)">Kelas ' + getSortIcon('classId') + '\x3c/th>' +
+                  '\x3cth class="px-2 py-3 text-right" onclick="handleSort(\'calc.sem.1\',window.currentRankingData,window.renderRankingRows)">Sem 1 ' + getSortIcon('calc.sem.1') + '\x3c/th>' +
+                  '\x3cth class="px-2 py-3 text-right" onclick="handleSort(\'calc.sem.2\',window.currentRankingData,window.renderRankingRows)">Sem 2 ' + getSortIcon('calc.sem.2') + '\x3c/th>' +
+                  '\x3cth class="px-2 py-3 text-right" onclick="handleSort(\'calc.sem.3\',window.currentRankingData,window.renderRankingRows)">Sem 3 ' + getSortIcon('calc.sem.3') + '\x3c/th>' +
+                  '\x3cth class="px-2 py-3 text-right" onclick="handleSort(\'calc.sem.4\',window.currentRankingData,window.renderRankingRows)">Sem 4 ' + getSortIcon('calc.sem.4') + '\x3c/th>' +
+                  '\x3cth class="px-2 py-3 text-right" onclick="handleSort(\'calc.sem.5\',window.currentRankingData,window.renderRankingRows)">Sem 5 ' + getSortIcon('calc.sem.5') + '\x3c/th>' +
+                  '\x3cth class="px-2.5 py-3 text-right" onclick="handleSort(\'calc.sem5Sum\',window.currentRankingData,window.renderRankingRows)">Jumlah 5 Sem ' + getSortIcon('calc.sem5Sum') + '\x3c/th>' +
+                  '\x3cth class="px-2.5 py-3 text-right" onclick="handleSort(\'calc.final\',window.currentRankingData,window.renderRankingRows)">Nilai Akhir ' + getSortIcon('calc.final') + '\x3c/th>' +
+                  '\x3cth class="px-2.5 py-3 text-center !pr-2.5">Aksi\x3c/th>' +
+                '\x3c/tr>' +
+              '\x3c/thead>' +
+              '\x3ctbody id="rankingTbody" class="divide-y bg-white">\x3c/tbody>' +
+            '\x3c/table>' +
+          '\x3c/div>' +
         '\x3c/div>' +
       '\x3c/div>';
     updateRankingView();
@@ -3958,23 +3981,26 @@ function renderRanking(c) {
     var actCnt = activeSchRk.filter(function(s) { return s.calc && s.calc.final > 0 && !s.excluded; }).length;
     var fBtn = function(k, lbl, cls) {
       var act = takeOutFilter === k;
-      return '\x3cbutton type="button" onclick="setTakeOutFilter(\'' + k + '\')" class="px-3 py-1.5 rounded-lg text-xs font-black transition-all ' + (act ? cls : 'bg-white text-slate-600 border hover:bg-slate-100') + '">' + lbl + '\x3c/button>';
+      return '\x3cbutton type="button" onclick="setTakeOutFilter(\'' + k + '\')" class="px-2.5 md:px-3 py-1.5 rounded-lg text-[11px] md:text-xs font-black transition-all shrink-0 whitespace-nowrap cursor-pointer ' + (act ? cls : 'bg-white text-slate-600 border hover:bg-slate-100') + '">' + lbl + '\x3c/button>';
     };
     sub.innerHTML =
-      '\x3cdiv class="bg-white rounded-2xl border flex flex-col h-full overflow-hidden">' +
-        '\x3cdiv class="p-4 border-b bg-rose-50/70 flex flex-wrap gap-2 justify-between items-center">' +
-          '\x3cdiv class="flex flex-wrap gap-1.5 items-center">' +
+      '\x3cdiv class="bg-white rounded-2xl border flex flex-col md:h-full md:overflow-hidden shadow-sm">' +
+        '\x3cdiv class="p-3 md:p-4 border-b bg-rose-50/70 flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:justify-between sm:items-center">' +
+          '\x3cdiv class="mob-scroll-strip items-center gap-1.5">' +
             fBtn('ALL', 'Semua (' + totPool + ')', 'bg-slate-800 text-white shadow-sm') +
             fBtn('ACTIVE', '✅ Aktif (' + actCnt + ')', 'bg-emerald-600 text-white shadow-sm') +
-            fBtn('EXCLUDED', '🚫 Di-Take Out (' + outCount + ')', 'bg-rose-600 text-white shadow-sm') +
+            fBtn('EXCLUDED', '🚫 Take Out (' + outCount + ')', 'bg-rose-600 text-white shadow-sm') +
           '\x3c/div>' +
-          '\x3cinput type="text" id="takeOutSearch" onkeyup="updateTakeOutView()" placeholder="🔍 Cari Nama..." class="px-3 py-2 border rounded-lg text-sm w-64 bg-white">' +
+          '\x3cinput type="text" id="takeOutSearch" onkeyup="updateTakeOutView()" placeholder="🔍 Cari Nama..." class="px-3 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm w-full sm:w-64 bg-white">' +
         '\x3c/div>' +
-        '\x3cdiv class="flex-1 overflow-auto custom-scrollbar">' +
-          '\x3ctable class="w-full text-left text-sm whitespace-nowrap">' +
-            '\x3cthead class="bg-slate-800 text-slate-200 sticky top-0 text-xs uppercase">\x3ctr>\x3cth class="p-3">Nama\x3c/th>\x3cth class="p-3 text-center">Kelas\x3c/th>\x3cth class="p-3 text-center">P / R\x3c/th>\x3cth class="p-3 text-center">N.Akhir\x3c/th>\x3cth class="p-3">Status &amp; Alasan\x3c/th>\x3cth class="p-3 text-center">Aksi\x3c/th>\x3c/tr>\x3c/thead>' +
-            '\x3ctbody id="takeOutTbody" class="divide-y bg-white">\x3c/tbody>' +
-          '\x3c/table>' +
+        '\x3cdiv class="md:flex-1 md:overflow-auto overflow-x-auto custom-scrollbar mob-touch-scroll">' +
+          '\x3cdiv id="takeOutCardList" class="' + (isMobCard ? 'md:hidden p-2.5 space-y-2.5 bg-slate-50/70' : 'hidden') + '">\x3c/div>' +
+          '\x3cdiv class="' + (isMobCard ? 'hidden md:block' : 'block') + '">' +
+            '\x3ctable class="w-full text-left text-xs md:text-sm whitespace-nowrap">' +
+              '\x3cthead class="bg-slate-800 text-slate-200 sticky top-0 text-xs uppercase">\x3ctr>\x3cth class="p-3">Nama\x3c/th>\x3cth class="p-3 text-center">Kelas\x3c/th>\x3cth class="p-3 text-center">P / R\x3c/th>\x3cth class="p-3 text-center">N.Akhir\x3c/th>\x3cth class="p-3">Status &amp; Alasan\x3c/th>\x3cth class="p-3 text-center">Aksi\x3c/th>\x3c/tr>\x3c/thead>' +
+              '\x3ctbody id="takeOutTbody" class="divide-y bg-white">\x3c/tbody>' +
+            '\x3c/table>' +
+          '\x3c/div>' +
         '\x3c/div>' +
       '\x3c/div>';
     updateTakeOutView();
@@ -4000,28 +4026,79 @@ window.renderRankingRows = function() {
       ? '\x3cspan class="text-slate-300" title="Nilai Semester 5 belum diinput">-\x3c/span>'
       : '\x3cspan class="text-slate-300">-\x3c/span>';
   };
-  document.getElementById('rankingTbody').innerHTML = window.currentRankingData.map(function(s) {
-    var mutTag = s.mutasiType === 'UNDUR_DIRI' ? ' \x3cspan class="text-[9px] bg-orange-100 text-orange-800 px-1 rounded">UNDUR DIRI ELIGIBLE\x3c/span>' : (s.mutasiType === 'MASUK' ? ' \x3cspan class="text-[9px] bg-purple-100 text-purple-700 px-1 rounded">MUTASI\x3c/span>' : '');
-    var nm = (s.excluded ? '\x3cspan class="line-through text-slate-400">' + escHtml(s.name) + '\x3c/span> \x3cspan class="text-[9px] bg-rose-100 text-rose-700 px-1 rounded">TAKE OUT\x3c/span>' : escHtml(s.name)) + mutTag;
-    var rst = (s.manualScore !== undefined && s.manualScore !== null) ? '\x3cbutton onclick="restoreRank(\'' + escHtml(s.id) + '\')" class="px-2 py-1 ml-1 bg-amber-50 text-amber-700 rounded text-xs font-bold">Reset\x3c/button>' : '';
-    var sumTip = si.isFullSNBP
-      ? 'Akumulasi penuh 5 semester (' + ((s.calc && s.calc.sem5MapelCount) || 0) + ' mapel)'
-      : 'Sementara ' + si.activeSem + '/5 semester (' + ((s.calc && s.calc.sem5MapelCount) || 0) + ' mapel) — otomatis memperbarui setelah Sem 5 diinput';
-    return '\x3ctr class="' + (s.excluded ? 'bg-rose-50/30' : 'hover:bg-blue-50/30') + '">' +
-      '\x3ctd class="px-2.5 py-2.5 text-center font-black text-amber-600">' + s.rank + '\x3c/td>' +
-      '\x3ctd class="px-2.5 py-2.5 text-slate-500 text-xs">' + escHtml(s.nisn) + '\x3c/td>' +
-      '\x3ctd class="px-2.5 py-2.5 font-bold">' + nm + '\x3c/td>' +
-      '\x3ctd class="px-2.5 py-2.5 text-center font-bold">' + escHtml(s.classId) + '\x3c/td>' +
-      '\x3ctd class="px-2 py-2.5 text-right font-mono text-xs text-slate-600">' + fmtSem(s, 1) + '\x3c/td>' +
-      '\x3ctd class="px-2 py-2.5 text-right font-mono text-xs text-slate-600">' + fmtSem(s, 2) + '\x3c/td>' +
-      '\x3ctd class="px-2 py-2.5 text-right font-mono text-xs text-slate-600">' + fmtSem(s, 3) + '\x3c/td>' +
-      '\x3ctd class="px-2 py-2.5 text-right font-mono text-xs text-slate-600">' + fmtSem(s, 4) + '\x3c/td>' +
-      '\x3ctd class="px-2 py-2.5 text-right font-mono text-xs text-slate-600">' + fmtSem(s, 5) + '\x3c/td>' +
-      '\x3ctd class="px-2.5 py-2.5 text-right font-black text-indigo-700" title="' + escHtml(sumTip) + '">' + ((s.calc && s.calc.sem5Sum) || 0).toFixed(2) + '\x3c/td>' +
-      '\x3ctd class="px-2.5 py-2.5 text-right font-black text-blue-700">' + s.calc.final.toFixed(2) + '\x3c/td>' +
-      '\x3ctd class="px-2.5 py-2.5 text-center">\x3cbutton onclick="openEditRankModal(\'' + escHtml(s.id) + '\')" class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs font-bold">Ubah Rank\x3c/button>' + rst + '\x3c/td>' +
-    '\x3c/tr>';
-  }).join('') || '\x3ctr>\x3ctd colspan="12" class="p-8 text-center text-slate-400">Belum ada data.\x3c/td>\x3c/tr>';
+  var fmtSemPlain = function(s, idx) {
+    var v = s.calc && s.calc.sem && s.calc.sem[idx];
+    return (v !== undefined && v !== null && v > 0) ? v.toFixed(2) : '-';
+  };
+  var tb = document.getElementById('rankingTbody');
+  if (tb) {
+    tb.innerHTML = window.currentRankingData.map(function(s) {
+      var mutTag = s.mutasiType === 'UNDUR_DIRI' ? ' \x3cspan class="text-[9px] bg-orange-100 text-orange-800 px-1 rounded">UNDUR DIRI ELIGIBLE\x3c/span>' : (s.mutasiType === 'MASUK' ? ' \x3cspan class="text-[9px] bg-purple-100 text-purple-700 px-1 rounded">MUTASI\x3c/span>' : '');
+      var nm = (s.excluded ? '\x3cspan class="line-through text-slate-400">' + escHtml(s.name) + '\x3c/span> \x3cspan class="text-[9px] bg-rose-100 text-rose-700 px-1 rounded">TAKE OUT\x3c/span>' : escHtml(s.name)) + mutTag;
+      var rst = (s.manualScore !== undefined && s.manualScore !== null) ? '\x3cbutton onclick="restoreRank(\'' + escHtml(s.id) + '\')" class="px-2 py-1 ml-1 bg-amber-50 text-amber-700 rounded text-xs font-bold">Reset\x3c/button>' : '';
+      var sumTip = si.isFullSNBP
+        ? 'Akumulasi penuh 5 semester (' + ((s.calc && s.calc.sem5MapelCount) || 0) + ' mapel)'
+        : 'Sementara ' + si.activeSem + '/5 semester (' + ((s.calc && s.calc.sem5MapelCount) || 0) + ' mapel) — otomatis memperbarui setelah Sem 5 diinput';
+      return '\x3ctr class="' + (s.excluded ? 'bg-rose-50/30' : 'hover:bg-blue-50/30') + '">' +
+        '\x3ctd class="px-2.5 py-2.5 text-center font-black text-amber-600">' + s.rank + '\x3c/td>' +
+        '\x3ctd class="px-2.5 py-2.5 text-slate-500 text-xs">' + escHtml(s.nisn) + '\x3c/td>' +
+        '\x3ctd class="px-2.5 py-2.5 font-bold">' + nm + '\x3c/td>' +
+        '\x3ctd class="px-2.5 py-2.5 text-center font-bold">' + escHtml(s.classId) + '\x3c/td>' +
+        '\x3ctd class="px-2 py-2.5 text-right font-mono text-xs text-slate-600">' + fmtSem(s, 1) + '\x3c/td>' +
+        '\x3ctd class="px-2 py-2.5 text-right font-mono text-xs text-slate-600">' + fmtSem(s, 2) + '\x3c/td>' +
+        '\x3ctd class="px-2 py-2.5 text-right font-mono text-xs text-slate-600">' + fmtSem(s, 3) + '\x3c/td>' +
+        '\x3ctd class="px-2 py-2.5 text-right font-mono text-xs text-slate-600">' + fmtSem(s, 4) + '\x3c/td>' +
+        '\x3ctd class="px-2 py-2.5 text-right font-mono text-xs text-slate-600">' + fmtSem(s, 5) + '\x3c/td>' +
+        '\x3ctd class="px-2.5 py-2.5 text-right font-black text-indigo-700" title="' + escHtml(sumTip) + '">' + ((s.calc && s.calc.sem5Sum) || 0).toFixed(2) + '\x3c/td>' +
+        '\x3ctd class="px-2.5 py-2.5 text-right font-black text-blue-700">' + s.calc.final.toFixed(2) + '\x3c/td>' +
+        '\x3ctd class="px-2.5 py-2.5 text-center">\x3cbutton onclick="openEditRankModal(\'' + escHtml(s.id) + '\')" class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs font-bold">Ubah Rank\x3c/button>' + rst + '\x3c/td>' +
+      '\x3c/tr>';
+    }).join('') || '\x3ctr>\x3ctd colspan="12" class="p-8 text-center text-slate-400">Belum ada data.\x3c/td>\x3c/tr>';
+  }
+
+  var cardsEl = document.getElementById('rankingCardList');
+  if (cardsEl) {
+    cardsEl.innerHTML = window.currentRankingData.map(function(s) {
+      var rkBadgeCls = 3 >= s.rank ? 'bg-amber-500 text-white shadow-sm' : 'bg-amber-100 text-amber-800';
+      var mutTag = s.mutasiType === 'UNDUR_DIRI' ? '\x3cspan class="px-1.5 py-0.5 bg-orange-100 text-orange-800 rounded text-[9.5px] font-black">UNDUR DIRI ELIGIBLE\x3c/span>' : (s.mutasiType === 'MASUK' ? '\x3cspan class="px-1.5 py-0.5 bg-purple-100 text-purple-700 rounded text-[9.5px] font-black">MUTASI\x3c/span>' : '');
+      var outTag = s.excluded ? '\x3cspan class="px-1.5 py-0.5 bg-rose-100 text-rose-700 rounded text-[9.5px] font-black">TAKE OUT\x3c/span>' : '';
+      var hasManual = s.manualScore !== undefined && s.manualScore !== null;
+      var semGrid = [1,2,3,4,5].map(function(idx) {
+        var pv = fmtSemPlain(s, idx);
+        return '\x3cdiv class="bg-slate-50 border border-slate-200/80 rounded-lg py-1 text-center">' +
+          '\x3cdiv class="text-[9px] font-bold text-slate-400 leading-none">S' + idx + '\x3c/div>' +
+          '\x3cdiv class="text-[10.5px] font-mono font-bold ' + (pv === '-' ? 'text-slate-300' : 'text-slate-700') + ' mt-0.5">' + pv + '\x3c/div>' +
+        '\x3c/div>';
+      }).join('');
+      return '\x3cdiv class="' + (s.excluded ? 'bg-rose-50/40 border-rose-200' : 'bg-white border-slate-200') + ' border rounded-xl p-3 space-y-2 shadow-xs">' +
+        '\x3cdiv class="flex items-start justify-between gap-2">' +
+          '\x3cdiv class="flex items-start gap-2.5 min-w-0 flex-1">' +
+            '\x3cdiv class="w-9 h-9 rounded-xl ' + rkBadgeCls + ' flex items-center justify-center font-black text-xs shrink-0">#' + s.rank + '\x3c/div>' +
+            '\x3cdiv class="min-w-0 flex-1">' +
+              '\x3cdiv class="font-bold text-[13.5px] leading-snug break-words ' + (s.excluded ? 'line-through text-slate-400' : 'text-slate-800') + '">' + escHtml(s.name) + '\x3c/div>' +
+              '\x3cdiv class="flex flex-wrap items-center gap-1.5 mt-1 text-[10.5px] text-slate-500 font-semibold">' +
+                '\x3cspan class="px-1.5 py-0.5 bg-slate-100 text-slate-800 rounded font-black text-[10px]">' + escHtml(s.classId || '-') + '\x3c/span>' +
+                '\x3cspan class="font-mono">' + escHtml(s.nisn || '-') + '\x3c/span>' +
+                '\x3cspan class="text-slate-300">•\x3c/span>' +
+                '\x3cspan class="text-indigo-700 font-black">Jml: ' + ((s.calc && s.calc.sem5Sum) || 0).toFixed(2) + '\x3c/span>' +
+              '\x3c/div>' +
+              (outTag || mutTag ? '\x3cdiv class="flex flex-wrap gap-1 mt-1">' + outTag + mutTag + '\x3c/div>' : '') +
+            '\x3c/div>' +
+          '\x3c/div>' +
+          '\x3cdiv class="text-right shrink-0">' +
+            '\x3cdiv class="text-[9px] font-bold text-slate-400 uppercase leading-none">Akhir\x3c/div>' +
+            '\x3cdiv class="text-base font-black text-blue-700 leading-tight mt-0.5">' + s.calc.final.toFixed(2) + '\x3c/div>' +
+          '\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="grid grid-cols-5 gap-1">' + semGrid + '\x3c/div>' +
+        '\x3cdiv class="flex items-center gap-1.5 pt-2 border-t border-slate-100">' +
+          '\x3cbutton type="button" onclick="openEditRankModal(\'' + escHtml(s.id) + '\')" class="flex-1 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-[11px] font-black cursor-pointer">🏆 Ubah Rank\x3c/button>' +
+          (hasManual ? '\x3cbutton type="button" onclick="restoreRank(\'' + escHtml(s.id) + '\')" class="px-3 py-1.5 bg-amber-50 text-amber-800 border border-amber-200 rounded-lg text-[11px] font-bold cursor-pointer">Reset\x3c/button>' : '') +
+          '\x3cbutton type="button" onclick="editStudentManual(\'' + escHtml(s.id) + '\')" class="px-3 py-1.5 bg-slate-50 text-slate-700 border border-slate-200 rounded-lg text-[11px] font-bold cursor-pointer">✏️ Nilai\x3c/button>' +
+        '\x3c/div>' +
+      '\x3c/div>';
+    }).join('') || '\x3cdiv class="p-8 text-center text-xs text-slate-400 bg-white rounded-xl border">Belum ada data pemeringkatan.\x3c/div>';
+  }
 };
 
 window.exportRankingExcel = async function() {
@@ -4075,11 +4152,43 @@ window.updateTakeOutView = function() {
     }
     return !q || (s.name||'').toLowerCase().indexOf(q) !== -1;
   }).sort(function(a,b) { return getStudentScore(b) - getStudentScore(a); });
-  document.getElementById('takeOutTbody').innerHTML = p.map(function(s) {
-    var st = s.excluded ? '\x3cspan class="text-rose-600 font-bold">DIKELUARKAN: ' + escHtml(s.excludeReason || '-') + '\x3c/span>' : '\x3cspan class="text-emerald-600 font-bold">AKTIF\x3c/span>';
-    var bt = s.excluded ? '\x3cbutton onclick="restoreStudent(\'' + escHtml(s.id) + '\')" class="px-3 py-1 bg-emerald-500 hover:bg-emerald-600 text-white rounded text-xs font-bold">Restore\x3c/button>' : '\x3cbutton onclick="takeOutStudent(\'' + escHtml(s.id) + '\')" class="px-3 py-1 bg-rose-500 hover:bg-rose-600 text-white rounded text-xs font-bold">Keluarkan\x3c/button>';
-    return '\x3ctr class="' + (s.excluded ? 'bg-rose-50/40' : '') + '">\x3ctd class="p-3 font-bold">' + escHtml(s.name) + '\x3c/td>\x3ctd class="p-3 text-center">' + escHtml(s.classId) + '\x3c/td>\x3ctd class="p-3 text-center text-xs font-bold">P:' + ((rk[s.id]&&rk[s.id].paralel)||'-') + ' | R:' + ((rk[s.id]&&rk[s.id].rumpun)||'-') + '\x3c/td>\x3ctd class="p-3 text-center font-black text-blue-700">' + ((s.calc&&s.calc.final)||0).toFixed(2) + '\x3c/td>\x3ctd class="p-3 text-xs">' + st + '\x3c/td>\x3ctd class="p-3 text-center">' + bt + '\x3c/td>\x3c/tr>';
-  }).join('') || '\x3ctr>\x3ctd colspan="6" class="p-8 text-center text-slate-400">Tidak ada murid pada filter ini.\x3c/td>\x3c/tr>';
+
+  var tb = document.getElementById('takeOutTbody');
+  if (tb) {
+    tb.innerHTML = p.map(function(s) {
+      var st = s.excluded ? '\x3cspan class="text-rose-600 font-bold">DIKELUARKAN: ' + escHtml(s.excludeReason || '-') + '\x3c/span>' : '\x3cspan class="text-emerald-600 font-bold">AKTIF\x3c/span>';
+      var bt = s.excluded ? '\x3cbutton onclick="restoreStudent(\'' + escHtml(s.id) + '\')" class="px-3 py-1 bg-emerald-500 hover:bg-emerald-600 text-white rounded text-xs font-bold">Restore\x3c/button>' : '\x3cbutton onclick="takeOutStudent(\'' + escHtml(s.id) + '\')" class="px-3 py-1 bg-rose-500 hover:bg-rose-600 text-white rounded text-xs font-bold">Keluarkan\x3c/button>';
+      return '\x3ctr class="' + (s.excluded ? 'bg-rose-50/40' : '') + '">\x3ctd class="p-3 font-bold">' + escHtml(s.name) + '\x3c/td>\x3ctd class="p-3 text-center">' + escHtml(s.classId) + '\x3c/td>\x3ctd class="p-3 text-center text-xs font-bold">P:' + ((rk[s.id]&&rk[s.id].paralel)||'-') + ' | R:' + ((rk[s.id]&&rk[s.id].rumpun)||'-') + '\x3c/td>\x3ctd class="p-3 text-center font-black text-blue-700">' + ((s.calc&&s.calc.final)||0).toFixed(2) + '\x3c/td>\x3ctd class="p-3 text-xs">' + st + '\x3c/td>\x3ctd class="p-3 text-center">' + bt + '\x3c/td>\x3c/tr>';
+    }).join('') || '\x3ctr>\x3ctd colspan="6" class="p-8 text-center text-slate-400">Tidak ada murid pada filter ini.\x3c/td>\x3c/tr>';
+  }
+
+  var cardsEl = document.getElementById('takeOutCardList');
+  if (cardsEl) {
+    cardsEl.innerHTML = p.map(function(s) {
+      var stBadge = s.excluded
+        ? '\x3cspan class="inline-block px-2 py-0.5 bg-rose-100 text-rose-700 rounded text-[10px] font-black">DIKELUARKAN\x3c/span>\x3cp class="text-[11px] text-rose-700/90 mt-0.5 break-words">Alasan: ' + escHtml(s.excludeReason || '-') + '\x3c/p>'
+        : '\x3cspan class="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded text-[10px] font-black">AKTIF\x3c/span>';
+      var btnMob = s.excluded
+        ? '\x3cbutton type="button" onclick="restoreStudent(\'' + escHtml(s.id) + '\')" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black cursor-pointer">↩️ Restore Murid\x3c/button>'
+        : '\x3cbutton type="button" onclick="takeOutStudent(\'' + escHtml(s.id) + '\')" class="w-full py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-black cursor-pointer">🚫 Keluarkan (Take Out)\x3c/button>';
+      return '\x3cdiv class="' + (s.excluded ? 'bg-rose-50/50 border-rose-200' : 'bg-white border-slate-200') + ' border rounded-xl p-3 space-y-2 shadow-xs">' +
+        '\x3cdiv class="flex items-start justify-between gap-2">' +
+          '\x3cdiv class="min-w-0 flex-1">' +
+            '\x3cdiv class="font-bold text-[13.5px] leading-snug break-words ' + (s.excluded ? 'line-through text-slate-500' : 'text-slate-800') + '">' + escHtml(s.name) + '\x3c/div>' +
+            '\x3cdiv class="flex flex-wrap items-center gap-1.5 mt-1 text-[10.5px] font-bold text-slate-500">' +
+              '\x3cspan class="px-1.5 py-0.5 bg-slate-100 text-slate-800 rounded">' + escHtml(s.classId || '-') + '\x3c/span>' +
+              '\x3cspan>Paralel: #' + ((rk[s.id]&&rk[s.id].paralel)||'-') + '\x3c/span>' +
+              '\x3cspan class="text-slate-300">•\x3c/span>' +
+              '\x3cspan>Rumpun: #' + ((rk[s.id]&&rk[s.id].rumpun)||'-') + '\x3c/span>' +
+            '\x3c/div>' +
+          '\x3c/div>' +
+          '\x3cdiv class="text-base font-black text-blue-700 shrink-0">' + ((s.calc&&s.calc.final)||0).toFixed(2) + '\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv>' + stBadge + '\x3c/div>' +
+        '\x3cdiv class="pt-1">' + btnMob + '\x3c/div>' +
+      '\x3c/div>';
+    }).join('') || '\x3cdiv class="p-8 text-center text-xs text-slate-400 bg-white rounded-xl border">Tidak ada murid pada filter ini.\x3c/div>';
+  }
 };
 
 window.takeOutStudent = async function(id) {
@@ -4092,28 +4201,47 @@ window.restoreStudent = function(id) { var s = appState.students.find(function(x
 function renderEligible(c) {
   var sk = appState.skConfig || DEFAULT_SK_CONFIG;
   var showRk = sk.rankDisplay && sk.rankDisplay !== 'NONE';
+  var isMobCard = mobileViewMode !== 'table';
   c.innerHTML =
-    '\x3cdiv class="mb-4 flex flex-wrap gap-2 justify-between items-center bg-white p-4 rounded-2xl border shrink-0">' +
-      '\x3cdiv>\x3ch3 class="font-black text-lg">Daftar Murid Eligible SNBP\x3c/h3>\x3cp class="text-xs text-slate-500 font-bold">Kuota ' + formatQuotaPct(appState.settings.quotaPercent || 40) + '% • ' + (getActiveSemesterInfo().isFullSNBP ? 'Final Lengkap 5/5 Semester' : 'Sementara ' + getActiveSemesterInfo().activeSem + '/5 Semester (Menunggu Sem 5)') + '\x3c/p>\x3c/div>' +
-      '\x3cdiv class="flex flex-wrap items-center gap-2">' +
-        '\x3cinput type="text" id="eligSearch" onkeyup="calcEligibleView()" placeholder="🔍 Cari Nama..." class="px-3 py-2 border rounded-xl text-sm">' +
-        '\x3cselect id="eligRumpun" onchange="calcEligibleView()" class="px-3 py-2 border-2 border-indigo-200 rounded-xl font-black text-indigo-700 bg-indigo-50 text-xs">\x3coption value="ALL">🌐 PARALEL\x3c/option>' + getRumpunList().map(function(rm) { return '\x3coption value="' + escHtml(rm.id) + '">' + escHtml(rm.icon + ' ' + rm.label) + '\x3c/option>'; }).join('') + '\x3c/select>' +
-        '\x3clabel class="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border rounded-xl text-xs font-bold cursor-pointer select-none" title="Atur apakah kolom Ranking ditampilkan di tabel & SK">' +
-          '\x3cinput type="checkbox" id="eligToggleRank" ' + (showRk ? 'checked' : '') + ' onchange="toggleEligibleRankQuick(this.checked)"> Tampilkan Ranking' +
+    '\x3cdiv class="mb-3 md:mb-4 flex flex-col gap-2.5 bg-white p-3 md:p-4 rounded-2xl border shrink-0 shadow-sm">' +
+      '\x3cdiv class="flex items-start justify-between gap-2">' +
+        '\x3cdiv class="min-w-0">\x3ch3 class="font-black text-sm sm:text-lg leading-tight">Daftar Murid Eligible SNBP\x3c/h3>\x3cp class="text-[11px] sm:text-xs text-slate-500 font-bold mt-0.5">Kuota ' + formatQuotaPct(appState.settings.quotaPercent || 40) + '% • ' + (getActiveSemesterInfo().isFullSNBP ? 'Final 5/5 Sem' : 'Sementara ' + getActiveSemesterInfo().activeSem + '/5 Sem') + '\x3c/p>\x3c/div>' +
+        '\x3cdiv class="shrink-0">' + buildMobileViewToggleHtml() + '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="flex flex-col md:flex-row md:flex-wrap md:items-center gap-2">' +
+        '\x3cdiv class="flex items-center gap-1.5 flex-1 min-w-0">' +
+          '\x3cinput type="text" id="eligSearch" onkeyup="calcEligibleView()" placeholder="🔍 Cari Nama..." class="px-3 py-2 border border-slate-300 rounded-xl text-xs sm:text-sm flex-1 min-w-0 md:max-w-xs">' +
+          '\x3cselect id="eligRumpun" onchange="calcEligibleView()" class="px-2.5 md:px-3 py-2 border-2 border-indigo-200 rounded-xl font-black text-indigo-700 bg-indigo-50 text-[11.5px] sm:text-xs shrink-0">\x3coption value="ALL">🌐 PARALEL\x3c/option>' + getRumpunList().map(function(rm) { return '\x3coption value="' + escHtml(rm.id) + '">' + escHtml(rm.icon + ' ' + rm.label) + '\x3c/option>'; }).join('') + '\x3c/select>' +
+        '\x3c/div>' +
+        '\x3cdiv class="grid grid-cols-3 md:flex md:items-center gap-1.5 shrink-0">' +
+          '\x3clabel class="hidden md:flex items-center gap-1.5 px-3 py-2 bg-slate-100 border rounded-xl text-xs font-bold cursor-pointer select-none" title="Atur apakah kolom Ranking ditampilkan di tabel & SK">' +
+            '\x3cinput type="checkbox" id="eligToggleRank" ' + (showRk ? 'checked' : '') + ' onchange="toggleEligibleRankQuick(this.checked)"> Tampilkan Ranking' +
+          '\x3c/label>' +
+          '\x3cbutton type="button" onclick="openPdssExportModal()" class="el-btn-secondary px-2.5 md:px-4 py-2 rounded-xl font-black text-[11px] sm:text-xs shadow-sm cursor-pointer whitespace-nowrap">📥 PDSS\x3cspan class="hidden sm:inline"> Template\x3c/span>\x3c/button>' +
+          '\x3cbutton type="button" onclick="exportEligibleExcel()" class="px-2.5 md:px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-black text-[11px] sm:text-xs shadow-sm cursor-pointer whitespace-nowrap">📊 Excel\x3c/button>' +
+          '\x3cbutton type="button" onclick="showSKModal()" class="el-btn-primary px-2.5 md:px-4 py-2 rounded-xl font-black text-[11px] sm:text-xs shadow-sm cursor-pointer whitespace-nowrap">🖨️ Cetak SK\x3c/button>' +
+        '\x3c/div>' +
+        '\x3clabel class="md:hidden flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-50 border rounded-lg text-[11px] font-bold cursor-pointer select-none self-start">' +
+          '\x3cinput type="checkbox" id="eligToggleRankMob" ' + (showRk ? 'checked' : '') + ' onchange="toggleEligibleRankQuick(this.checked)"> Tampilkan Ranking' +
         '\x3c/label>' +
-        '\x3cbutton onclick="openPdssExportModal()" class="el-btn-secondary px-4 py-2 rounded-xl font-black text-xs shadow-sm cursor-pointer">📥 Template PDSS\x3c/button>' +
-        '\x3cbutton onclick="exportEligibleExcel()" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-black text-xs shadow-sm cursor-pointer">📊 Export Excel\x3c/button>' +
-        '\x3cbutton onclick="showSKModal()" class="el-btn-primary px-4 py-2 rounded-xl font-black text-xs shadow-sm cursor-pointer">🖨️ Cetak SK\x3c/button>' +
       '\x3c/div>' +
     '\x3c/div>' +
-    '\x3cdiv class="grid grid-cols-3 gap-2 sm:gap-4 mb-4 shrink-0" id="eligStats">\x3c/div>' +
-    '\x3cdiv class="bg-white rounded-2xl border flex-1 overflow-auto">\x3ctable class="w-full text-left text-sm whitespace-nowrap">\x3cthead id="eligThead" class="bg-slate-800 text-slate-200 sticky top-0 text-xs uppercase">\x3c/thead>\x3ctbody id="eligTbody" class="divide-y">\x3c/tbody>\x3c/table>\x3c/div>';
+    '\x3cdiv class="grid grid-cols-3 gap-2 sm:gap-4 mb-3 md:mb-4 shrink-0" id="eligStats">\x3c/div>' +
+    '\x3cdiv class="bg-white rounded-2xl border md:flex-1 md:overflow-auto overflow-x-auto custom-scrollbar mob-touch-scroll shadow-sm">' +
+      '\x3cdiv id="eligCardList" class="' + (isMobCard ? 'md:hidden p-2.5 space-y-2 bg-slate-50/70' : 'hidden') + '">\x3c/div>' +
+      '\x3cdiv class="' + (isMobCard ? 'hidden md:block' : 'block') + '">' +
+        '\x3ctable class="w-full text-left text-xs md:text-sm whitespace-nowrap">\x3cthead id="eligThead" class="bg-slate-800 text-slate-200 sticky top-0 text-xs uppercase">\x3c/thead>\x3ctbody id="eligTbody" class="divide-y">\x3c/tbody>\x3c/table>' +
+      '\x3c/div>' +
+    '\x3c/div>';
   calcEligibleView();
 }
 
 window.toggleEligibleRankQuick = function(isChecked) {
   if (!appState.skConfig) appState.skConfig = JSON.parse(JSON.stringify(DEFAULT_SK_CONFIG));
   appState.skConfig.rankDisplay = isChecked ? (appState.skConfig.lastRankType || 'PARALEL') : 'NONE';
+  var dChk = document.getElementById('eligToggleRank'), mChk = document.getElementById('eligToggleRankMob');
+  if (dChk) dChk.checked = Boolean(isChecked);
+  if (mChk) mChk.checked = Boolean(isChecked);
   scheduleCloudSave(false);
   calcEligibleView();
 };
@@ -4134,11 +4262,43 @@ window.calcEligibleView = function() {
   if (thead) {
     thead.innerHTML = '\x3ctr>\x3cth class="p-3 text-center">No\x3c/th>' + (showRk ? '\x3cth class="p-3 text-center">Rank\x3c/th>' : '') + '\x3cth class="p-3">Nama\x3c/th>\x3cth class="p-3 text-center">L/P\x3c/th>\x3cth class="p-3 text-center">Kelas\x3c/th>\x3cth class="p-3 text-center">Rumpun\x3c/th>\x3cth class="p-3 text-right">N.Akhir\x3c/th>\x3cth class="p-3 text-center">Status\x3c/th>\x3c/tr>';
   }
-  document.getElementById('eligTbody').innerHTML = pool.map(function(s, idx) {
-    var el = currentQuotaCount >= s.rank, bd = s.rank > currentQuotaCount && (currentQuotaCount + 5) >= s.rank;
-    var badge = el ? '\x3cspan class="px-2 py-0.5 bg-emerald-500 text-white rounded text-[10px] font-black">✅ ELIGIBLE\x3c/span>' : (bd ? '\x3cspan class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[10px] font-black">⚠️ BORDERLINE\x3c/span>' : '\x3cspan class="px-2 py-0.5 bg-slate-100 text-slate-500 rounded text-[10px] font-black">TIDAK LOLOS\x3c/span>');
-    return '\x3ctr class="' + (el?'bg-emerald-50/30':(bd?'bg-amber-50/30':'')) + '">\x3ctd class="p-3 text-center text-slate-500">' + (idx + 1) + '\x3c/td>' + (showRk ? '\x3ctd class="p-3 text-center font-black text-amber-600">' + s.rank + '\x3c/td>' : '') + '\x3ctd class="p-3 font-bold">' + escHtml(s.name) + '\x3c/td>\x3ctd class="p-3 text-center">' + escHtml(s.gender||'-') + '\x3c/td>\x3ctd class="p-3 text-center font-bold">' + escHtml(s.classId) + '\x3c/td>\x3ctd class="p-3 text-center text-xs">' + escHtml(s.rumpun) + '\x3c/td>\x3ctd class="p-3 text-right font-black">' + s.calc.final.toFixed(2) + '\x3c/td>\x3ctd class="p-3 text-center">' + badge + '\x3c/td>\x3c/tr>';
-  }).join('') || '\x3ctr>\x3ctd colspan="' + (showRk ? 8 : 7) + '" class="p-8 text-center text-slate-400">Belum ada data.\x3c/td>\x3c/tr>';
+  var tb = document.getElementById('eligTbody');
+  if (tb) {
+    tb.innerHTML = pool.map(function(s, idx) {
+      var el = currentQuotaCount >= s.rank, bd = s.rank > currentQuotaCount && (currentQuotaCount + 5) >= s.rank;
+      var badge = el ? '\x3cspan class="px-2 py-0.5 bg-emerald-500 text-white rounded text-[10px] font-black">✅ ELIGIBLE\x3c/span>' : (bd ? '\x3cspan class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[10px] font-black">⚠️ BORDERLINE\x3c/span>' : '\x3cspan class="px-2 py-0.5 bg-slate-100 text-slate-500 rounded text-[10px] font-black">TIDAK LOLOS\x3c/span>');
+      return '\x3ctr class="' + (el?'bg-emerald-50/30':(bd?'bg-amber-50/30':'')) + '">\x3ctd class="p-3 text-center text-slate-500">' + (idx + 1) + '\x3c/td>' + (showRk ? '\x3ctd class="p-3 text-center font-black text-amber-600">' + s.rank + '\x3c/td>' : '') + '\x3ctd class="p-3 font-bold">' + escHtml(s.name) + '\x3c/td>\x3ctd class="p-3 text-center">' + escHtml(s.gender||'-') + '\x3c/td>\x3ctd class="p-3 text-center font-bold">' + escHtml(s.classId) + '\x3c/td>\x3ctd class="p-3 text-center text-xs">' + escHtml(s.rumpun) + '\x3c/td>\x3ctd class="p-3 text-right font-black">' + s.calc.final.toFixed(2) + '\x3c/td>\x3ctd class="p-3 text-center">' + badge + '\x3c/td>\x3c/tr>';
+    }).join('') || '\x3ctr>\x3ctd colspan="' + (showRk ? 8 : 7) + '" class="p-8 text-center text-slate-400">Belum ada data.\x3c/td>\x3c/tr>';
+  }
+  var cardsEl = document.getElementById('eligCardList');
+  if (cardsEl) {
+    cardsEl.innerHTML = pool.map(function(s, idx) {
+      var el = currentQuotaCount >= s.rank, bd = s.rank > currentQuotaCount && (currentQuotaCount + 5) >= s.rank;
+      var cardCls = el ? 'bg-emerald-50/45 border-emerald-200' : (bd ? 'bg-amber-50/55 border-amber-300' : 'bg-white border-slate-200');
+      var badge = el ? '\x3cspan class="px-2 py-0.5 bg-emerald-600 text-white rounded text-[9.5px] font-black">✅ ELIGIBLE\x3c/span>' : (bd ? '\x3cspan class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[9.5px] font-black">⚠️ BORDERLINE\x3c/span>' : '\x3cspan class="px-2 py-0.5 bg-slate-100 text-slate-500 rounded text-[9.5px] font-black">TIDAK LOLOS\x3c/span>');
+      var isCut = currentQuotaCount > 0 && s.rank === currentQuotaCount;
+      var cutPill = isCut ? ' \x3cspan class="px-1.5 py-0.5 bg-rose-600 text-white rounded text-[9px] font-black">🔑 JURU KUNCI\x3c/span>' : '';
+      return '\x3cdiv class="' + cardCls + ' ' + (isCut ? 'ring-2 ring-amber-400 ' : '') + 'border rounded-xl p-3 flex items-start justify-between gap-2 shadow-xs">' +
+        '\x3cdiv class="flex items-start gap-2 min-w-0 flex-1">' +
+          '\x3cspan class="w-7 h-7 rounded-lg ' + (el ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600') + ' flex items-center justify-center text-[11px] font-black shrink-0">' + (showRk ? ('#' + s.rank) : (idx + 1)) + '\x3c/span>' +
+          '\x3cdiv class="min-w-0 flex-1">' +
+            '\x3cdiv class="font-bold text-[13px] leading-snug text-slate-800 break-words">' + escHtml(s.name) + '\x3c/div>' +
+            '\x3cdiv class="flex flex-wrap items-center gap-1.5 mt-1 text-[10.5px] font-semibold text-slate-500">' +
+              '\x3cspan class="px-1.5 py-0.5 bg-white border border-slate-200 text-slate-800 rounded font-black text-[10px]">' + escHtml(s.classId || '-') + '\x3c/span>' +
+              '\x3cspan>' + escHtml(s.rumpun || '-') + '\x3c/span>' +
+              '\x3cspan class="text-slate-300">•\x3c/span>' +
+              '\x3cspan>' + escHtml(s.gender || '-') + '\x3c/span>' +
+            '\x3c/div>' +
+            '\x3cdiv class="flex flex-wrap items-center gap-1 mt-1.5">' + badge + cutPill + '\x3c/div>' +
+          '\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="text-right shrink-0 pl-1">' +
+          '\x3cdiv class="text-[9px] font-bold text-slate-400 uppercase leading-none">Akhir\x3c/div>' +
+          '\x3cdiv class="text-base font-black ' + (el ? 'text-emerald-700' : 'text-slate-700') + ' leading-tight mt-0.5">' + s.calc.final.toFixed(2) + '\x3c/div>' +
+        '\x3c/div>' +
+      '\x3c/div>';
+    }).join('') || '\x3cdiv class="p-8 text-center text-xs text-slate-400 bg-white rounded-xl border">Belum ada data.\x3c/div>';
+  }
 };
 
 window.exportEligibleExcel = async function() {
@@ -5145,25 +5305,7 @@ function getStudentCutoffBadgeInfo(s, scopeFilter, meta) {
   return null;
 }
 
-window.jumpGridParallelToCutoff = function() {
-  var wrap = document.getElementById('gridParWrap');
-  if (!wrap) return;
-  var idx = gridParState.primaryCutoffIdx;
-  if (0 > idx || !gridParState.list[idx]) {
-    return showAlert('Belum Ada Juru Kunci', 'Murid Juru Kunci (Cut-Off) tidak ditemukan pada filter/pencarian saat ini.', 'info');
-  }
-  var targetTop = Math.max(0, (idx * gridParState.rowHeight) - Math.floor((wrap.clientHeight || 400) / 2) + 58);
-  wrap.scrollTo({ top: targetTop, left: 0, behavior: 'smooth' });
-  setTimeout(function() {
-    paintGridParallelWindow(true);
-    var stu = gridParState.list[idx];
-    if (stu && gridCrosshair.enabled) {
-      gridCrosshair.parRow = stu.id;
-      gridCrosshair.parCol = 1;
-      applyGridCrosshairCss();
-    }
-  }, 280);
-};
+
 var gridParSearchTimer = null;
 
 function applyGridCrosshairCss() {
@@ -5295,7 +5437,7 @@ window.toggleGridFullscreen = function(forceVal) {
 
 window.debouncedGridParallelSearch = function() {
   if (gridParSearchTimer) clearTimeout(gridParSearchTimer);
-  gridParSearchTimer = setTimeout(function() { renderGridParallelTable(); }, 120);
+  gridParSearchTimer = setTimeout(function() { gridParMobileLimit = 40; renderGridParallelTable(); }, 120);
 };
 
 window.jumpGridParallelTo = function(targetId) {
@@ -5311,7 +5453,8 @@ window.jumpGridParallelTo = function(targetId) {
   }
   var anchor = document.getElementById(targetId);
   if (anchor) {
-    var targetLeft = Math.max(0, anchor.offsetLeft - 274);
+    var stickyOff = isMobileScreenNow() ? 170 : 274;
+    var targetLeft = Math.max(0, anchor.offsetLeft - stickyOff);
     wrap.scrollTo({ left: targetLeft, behavior: 'smooth' });
   }
 };
@@ -5541,45 +5684,167 @@ function buildCrosshairToolbarHtml() {
   '\x3c/div>';
 }
 
+window.loadMoreGridParMob = function(showAll) {
+  gridParMobileLimit = showAll ? 9999 : (gridParMobileLimit + 40);
+  renderGridParallelMobCards();
+};
+
+function renderGridParallelMobCards() {
+  var el = document.getElementById('gridParCardList');
+  if (!el) return;
+  var st = gridParState;
+  var list = st.list || [];
+  if (!list.length) {
+    el.innerHTML = '\x3cdiv class="p-8 text-center text-xs text-slate-400 bg-white rounded-xl border">Tidak ada data murid untuk ditampilkan.\x3c/div>';
+    return;
+  }
+  var lim = Math.min(list.length, gridParMobileLimit || 40);
+  var cards = [];
+  for (var i = 0; lim > i; i++) {
+    var s = list[i];
+    var cutInfo = st.cutoffMap && st.cutoffMap[s.id] ? st.cutoffMap[s.id] : null;
+    var rowSum = 0;
+    var semPills = [];
+    for (var si = 0; st.semSpecs.length > si; si++) {
+      var sp = st.semSpecs[si];
+      var g = (s.grades && s.grades['sem' + sp.sem]) || {};
+      var stuPil = st.pilMap[s.classId] || [];
+      var sSum = 0, sCnt = 0;
+      for (var ci = 0; sp.cols.length > ci; ci++) {
+        var col = sp.cols[ci];
+        var mpCode = col.kind === 'fixed' ? col.code : (stuPil[col.idx] || '');
+        if (!mpCode) continue;
+        var v = getGradeWithCanonFallback(g, mpCode);
+        if (!isNaN(v)) { sSum += v; sCnt++; rowSum += v; }
+      }
+      var sAvg = sCnt > 0 ? (sSum / sCnt).toFixed(1) : '-';
+      semPills.push('\x3cdiv class="bg-slate-50 border border-slate-200/80 rounded-lg py-1 text-center">' +
+        '\x3cdiv class="text-[8.5px] font-bold text-slate-400 leading-none">S' + sp.sem + '\x3c/div>' +
+        '\x3cdiv class="text-[10px] font-mono font-bold ' + (sAvg === '-' ? 'text-slate-300' : 'text-slate-700') + ' mt-0.5">' + sAvg + '\x3c/div>' +
+      '\x3c/div>');
+    }
+    var sumTxt = rowSum > 0 ? (Number.isInteger(rowSum) ? String(rowSum) : rowSum.toFixed(1)) : '0';
+    cards.push(
+      '\x3cdiv id="gp-mob-card-' + escHtml(s.id) + '" class="' + (cutInfo ? 'bg-amber-50 border-2 border-amber-400 border-b-4 border-b-rose-600' : 'bg-white border border-slate-200') + ' rounded-xl p-3 space-y-2 shadow-xs">' +
+        '\x3cdiv class="flex items-start justify-between gap-2">' +
+          '\x3cdiv class="flex items-start gap-2 min-w-0 flex-1">' +
+            '\x3cdiv class="w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs shrink-0 ' + (cutInfo ? 'bg-rose-600 text-white' : 'bg-amber-100 text-amber-800') + '">' + (cutInfo ? ('🔑' + s._gridRank) : ('#' + s._gridRank)) + '\x3c/div>' +
+            '\x3cdiv class="min-w-0 flex-1">' +
+              '\x3cdiv class="font-bold text-[13px] leading-snug text-slate-900 break-words">' + escHtml(s.name) + '\x3c/div>' +
+              '\x3cdiv class="flex flex-wrap items-center gap-1 mt-0.5 text-[10px] font-semibold text-slate-500">' +
+                '\x3cspan class="px-1.5 py-0.5 bg-slate-100 text-slate-800 rounded font-black">' + escHtml(s.classId || '-') + '\x3c/span>' +
+                '\x3cspan>' + escHtml(s.gender || '-') + '\x3c/span>' +
+                '\x3cspan class="font-mono">• ' + escHtml(s.nisn || '-') + '\x3c/span>' +
+              '\x3c/div>' +
+              (cutInfo ? '\x3cdiv class="mt-1">\x3cspan class="px-1.5 py-0.5 bg-rose-600 text-white rounded text-[9px] font-black">' + escHtml(cutInfo.tag) + '\x3c/span>\x3c/div>' : '') +
+            '\x3c/div>' +
+          '\x3c/div>' +
+          '\x3cdiv class="text-right shrink-0">' +
+            '\x3cdiv class="text-[9px] font-bold text-slate-400 uppercase leading-none">Rata\x3c/div>' +
+            '\x3cdiv class="text-base font-black text-blue-700 leading-tight mt-0.5">' + ((s.calc && s.calc.final) || 0).toFixed(2) + '\x3c/div>' +
+            '\x3cdiv class="text-[9.5px] font-black text-indigo-700">Jml: ' + sumTxt + '\x3c/div>' +
+          '\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="grid grid-cols-5 gap-1">' + semPills.join('') + '\x3c/div>' +
+        '\x3cbutton type="button" onclick="editStudentManual(\'' + escHtml(s.id) + '\')" class="w-full py-1.5 bg-slate-50 hover:bg-blue-50 text-blue-700 border border-slate-200 rounded-lg text-[11px] font-bold cursor-pointer">📋 Lihat / Edit Rincian Nilai Sem 1–5\x3c/button>' +
+      '\x3c/div>'
+    );
+  }
+  if (list.length > lim) {
+    cards.push(
+      '\x3cdiv class="flex gap-2 pt-1 pb-2">' +
+        '\x3cbutton type="button" onclick="loadMoreGridParMob(false)" class="flex-1 py-2.5 bg-white border border-slate-300 text-slate-800 rounded-xl text-xs font-black cursor-pointer">Muat 40 Lagi (' + (list.length - lim) + ' tersisa)\x3c/button>' +
+        '\x3cbutton type="button" onclick="loadMoreGridParMob(true)" class="px-4 py-2.5 bg-slate-800 text-white rounded-xl text-xs font-black cursor-pointer">Semua\x3c/button>' +
+      '\x3c/div>'
+    );
+  }
+  el.innerHTML = cards.join('');
+}
+
+window.jumpGridParallelToCutoff = function() {
+  var idx = gridParState.primaryCutoffIdx;
+  if (0 > idx || !gridParState.list[idx]) {
+    return showAlert('Belum Ada Juru Kunci', 'Murid Juru Kunci (Cut-Off) tidak ditemukan pada filter/pencarian saat ini.', 'info');
+  }
+  if (isMobileScreenNow() && mobileViewMode !== 'table') {
+    if (idx >= gridParMobileLimit) {
+      gridParMobileLimit = idx + 15;
+      renderGridParallelMobCards();
+    }
+    var card = document.getElementById('gp-mob-card-' + gridParState.list[idx].id);
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  var wrap = document.getElementById('gridParWrap');
+  if (!wrap) return;
+  var targetTop = Math.max(0, (idx * gridParState.rowHeight) - Math.floor((wrap.clientHeight || 400) / 2) + 58);
+  wrap.scrollTo({ top: targetTop, left: 0, behavior: 'smooth' });
+  setTimeout(function() {
+    paintGridParallelWindow(true);
+    var stu = gridParState.list[idx];
+    if (stu && gridCrosshair.enabled) {
+      gridCrosshair.parRow = stu.id;
+      gridCrosshair.parCol = 1;
+      applyGridCrosshairCss();
+    }
+  }, 280);
+};
+
 function renderGridMapel(c) {
   if (gridSubTab !== 'single' && gridSubTab !== 'parallel') gridSubTab = 'single';
+  var isMobCard = mobileViewMode !== 'table';
   var gTab = function(k, icon, lbl) {
     var act = gridSubTab === k;
-    return '\x3cbutton type="button" onclick="switchGridSubTab(\'' + k + '\')" class="px-4 py-3 text-xs sm:text-sm whitespace-nowrap -mb-px rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer ' +
+    return '\x3cbutton type="button" onclick="switchGridSubTab(\'' + k + '\')" class="px-3 md:px-4 py-2.5 md:py-3 text-[11.5px] sm:text-sm whitespace-nowrap -mb-px rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ' +
       (act ? 'el-tab-active' : 'el-tab-inactive') + '">\x3cspan>' + icon + '\x3c/span>\x3cspan>' + lbl + '\x3c/span>\x3c/button>';
   };
 
   var shellCls = gridFullScreen
     ? 'fixed inset-0 z-[85] bg-white flex flex-col overflow-hidden'
-    : 'bg-white rounded-2xl border border-slate-200 h-full flex flex-col overflow-hidden shadow-sm';
+    : 'bg-white rounded-2xl border border-slate-200 flex flex-col md:h-full md:overflow-hidden shadow-sm';
 
   var topTabsHtml =
-    '\x3cdiv class="px-4 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">' +
-      '\x3cdiv class="flex items-center gap-1 overflow-x-auto custom-scrollbar">' +
-        (gridFullScreen ? '\x3cspan class="font-black text-sm text-slate-800 mr-3 whitespace-nowrap">📊 Rekap Grid Mapel\x3c/span>' : '') +
-        gTab('single', '📋', 'Per Semester & Kelas') +
-        gTab('parallel', '🌐', 'Paralel 5 Semester (Format Leger)') +
+    '\x3cdiv class="px-3 md:px-4 bg-white border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">' +
+      '\x3cdiv class="mob-scroll-strip items-center gap-0.5 md:gap-1 flex-1 min-w-0">' +
+        (gridFullScreen ? '\x3cspan class="font-black text-xs md:text-sm text-slate-800 mr-2 md:mr-3 whitespace-nowrap shrink-0">📊 Grid\x3c/span>' : '') +
+        gTab('single', '📋', 'Per Semester') +
+        gTab('parallel', '🌐', 'Paralel 5 Sem') +
       '\x3c/div>' +
-      '\x3cdiv class="flex items-center gap-2 py-2 shrink-0">' +
-        buildCrosshairToolbarHtml() +
-        '\x3cbutton type="button" onclick="toggleGridFullscreen()" title="' + (gridFullScreen ? 'Keluar dari layar penuh (ESC)' : 'Buka Rekap Grid dalam layar penuh') + '" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ' +
-          (gridFullScreen ? 'bg-slate-900 hover:bg-slate-800 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300') + '">' +
-          (gridFullScreen ? '✕ Tutup Layar Penuh' : '⛶ Layar Penuh') +
-        '\x3c/button>' +
+      '\x3cdiv class="flex items-center gap-1.5 py-1.5 md:py-2 shrink-0">' +
+        buildMobileViewToggleHtml() +
+        '\x3cdiv class="hidden md:flex items-center gap-2">' +
+          buildCrosshairToolbarHtml() +
+          '\x3cbutton type="button" onclick="toggleGridFullscreen()" title="' + (gridFullScreen ? 'Keluar dari layar penuh (ESC)' : 'Buka Rekap Grid dalam layar penuh') + '" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ' +
+            (gridFullScreen ? 'bg-slate-900 hover:bg-slate-800 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300') + '">' +
+            (gridFullScreen ? '✕ Tutup Layar Penuh' : '⛶ Layar Penuh') +
+          '\x3c/button>' +
+        '\x3c/div>' +
       '\x3c/div>' +
     '\x3c/div>';
 
   if (gridSubTab === 'single') {
+    var bodyScrollS = gridFullScreen ? 'flex-1 min-h-0 overflow-auto' : 'md:flex-1 md:min-h-0 md:overflow-auto overflow-x-auto';
     c.innerHTML =
       '\x3cdiv class="' + shellCls + '">' +
         topTabsHtml +
-        '\x3cdiv class="px-4 py-2.5 border-b bg-slate-50 flex flex-wrap gap-2 items-center shrink-0">' +
-          '\x3cselect id="gridSem" onchange="renderGridTable()" class="px-3 py-1.5 border border-slate-300 rounded-lg font-bold text-xs sm:text-sm bg-white cursor-pointer">\x3coption value="1">Sem 1\x3c/option>\x3coption value="2">Sem 2\x3c/option>\x3coption value="3" selected>Sem 3\x3c/option>\x3coption value="4">Sem 4\x3c/option>\x3coption value="5">Sem 5\x3c/option>\x3c/select>' +
-          '\x3cselect id="gridClass" onchange="renderGridTable()" class="px-3 py-1.5 border border-slate-300 rounded-lg font-bold text-xs sm:text-sm bg-white cursor-pointer">' + appState.classes.map(function(k) { return '\x3coption value="' + escHtml(k.id) + '">' + escHtml(k.name) + '\x3c/option>'; }).join('') + '\x3c/select>' +
-          '\x3cinput type="text" id="gridSearch" onkeyup="renderGridTable()" placeholder="🔍 Cari Nama Murid..." class="flex-1 min-w-[160px] px-3 py-1.5 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white">' +
-          '\x3cbutton type="button" onclick="exportGridAllClasses()" class="px-3.5 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-black shadow-sm cursor-pointer">📥 Export Semua Kelas (1 Sem)\x3c/button>' +
+        '\x3cdiv class="px-3 md:px-4 py-2 md:py-2.5 border-b bg-slate-50 flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:items-center shrink-0">' +
+          '\x3cdiv class="flex items-center gap-1.5 flex-1 min-w-0">' +
+            '\x3cselect id="gridSem" onchange="renderGridTable()" class="px-2.5 md:px-3 py-1.5 border border-slate-300 rounded-lg font-bold text-xs sm:text-sm bg-white cursor-pointer shrink-0">\x3coption value="1">Sem 1\x3c/option>\x3coption value="2">Sem 2\x3c/option>\x3coption value="3" selected>Sem 3\x3c/option>\x3coption value="4">Sem 4\x3c/option>\x3coption value="5">Sem 5\x3c/option>\x3c/select>' +
+            '\x3cselect id="gridClass" onchange="renderGridTable()" class="px-2.5 md:px-3 py-1.5 border border-slate-300 rounded-lg font-bold text-xs sm:text-sm bg-white cursor-pointer shrink-0">' + appState.classes.map(function(k) { return '\x3coption value="' + escHtml(k.id) + '">' + escHtml(k.name) + '\x3c/option>'; }).join('') + '\x3c/select>' +
+            '\x3cinput type="text" id="gridSearch" onkeyup="renderGridTable()" placeholder="🔍 Cari Murid..." class="flex-1 min-w-0 px-2.5 md:px-3 py-1.5 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white">' +
+          '\x3c/div>' +
+          '\x3cdiv class="mob-scroll-strip sm:flex items-center gap-1.5 shrink-0">' +
+            '\x3cdiv class="md:hidden">' + buildCrosshairToolbarHtml() + '\x3c/div>' +
+            '\x3cbutton type="button" onclick="exportGridAllClasses()" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-[11px] md:text-xs font-black shadow-sm cursor-pointer shrink-0 whitespace-nowrap">📥 Export Semua Kelas\x3cspan class="hidden sm:inline"> (1 Sem)\x3c/span>\x3c/button>' +
+            '\x3cbutton type="button" onclick="toggleGridFullscreen()" class="md:hidden px-2.5 py-1.5 rounded-lg text-[11px] font-bold border shrink-0 whitespace-nowrap ' + (gridFullScreen ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300') + '">' + (gridFullScreen ? '✕ Tutup' : '⛶ Full') + '\x3c/button>' +
+          '\x3c/div>' +
         '\x3c/div>' +
-        '\x3cdiv id="gridSingleWrap" class="flex-1 min-h-0 overflow-auto custom-scrollbar eligio-grid-wrap">\x3ctable class="gs-table text-left text-xs w-full whitespace-nowrap">\x3cthead class="text-white font-bold uppercase text-[11px]" id="gridHead">\x3c/thead>\x3ctbody id="gridBody" class="bg-white">\x3c/tbody>\x3c/table>\x3c/div>' +
+        '\x3cdiv id="gridSingleWrap" class="' + bodyScrollS + ' custom-scrollbar eligio-grid-wrap mob-touch-scroll">' +
+          '\x3cdiv id="gridSingleCardList" class="' + (isMobCard ? 'md:hidden p-2.5 space-y-2.5 bg-slate-50/70' : 'hidden') + '">\x3c/div>' +
+          '\x3cdiv class="' + (isMobCard ? 'hidden md:block' : 'block') + '">' +
+            '\x3ctable class="gs-table text-left text-xs w-full whitespace-nowrap">\x3cthead class="text-white font-bold uppercase text-[11px]" id="gridHead">\x3c/thead>\x3ctbody id="gridBody" class="bg-white">\x3c/tbody>\x3c/table>' +
+          '\x3c/div>' +
+        '\x3c/div>' +
       '\x3c/div>';
     bindGridSingleCrosshairEvents();
     renderGridTable();
@@ -5592,10 +5857,10 @@ function renderGridMapel(c) {
       var pHeaders = [];
       for (var p = 1; maxPil >= p; p++) pHeaders.push('\x3cth class="px-2 py-1.5 border text-center bg-indigo-50 text-indigo-900">Pil ' + p + '\x3c/th>');
       legendHtml =
-        '\x3cdiv class="px-4 py-2.5 border-b bg-indigo-50/40 shrink-0 max-h-44 overflow-auto custom-scrollbar">' +
-          '\x3cdiv class="text-[11px] font-black text-indigo-900 mb-1.5">🗺️ Legenda Pemetaan Kolom Mapel Pilihan Sem 3, 4 &amp; 5 Per Kelas (Sama Seperti Sheet DATA NILAI PARALEL):\x3c/div>' +
-          '\x3ctable class="w-full text-[11px] border-collapse bg-white">' +
-            '\x3cthead>\x3ctr>\x3cth class="px-2 py-1.5 border text-left bg-slate-100">Kelas\x3c/th>\x3cth class="px-2 py-1.5 border text-center bg-slate-100">Rumpun\x3c/th>' + pHeaders.join('') + '\x3c/tr>\x3c/thead>' +
+        '\x3cdiv class="px-3 md:px-4 py-2.5 border-b bg-indigo-50/40 shrink-0 max-h-44 overflow-auto custom-scrollbar mob-touch-scroll">' +
+          '\x3cdiv class="text-[11px] font-black text-indigo-900 mb-1.5">🗺️ Legenda Pemetaan Kolom Mapel Pilihan Sem 3, 4 &amp; 5 Per Kelas:\x3c/div>' +
+          '\x3ctable class="w-full text-[11px] border-collapse bg-white whitespace-nowrap">' +
+            '\x3cthead>\x3ctr>\x3cth class="px-2 py-1.5 border text-left bg-slate-100 !pr-2">Kelas\x3c/th>\x3cth class="px-2 py-1.5 border text-center bg-slate-100 !pr-2">Rumpun\x3c/th>' + pHeaders.join('') + '\x3c/tr>\x3c/thead>' +
             '\x3ctbody>' +
               appState.classes.map(function(k) {
                 var arr = pilMap[k.id] || [];
@@ -5609,48 +5874,55 @@ function renderGridMapel(c) {
     }
 
     var jumpBtn = function(id, lbl, cls) {
-      return '\x3cbutton type="button" onclick="jumpGridParallelTo(\'' + id + '\')" class="px-2 py-0.5 rounded text-[10.5px] font-black border cursor-pointer transition-colors ' + cls + '">' + lbl + '\x3c/button>';
+      return '\x3cbutton type="button" onclick="jumpGridParallelTo(\'' + id + '\')" class="px-2 py-1 md:py-0.5 rounded text-[10.5px] font-black border cursor-pointer transition-colors shrink-0 whitespace-nowrap ' + cls + '">' + lbl + '\x3c/button>';
     };
+
+    var parTableWrapCls = isMobCard ? 'hidden md:block flex-1 min-h-0 overflow-auto custom-scrollbar eligio-grid-wrap cursor-grab' : 'flex-1 min-h-[60vh] md:min-h-0 overflow-auto custom-scrollbar eligio-grid-wrap mob-touch-scroll cursor-grab';
 
     c.innerHTML =
       '\x3cdiv class="' + shellCls + '">' +
         topTabsHtml +
-        '\x3cdiv class="px-4 py-2 border-b bg-slate-50 flex flex-wrap gap-2 justify-between items-center shrink-0">' +
-          '\x3cdiv class="flex flex-wrap gap-2 items-center flex-1 min-w-[240px]">' +
-            '\x3cselect id="gridParFilter" onchange="gridParallelFilter=this.value;renderGridParallelTable();" class="px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-xs bg-white cursor-pointer">' +
-              '\x3coption value="ALL"' + (gridParallelFilter==='ALL'?' selected':'') + '>🌟 Semua Paralel\x3c/option>' +
+        '\x3cdiv class="px-3 md:px-4 py-2 border-b bg-slate-50 flex flex-col md:flex-row md:flex-wrap gap-2 md:justify-between md:items-center shrink-0">' +
+          '\x3cdiv class="flex items-center gap-1.5 md:gap-2 flex-1 min-w-0">' +
+            '\x3cselect id="gridParFilter" onchange="gridParallelFilter=this.value;gridParMobileLimit=40;renderGridParallelTable();" class="px-2 md:px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-[11px] md:text-xs bg-white cursor-pointer max-w-[115px] md:max-w-none">' +
+              '\x3coption value="ALL"' + (gridParallelFilter==='ALL'?' selected':'') + '>🌟 Paralel\x3c/option>' +
               getRumpunList().map(function(rm) { return '\x3coption value="' + escHtml(rm.id) + '"' + (gridParallelFilter===rm.id?' selected':'') + '>' + escHtml(rm.icon + ' ' + rm.label) + '\x3c/option>'; }).join('') +
               appState.classes.map(function(k) { return '\x3coption value="' + escHtml(k.id) + '"' + (gridParallelFilter===k.id?' selected':'') + '>' + escHtml(k.name) + '\x3c/option>'; }).join('') +
             '\x3c/select>' +
-            '\x3cselect id="gridParSort" onchange="gridParallelSort=this.value;renderGridParallelTable();" class="px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-xs bg-white cursor-pointer">' +
-              '\x3coption value="RANK"' + (gridParallelSort==='RANK'?' selected':'') + '>🏆 Urut Rank Tertinggi\x3c/option>' +
-              '\x3coption value="CLASS_NAME"' + (gridParallelSort==='CLASS_NAME'?' selected':'') + '>🏛️ Urut Kelas &amp; Abjad Nama\x3c/option>' +
+            '\x3cselect id="gridParSort" onchange="gridParallelSort=this.value;renderGridParallelTable();" class="px-2 md:px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-[11px] md:text-xs bg-white cursor-pointer max-w-[105px] md:max-w-none">' +
+              '\x3coption value="RANK"' + (gridParallelSort==='RANK'?' selected':'') + '>🏆 Rank\x3c/option>' +
+              '\x3coption value="CLASS_NAME"' + (gridParallelSort==='CLASS_NAME'?' selected':'') + '>🏛️ Kelas\x3c/option>' +
             '\x3c/select>' +
-            '\x3cinput type="text" id="gridParSearch" onkeyup="debouncedGridParallelSearch()" placeholder="🔍 Cari Nama / NISN..." class="flex-1 min-w-[150px] max-w-xs px-3 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">' +
-            '\x3cbutton type="button" onclick="toggleGridParallelLegend()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ' +
-              (gridParallelShowLegend ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white hover:bg-indigo-50 text-indigo-700 border-indigo-200') + '">🗺️ Legenda Mapel\x3c/button>' +
+            '\x3cinput type="text" id="gridParSearch" onkeyup="debouncedGridParallelSearch()" placeholder="🔍 Cari..." class="flex-1 min-w-0 md:max-w-xs px-2.5 md:px-3 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">' +
           '\x3c/div>' +
-          '\x3cdiv class="flex items-center gap-2 shrink-0">' +
-            '\x3cspan id="gridParCount" class="text-[11px] font-bold text-slate-500 hidden sm:inline">\x3c/span>' +
-            '\x3cbutton type="button" onclick="exportGridParallelExcel()" class="el-btn-primary px-3.5 py-1.5 rounded-lg text-xs font-black shadow-sm cursor-pointer">📥 Export Excel Paralel 5 Sem\x3c/button>' +
+          '\x3cdiv class="mob-scroll-strip md:flex items-center gap-1.5 md:gap-2 shrink-0">' +
+            '\x3cspan id="gridParCount" class="text-[11px] font-bold text-slate-500 px-1 self-center shrink-0">\x3c/span>' +
+            '\x3cdiv class="md:hidden">' + buildCrosshairToolbarHtml() + '\x3c/div>' +
+            '\x3cbutton type="button" onclick="toggleGridParallelLegend()" class="px-2.5 py-1.5 rounded-lg text-[11px] md:text-xs font-bold border transition-colors cursor-pointer shrink-0 whitespace-nowrap ' +
+              (gridParallelShowLegend ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white hover:bg-indigo-50 text-indigo-700 border-indigo-200') + '">🗺️ Legenda\x3c/button>' +
+            '\x3cbutton type="button" onclick="exportGridParallelExcel()" class="el-btn-primary px-3 py-1.5 rounded-lg text-[11px] md:text-xs font-black shadow-sm cursor-pointer shrink-0 whitespace-nowrap">📥 Export Excel\x3cspan class="hidden sm:inline"> Paralel 5 Sem\x3c/span>\x3c/button>' +
+            '\x3cbutton type="button" onclick="toggleGridFullscreen()" class="md:hidden px-2.5 py-1.5 rounded-lg text-[11px] font-bold border shrink-0 whitespace-nowrap ' + (gridFullScreen ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300') + '">' + (gridFullScreen ? '✕ Tutup' : '⛶ Full') + '\x3c/button>' +
           '\x3c/div>' +
         '\x3c/div>' +
-        '\x3cdiv class="px-4 py-1.5 border-b bg-white flex flex-wrap items-center justify-between gap-2 shrink-0">' +
-          '\x3cdiv class="flex flex-wrap items-center gap-1">' +
-            '\x3cspan class="text-[10.5px] font-bold text-slate-400 mr-1">Lompat Cepat:\x3c/span>' +
-            jumpBtn('START', '⏮ Identitas', 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200') +
-            jumpBtn('gp-sem-1', 'Sem 1', 'bg-blue-50 hover:bg-blue-100 text-blue-700 border-blue-200') +
-            jumpBtn('gp-sem-2', 'Sem 2', 'bg-teal-50 hover:bg-teal-100 text-teal-700 border-teal-200') +
-            jumpBtn('gp-sem-3', 'Sem 3', 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200') +
-            jumpBtn('gp-sem-4', 'Sem 4', 'bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200') +
-            jumpBtn('gp-sem-5', 'Sem 5', 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200') +
-            jumpBtn('END', '🏆 Hasil Akhir ⏭', 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-300') +
-            '\x3cbutton type="button" id="btnJumpGridCutoff" onclick="jumpGridParallelToCutoff()" class="px-2.5 py-0.5 rounded text-[10.5px] font-black border bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-300 cursor-pointer transition-colors">🔑 Juru Kunci\x3c/button>' +
+        '\x3cdiv class="px-3 md:px-4 py-1.5 border-b bg-white flex items-center justify-between gap-2 shrink-0">' +
+          '\x3cdiv class="mob-scroll-strip md:flex-wrap items-center gap-1">' +
+            '\x3cspan class="hidden sm:inline text-[10.5px] font-bold text-slate-400 mr-1 shrink-0">Lompat:\x3c/span>' +
+            '\x3cbutton type="button" id="btnJumpGridCutoff" onclick="jumpGridParallelToCutoff()" class="px-2.5 py-1 md:py-0.5 rounded text-[10.5px] font-black border bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-300 cursor-pointer transition-colors shrink-0 whitespace-nowrap">🔑 Juru Kunci\x3c/button>' +
+            '\x3cspan class="' + (isMobCard ? 'hidden md:contents' : 'contents') + '">' +
+              jumpBtn('START', '⏮ Info', 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200') +
+              jumpBtn('gp-sem-1', 'S1', 'bg-blue-50 hover:bg-blue-100 text-blue-700 border-blue-200') +
+              jumpBtn('gp-sem-2', 'S2', 'bg-teal-50 hover:bg-teal-100 text-teal-700 border-teal-200') +
+              jumpBtn('gp-sem-3', 'S3', 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200') +
+              jumpBtn('gp-sem-4', 'S4', 'bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200') +
+              jumpBtn('gp-sem-5', 'S5', 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200') +
+              jumpBtn('END', '🏆 Akhir ⏭', 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-300') +
+            '\x3c/span>' +
           '\x3c/div>' +
-          '\x3cspan class="text-[10px] text-slate-400 font-semibold hidden md:inline">Tip: Klik sel untuk sorot baris &amp; kolom • Klik-tahan untuk geser tabel\x3c/span>' +
+          '\x3cspan class="text-[10px] text-slate-400 font-semibold hidden md:inline shrink-0">Tip: Klik sel untuk sorot baris &amp; kolom • Klik-tahan untuk geser tabel\x3c/span>' +
         '\x3c/div>' +
         legendHtml +
-        '\x3cdiv id="gridParWrap" class="flex-1 min-h-0 overflow-auto custom-scrollbar eligio-grid-wrap cursor-grab">' +
+        '\x3cdiv id="gridParCardList" class="' + (isMobCard ? (gridFullScreen ? 'md:hidden flex-1 min-h-0 overflow-auto p-2.5 space-y-2.5 bg-slate-50/70' : 'md:hidden p-2.5 space-y-2.5 bg-slate-50/70') : 'hidden') + '">\x3c/div>' +
+        '\x3cdiv id="gridParWrap" class="' + parTableWrapCls + '">' +
           '\x3ctable class="gp-table text-left text-[11px] whitespace-nowrap">' +
             '\x3ccolgroup id="gridParColGroup">\x3c/colgroup>' +
             '\x3cthead id="gridParHead">\x3c/thead>' +
@@ -5668,40 +5940,89 @@ window.renderGridTable = function() {
   var sem = parseInt(document.getElementById('gridSem').value, 10), cls = document.getElementById('gridClass').value, qEl = document.getElementById('gridSearch'), q = (qEl ? qEl.value : '').toLowerCase();
   var fLim = getFaseESemLimit(); var mps = [].concat(fLim >= sem ? (appState.curriculum.faseE||[]) : (appState.curriculum.faseFWajib||[]), fLim >= sem ? [] : (appState.curriculum.faseFPilihan[cls]||[]));
   var hIdx = 0;
-  document.getElementById('gridHead').innerHTML =
-    '\x3ctr>' +
-      '\x3cth data-col="' + (hIdx++) + '" class="p-2.5 sticky top-0 left-0 bg-slate-900 z-30 w-11 text-center !pr-2.5">No\x3c/th>' +
-      '\x3cth data-col="' + (hIdx++) + '" class="p-2.5 sticky top-0 left-11 bg-slate-900 z-30 min-w-[200px] !pr-2.5">Nama Murid\x3c/th>' +
-      mps.map(function(m) { return '\x3cth data-col="' + (hIdx++) + '" class="p-2.5 text-center sticky top-0 bg-slate-900 z-20 !pr-2.5">' + escHtml(m) + '\x3c/th>'; }).join('') +
-      '\x3cth data-col="' + (hIdx++) + '" class="p-2.5 text-right sticky top-0 bg-indigo-900 z-20 !pr-2.5">Jml Sem ' + sem + '\x3c/th>' +
-      '\x3cth data-col="' + (hIdx++) + '" class="p-2.5 text-right sticky top-0 bg-amber-800 z-20 !pr-2.5">Rata Sem ' + sem + '\x3c/th>' +
-      '\x3cth data-col="' + (hIdx++) + '" class="p-2.5 text-right sticky top-0 bg-emerald-800 z-20 !pr-2.5">Jml 5 Sem\x3c/th>' +
-    '\x3c/tr>';
+  var hd = document.getElementById('gridHead');
+  if (hd) {
+    hd.innerHTML =
+      '\x3ctr>' +
+        '\x3cth data-col="' + (hIdx++) + '" class="gs-st0 p-2.5 sticky top-0 left-0 bg-slate-900 z-30 text-center !pr-2.5">No\x3c/th>' +
+        '\x3cth data-col="' + (hIdx++) + '" class="gs-st1 p-2.5 sticky top-0 bg-slate-900 z-30 !pr-2.5">Nama Murid\x3c/th>' +
+        mps.map(function(m) { return '\x3cth data-col="' + (hIdx++) + '" class="p-2.5 text-center sticky top-0 bg-slate-900 z-20 !pr-2.5">' + escHtml(m) + '\x3c/th>'; }).join('') +
+        '\x3cth data-col="' + (hIdx++) + '" class="p-2.5 text-right sticky top-0 bg-indigo-900 z-20 !pr-2.5">Jml Sem ' + sem + '\x3c/th>' +
+        '\x3cth data-col="' + (hIdx++) + '" class="p-2.5 text-right sticky top-0 bg-amber-800 z-20 !pr-2.5">Rata Sem ' + sem + '\x3c/th>' +
+        '\x3cth data-col="' + (hIdx++) + '" class="p-2.5 text-right sticky top-0 bg-emerald-800 z-20 !pr-2.5">Jml 5 Sem\x3c/th>' +
+      '\x3c/tr>';
+  }
   var cutMetaSingle = getGridCutoffMeta();
+  var filtered = getActiveSchoolStudents().filter(function(s) { return s.classId === cls && (s.name||'').toLowerCase().indexOf(q) !== -1; });
   var no = 1;
-  document.getElementById('gridBody').innerHTML = getActiveSchoolStudents().filter(function(s) { return s.classId === cls && (s.name||'').toLowerCase().indexOf(q) !== -1; }).map(function(s) {
-    var cutInfo = getStudentCutoffBadgeInfo(s, cls, cutMetaSingle);
-    var semSum = 0, semCnt = 0, cIdx = 0;
-    var nameHtml = cutInfo
-      ? '\x3cspan class="font-black text-amber-950">' + escHtml(s.name) + '\x3c/span> \x3cspan class="ml-1.5 px-1.5 py-0.5 bg-rose-600 text-white rounded text-[9.5px] font-black shadow-sm" title="' + escHtml(cutInfo.fullLabel) + '">' + escHtml(cutInfo.tag) + '\x3c/span>'
-      : escHtml(s.name);
-    var firstCols = '\x3ctd data-col="' + (cIdx++) + '" class="p-2 sticky left-0 bg-white text-center font-bold ' + (cutInfo ? 'text-rose-700' : 'text-slate-500') + '">' + (cutInfo ? ('🔑' + (no++)) : (no++)) + '\x3c/td>' +
-      '\x3ctd data-col="' + (cIdx++) + '" class="p-2 sticky left-11 bg-white font-bold text-slate-800">' + nameHtml + '\x3c/td>';
-    var cells = mps.map(function(m) {
-      var v = getGradeWithCanonFallback(s.grades && s.grades['sem' + sem], m);
-      if (!isNaN(v)) { semSum += v; semCnt++; }
-      return '\x3ctd data-col="' + (cIdx++) + '" class="p-2 text-center ' + (isNaN(v) ? 'bg-rose-50 text-rose-400' : '') + '">' + (!isNaN(v) ? v : '-') + '\x3c/td>';
-    }).join('');
-    var semAvg = semCnt > 0 ? (semSum / semCnt).toFixed(2) : '0.00';
-    var sum5 = (s.calc && s.calc.grandSum) || (s.calc && s.calc.sem5Sum) || 0;
-    var sum5Txt = Number.isInteger(sum5) ? String(sum5) : sum5.toFixed(2);
-    return '\x3ctr data-rid="' + escHtml(s.id) + '"' + (cutInfo ? ' class="gs-cutoff-row" title="' + escHtml(cutInfo.fullLabel) + '"' : '') + '>' +
-      firstCols + cells +
-      '\x3ctd data-col="' + (cIdx++) + '" class="p-2 text-right font-black text-indigo-700 bg-indigo-50/50">' + (Number.isInteger(semSum) ? semSum : semSum.toFixed(2)) + '\x3c/td>' +
-      '\x3ctd data-col="' + (cIdx++) + '" class="p-2 text-right font-black text-blue-700 bg-amber-50/40">' + semAvg + '\x3c/td>' +
-      '\x3ctd data-col="' + (cIdx++) + '" class="p-2 text-right font-black text-emerald-700 bg-emerald-50/50">' + sum5Txt + '\x3c/td>' +
-    '\x3c/tr>';
-  }).join('') || '\x3ctr>\x3ctd colspan="' + (mps.length + 5) + '" class="p-8 text-center text-slate-400">Tidak ada data.\x3c/td>\x3c/tr>';
+  var tb = document.getElementById('gridBody');
+  if (tb) {
+    tb.innerHTML = filtered.map(function(s) {
+      var cutInfo = getStudentCutoffBadgeInfo(s, cls, cutMetaSingle);
+      var semSum = 0, semCnt = 0, cIdx = 0;
+      var nameHtml = cutInfo
+        ? '\x3cspan class="font-black text-amber-950">' + escHtml(s.name) + '\x3c/span> \x3cspan class="ml-1 px-1.5 py-0.5 bg-rose-600 text-white rounded text-[8.5px] md:text-[9.5px] font-black shadow-sm inline-block mt-0.5" title="' + escHtml(cutInfo.fullLabel) + '">' + escHtml(cutInfo.tag) + '\x3c/span>'
+        : escHtml(s.name);
+      var firstCols = '\x3ctd data-col="' + (cIdx++) + '" class="gs-st0 p-2 sticky bg-white text-center font-bold ' + (cutInfo ? 'text-rose-700' : 'text-slate-500') + '">' + (cutInfo ? ('🔑' + (no++)) : (no++)) + '\x3c/td>' +
+        '\x3ctd data-col="' + (cIdx++) + '" class="gs-st1 p-2 sticky bg-white font-bold text-slate-800">' + nameHtml + '\x3c/td>';
+      var cells = mps.map(function(m) {
+        var v = getGradeWithCanonFallback(s.grades && s.grades['sem' + sem], m);
+        if (!isNaN(v)) { semSum += v; semCnt++; }
+        return '\x3ctd data-col="' + (cIdx++) + '" class="p-2 text-center ' + (isNaN(v) ? 'bg-rose-50 text-rose-400' : '') + '">' + (!isNaN(v) ? v : '-') + '\x3c/td>';
+      }).join('');
+      var semAvg = semCnt > 0 ? (semSum / semCnt).toFixed(2) : '0.00';
+      var sum5 = (s.calc && s.calc.grandSum) || (s.calc && s.calc.sem5Sum) || 0;
+      var sum5Txt = Number.isInteger(sum5) ? String(sum5) : sum5.toFixed(2);
+      return '\x3ctr data-rid="' + escHtml(s.id) + '"' + (cutInfo ? ' class="gs-cutoff-row" title="' + escHtml(cutInfo.fullLabel) + '"' : '') + '>' +
+        firstCols + cells +
+        '\x3ctd data-col="' + (cIdx++) + '" class="p-2 text-right font-black text-indigo-700 bg-indigo-50/50">' + (Number.isInteger(semSum) ? semSum : semSum.toFixed(2)) + '\x3c/td>' +
+        '\x3ctd data-col="' + (cIdx++) + '" class="p-2 text-right font-black text-blue-700 bg-amber-50/40">' + semAvg + '\x3c/td>' +
+        '\x3ctd data-col="' + (cIdx++) + '" class="p-2 text-right font-black text-emerald-700 bg-emerald-50/50">' + sum5Txt + '\x3c/td>' +
+      '\x3c/tr>';
+    }).join('') || '\x3ctr>\x3ctd colspan="' + (mps.length + 5) + '" class="p-8 text-center text-slate-400">Tidak ada data.\x3c/td>\x3c/tr>';
+  }
+
+  var cardsEl = document.getElementById('gridSingleCardList');
+  if (cardsEl) {
+    var cNo = 1;
+    cardsEl.innerHTML = filtered.map(function(s) {
+      var cutInfo = getStudentCutoffBadgeInfo(s, cls, cutMetaSingle);
+      var semSum = 0, semCnt = 0;
+      var mpBoxes = mps.map(function(m) {
+        var v = getGradeWithCanonFallback(s.grades && s.grades['sem' + sem], m);
+        var ok = !isNaN(v);
+        if (ok) { semSum += v; semCnt++; }
+        return '\x3cdiv class="flex items-center justify-between gap-1 px-2 py-1 rounded-lg border text-[10.5px] ' + (ok ? 'bg-slate-50 border-slate-200/80' : 'bg-rose-50 border-rose-200 text-rose-500') + '">' +
+          '\x3cspan class="font-bold text-slate-500 truncate">' + escHtml(m) + '\x3c/span>' +
+          '\x3cspan class="font-black ' + (ok ? 'text-slate-900' : 'text-rose-500') + '">' + (ok ? v : '-') + '\x3c/span>' +
+        '\x3c/div>';
+      }).join('');
+      var semAvg = semCnt > 0 ? (semSum / semCnt).toFixed(2) : '0.00';
+      var sum5 = (s.calc && s.calc.grandSum) || (s.calc && s.calc.sem5Sum) || 0;
+      var sum5Txt = Number.isInteger(sum5) ? String(sum5) : sum5.toFixed(1);
+      var numNow = cNo++;
+      return '\x3cdiv class="' + (cutInfo ? 'bg-amber-50 border-2 border-amber-400 border-b-4 border-b-rose-600' : 'bg-white border border-slate-200') + ' rounded-xl p-3 space-y-2 shadow-xs">' +
+        '\x3cdiv class="flex items-start justify-between gap-2">' +
+          '\x3cdiv class="min-w-0 flex-1">' +
+            '\x3cdiv class="font-bold text-[13px] leading-snug text-slate-900 break-words">' +
+              '\x3cspan class="text-[11px] font-black mr-1 ' + (cutInfo ? 'text-rose-700' : 'text-slate-400') + '">' + (cutInfo ? ('🔑' + numNow) : (numNow + '.')) + '\x3c/span>' +
+              escHtml(s.name) +
+            '\x3c/div>' +
+            (cutInfo ? '\x3cdiv class="mt-1">\x3cspan class="px-1.5 py-0.5 bg-rose-600 text-white rounded text-[9px] font-black">' + escHtml(cutInfo.tag) + '\x3c/span>\x3c/div>' : '') +
+          '\x3c/div>' +
+          '\x3cdiv class="text-right shrink-0">' +
+            '\x3cdiv class="text-[9px] font-bold text-slate-400 uppercase leading-none">Rata S' + sem + '\x3c/div>' +
+            '\x3cdiv class="text-base font-black text-blue-700 leading-tight mt-0.5">' + semAvg + '\x3c/div>' +
+          '\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="grid grid-cols-2 sm:grid-cols-3 gap-1">' + mpBoxes + '\x3c/div>' +
+        '\x3cdiv class="flex items-center justify-between pt-2 border-t border-slate-100 text-[10.5px] font-black">' +
+          '\x3cspan class="text-indigo-700">Jml Sem ' + sem + ': ' + (Number.isInteger(semSum) ? semSum : semSum.toFixed(1)) + '\x3c/span>' +
+          '\x3cspan class="text-emerald-700">Jml 5 Sem: ' + sum5Txt + '\x3c/span>' +
+        '\x3c/div>' +
+      '\x3c/div>';
+    }).join('') || '\x3cdiv class="p-8 text-center text-xs text-slate-400 bg-white rounded-xl border">Tidak ada data.\x3c/div>';
+  }
 };
 
 window.renderGridParallelTable = function() {
@@ -5733,8 +6054,8 @@ window.renderGridParallelTable = function() {
   });
 
   var cgParts = [
-    '\x3ccol style="width:46px;">',
-    '\x3ccol style="width:196px;">',
+    '\x3ccol class="gp-col-rank">',
+    '\x3ccol class="gp-col-name">',
     '\x3ccol style="width:36px;">',
     '\x3ccol style="width:86px;">',
     '\x3ccol style="width:92px;">',
@@ -5766,7 +6087,7 @@ window.renderGridParallelTable = function() {
   var hCol = 0;
   var colRow =
     '\x3ctr class="gp-r2 text-slate-100 font-bold uppercase text-[10px]">' +
-      '\x3cth data-col="' + (hCol++) + '" class="gp-st0 bg-slate-800 text-center">Rank\x3c/th>' +
+      '\x3cth data-col="' + (hCol++) + '" class="gp-st0 bg-slate-800 text-center">Rk\x3c/th>' +
       '\x3cth data-col="' + (hCol++) + '" class="gp-st1 bg-slate-800 text-left">Nama Murid\x3c/th>' +
       '\x3cth data-col="' + (hCol++) + '" class="bg-slate-800 text-center">L/P\x3c/th>' +
       '\x3cth data-col="' + (hCol++) + '" class="bg-slate-800 text-center">NIS\x3c/th>' +
@@ -5826,6 +6147,7 @@ window.renderGridParallelTable = function() {
   var wrap = document.getElementById('gridParWrap');
   if (wrap) wrap.scrollTop = 0;
   paintGridParallelWindow(true);
+  renderGridParallelMobCards();
 };
 
 window.exportGridAllClasses = async function() {
