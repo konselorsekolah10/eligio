@@ -9,7 +9,7 @@
   <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ELIGIO v1.0.4 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <title>ELIGIO v1.0.6 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -87,9 +87,9 @@
     table.gs-table thead th { border-right: 1px solid rgba(255,255,255,0.15); border-bottom: 1px solid rgba(255,255,255,0.15); }
     table.gs-table td { background-color: #ffffff; }
     table.gs-table tbody tr:hover td { background-color: #f8fafc; }
-    table.gp-table tbody tr.gp-cutoff-row > td, table.gs-table tbody tr.gs-cutoff-row > td { background-color: #fef3c7 !important; border-top: 2px solid #f59e0b !important; border-bottom: 3px solid #e11d48 !important; }
-    table.gp-table tbody tr.gp-cutoff-row:hover > td, table.gs-table tbody tr.gs-cutoff-row:hover > td { background-color: #fde68a !important; }
-    table.gp-table tbody tr.gp-cutoff-row > td.gp-st0, table.gs-table tbody tr.gs-cutoff-row > td:first-child { border-left: 4px solid #059669 !important; background-color: #fde68a !important; }
+    table.gp-table tbody tr.gp-cutoff-row > td, table.gs-table tbody tr.gs-cutoff-row > td, table.el-hl-table tbody tr.rk-cutoff-row > td { background-color: #fef3c7 !important; border-top: 2px solid #f59e0b !important; border-bottom: 3px solid #e11d48 !important; }
+    table.gp-table tbody tr.gp-cutoff-row:hover > td, table.gs-table tbody tr.gs-cutoff-row:hover > td, table.el-hl-table tbody tr.rk-cutoff-row:hover > td { background-color: #fde68a !important; }
+    table.gp-table tbody tr.gp-cutoff-row > td.gp-st0, table.gs-table tbody tr.gs-cutoff-row > td:first-child, table.el-hl-table tbody tr.rk-cutoff-row > td:first-child { border-left: 4px solid #059669 !important; background-color: #fde68a !important; }
     table.gp-table tbody tr.gp-cutoff-row > td.gp-miss { background-color: #fee2e2 !important; color: #e11d48 !important; }
     .gp-preview-hl { background-image: linear-gradient(var(--el-grid-hl-bg), var(--el-grid-hl-bg)); }
     .gp-preview-active { background-color: #ffffff !important; background-image: none !important; box-shadow: inset 0 0 0 2px var(--el-grid-hl-border); font-weight: 900; color: #0f172a; }
@@ -166,7 +166,7 @@
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.0.4</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.0.6</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -205,7 +205,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 class="font-black text-slate-100 leading-tight text-base tracking-tight">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.0.4</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.0.6</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -306,9 +306,24 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v1.0.4';
+var APP_VERSION = 'v1.0.6';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v1.0.6', date: 'Des 2026', title: 'Ikon Ubah Rank Ringkas di Pemeringkatan & Tab Kelola Take Out Khusus Murid Take Out',
+    items: [
+      'Mengganti tombol teks "Ubah Rank" di tabel dan kartu HP menu Pemeringkatan menjadi tombol ikon simbol ⇅ (dengan tooltip "Ubah Peringkat Manual") agar kolom Aksi lebih ringkas dan rapi.',
+      'Menghapus 2 tab filter "Semua" dan "Aktif" pada tab Kelola Take Out sehingga halaman tersebut kini khusus menampilkan daftar murid yang sedang di-Take Out saja lengkap dengan tombol Restore.'
+    ]
+  },
+  {
+    ver: 'v1.0.5', date: 'Des 2026', title: 'Highlight & Penanda Khusus Murid Juru Kunci (Cut-Off) di Pemeringkatan',
+    items: [
+      'Menambahkan highlight baris khusus (latar amber lembut, garis tepi kiri hijau, garis batas bawah merah tegas, ikon 🔑 di kolom Rank, dan lencana 🔑 CUT-OFF) pada murid Juru Kunci di tabel & kartu HP menu Pemeringkatan, seragam dengan Rekap Grid Mapel.',
+      'Menambahkan tombol lompat cepat "🔑 Juru Kunci (#Rank)" di toolbar Pemeringkatan agar langsung menggulir ke baris atau kartu murid Juru Kunci secara otomatis (mendukung filter Paralel, Rumpun, maupun per Kelas).',
+      'Menyertakan keterangan JURU KUNCI (CUT-OFF) pada kolom Status saat mengekspor Excel Pemeringkatan 5 Semester.'
+    ]
+  },
   {
     ver: 'v1.0.4', date: 'Des 2026', title: 'Murid Eligible & SK Khusus Murid Eligible + Perapian Presisi Tombol & Tabel Seluruh Halaman HP',
     items: [
@@ -1150,11 +1165,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.0.4\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.0.6\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.0.4",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.0.6",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv>' +
           '\x3clabel class="block font-bold text-slate-700 mb-1">URL Deployment Web App (/exec) Aktif:\x3c/label>' +
           '\x3cinput id="diag-api-url" value="' + escHtml(curUrl) + '" class="w-full p-2 border rounded-lg font-mono text-[11px]" placeholder="https://script.google.com/macros/s/.../exec">' +
@@ -4253,6 +4268,7 @@ function renderRanking(c) {
           '\x3c/div>' +
           '\x3cdiv class="mob-scroll-strip md:flex items-center gap-1.5 shrink-0">' +
             (isMobCard ? '' : '\x3cdiv class="md:hidden shrink-0">' + buildCrosshairToolbarHtml() + '\x3c/div>') +
+            '\x3cbutton type="button" id="btnJumpRankCutoff" onclick="jumpRankingToCutoff()" class="hidden h-8 md:h-9 px-2.5 rounded-lg text-[11px] font-black border bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-300 cursor-pointer transition-colors shrink-0 whitespace-nowrap">🔑 Juru Kunci\x3c/button>' +
             (outCount > 0 ? '\x3cbutton type="button" onclick="toggleRankingShowTakeOut()" class="h-8 md:h-9 px-2.5 rounded-lg text-[11px] font-bold border whitespace-nowrap shrink-0 cursor-pointer ' + (rankingShowTakeOut ? 'bg-rose-50 text-rose-700 border-rose-300' : 'bg-white text-slate-600 border-slate-300') + '">' + (rankingShowTakeOut ? '👁️ Take Out (' + outCount + ')' : '🙈 Take Out (' + outCount + ')') + '\x3c/button>' : '') +
             '\x3cbutton type="button" onclick="exportRankingExcel()" class="h-8 md:h-9 px-3 md:px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] md:text-xs font-black shrink-0 whitespace-nowrap cursor-pointer">📥 Export Excel 5 Sem\x3c/button>' +
           '\x3c/div>' +
@@ -4284,29 +4300,20 @@ function renderRanking(c) {
       '\x3c/div>';
     updateRankingView();
   } else {
-    var activeSchRk = getActiveSchoolStudents();
-    var totPool = activeSchRk.filter(function(s) { return s.excluded || (s.calc && s.calc.final > 0); }).length;
-    var actCnt = activeSchRk.filter(function(s) { return s.calc && s.calc.final > 0 && !s.excluded; }).length;
-    var fBtn = function(k, lbl, cls) {
-      var act = takeOutFilter === k;
-      return '\x3cbutton type="button" onclick="setTakeOutFilter(\'' + k + '\')" class="h-8 px-2.5 md:px-3 rounded-lg text-[11px] md:text-xs font-black transition-all shrink-0 whitespace-nowrap cursor-pointer ' + (act ? cls : 'bg-white text-slate-600 border hover:bg-slate-100') + '">' + lbl + '\x3c/button>';
-    };
     sub.innerHTML =
       '\x3cdiv class="bg-white rounded-2xl border flex flex-col md:h-full md:overflow-hidden shadow-sm">' +
         '\x3cdiv class="p-3 md:p-3.5 border-b bg-rose-50/70 flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:justify-between sm:items-center">' +
-          '\x3cdiv class="mob-scroll-strip items-center gap-1.5">' +
-            fBtn('ALL', 'Semua (' + totPool + ')', 'bg-slate-800 text-white shadow-sm') +
-            fBtn('ACTIVE', '✅ Aktif (' + actCnt + ')', 'bg-emerald-600 text-white shadow-sm') +
-            fBtn('EXCLUDED', '🚫 Take Out (' + outCount + ')', 'bg-rose-600 text-white shadow-sm') +
+          '\x3cdiv class="flex items-center gap-2 min-w-0">' +
+            '\x3cspan class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-[11px] md:text-xs font-black bg-rose-600 text-white shadow-sm shrink-0 whitespace-nowrap">🚫 Take Out (' + outCount + ')\x3c/span>' +
             (isMobCard ? '' : '\x3cdiv class="md:hidden shrink-0">' + buildCrosshairToolbarHtml() + '\x3c/div>') +
           '\x3c/div>' +
-          '\x3cinput type="text" id="takeOutSearch" onkeyup="updateTakeOutView()" placeholder="🔍 Cari Nama..." class="h-9 px-3 border border-slate-300 rounded-lg text-xs sm:text-sm w-full sm:w-64 bg-white">' +
+          '\x3cinput type="text" id="takeOutSearch" onkeyup="updateTakeOutView()" placeholder="🔍 Cari Nama / NISN..." class="h-9 px-3 border border-slate-300 rounded-lg text-xs sm:text-sm w-full sm:w-64 bg-white">' +
         '\x3c/div>' +
         '\x3cdiv class="md:flex-1 md:overflow-auto overflow-x-auto custom-scrollbar mob-touch-scroll">' +
           '\x3cdiv id="takeOutCardList" class="' + (isMobCard ? 'md:hidden p-2.5 space-y-2.5 bg-slate-50/70' : 'hidden') + '">\x3c/div>' +
           '\x3cdiv class="' + (isMobCard ? 'hidden md:block' : 'block') + '">' +
             '\x3ctable id="tbl-takeout" class="el-hl-table w-full text-left text-xs md:text-sm whitespace-nowrap">' +
-              '\x3cthead class="bg-slate-800 text-slate-200 sticky top-0 text-xs uppercase">\x3ctr>\x3cth class="p-3">Nama\x3c/th>\x3cth class="p-3 text-center">Kelas\x3c/th>\x3cth class="p-3 text-center">P / R\x3c/th>\x3cth class="p-3 text-center">N.Akhir\x3c/th>\x3cth class="p-3">Status &amp; Alasan\x3c/th>\x3cth class="p-3 text-center">Aksi\x3c/th>\x3c/tr>\x3c/thead>' +
+              '\x3cthead class="bg-slate-800 text-slate-200 sticky top-0 text-xs uppercase">\x3ctr>\x3cth class="p-3">Nama\x3c/th>\x3cth class="p-3">NISN\x3c/th>\x3cth class="p-3 text-center">Kelas\x3c/th>\x3cth class="p-3 text-center">N.Akhir\x3c/th>\x3cth class="p-3">Status &amp; Alasan\x3c/th>\x3cth class="p-3 text-center !pr-3">Aksi\x3c/th>\x3c/tr>\x3c/thead>' +
               '\x3ctbody id="takeOutTbody" class="divide-y bg-white">\x3c/tbody>' +
             '\x3c/table>' +
           '\x3c/div>' +
@@ -4345,8 +4352,48 @@ window.updateRankingView = function() {
   renderRankingRows();
 };
 
+window.jumpRankingToCutoff = function() {
+  var cutId = window.currentRankingCutoffId;
+  if (!cutId) {
+    return showAlert('Belum Ada Juru Kunci', 'Murid Juru Kunci (Cut-Off) tidak ditemukan pada filter/pencarian saat ini.', 'info');
+  }
+  var isMobCard = isMobileScreenNow() && mobileViewMode !== 'table';
+  var el = document.getElementById((isMobCard ? 'rk-mob-card-' : 'rk-row-') + cutId);
+  if (el && el.scrollIntoView) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+};
+
 window.renderRankingRows = function() {
   var si = getActiveSemesterInfo();
+  var fEl = document.getElementById('rankFilter');
+  var curScope = fEl ? fEl.value : 'ALL';
+  var cutMeta = typeof getGridCutoffMeta === 'function' ? getGridCutoffMeta() : null;
+  var cutMap = {};
+  var primaryCutStu = null, primaryCutInfo = null;
+  window.currentRankingData.forEach(function(s) {
+    if (s.excluded || !cutMeta) return;
+    var info = getStudentCutoffBadgeInfo(s, curScope, cutMeta);
+    if (info) {
+      cutMap[s.id] = info;
+      if (!primaryCutStu) {
+        primaryCutStu = s;
+        primaryCutInfo = info;
+      }
+    }
+  });
+  window.currentRankingCutoffId = primaryCutStu ? primaryCutStu.id : '';
+  var jumpBtn = document.getElementById('btnJumpRankCutoff');
+  if (jumpBtn) {
+    if (primaryCutStu && primaryCutInfo) {
+      jumpBtn.classList.remove('hidden');
+      jumpBtn.innerHTML = '🔑 Juru Kunci (#' + primaryCutStu.rank + ')';
+      jumpBtn.title = 'Lompat ke baris Juru Kunci: ' + primaryCutStu.name + ' — ' + primaryCutInfo.fullLabel;
+    } else {
+      jumpBtn.classList.add('hidden');
+    }
+  }
+
   var fmtSem = function(s, idx) {
     var v = s.calc && s.calc.sem && s.calc.sem[idx];
     if (v !== undefined && v !== null && v > 0) return v.toFixed(2);
@@ -4361,27 +4408,30 @@ window.renderRankingRows = function() {
   var tb = document.getElementById('rankingTbody');
   if (tb) {
     tb.innerHTML = window.currentRankingData.map(function(s) {
+      var cutInfo = cutMap[s.id] || null;
       var hasManual = s.manualScore !== undefined && s.manualScore !== null;
       var mutTag = s.mutasiType === 'UNDUR_DIRI' ? ' \x3cspan class="text-[9px] bg-orange-100 text-orange-800 px-1 rounded">UNDUR DIRI ELIGIBLE\x3c/span>' : (s.mutasiType === 'MASUK' ? ' \x3cspan class="text-[9px] bg-purple-100 text-purple-700 px-1 rounded">MUTASI\x3c/span>' : '');
       var manTag = (!s.excluded && hasManual) ? ' \x3cspan class="text-[9px] bg-amber-100 text-amber-800 border border-amber-200 px-1 rounded" title="Peringkat manual: ' + escHtml(s.manualReason || 'Penyesuaian manual') + '">📌 MANUAL\x3c/span>' : '';
+      var cutTag = cutInfo ? ' \x3cspan class="ml-1 px-1.5 py-0.5 bg-rose-600 text-white rounded text-[9px] font-black shadow-sm inline-block align-middle" title="' + escHtml(cutInfo.fullLabel) + '">' + escHtml(cutInfo.tag) + '\x3c/span>' : '';
       var nm = (s.excluded
         ? '\x3cspan class="line-through text-slate-400">' + escHtml(s.name) + '\x3c/span> \x3cspan class="text-[9px] bg-rose-100 text-rose-700 px-1 rounded" title="' + escHtml(s.excludeReason || 'Take Out') + '">TAKE OUT\x3c/span>' + (s.excludeReason ? '\x3cdiv class="text-[10px] text-rose-500 font-normal">' + escHtml(s.excludeReason) + '\x3c/div>' : '')
-        : escHtml(s.name)) + mutTag + manTag;
+        : (cutInfo ? '\x3cspan class="font-black text-amber-950">' + escHtml(s.name) + '\x3c/span>' : escHtml(s.name))) + cutTag + mutTag + manTag;
       var rkCell = s.excluded
         ? '\x3cspan class="px-1.5 py-0.5 bg-rose-100 text-rose-700 rounded text-[10px] font-black">OUT\x3c/span>'
-        : String(s.rank || '-');
+        : (cutInfo ? ('🔑' + String(s.rank || '-')) : String(s.rank || '-'));
       var actBtns = s.excluded
         ? '\x3cbutton type="button" onclick="restoreStudent(\'' + escHtml(s.id) + '\')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-bold cursor-pointer">↩️ Restore\x3c/button>'
         : ('\x3cdiv class="inline-flex items-center gap-1">' +
-            '\x3cbutton type="button" onclick="openEditRankModal(\'' + escHtml(s.id) + '\')" class="px-2 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded text-xs font-bold cursor-pointer">Ubah Rank\x3c/button>' +
+            '\x3cbutton type="button" onclick="openEditRankModal(\'' + escHtml(s.id) + '\')" title="Ubah Peringkat Manual" aria-label="Ubah Peringkat Manual" class="w-7 h-7 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-sm font-black inline-flex items-center justify-center cursor-pointer">⇅\x3c/button>' +
             (hasManual ? '\x3cbutton type="button" onclick="restoreRank(\'' + escHtml(s.id) + '\')" title="Kembalikan ke peringkat otomatis" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded text-xs font-bold cursor-pointer">Reset\x3c/button>' : '') +
             '\x3cbutton type="button" onclick="takeOutStudent(\'' + escHtml(s.id) + '\')" title="Keluarkan dari pemeringkatan (peringkat di bawahnya otomatis naik)" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded text-xs font-bold cursor-pointer">🚫 Take Out\x3c/button>' +
           '\x3c/div>');
       var sumTip = si.isFullSNBP
         ? 'Akumulasi penuh 5 semester (' + ((s.calc && s.calc.sem5MapelCount) || 0) + ' mapel)'
         : 'Sementara ' + si.activeSem + '/5 semester (' + ((s.calc && s.calc.sem5MapelCount) || 0) + ' mapel) — otomatis memperbarui setelah Sem 5 diinput';
-      return '\x3ctr class="' + (s.excluded ? 'bg-rose-50/40' : 'hover:bg-blue-50/30') + '">' +
-        '\x3ctd class="px-2.5 py-2.5 text-center font-black text-amber-600">' + rkCell + '\x3c/td>' +
+      var trCls = s.excluded ? 'bg-rose-50/40' : (cutInfo ? 'rk-cutoff-row' : 'hover:bg-blue-50/30');
+      return '\x3ctr id="rk-row-' + escHtml(s.id) + '" class="' + trCls + '"' + (cutInfo ? ' title="' + escHtml(cutInfo.fullLabel) + '"' : '') + '>' +
+        '\x3ctd class="px-2.5 py-2.5 text-center font-black ' + (cutInfo ? 'text-rose-700' : 'text-amber-600') + '">' + rkCell + '\x3c/td>' +
         '\x3ctd class="px-2.5 py-2.5 text-slate-500 text-xs font-mono">' + escHtml(s.nisn) + '\x3c/td>' +
         '\x3ctd class="px-2.5 py-2.5 font-bold">' + nm + '\x3c/td>' +
         '\x3ctd class="px-2.5 py-2.5 text-center font-bold">' + escHtml(s.classId) + '\x3c/td>' +
@@ -4401,37 +4451,42 @@ window.renderRankingRows = function() {
   if (cardsEl) {
     cardsEl.innerHTML = window.currentRankingData.map(function(s) {
       var isOut = Boolean(s.excluded);
-      var rkBadgeCls = isOut ? 'bg-rose-100 text-rose-700' : (3 >= s.rank ? 'bg-amber-500 text-white shadow-sm' : 'bg-amber-100 text-amber-800');
-      var rkBadgeTxt = isOut ? 'OUT' : ('#' + s.rank);
+      var cutInfo = cutMap[s.id] || null;
+      var rkBadgeCls = isOut ? 'bg-rose-100 text-rose-700' : (cutInfo ? 'bg-rose-600 text-white shadow-sm' : (3 >= s.rank ? 'bg-amber-500 text-white shadow-sm' : 'bg-amber-100 text-amber-800'));
+      var rkBadgeTxt = isOut ? 'OUT' : (cutInfo ? ('🔑' + s.rank) : ('#' + s.rank));
       var hasManual = !isOut && s.manualScore !== undefined && s.manualScore !== null;
       var mutTag = s.mutasiType === 'UNDUR_DIRI' ? '\x3cspan class="px-1.5 py-0.5 bg-orange-100 text-orange-800 rounded text-[9.5px] font-black">UNDUR DIRI ELIGIBLE\x3c/span>' : (s.mutasiType === 'MASUK' ? '\x3cspan class="px-1.5 py-0.5 bg-purple-100 text-purple-700 rounded text-[9.5px] font-black">MUTASI\x3c/span>' : '');
       var outTag = isOut ? '\x3cspan class="px-1.5 py-0.5 bg-rose-100 text-rose-700 rounded text-[9.5px] font-black">TAKE OUT\x3c/span>' : '';
       var manTag = hasManual ? '\x3cspan class="px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded text-[9.5px] font-black">📌 RANK MANUAL\x3c/span>' : '';
+      var cutTagMob = cutInfo ? '\x3cspan class="px-1.5 py-0.5 bg-rose-600 text-white rounded text-[9.5px] font-black shadow-sm">' + escHtml(cutInfo.tag) + '\x3c/span>' : '';
       var semGrid = [1,2,3,4,5].map(function(idx) {
         var pv = fmtSemPlain(s, idx);
-        return '\x3cdiv class="bg-slate-50 border border-slate-200/80 rounded-lg py-1 text-center">' +
+        return '\x3cdiv class="' + (cutInfo ? 'bg-white/90 border-amber-300/80' : 'bg-slate-50 border-slate-200/80') + ' border rounded-lg py-1 text-center">' +
           '\x3cdiv class="text-[9px] font-bold text-slate-400 leading-none">S' + idx + '\x3c/div>' +
           '\x3cdiv class="text-[10.5px] font-mono font-bold ' + (pv === '-' ? 'text-slate-300' : 'text-slate-700') + ' mt-0.5">' + pv + '\x3c/div>' +
         '\x3c/div>';
       }).join('');
       var mobActions = isOut
         ? '\x3cbutton type="button" onclick="restoreStudent(\'' + escHtml(s.id) + '\')" class="flex-1 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-black cursor-pointer">↩️ Restore ke Pemeringkatan\x3c/button>'
-        : ('\x3cbutton type="button" onclick="openEditRankModal(\'' + escHtml(s.id) + '\')" class="flex-1 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-[11px] font-black cursor-pointer">🏆 Ubah Rank\x3c/button>' +
-           (hasManual ? '\x3cbutton type="button" onclick="restoreRank(\'' + escHtml(s.id) + '\')" class="px-2.5 py-1.5 bg-amber-50 text-amber-800 border border-amber-200 rounded-lg text-[11px] font-bold cursor-pointer">Reset\x3c/button>' : '') +
-           '\x3cbutton type="button" onclick="takeOutStudent(\'' + escHtml(s.id) + '\')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-black cursor-pointer">🚫 Take Out\x3c/button>');
-      return '\x3cdiv class="' + (isOut ? 'bg-rose-50/45 border-rose-200' : 'bg-white border-slate-200') + ' border rounded-xl p-3 space-y-2 shadow-xs">' +
+        : ('\x3cbutton type="button" onclick="openEditRankModal(\'' + escHtml(s.id) + '\')" title="Ubah Peringkat Manual" aria-label="Ubah Peringkat Manual" class="w-9 h-8 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-sm font-black inline-flex items-center justify-center shrink-0 cursor-pointer">⇅\x3c/button>' +
+           (hasManual ? '\x3cbutton type="button" onclick="restoreRank(\'' + escHtml(s.id) + '\')" title="Kembalikan ke peringkat otomatis" class="h-8 px-2.5 bg-amber-50 text-amber-800 border border-amber-200 rounded-lg text-[11px] font-bold cursor-pointer">Reset\x3c/button>' : '') +
+           '\x3cbutton type="button" onclick="takeOutStudent(\'' + escHtml(s.id) + '\')" class="flex-1 h-8 px-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-black cursor-pointer">🚫 Take Out\x3c/button>');
+      var cardCls = isOut
+        ? 'bg-rose-50/45 border border-rose-200'
+        : (cutInfo ? 'bg-amber-50 border-2 border-amber-400 border-b-4 border-b-rose-600 border-l-4 border-l-emerald-600' : 'bg-white border border-slate-200');
+      return '\x3cdiv id="rk-mob-card-' + escHtml(s.id) + '" class="' + cardCls + ' rounded-xl p-3 space-y-2 shadow-xs"' + (cutInfo ? ' title="' + escHtml(cutInfo.fullLabel) + '"' : '') + '>' +
         '\x3cdiv class="flex items-start justify-between gap-2">' +
           '\x3cdiv class="flex items-start gap-2.5 min-w-0 flex-1">' +
             '\x3cdiv class="w-9 h-9 rounded-xl ' + rkBadgeCls + ' flex items-center justify-center font-black text-[11px] shrink-0">' + rkBadgeTxt + '\x3c/div>' +
             '\x3cdiv class="min-w-0 flex-1">' +
-              '\x3cdiv class="font-bold text-[13px] leading-snug break-words ' + (isOut ? 'line-through text-slate-400' : 'text-slate-800') + '">' + escHtml(s.name) + '\x3c/div>' +
+              '\x3cdiv class="font-bold text-[13px] leading-snug break-words ' + (isOut ? 'line-through text-slate-400' : (cutInfo ? 'font-black text-amber-950' : 'text-slate-800')) + '">' + escHtml(s.name) + '\x3c/div>' +
               '\x3cdiv class="flex flex-wrap items-center gap-1.5 mt-1 text-[10.5px] text-slate-500 font-semibold">' +
-                '\x3cspan class="px-1.5 py-0.5 bg-slate-100 text-slate-800 rounded font-black text-[10px]">' + escHtml(s.classId || '-') + '\x3c/span>' +
+                '\x3cspan class="px-1.5 py-0.5 ' + (cutInfo ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-800') + ' rounded font-black text-[10px]">' + escHtml(s.classId || '-') + '\x3c/span>' +
                 '\x3cspan class="font-mono">' + escHtml(s.nisn || '-') + '\x3c/span>' +
                 '\x3cspan class="text-slate-300">•\x3c/span>' +
                 '\x3cspan class="text-indigo-700 font-black">Jml: ' + ((s.calc && s.calc.sem5Sum) || 0).toFixed(2) + '\x3c/span>' +
               '\x3c/div>' +
-              (outTag || mutTag || manTag ? '\x3cdiv class="flex flex-wrap gap-1 mt-1">' + outTag + mutTag + manTag + '\x3c/div>' : '') +
+              (cutTagMob || outTag || mutTag || manTag ? '\x3cdiv class="flex flex-wrap gap-1 mt-1">' + cutTagMob + outTag + mutTag + manTag + '\x3c/div>' : '') +
               (isOut && s.excludeReason ? '\x3cp class="text-[10.5px] text-rose-600 font-semibold mt-0.5">Alasan: ' + escHtml(s.excludeReason) + '\x3c/p>' : '') +
             '\x3c/div>' +
           '\x3c/div>' +
@@ -4441,7 +4496,7 @@ window.renderRankingRows = function() {
           '\x3c/div>' +
         '\x3c/div>' +
         '\x3cdiv class="grid grid-cols-5 gap-1">' + semGrid + '\x3c/div>' +
-        '\x3cdiv class="flex items-center gap-1.5 pt-2 border-t border-slate-100">' + mobActions + '\x3c/div>' +
+        '\x3cdiv class="flex items-center gap-1.5 pt-2 border-t ' + (cutInfo ? 'border-amber-200/80' : 'border-slate-100') + '">' + mobActions + '\x3c/div>' +
       '\x3c/div>';
     }).join('') || '\x3cdiv class="p-8 text-center text-xs text-slate-400 bg-white rounded-xl border">Belum ada data pemeringkatan.\x3c/div>';
   }
@@ -4450,10 +4505,14 @@ window.renderRankingRows = function() {
 window.exportRankingExcel = async function() {
   await ensureXlsxLoaded();
   var wb = XLSX.utils.book_new();
+  var fEl = document.getElementById('rankFilter');
+  var curScope = fEl ? fEl.value : 'ALL';
+  var cutMeta = typeof getGridCutoffMeta === 'function' ? getGridCutoffMeta() : null;
   var gv = function(s, idx) { var v = s.calc && s.calc.sem && s.calc.sem[idx]; return (v !== undefined && v !== null && v > 0) ? Number(v.toFixed(2)) : ''; };
   var rows = [['Rank', 'NISN', 'Nama Murid', 'Kelas', 'Rumpun', 'Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Jumlah Nilai 5 Sem', 'Jumlah Mapel', 'Nilai Akhir', 'Status']].concat(
     window.currentRankingData.map(function(s) {
-      var st = s.excluded ? ('TAKE OUT: ' + (s.excludeReason || '')) : ((s.calc && s.calc.status) || 'LENGKAP');
+      var cInfo = (!s.excluded && cutMeta) ? getStudentCutoffBadgeInfo(s, curScope, cutMeta) : null;
+      var st = s.excluded ? ('TAKE OUT: ' + (s.excludeReason || '')) : (cInfo ? ('JURU KUNCI (CUT-OFF) • ' + ((s.calc && s.calc.status) || 'LENGKAP')) : ((s.calc && s.calc.status) || 'LENGKAP'));
       return [
         s.excluded ? 'OUT' : s.rank, s.nisn || '', s.name || '', s.classId || '', s.rumpun || '',
         gv(s, 1), gv(s, 2), gv(s, 3), gv(s, 4), gv(s, 5),
@@ -4537,53 +4596,52 @@ window.setTakeOutFilter = function(f) {
 };
 
 window.updateTakeOutView = function() {
-  var qEl = document.getElementById('takeOutSearch'), q = (qEl ? qEl.value : '').toLowerCase(), rk = computeAllRanks();
+  var qEl = document.getElementById('takeOutSearch'), q = (qEl ? qEl.value : '').toLowerCase();
   var p = getActiveSchoolStudents().filter(function(s) {
-    if (takeOutFilter === 'EXCLUDED') {
-      if (!s.excluded) return false;
-    } else if (takeOutFilter === 'ACTIVE') {
-      if (s.excluded || !s.calc || !(s.calc.final > 0)) return false;
-    } else {
-      if (!s.excluded && (!s.calc || !(s.calc.final > 0))) return false;
-    }
-    return !q || (s.name||'').toLowerCase().indexOf(q) !== -1;
-  }).sort(function(a,b) { return getStudentScore(b) - getStudentScore(a); });
+    if (!s.excluded) return false;
+    return !q || (s.name || '').toLowerCase().indexOf(q) !== -1 || String(s.nisn || '').indexOf(q) !== -1;
+  }).sort(function(a, b) { return getStudentScore(b) - getStudentScore(a); });
+
+  var emptyMsg = q
+    ? 'Tidak ada murid Take Out yang cocok dengan pencarian.'
+    : 'Belum ada murid yang di-Take Out. Klik tombol 🚫 Take Out pada tab Pemeringkatan untuk mengeluarkan murid.';
 
   var tb = document.getElementById('takeOutTbody');
   if (tb) {
     tb.innerHTML = p.map(function(s) {
-      var st = s.excluded ? '\x3cspan class="text-rose-600 font-bold">DIKELUARKAN: ' + escHtml(s.excludeReason || '-') + '\x3c/span>' : '\x3cspan class="text-emerald-600 font-bold">AKTIF\x3c/span>';
-      var bt = s.excluded ? '\x3cbutton onclick="restoreStudent(\'' + escHtml(s.id) + '\')" class="px-3 py-1 bg-emerald-500 hover:bg-emerald-600 text-white rounded text-xs font-bold">Restore\x3c/button>' : '\x3cbutton onclick="takeOutStudent(\'' + escHtml(s.id) + '\')" class="px-3 py-1 bg-rose-500 hover:bg-rose-600 text-white rounded text-xs font-bold">Keluarkan\x3c/button>';
-      return '\x3ctr class="' + (s.excluded ? 'bg-rose-50/40' : '') + '">\x3ctd class="p-3 font-bold">' + escHtml(s.name) + '\x3c/td>\x3ctd class="p-3 text-center">' + escHtml(s.classId) + '\x3c/td>\x3ctd class="p-3 text-center text-xs font-bold">P:' + ((rk[s.id]&&rk[s.id].paralel)||'-') + ' | R:' + ((rk[s.id]&&rk[s.id].rumpun)||'-') + '\x3c/td>\x3ctd class="p-3 text-center font-black text-blue-700">' + ((s.calc&&s.calc.final)||0).toFixed(2) + '\x3c/td>\x3ctd class="p-3 text-xs">' + st + '\x3c/td>\x3ctd class="p-3 text-center">' + bt + '\x3c/td>\x3c/tr>';
-    }).join('') || '\x3ctr>\x3ctd colspan="6" class="p-8 text-center text-slate-400">Tidak ada murid pada filter ini.\x3c/td>\x3c/tr>';
+      var st = '\x3cspan class="text-rose-600 font-bold">DIKELUARKAN: ' + escHtml(s.excludeReason || '-') + '\x3c/span>';
+      var bt = '\x3cbutton type="button" onclick="restoreStudent(\'' + escHtml(s.id) + '\')" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold cursor-pointer">↩️ Restore\x3c/button>';
+      return '\x3ctr class="bg-rose-50/40">' +
+        '\x3ctd class="p-3 font-bold text-slate-700">' + escHtml(s.name) + '\x3c/td>' +
+        '\x3ctd class="p-3 font-mono text-xs text-slate-500">' + escHtml(s.nisn || '-') + '\x3c/td>' +
+        '\x3ctd class="p-3 text-center font-bold">' + escHtml(s.classId || '-') + '\x3c/td>' +
+        '\x3ctd class="p-3 text-center font-black text-blue-700">' + ((s.calc && s.calc.final) || 0).toFixed(2) + '\x3c/td>' +
+        '\x3ctd class="p-3 text-xs">' + st + '\x3c/td>' +
+        '\x3ctd class="p-3 text-center">' + bt + '\x3c/td>' +
+      '\x3c/tr>';
+    }).join('') || '\x3ctr>\x3ctd colspan="6" class="p-8 text-center text-slate-400 text-xs">' + emptyMsg + '\x3c/td>\x3c/tr>';
   }
 
   var cardsEl = document.getElementById('takeOutCardList');
   if (cardsEl) {
     cardsEl.innerHTML = p.map(function(s) {
-      var stBadge = s.excluded
-        ? '\x3cspan class="inline-block px-2 py-0.5 bg-rose-100 text-rose-700 rounded text-[10px] font-black">DIKELUARKAN\x3c/span>\x3cp class="text-[11px] text-rose-700/90 mt-0.5 break-words">Alasan: ' + escHtml(s.excludeReason || '-') + '\x3c/p>'
-        : '\x3cspan class="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded text-[10px] font-black">AKTIF\x3c/span>';
-      var btnMob = s.excluded
-        ? '\x3cbutton type="button" onclick="restoreStudent(\'' + escHtml(s.id) + '\')" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black cursor-pointer">↩️ Restore Murid\x3c/button>'
-        : '\x3cbutton type="button" onclick="takeOutStudent(\'' + escHtml(s.id) + '\')" class="w-full py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-black cursor-pointer">🚫 Keluarkan (Take Out)\x3c/button>';
-      return '\x3cdiv class="' + (s.excluded ? 'bg-rose-50/50 border-rose-200' : 'bg-white border-slate-200') + ' border rounded-xl p-3 space-y-2 shadow-xs">' +
+      var stBadge = '\x3cspan class="inline-block px-2 py-0.5 bg-rose-100 text-rose-700 rounded text-[10px] font-black">DIKELUARKAN\x3c/span>\x3cp class="text-[11px] text-rose-700/90 mt-0.5 break-words">Alasan: ' + escHtml(s.excludeReason || '-') + '\x3c/p>';
+      var btnMob = '\x3cbutton type="button" onclick="restoreStudent(\'' + escHtml(s.id) + '\')" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black cursor-pointer">↩️ Restore Murid\x3c/button>';
+      return '\x3cdiv class="bg-rose-50/50 border border-rose-200 rounded-xl p-3 space-y-2 shadow-xs">' +
         '\x3cdiv class="flex items-start justify-between gap-2">' +
           '\x3cdiv class="min-w-0 flex-1">' +
-            '\x3cdiv class="font-bold text-[13.5px] leading-snug break-words ' + (s.excluded ? 'line-through text-slate-500' : 'text-slate-800') + '">' + escHtml(s.name) + '\x3c/div>' +
+            '\x3cdiv class="font-bold text-[13.5px] leading-snug break-words line-through text-slate-500">' + escHtml(s.name) + '\x3c/div>' +
             '\x3cdiv class="flex flex-wrap items-center gap-1.5 mt-1 text-[10.5px] font-bold text-slate-500">' +
-              '\x3cspan class="px-1.5 py-0.5 bg-slate-100 text-slate-800 rounded">' + escHtml(s.classId || '-') + '\x3c/span>' +
-              '\x3cspan>Paralel: #' + ((rk[s.id]&&rk[s.id].paralel)||'-') + '\x3c/span>' +
-              '\x3cspan class="text-slate-300">•\x3c/span>' +
-              '\x3cspan>Rumpun: #' + ((rk[s.id]&&rk[s.id].rumpun)||'-') + '\x3c/span>' +
+              '\x3cspan class="px-1.5 py-0.5 bg-white border border-rose-200 text-slate-800 rounded">' + escHtml(s.classId || '-') + '\x3c/span>' +
+              '\x3cspan class="font-mono">' + escHtml(s.nisn || '-') + '\x3c/span>' +
             '\x3c/div>' +
           '\x3c/div>' +
-          '\x3cdiv class="text-base font-black text-blue-700 shrink-0">' + ((s.calc&&s.calc.final)||0).toFixed(2) + '\x3c/div>' +
+          '\x3cdiv class="text-base font-black text-blue-700 shrink-0">' + ((s.calc && s.calc.final) || 0).toFixed(2) + '\x3c/div>' +
         '\x3c/div>' +
         '\x3cdiv>' + stBadge + '\x3c/div>' +
         '\x3cdiv class="pt-1">' + btnMob + '\x3c/div>' +
       '\x3c/div>';
-    }).join('') || '\x3cdiv class="p-8 text-center text-xs text-slate-400 bg-white rounded-xl border">Tidak ada murid pada filter ini.\x3c/div>';
+    }).join('') || '\x3cdiv class="p-8 text-center text-xs text-slate-400 bg-white rounded-xl border">' + emptyMsg + '\x3c/div>';
   }
 };
 
