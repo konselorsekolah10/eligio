@@ -6,14 +6,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='38'%3EE%3C/text%3E%3C/svg%3E">
-  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.1.4-20261229-01";</script>
+  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.1.5-20261229-01";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="eligio-build" content="v2.1.4-20261229-01">
-  <title>ELIGIO v2.1.4 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <meta name="eligio-build" content="v2.1.5-20261229-01">
+  <title>ELIGIO v2.1.5 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -190,7 +190,7 @@
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" onclick="handleLockTitleTap(event)" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.1.4</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.1.5</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -236,7 +236,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 onclick="handleSidebarBrandTap(event)" class="font-black text-slate-100 leading-tight text-base tracking-tight select-none cursor-default">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.1.4</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.1.5</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -351,10 +351,18 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v2.1.4';
-var APP_BUILD_TAG = 'v2.1.4-20261229-01';
+var APP_VERSION = 'v2.1.5';
+var APP_BUILD_TAG = 'v2.1.5-20261229-01';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v2.1.5', date: 'Des 2026', title: 'Label Jabatan Dinamis di Sidebar (BK/Konselor, Wakasek, Kepala Sekolah), Alignment Rapi Kartu Bukti Finalisasi & Upload Surat Wajib PDF',
+    items: [
+      'Mengganti label "Petugas" di bagian bawah sidebar menjadi label peran/jabatan dinamis sesuai pengaturan (BK/Konselor, Wakasek, Kepala Sekolah, Admin, atau Operator PDSS), dilengkapi pengaturan Label Jabatan Default untuk Password Bersama serta tombol Edit Akun.',
+      'Merapikan tata letak identitas pada Kartu Bukti Finalisasi SNBP (rata kiri sejajar titik dua, rapi dan profesional di layar lebar maupun HP).',
+      'Mewajibkan format file PDF (.pdf) hasil scan saat murid mengunggah Surat Pernyataan Bermaterai (validasi di frontend & backend) beserta kotak peringatan scan PDF pada Langkah Cetak, Langkah Upload, dan Panduan PDF Murid.'
+    ]
+  },
   {
     ver: 'v2.1.4', date: 'Des 2026', title: 'Sembunyikan Portal SNPMB di Mode Admin, Surat A4 1 Halaman Bersih Tanpa Header/Footer, Kartu Bukti Finalisasi PNG, Mobile UI & Folder Drive Rapi',
     items: [
@@ -563,7 +571,7 @@ window._eligioAuthPass = '';
 window._eligioAuthUser = '';
 window._eligioAuthModeUsed = 'shared';
 var authMetaPublic = { authMode: 'shared', configuredAuthMode: 'shared', requireOperatorName: false, hasSharedPassword: false, hasStaffAccounts: false, staffHints: [], hasAdminPin: false, maxAccessLogs: 500 };
-var authConfigState = { authMode: 'shared', requireOperatorName: false, staffAccounts: [], hasAdminPin: false, maxAccessLogs: 500 };
+var authConfigState = { authMode: 'shared', requireOperatorName: false, sharedDefaultRole: 'BK/Konselor', staffAccounts: [], hasAdminPin: false, maxAccessLogs: 500 };
 var activeSessionActor = { name: 'Admin', role: 'Admin', authMode: 'shared', username: '' };
 var activeLoginTab = 'shared';
 var adminSettingsUnlocked = false;
@@ -1436,17 +1444,45 @@ function getActorPayload() {
   };
 }
 
+function formatActorRoleLabel(role) {
+  var r = String(role || '').trim();
+  var low = r.toLowerCase();
+  if (!r || low === 'petugas') {
+    var defR = (authConfigState && authConfigState.sharedDefaultRole) ? String(authConfigState.sharedDefaultRole).trim() : 'BK/Konselor';
+    return defR || 'BK/Konselor';
+  }
+  if (low === 'guru bk' || low === 'guru bk / konselor' || low === 'guru bimbingan dan konseling' || low === 'bk / konselor' || low === 'bk/konselor' || low === 'konselor') return 'BK/Konselor';
+  if (low === 'wakasek' || low === 'wakasek / pimpinan' || low === 'wakil kepala sekolah') return 'Wakasek';
+  if (low === 'kepala sekolah' || low === 'kepsek') return 'Kepala Sekolah';
+  return r;
+}
+
+function resolveCurrentActorRole() {
+  var staffs = (authConfigState && Array.isArray(authConfigState.staffAccounts)) ? authConfigState.staffAccounts : [];
+  var uLow = String((activeSessionActor && (activeSessionActor.username || activeSessionActor.name)) || '').trim().toLowerCase();
+  if (uLow && staffs.length) {
+    var hit = staffs.find(function(a) {
+      return a && a.active !== false && (String(a.username || '').toLowerCase() === uLow || String(a.name || '').toLowerCase() === uLow);
+    });
+    if (hit && hit.role) return formatActorRoleLabel(hit.role);
+  }
+  if (activeSessionActor && activeSessionActor.authMode === 'shared' && authConfigState && authConfigState.sharedDefaultRole) {
+    return formatActorRoleLabel(authConfigState.sharedDefaultRole);
+  }
+  return formatActorRoleLabel(activeSessionActor && activeSessionActor.role);
+}
+
 function renderSidebarActorPill() {
   var pill = document.getElementById('sidebar-actor-pill');
   if (!pill) return;
   var nm = (activeSessionActor && activeSessionActor.name) || '';
-  var rl = (activeSessionActor && activeSessionActor.role) || '';
   if (!nm) {
     pill.classList.add('hidden');
     return;
   }
+  var rl = resolveCurrentActorRole();
   pill.classList.remove('hidden');
-  pill.innerHTML = '\x3cspan class="truncate">👤 ' + escHtml(nm) + '\x3c/span>\x3cspan class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9.5px] font-black shrink-0">' + escHtml(rl || 'Petugas') + '\x3c/span>';
+  pill.innerHTML = '\x3cspan class="truncate">👤 ' + escHtml(nm) + '\x3c/span>\x3cspan class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9.5px] font-black shrink-0">' + escHtml(rl) + '\x3c/span>';
 }
 
 function updateAdminSettingsVisibilityUI() {
@@ -3263,11 +3299,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.1.4\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.1.5\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.1.4",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.1.5",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv class="grid grid-cols-2 gap-2">' +
           '\x3cbutton type="button" onclick="Swal.close();checkStandaloneForUpdate({manual:true})" class="py-2 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg font-black text-[11px] cursor-pointer">🔍 Cek Pembaruan\x3c/button>' +
           '\x3cbutton type="button" onclick="Swal.close();forceBustCacheNow()" class="py-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg font-black text-[11px] cursor-pointer">🔄 Paksa Segarkan\x3c/button>' +
@@ -11441,9 +11477,9 @@ function buildSecurityAdminAndAuthPanelsHtml() {
           '\x3ctd class="px-3 py-2 font-bold text-slate-800">' + escHtml(st.name) + '\x3c/td>' +
           '\x3ctd class="px-3 py-2 font-mono text-indigo-700 font-bold">' + escHtml(st.username) + '\x3c/td>' +
           '\x3ctd class="px-3 py-2 font-mono text-slate-500">' + escHtml(st.pin) + '\x3c/td>' +
-          '\x3ctd class="px-3 py-2">\x3cspan class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-black">' + escHtml(st.role || 'Petugas') + '\x3c/span>\x3c/td>' +
+          '\x3ctd class="px-3 py-2">\x3cspan class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-black">' + escHtml(formatActorRoleLabel(st.role)) + '\x3c/span>\x3c/td>' +
           '\x3ctd class="px-3 py-2 text-center">\x3cbutton type="button" onclick="toggleStaffAccountActive(' + idx + ')" class="px-2 py-0.5 rounded-full text-[10px] font-black cursor-pointer ' + (on ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-500') + '">' + (on ? 'AKTIF' : 'NONAKTIF') + '\x3c/button>\x3c/td>' +
-          '\x3ctd class="px-3 py-2 text-center">\x3cbutton type="button" onclick="deleteStaffAccountAt(' + idx + ')" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-black text-[10px] cursor-pointer">🗑️\x3c/button>\x3c/td>' +
+          '\x3ctd class="px-3 py-2 text-center">\x3cdiv class="inline-flex items-center gap-1">\x3cbutton type="button" onclick="openAddStaffAccountModal(' + idx + ')" title="Edit Akun &amp; Jabatan" class="px-2 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 font-black text-[10px] cursor-pointer">✏️\x3c/button>\x3cbutton type="button" onclick="deleteStaffAccountAt(' + idx + ')" title="Hapus Akun" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-black text-[10px] cursor-pointer">🗑️\x3c/button>\x3c/div>\x3c/td>' +
         '\x3c/tr>';
       }).join('')
     : '\x3ctr>\x3ctd colspan="6" class="p-5 text-center text-slate-400">Belum ada akun petugas. Tambahkan akun di bawah untuk mengaktifkan login per petugas.\x3c/td>\x3c/tr>';
@@ -11461,13 +11497,22 @@ function buildSecurityAdminAndAuthPanelsHtml() {
         modeCard('staff', '👤', 'Akun / PIN Petugas', 'Setiap petugas login memakai Username & PIN masing-masing.') +
         modeCard('both', '⚡', 'Keduanya Aktif', 'Di layar login tersedia pilihan masuk via Akun Petugas atau Password Bersama.') +
       '\x3c/div>' +
-      '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+      '\x3cdiv class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">' +
         '\x3clabel class="p-2.5 rounded-xl bg-white border flex items-center gap-2 cursor-pointer">' +
           '\x3cinput type="checkbox" id="sec-req-op-name" ' + (ac.requireOperatorName ? 'checked' : '') + ' class="accent-emerald-600">' +
-          '\x3cspan class="font-bold text-slate-700 text-[11px]">Wajib isi Nama Petugas saat login pakai Password Bersama\x3c/span>' +
+          '\x3cspan class="font-bold text-slate-700 text-[11px]">Wajib isi Nama saat login Password Bersama\x3c/span>' +
         '\x3c/label>' +
         '\x3cdiv class="p-2.5 rounded-xl bg-white border flex items-center justify-between gap-2">' +
-          '\x3cspan class="font-bold text-slate-700 text-[11px]">Batas Maksimal Log Akses (Auto-Hapus Terlama):\x3c/span>' +
+          '\x3cspan class="font-bold text-slate-700 text-[11px] shrink-0">Label Jabatan (Password Bersama):\x3c/span>' +
+          '\x3cselect id="sec-shared-role" class="px-2 py-1 border rounded-lg font-black text-[11px] bg-slate-50 text-slate-800">' +
+            ['BK/Konselor', 'Wakasek', 'Kepala Sekolah', 'Admin', 'Operator PDSS'].map(function(rlOpt) {
+              var curDef = formatActorRoleLabel(ac.sharedDefaultRole || 'BK/Konselor');
+              return '\x3coption value="' + escHtml(rlOpt) + '"' + (curDef === rlOpt ? ' selected' : '') + '>' + escHtml(rlOpt) + '\x3c/option>';
+            }).join('') +
+          '\x3c/select>' +
+        '\x3c/div>' +
+        '\x3cdiv class="p-2.5 rounded-xl bg-white border flex items-center justify-between gap-2">' +
+          '\x3cspan class="font-bold text-slate-700 text-[11px]">Batas Maksimal Log Akses:\x3c/span>' +
           '\x3cinput type="number" id="sec-max-logs" min="50" max="5000" step="50" value="' + (ac.maxAccessLogs || 500) + '" class="w-20 px-2 py-1 border rounded-lg font-black text-center text-xs bg-slate-50">' +
         '\x3c/div>' +
       '\x3c/div>' +
@@ -11511,38 +11556,53 @@ window.saveAdminPinFromSettings = async function() {
   }
 };
 
-window.openAddStaffAccountModal = async function() {
+window.openAddStaffAccountModal = async function(editIdx) {
   if (typeof Swal === 'undefined') return;
+  var isEdit = typeof editIdx === 'number' && authConfigState.staffAccounts && authConfigState.staffAccounts[editIdx];
+  var cur = isEdit ? authConfigState.staffAccounts[editIdx] : { name: '', username: '', pin: '', role: 'BK/Konselor', active: true };
+  var curRole = formatActorRoleLabel(cur.role || 'BK/Konselor');
+  var roleChoices = [
+    ['BK/Konselor', 'Guru BK / Konselor (Label: BK/Konselor)'],
+    ['Wakasek', 'Wakasek (Label: Wakasek)'],
+    ['Kepala Sekolah', 'Kepala Sekolah (Label: Kepala Sekolah)'],
+    ['Admin', 'Admin (Label: Admin)'],
+    ['Operator PDSS', 'Operator PDSS (Label: Operator PDSS)']
+  ];
+  var roleOptsHtml = roleChoices.map(function(pair) {
+    return '\x3coption value="' + escHtml(pair[0]) + '"' + (curRole === pair[0] ? ' selected' : '') + '>' + escHtml(pair[1]) + '\x3c/option>';
+  }).join('');
   var out = await Swal.fire({
-    title: '➕ Tambah Akun Petugas',
+    title: isEdit ? '✏️ Edit Akun &amp; Jabatan' : '➕ Tambah Akun Pengguna',
     html:
       '\x3cdiv class="text-left space-y-2.5 text-xs mt-1">' +
-        '\x3cdiv>\x3clabel class="block font-bold mb-1">Nama Lengkap Petugas:\x3c/label>\x3cinput id="stf-name" class="w-full p-2 border rounded-lg font-bold" placeholder="Contoh: Ibu Neni Sukaeni">\x3c/div>' +
-        '\x3cdiv>\x3clabel class="block font-bold mb-1">Username Login (tanpa spasi):\x3c/label>\x3cinput id="stf-user" class="w-full p-2 border rounded-lg font-mono font-bold" placeholder="Contoh: neni">\x3c/div>' +
-        '\x3cdiv>\x3clabel class="block font-bold mb-1">PIN / Password Petugas (min. 4 karakter):\x3c/label>\x3cinput id="stf-pin" class="w-full p-2 border rounded-lg font-mono font-bold" placeholder="Contoh: 2027">\x3c/div>' +
-        '\x3cdiv>\x3clabel class="block font-bold mb-1">Peran / Jabatan:\x3c/label>\x3cselect id="stf-role" class="w-full p-2 border rounded-lg font-bold bg-white">\x3coption value="Admin">Admin\x3c/option>\x3coption value="Guru BK" selected>Guru BK / Konselor\x3c/option>\x3coption value="Operator PDSS">Operator PDSS\x3c/option>\x3coption value="Wakasek">Wakasek / Pimpinan\x3c/option>\x3c/select>\x3c/div>' +
+        '\x3cdiv>\x3clabel class="block font-bold mb-1">Nama Lengkap:\x3c/label>\x3cinput id="stf-name" value="' + escHtml(cur.name || '') + '" class="w-full p-2 border rounded-lg font-bold" placeholder="Contoh: Ibu Neni Sukaeni">\x3c/div>' +
+        '\x3cdiv>\x3clabel class="block font-bold mb-1">Username Login (tanpa spasi):\x3c/label>\x3cinput id="stf-user" value="' + escHtml(cur.username || '') + '" class="w-full p-2 border rounded-lg font-mono font-bold" placeholder="Contoh: neni">\x3c/div>' +
+        '\x3cdiv>\x3clabel class="block font-bold mb-1">PIN / Password (min. 4 karakter):\x3c/label>\x3cinput id="stf-pin" value="' + escHtml(cur.pin || '') + '" class="w-full p-2 border rounded-lg font-mono font-bold" placeholder="Contoh: 2027">\x3c/div>' +
+        '\x3cdiv>\x3clabel class="block font-bold mb-1">Peran / Jabatan (Tampil di Sidebar):\x3c/label>\x3cselect id="stf-role" class="w-full p-2 border rounded-lg font-bold bg-white">' + roleOptsHtml + '\x3c/select>\x3c/div>' +
       '\x3c/div>',
     showCancelButton: true,
     confirmButtonColor: '#4f46e5',
-    confirmButtonText: '➕ Tambahkan',
+    confirmButtonText: isEdit ? '💾 Perbarui' : '➕ Tambahkan',
     preConfirm: function() {
       var name = String(document.getElementById('stf-name').value || '').trim();
       var username = String(document.getElementById('stf-user').value || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
       var pin = String(document.getElementById('stf-pin').value || '').trim();
-      var role = String(document.getElementById('stf-role').value || 'Guru BK').trim();
+      var role = formatActorRoleLabel(document.getElementById('stf-role').value || 'BK/Konselor');
       if (!name || !username) { Swal.showValidationMessage('Nama & Username wajib diisi.'); return false; }
       if (4 > pin.length) { Swal.showValidationMessage('PIN minimal 4 karakter.'); return false; }
-      return { id: 'STF_' + Date.now(), name: name, username: username, pin: pin, role: role, active: true };
+      return { id: isEdit ? cur.id : ('STF_' + Date.now()), name: name, username: username, pin: pin, role: role, active: cur.active !== false };
     }
   });
   if (out && out.isConfirmed && out.value) {
     if (!Array.isArray(authConfigState.staffAccounts)) authConfigState.staffAccounts = [];
-    if (authConfigState.staffAccounts.some(function(a) { return a.username === out.value.username; })) {
+    if (authConfigState.staffAccounts.some(function(a, i) { return (!isEdit || i !== editIdx) && a.username === out.value.username; })) {
       return showAlert('Duplikat', 'Username "' + out.value.username + '" sudah digunakan.', 'warning');
     }
-    authConfigState.staffAccounts.push(out.value);
+    if (isEdit) authConfigState.staffAccounts[editIdx] = out.value;
+    else authConfigState.staffAccounts.push(out.value);
+    renderSidebarActorPill();
     renderSettings(document.getElementById('main-content'));
-    showAlert('Ditambahkan', 'Klik "💾 Simpan Mode Login & Daftar Petugas" agar tersimpan permanen ke Google Sheets.', 'info');
+    showAlert(isEdit ? 'Diperbarui' : 'Ditambahkan', 'Klik "💾 Simpan Mode Login & Daftar Petugas" agar tersimpan permanen ke Google Sheets.', 'info');
   }
 };
 
@@ -11565,14 +11625,18 @@ window.saveAuthConfigFromSettings = async function() {
   var reqOp = reqOpEl ? reqOpEl.checked : false;
   var maxEl = document.getElementById('sec-max-logs');
   var maxLogs = maxEl ? parseInt(maxEl.value, 10) : 500;
+  var shRoleEl = document.getElementById('sec-shared-role');
+  var sharedRole = formatActorRoleLabel(shRoleEl ? shRoleEl.value : (authConfigState.sharedDefaultRole || 'BK/Konselor'));
   var staffs = Array.isArray(authConfigState.staffAccounts) ? authConfigState.staffAccounts : [];
   if (mode === 'staff' && !staffs.some(function(a) { return a.active !== false; })) {
     return showAlert('Belum Ada Akun Petugas Aktif', 'Tambahkan minimal 1 akun petugas aktif sebelum mengaktifkan mode "Akun / PIN Petugas" saja.', 'warning');
   }
   setLoader(true, 'Menyimpan Mode Login & Daftar Petugas...');
   try {
-    var res = await gasCall('saveAuthConfig', [mode, reqOp, staffs, maxLogs, getActorPayload()]);
+    var res = await gasCall('saveAuthConfig', [mode, reqOp, staffs, maxLogs, getActorPayload(), sharedRole]);
     if (res && res.authConfig) authConfigState = Object.assign({}, authConfigState, res.authConfig);
+    if (activeSessionActor) activeSessionActor.role = resolveCurrentActorRole();
+    renderSidebarActorPill();
     if (res && res.authMeta) authMetaPublic = Object.assign({}, authMetaPublic, res.authMeta);
     setLoader(false);
     renderSettings(document.getElementById('main-content'));
@@ -12874,7 +12938,7 @@ window.printMySnbpSurat = async function() {
             '\x3col class="list-decimal pl-4 space-y-1.5 leading-relaxed">' +
               '\x3cli>\x3cb>Pastikan seluruh data sudah benar\x3c/b> (Nama, NISN, TTL, Nomor Peserta SNBP, Nama Orang Tua/Wali, serta \x3cb>Pilihan 1 &amp; Pilihan 2 PTN/Program Studi\x3c/b>).\x3c/li>' +
               '\x3cli>\x3cb>Wajib gunakan kertas ukuran A4\x3c/b> (210 × 297 mm) dengan skala \x3cb>100% / Default\x3c/b> agar seluruh isi muat rapi dalam 1 halaman.\x3c/li>' +
-              '\x3cli>Tempel \x3cb>Materai Rp 10.000 asli\x3c/b> pada kotak materai lalu tanda tangani bersama \x3cb>Orang Tua/Wali\x3c/b> sebelum difoto/scan untuk diunggah.\x3c/li>' +
+              '\x3cli>Tempel \x3cb>Materai Rp 10.000 asli\x3c/b> pada kotak materai lalu tanda tangani bersama \x3cb>Orang Tua/Wali\x3c/b>, kemudian \x3cb class="text-indigo-800">WAJIB di-scan ke format PDF (.pdf)\x3c/b> untuk diunggah di portal (bukan foto JPG/PNG).\x3c/li>' +
               '\x3cli>\x3cb class="text-rose-700">Surat hard copy (file asli)\x3c/b> wajib dikumpulkan ke \x3cb>Guru Bimbingan dan Konseling / Konselor\x3c/b> paling lambat \x3cb class="text-rose-700">' + escHtml(dlTxt) + '\x3c/b>.\x3c/li>' +
             '\x3c/ol>' +
           '\x3c/div>' +
@@ -12896,68 +12960,37 @@ window.printMySnbpSurat = async function() {
 };
 
 window.handleSnbpSuratFilePick = function(e) {
-  var file = e && e.target && e.target.files ? e.target.files[0] : null;
+  var inp = e && e.target ? e.target : null;
+  var file = inp && inp.files ? inp.files[0] : null;
   if (!file) return;
   var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-  var isImg = file.type.indexOf('image/') === 0 || /\.(jpg|jpeg|png|webp)$/i.test(file.name);
-  if (!isPdf && !isImg) {
-    return showAlert('Format Tidak Didukung', 'Unggah file foto (JPG/PNG) atau PDF hasil scan Surat Pernyataan Bermaterai.', 'warning');
+  if (!isPdf) {
+    if (inp) inp.value = '';
+    return showAlert('Format File Wajib PDF (.pdf)', 'File yang Anda pilih bukan format PDF. Silakan scan terlebih dahulu Surat Pernyataan yang sudah ditempel Materai Rp 10.000 & ditandatangani (gunakan aplikasi scanner HP seperti CamScanner, Adobe Scan, Google Drive, atau Notes iPhone), simpan sebagai PDF (.pdf), lalu unggah kembali.', 'warning');
   }
-  if (isPdf) {
-    if (file.size > 4.5 * 1024 * 1024) {
-      return showAlert('File PDF Terlalu Besar', 'Maksimal ukuran PDF adalah 4,5 MB. Silakan kompres PDF atau unggah foto JPG.', 'warning');
-    }
-    var r = new FileReader();
-    r.onload = function(ev) {
-      snbpStudentState.uploadFile = {
-        name: file.name,
-        mimeType: 'application/pdf',
-        ext: 'pdf',
-        sizeKb: Math.round(file.size / 1024),
-        base64: ev.target.result,
-        isImage: false
-      };
-      renderSnbpStudentPortal();
-    };
-    r.readAsDataURL(file);
-  } else {
-    var r2 = new FileReader();
-    r2.onload = function(ev) {
-      var img = new Image();
-      img.onload = function() {
-        var maxDim = 1650;
-        var w = img.width, h = img.height;
-        if (w > maxDim || h > maxDim) {
-          if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
-          else { w = Math.round(w * (maxDim / h)); h = maxDim; }
-        }
-        var cv = document.createElement('canvas');
-        cv.width = w; cv.height = h;
-        var ctx = cv.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, w, h);
-        ctx.drawImage(img, 0, 0, w, h);
-        var dataUrl = cv.toDataURL('image/jpeg', 0.82);
-        snbpStudentState.uploadFile = {
-          name: file.name.replace(/\.[^.]+$/, '') + '.jpg',
-          mimeType: 'image/jpeg',
-          ext: 'jpg',
-          sizeKb: Math.round((dataUrl.length * 3 / 4) / 1024),
-          base64: dataUrl,
-          isImage: true
-        };
-        renderSnbpStudentPortal();
-      };
-      img.src = ev.target.result;
-    };
-    r2.readAsDataURL(file);
+  if (file.size > 4.5 * 1024 * 1024) {
+    if (inp) inp.value = '';
+    return showAlert('File PDF Terlalu Besar', 'Maksimal ukuran file PDF adalah 4,5 MB. Silakan kompres file PDF terlebih dahulu lalu unggah kembali.', 'warning');
   }
+  var r = new FileReader();
+  r.onload = function(ev) {
+    snbpStudentState.uploadFile = {
+      name: file.name,
+      mimeType: 'application/pdf',
+      ext: 'pdf',
+      sizeKb: Math.round(file.size / 1024),
+      base64: ev.target.result,
+      isImage: false
+    };
+    renderSnbpStudentPortal();
+  };
+  r.readAsDataURL(file);
 };
 
 window.submitSnbpUploadFinalize = async function() {
   var uf = snbpStudentState.uploadFile;
   if (!uf || !uf.base64) {
-    return showAlert('Berkas Belum Dipilih', 'Pilih foto/PDF Surat Pernyataan yang sudah bermaterai & ditandatangani terlebih dahulu.', 'warning');
+    return showAlert('Berkas PDF Belum Dipilih', 'Pilih file PDF hasil scan Surat Pernyataan yang sudah bermaterai & ditandatangani terlebih dahulu.', 'warning');
   }
   var chkEl = document.getElementById('snbp-upload-confirm');
   if (!chkEl || !chkEl.checked) {
@@ -13076,12 +13109,18 @@ function renderSnbpStudentPortal() {
           '\x3cp class="text-[11px] text-emerald-100 pt-1">Tahun Pelajaran ' + escHtml(snbpStudentState.tahunAjaran || '-') + ' • ' + escHtml(sub.finalizedAt || sub.updatedAt) + ' WIB\x3c/p>' +
         '\x3c/div>' +
         '\x3cdiv class="p-4 sm:p-6 space-y-4">' +
-          '\x3cdiv class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border space-y-2 text-xs">' +
-            '\x3cdiv class="flex justify-between gap-2">\x3cspan class="text-slate-500 shrink-0">Nama Murid:\x3c/span>\x3cb class="text-slate-900 text-right">' + escHtml(sub.name || stu.name || '-') + '\x3c/b>\x3c/div>' +
-            '\x3cdiv class="flex justify-between gap-2">\x3cspan class="text-slate-500 shrink-0">NISN / Kelas:\x3c/span>\x3cb class="font-mono text-slate-800 text-right">' + escHtml(sub.nisn || stu.nisn || '-') + ' / ' + escHtml(sub.classId || stu.classId || '-') + '\x3c/b>\x3c/div>' +
-            '\x3cdiv class="flex justify-between gap-2">\x3cspan class="text-slate-500 shrink-0">No. Peserta SNBP:\x3c/span>\x3cb class="font-mono text-slate-800 text-right">' + escHtml(sub.noPesertaSnbp || '-') + '\x3c/b>\x3c/div>' +
-            '\x3cdiv class="flex justify-between gap-2">\x3cspan class="text-slate-500 shrink-0">Orang Tua / Wali:\x3c/span>\x3cb class="text-slate-800 text-right">' + escHtml(sub.namaOrtu || '-') + '\x3c/b>\x3c/div>' +
-            '\x3cdiv class="pt-2 border-t space-y-1.5">' +
+          '\x3cdiv class="p-3.5 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs">' +
+            '\x3cdiv class="text-[10.5px] font-black text-slate-500 uppercase tracking-wider border-b border-slate-200 pb-1.5">Identitas Peserta Eligible\x3c/div>' +
+            '\x3ctable class="w-full text-left border-collapse">' +
+              '\x3ctbody class="divide-y divide-slate-200/70">' +
+                '\x3ctr>\x3ctd class="py-1.5 pr-2 text-slate-500 font-semibold w-[124px] sm:w-[155px] align-top">Nama Murid\x3c/td>\x3ctd class="py-1.5 pr-2 text-slate-400 font-bold w-3 align-top">:\x3c/td>\x3ctd class="py-1.5 font-black text-slate-900 break-words align-top">' + escHtml(sub.name || stu.name || '-') + '\x3c/td>\x3c/tr>' +
+                '\x3ctr>\x3ctd class="py-1.5 pr-2 text-slate-500 font-semibold align-top">NISN / Kelas\x3c/td>\x3ctd class="py-1.5 pr-2 text-slate-400 font-bold align-top">:\x3c/td>\x3ctd class="py-1.5 font-mono font-bold text-slate-800 break-words align-top">' + escHtml(sub.nisn || stu.nisn || '-') + ' / ' + escHtml(sub.classId || stu.classId || '-') + '\x3c/td>\x3c/tr>' +
+                '\x3ctr>\x3ctd class="py-1.5 pr-2 text-slate-500 font-semibold align-top">No. Peserta SNBP\x3c/td>\x3ctd class="py-1.5 pr-2 text-slate-400 font-bold align-top">:\x3c/td>\x3ctd class="py-1.5 font-mono font-bold text-slate-800 break-words align-top">' + escHtml(sub.noPesertaSnbp || '-') + '\x3c/td>\x3c/tr>' +
+                '\x3ctr>\x3ctd class="py-1.5 pr-2 text-slate-500 font-semibold align-top">Orang Tua / Wali\x3c/td>\x3ctd class="py-1.5 pr-2 text-slate-400 font-bold align-top">:\x3c/td>\x3ctd class="py-1.5 font-bold text-slate-800 break-words align-top">' + escHtml(sub.namaOrtu || '-') + '\x3c/td>\x3c/tr>' +
+              '\x3c/tbody>' +
+            '\x3c/table>' +
+            '\x3cdiv class="pt-2.5 border-t border-slate-200 space-y-2">' +
+              '\x3cdiv class="text-[10.5px] font-black text-slate-500 uppercase tracking-wider">Pilihan PTN &amp; Program Studi\x3c/div>' +
               '\x3cdiv class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">\x3cdiv class="text-[10px] font-black text-emerald-700">PILIHAN 1\x3c/div>\x3cdiv class="font-black text-slate-800">' + escHtml(sub.ptn1Nama) + '\x3c/div>\x3cdiv class="text-emerald-800 font-bold">' + escHtml(sub.prodi1Nama) + (disp.showJenjang ? (' (' + escHtml(sub.prodi1Jenjang || 'S1') + ')') : '') + '\x3c/div>\x3c/div>' +
               (sub.prodi2Nama ? '\x3cdiv class="p-2.5 rounded-xl bg-blue-50 border border-blue-200">\x3cdiv class="text-[10px] font-black text-blue-700">PILIHAN 2\x3c/div>\x3cdiv class="font-black text-slate-800">' + escHtml(sub.ptn2Nama) + '\x3c/div>\x3cdiv class="text-blue-800 font-bold">' + escHtml(sub.prodi2Nama) + (disp.showJenjang ? (' (' + escHtml(sub.prodi2Jenjang || 'S1') + ')') : '') + '\x3c/div>\x3c/div>' : '') +
             '\x3c/div>' +
@@ -13157,7 +13196,7 @@ function renderSnbpStudentPortal() {
           '\x3col class="list-decimal pl-4 space-y-1 text-indigo-900">' +
             '\x3cli>Klik tombol \x3cb>Cetak / Simpan PDF Surat Pernyataan (A4)\x3c/b> di bawah — seluruh identitas &amp; pilihan PTN/Prodi Anda sudah terisi otomatis.\x3c/li>' +
             '\x3cli>Cetak di kertas A4, tempel \x3cb>Materai Rp 10.000\x3c/b> di kotak materai, lalu tanda tangani oleh \x3cb>Murid\x3c/b> (mengenai materai) dan \x3cb>Orang Tua/Wali\x3c/b>.\x3c/li>' +
-            '\x3cli>Foto/scan surat yang sudah ditandatangani dengan jelas, lalu lanjut ke \x3cb>Langkah 3: Upload &amp; Finalisasi\x3c/b>.\x3c/li>' +
+            '\x3cli>\x3cb class="text-rose-700">WAJIB scan surat yang sudah ditandatangani ke dalam format PDF (.pdf)\x3c/b> dengan jelas dan rapi, lalu lanjut ke \x3cb>Langkah 3: Upload &amp; Finalisasi\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
         '\x3cdiv class="p-3.5 rounded-xl bg-slate-50 border space-y-1.5">' +
@@ -13176,20 +13215,22 @@ function renderSnbpStudentPortal() {
     bodyContent =
       '\x3cdiv class="bg-white rounded-2xl border shadow-sm p-4 sm:p-6 space-y-4 text-xs">' +
         '\x3cdiv class="space-y-1">' +
-          '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">📤 Langkah 3: Upload Surat Pernyataan Bermaterai &amp; Finalisasi\x3c/h3>' +
-          '\x3cp class="text-slate-500">Unggah foto (JPG/PNG) atau PDF surat pernyataan yang sudah ditempel Materai Rp 10.000 dan ditandatangani Murid + Orang Tua/Wali.\x3c/p>' +
+          '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">📤 Langkah 3: Upload Scan PDF Surat Pernyataan &amp; Finalisasi\x3c/h3>' +
+          '\x3cp class="text-slate-500">Unggah hasil scan dalam format \x3cb class="text-slate-800">PDF (.pdf)\x3c/b> dari surat pernyataan yang sudah ditempel Materai Rp 10.000 asli dan ditandatangani Murid + Orang Tua/Wali.\x3c/p>' +
+        '\x3c/div>' +
+        '\x3cdiv class="p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-950 space-y-1">' +
+          '\x3cdiv class="font-black text-rose-800">⚠️ PERINGATAN: WAJIB SCAN &amp; UPLOAD FORMAT PDF (.pdf)\x3c/div>' +
+          '\x3cp class="text-[11.5px] leading-relaxed">Berkas yang diunggah \x3cb>HARUS berupa file PDF hasil scan\x3c/b> (tegak, terang, rapi, seluruh halaman terbaca jelas, dan tidak terpotong). Foto langsung (JPG/PNG) tidak dapat diunggah — gunakan aplikasi scanner HP seperti \x3cb>CamScanner, Adobe Scan, Google Drive Scan, atau Catatan/Notes (iPhone)\x3c/b> lalu simpan sebagai \x3cb>.pdf\x3c/b>.\x3c/p>' +
         '\x3c/div>' +
         '\x3cdiv onclick="document.getElementById(\'snbp-surat-file\').click()" class="border-2 border-dashed ' + (uf ? 'border-emerald-400 bg-emerald-50/50' : 'border-slate-300 hover:bg-slate-50') + ' rounded-2xl p-6 text-center cursor-pointer transition-colors space-y-2">' +
-          '\x3cinput type="file" id="snbp-surat-file" class="hidden" accept="image/*,.pdf" onchange="handleSnbpSuratFilePick(event)">' +
+          '\x3cinput type="file" id="snbp-surat-file" class="hidden" accept="application/pdf,.pdf" onchange="handleSnbpSuratFilePick(event)">' +
           (uf
-            ? (uf.isImage
-                ? '\x3cimg src="' + uf.base64 + '" class="max-h-56 mx-auto rounded-xl border shadow-sm">\x3cdiv class="font-black text-emerald-800">' + escHtml(uf.name) + ' (' + uf.sizeKb + ' KB)\x3c/div>\x3cdiv class="text-[11px] text-slate-500">Klik untuk mengganti file\x3c/div>'
-                : '\x3cdiv class="text-3xl">📑\x3c/div>\x3cdiv class="font-black text-emerald-800">' + escHtml(uf.name) + ' (' + uf.sizeKb + ' KB)\x3c/div>\x3cdiv class="text-[11px] text-slate-500">Klik untuk mengganti file PDF\x3c/div>')
-            : '\x3cdiv class="text-3xl">📸\x3c/div>\x3cdiv class="font-black text-slate-700 text-sm">Ketuk untuk Ambil Foto / Pilih File Surat Pernyataan\x3c/div>\x3cdiv class="text-[11px] text-slate-400">Mendukung JPG, PNG (otomatis dikompres) atau PDF (maks. 4,5 MB)\x3c/div>') +
+            ? '\x3cdiv class="text-3xl">📑\x3c/div>\x3cdiv class="font-black text-emerald-800">' + escHtml(uf.name) + ' (' + uf.sizeKb + ' KB)\x3c/div>\x3cdiv class="text-[11px] text-slate-500">Klik untuk mengganti file PDF\x3c/div>'
+            : '\x3cdiv class="text-3xl">📑\x3c/div>\x3cdiv class="font-black text-slate-700 text-sm">Ketuk untuk Pilih File PDF Surat Pernyataan\x3c/div>\x3cdiv class="text-[11px] text-slate-500">Khusus format \x3cb class="text-rose-700">PDF (.pdf)\x3c/b> hasil scan • Maksimal 4,5 MB\x3c/div>') +
         '\x3c/div>' +
         '\x3clabel class="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 cursor-pointer">' +
           '\x3cinput type="checkbox" id="snbp-upload-confirm" class="mt-0.5 w-4 h-4 accent-emerald-600">' +
-          '\x3cspan class="font-bold text-amber-950 leading-relaxed">Saya menyatakan bahwa surat pernyataan yang saya unggah adalah benar, telah ditempel Materai Rp 10.000 asli, serta ditandatangani oleh saya dan Orang Tua/Wali. Setelah difinalisasi, data akan terkunci.\x3c/span>' +
+          '\x3cspan class="font-bold text-amber-950 leading-relaxed">Saya menyatakan bahwa berkas PDF hasil scan surat pernyataan yang saya unggah adalah benar, telah ditempel Materai Rp 10.000 asli, serta ditandatangani oleh saya dan Orang Tua/Wali. Setelah difinalisasi, data akan terkunci.\x3c/span>' +
         '\x3c/label>' +
         '\x3cbutton type="button" onclick="submitSnbpUploadFinalize()" class="w-full h-12 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-sm shadow-md cursor-pointer">✅ Upload Berkas &amp; Selesaikan Finalisasi SNBP\x3c/button>' +
         '\x3cdiv class="flex justify-between text-xs pt-1">' +
@@ -13657,7 +13698,7 @@ window.openSnbpPanduanPdfWindow = async function() {
       '\x3crect x="14" y="12" width="192" height="54" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4" stroke-dasharray="4,3"/>' +
       '\x3ccircle cx="110" cy="31" r="11" fill="#059669"/>' +
       '\x3ctext x="110" y="35" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="11" font-weight="bold">↑\x3c/text>' +
-      '\x3ctext x="110" y="52" text-anchor="middle" fill="#065f46" font-family="Arial,sans-serif" font-size="8" font-weight="bold">Upload Foto (JPG/PNG) / PDF\x3c/text>' +
+      '\x3ctext x="110" y="52" text-anchor="middle" fill="#065f46" font-family="Arial,sans-serif" font-size="8" font-weight="bold">Upload Scan PDF (WAJIB .pdf)\x3c/text>' +
       '\x3ctext x="110" y="61" text-anchor="middle" fill="#64748b" font-family="Arial,sans-serif" font-size="6.5">Tegak, terang, materai &amp; TTD terlihat jelas\x3c/text>' +
       '\x3crect x="14" y="72" width="192" height="19" rx="5" fill="#fffbeb" stroke="#f59e0b"/>' +
       '\x3crect x="21" y="77" width="9" height="9" rx="2" fill="#059669"/>' +
@@ -13746,8 +13787,8 @@ window.openSnbpPanduanPdfWindow = async function() {
         'Wajib cetak pada kertas ukuran \x3cb>A4 (Skala 100%)\x3c/b> agar seluruh surat muat rapi dalam 1 halaman.',
         'Tempel \x3cb>Materai Rp 10.000 asli\x3c/b> di kotak materai, lalu tanda tangani oleh \x3cb>Murid (mengenai materai)\x3c/b> dan \x3cb>Orang Tua/Wali\x3c/b>.'
       ]) +
-      stepCard(4, 'Foto/Scan Jelas & Upload hingga Status FINAL', svgStep4, [
-        'Foto (JPG/PNG) atau scan (PDF maks. 4,5 MB) surat pernyataan secara tegak, terang, tidak terpotong, dan materai/tanda tangan terbaca jelas.',
+      stepCard(4, 'Scan Format PDF & Upload hingga Status FINAL', svgStep4, [
+        '\x3cb style="color:#b91c1c;">WAJIB scan surat pernyataan ke dalam format PDF (.pdf, maks. 4,5 MB)\x3c/b> secara tegak, terang, rapi, dan tidak terpotong (gunakan aplikasi scanner HP seperti CamScanner/Adobe Scan/Google Drive Scan — bukan foto JPG/PNG).',
         'Buka kembali \x3cb>Langkah 3: Upload &amp; Final\x3c/b>, unggah berkas, lalu centang pernyataan keabsahan.',
         'Klik \x3cb>Upload Berkas &amp; Selesaikan Finalisasi SNBP\x3c/b> hingga muncul \x3cb>Kartu Bukti Finalisasi SNBP\x3c/b> — klik \x3cb>Download Kartu Bukti (PNG)\x3c/b> sebagai arsip Anda.'
       ]) +
@@ -13991,7 +14032,7 @@ function renderSnbpAdmin(c) {
           '\x3c/div>' +
           '\x3cdiv class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">' +
             '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Short Link SNBP Aktif (Digunakan di QR &amp; Panduan PDF):\x3c/label>\x3cinput id="snbp-cfg-shortlink" value="' + escHtml(cfg.shortLinkSnbp || '') + '" placeholder="https://is.gd/..." class="w-full h-9 px-3 border rounded-xl font-mono text-xs bg-slate-50">\x3c/div>' +
-            '\x3cdiv class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">\x3cdiv class="text-[10px] font-black text-slate-500 uppercase">📂 Folder Penyimpanan Surat di Google Drive:\x3c/div>\x3cdiv class="font-mono text-[11px] font-bold text-emerald-800 mt-0.5">ELIGIO / Surat Pernyataan SNBP / ' + escHtml(getSnbpYearFolderLabelLocal(activeYear ? activeYear.tahunAjaran : '')) + '\x3c/div>\x3cdiv class="text-[10px] text-slate-500">Format file: Nama Murid_Kelas_Surat Pernyataan\x3c/div>\x3c/div>' +
+            '\x3cdiv class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">\x3cdiv class="text-[10px] font-black text-slate-500 uppercase">📂 Folder Penyimpanan Surat di Google Drive:\x3c/div>\x3cdiv class="font-mono text-[11px] font-bold text-emerald-800 mt-0.5">ELIGIO / Surat Pernyataan SNBP / ' + escHtml(getSnbpYearFolderLabelLocal(activeYear ? activeYear.tahunAjaran : '')) + '\x3c/div>\x3cdiv class="text-[10px] text-slate-500">Format file: Nama Murid_Kelas_Surat Pernyataan.pdf\x3c/div>\x3c/div>' +
           '\x3c/div>' +
         '\x3c/div>' +
         '\x3cdiv class="bg-white rounded-2xl border p-4 sm:p-5 space-y-4 shadow-sm">' +
