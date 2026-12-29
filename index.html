@@ -6,14 +6,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='38'%3EE%3C/text%3E%3C/svg%3E">
-  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v1.1.0-20261229-01";</script>
+  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.0.0-20261229-01";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="eligio-build" content="v1.1.0-20261229-01">
-  <title>ELIGIO v1.1.0 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <meta name="eligio-build" content="v2.0.0-20261229-01">
+  <title>ELIGIO v2.0.0 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -188,7 +188,7 @@
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" onclick="handleLockTitleTap(event)" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.1.0</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.0.0</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -197,6 +197,14 @@
         <button type="button" onclick="showApiConnectionHelp()" style="background:#dc2626;color:#fff;border:none;border-radius:9999px;padding:3px 10px;font-size:10.5px;font-weight:900;cursor:pointer;">? Bantuan</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
+        <div id="lock-auth-tabs" style="display:none;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:10px;padding:3px;gap:4px;">
+          <button type="button" id="lock-tab-staff" onclick="switchLoginTab('staff')" style="flex:1;padding:7px 8px;border:none;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;background:#0f172a;color:#fff;">👤 Akun Petugas</button>
+          <button type="button" id="lock-tab-shared" onclick="switchLoginTab('shared')" style="flex:1;padding:7px 8px;border:none;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;background:transparent;color:#475569;">🔑 Password Bersama</button>
+        </div>
+        <div id="app-username-wrap" style="display:none;width:100%;">
+          <input type="text" id="app-username" list="staff-username-hints" onkeydown="if(event.key==='Enter')document.getElementById('app-password').focus()" style="width:100%;box-sizing:border-box;padding:11px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;text-align:center;font-size:13.5px;font-weight:800;color:#1e293b;" placeholder="Nama / Username Petugas" autocomplete="off">
+          <datalist id="staff-username-hints"></datalist>
+        </div>
         <div id="app-password-wrap" style="position:relative;width:100%;">
           <input type="password" id="app-password" onkeydown="if(event.key==='Enter')handleLockSubmit()" style="width:100%;box-sizing:border-box;padding:13px 44px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;text-align:center;font-size:20px;font-weight:900;letter-spacing:6px;" placeholder="••••" autocomplete="new-password">
           <button type="button" id="btn-toggle-pass" title="Klik atau tekan tahan untuk mengintip password" aria-label="Lihat Password" onpointerdown="handlePassPeekDown(event)" onpointerup="handlePassPeekUp(event)" onpointerleave="handlePassPeekCancel(event)" onpointercancel="handlePassPeekCancel(event)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:none;background:transparent;color:#64748b;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;">
@@ -222,11 +230,11 @@
     <div class="sidebar-brand-head py-3.5 px-4 border-b border-white/10 bg-slate-950 shrink-0">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center overflow-hidden">
-          <div class="sidebar-logo-box w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center font-black text-white mr-2.5 shrink-0 text-lg shadow">E</div>
+          <div onclick="handleSidebarBrandTap(event)" class="sidebar-logo-box w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center font-black text-white mr-2.5 shrink-0 text-lg shadow select-none cursor-default">E</div>
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
-              <h1 class="font-black text-slate-100 leading-tight text-base tracking-tight">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.1.0</button>
+              <h1 onclick="handleSidebarBrandTap(event)" class="font-black text-slate-100 leading-tight text-base tracking-tight select-none cursor-default">ELIGIO</h1>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.0.0</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -235,12 +243,15 @@
         <button onclick="toggleSidebar(false)" class="lg:hidden text-slate-400 hover:text-white text-xl font-bold">✕</button>
       </div>
     </div>
-    <div class="px-4 py-3 border-b border-slate-800 bg-slate-900/80 shrink-0">
-      <div class="flex items-center justify-between mb-1.5">
-        <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Tahun Ajaran</span>
-        <button onclick="openNewYearModal()" class="el-btn-primary text-[10px] px-2 py-0.5 rounded font-bold">+ Baru</button>
+    <div class="px-4 py-3 border-b border-slate-800 bg-slate-900/80 shrink-0 space-y-2">
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Tahun Ajaran</span>
+          <button onclick="openNewYearModal()" class="el-btn-primary text-[10px] px-2 py-0.5 rounded font-bold">+ Baru</button>
+        </div>
+        <select id="year-selector" onchange="handleSwitchYear(this.value)" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 text-slate-100 rounded-lg text-xs font-black outline-none cursor-pointer"></select>
       </div>
-      <select id="year-selector" onchange="handleSwitchYear(this.value)" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 text-slate-100 rounded-lg text-xs font-black outline-none cursor-pointer"></select>
+      <a id="btn-open-sheet" href="#" target="_blank" class="w-full py-1.5 bg-slate-800/90 hover:bg-emerald-900/60 text-emerald-400 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 border border-slate-700/80 transition-colors"><span>📗</span> Buka Spreadsheet Tahun Ini</a>
     </div>
     <div class="px-3 py-2.5 border-b border-slate-800 bg-slate-900/60 shrink-0">
       <a href="#" onclick="switchTab('dashboard');toggleSidebar(false);return false;" id="nav-dashboard" class="sidebar-menu sidebar-menu-active flex items-center px-3.5 py-2.5 rounded-xl gap-3 border-l-0"><span>⏱️</span><span class="font-bold text-sm">Dashboard</span></a>
@@ -255,11 +266,16 @@
       <a href="#" onclick="switchTab('ranking');toggleSidebar(false);return false;" id="nav-ranking" class="sidebar-menu flex items-center px-5 py-2.5 mb-1 gap-3"><span>🏆</span><span class="font-semibold text-sm">Pemeringkatan</span></a>
       <a href="#" onclick="switchTab('eligible');toggleSidebar(false);return false;" id="nav-eligible" class="sidebar-menu flex items-center px-5 py-2.5 mb-1 gap-3"><span>🎯</span><span class="font-semibold text-sm">Murid Eligible &amp; SK</span></a>
       <a href="#" onclick="switchTab('gridmapel');toggleSidebar(false);return false;" id="nav-gridmapel" class="sidebar-menu flex items-center px-5 py-2.5 mb-5 gap-3"><span>📊</span><span class="font-semibold text-sm">Rekap Grid Mapel</span></a>
-      <p class="px-5 text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Sistem</p>
-      <a href="#" onclick="switchTab('settings');toggleSidebar(false);return false;" id="nav-settings" class="sidebar-menu flex items-center px-5 py-2.5 mb-4 gap-3"><span>⚙️</span><span class="font-semibold text-sm">Pengaturan Sistem</span></a>
+      <div id="nav-settings-section" class="hidden">
+        <div class="px-5 flex items-center justify-between mb-2">
+          <p class="text-[10px] font-black text-amber-400/90 uppercase tracking-widest">Mode Admin</p>
+          <button type="button" onclick="hideAdminSettingsMenu()" title="Sembunyikan menu Pengaturan Sistem" class="text-[10px] font-bold text-slate-400 hover:text-amber-300 cursor-pointer">🔒 Tutup</button>
+        </div>
+        <a href="#" onclick="switchTab('settings');toggleSidebar(false);return false;" id="nav-settings" class="sidebar-menu flex items-center px-5 py-2.5 mb-4 gap-3"><span>⚙️</span><span class="font-semibold text-sm">Pengaturan Sistem</span></a>
+      </div>
     </div>
-    <div class="p-4 border-t border-slate-800 shrink-0 space-y-2">
-      <a id="btn-open-sheet" href="#" target="_blank" class="w-full py-2 bg-slate-800 hover:bg-emerald-900/60 text-emerald-400 rounded-lg text-xs font-bold flex items-center justify-center gap-2 border border-slate-700"><span>📗</span> Buka Spreadsheet Tahun Ini</a>
+    <div class="p-3.5 border-t border-slate-800 shrink-0 space-y-2">
+      <div id="sidebar-actor-pill" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-[11px] font-bold text-slate-300 flex items-center justify-between gap-2"></div>
       <button type="button" onclick="handleLogout()" class="w-full py-2 bg-rose-950/70 hover:bg-rose-900 text-rose-300 hover:text-white rounded-lg text-xs font-black flex items-center justify-center gap-2 border border-rose-800/70 cursor-pointer transition-colors"><span>🚪</span> Keluar / Log Out</button>
       <div class="text-center text-[10.5px] font-bold text-slate-400 pt-0.5">
         by <span class="text-emerald-400 font-black">onnino</span> &copy; 2026
@@ -332,10 +348,20 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v1.1.0';
-var APP_BUILD_TAG = 'v1.1.0-20261229-01';
+var APP_VERSION = 'v2.0.0';
+var APP_BUILD_TAG = 'v2.0.0-20261229-01';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v2.0.0', date: 'Des 2026', title: 'Pondasi v2.0 (Tahap 1): Menu Pengaturan Tersembunyi + PIN Admin, Dual Login Petugas, Log Akses Auto-Prune & Finalisasi Kunci Eligible',
+    items: [
+      'Menyembunyikan menu "⚙️ Pengaturan Sistem" dari sidebar secara bawaan agar tidak diakses sembarang orang: dibuka khusus dengan mengetuk logo/tulisan "ELIGIO" di sidebar 5 kali (atau tekan Ctrl + Shift + Alt + S) serta verifikasi PIN Admin Khusus.',
+      'Memindahkan tombol "📗 Buka Spreadsheet Tahun Ini" ke bagian atas sidebar tepat di bawah pemilih Tahun Ajaran agar lebih cepat dijangkau.',
+      'Menambahkan Mode Login Ganda (Dual Auth) yang dapat dipilih aktif di Pengaturan Sistem: Password Bersama (+ kolom Nama Petugas), Daftar Akun/PIN Berbeda per Petugas (Admin / Guru BK / Operator), atau Keduanya Aktif sekaligus.',
+      'Menambahkan fitur Log Akses Otomatis (tab Log_Akses di Spreadsheet Master): mencatat siapa yang masuk, peran, waktu WIB, perangkat, serta aksi penting (Login, Buka Pengaturan, Finalisasi/Buka Kunci Eligible), lengkap dengan auto-hapus catatan terlama saat mencapai batas maksimal.',
+      'Menambahkan fitur Finalisasi & Kunci Murid Eligible (Snapshot Permanen ke tab Final_Eligible): membekukan daftar final murid eligible untuk Cetak SK A4, Excel, & PDSS (serta siap dipakai Portal SNBP), memblokir perubahan nilai/rank/swap/take-out, dan hanya bisa dibuka kuncinya melalui Pengaturan Sistem.'
+    ]
+  },
   {
     ver: 'v1.1.0', date: 'Des 2026', title: 'Anti-Cache Auto-Update Permanen untuk GitHub Pages (Laptop & HP)',
     items: [
@@ -476,6 +502,14 @@ var DEFAULT_SK_CONFIG = {
 
 var yearsList = [], activeYear = null, customAliases = {}, securityConfig = { allowedEmails: '', antiInspect: true, antiScreenshot: true, blurHotkeyEnabled: true, blurHotkey: 'Alt+B' }, linkConfig = { webAppUrl: '', detectedWebAppUrl: '', githubPagesUrl: '', shortLinkUrl: '' }, currentUserEmail = '', syncStatus = 'synced', lastSavedTime = '', isPrintingSK = false;
 window._eligioAuthPass = '';
+window._eligioAuthUser = '';
+window._eligioAuthModeUsed = 'shared';
+var authMetaPublic = { authMode: 'shared', configuredAuthMode: 'shared', requireOperatorName: false, hasSharedPassword: false, hasStaffAccounts: false, staffHints: [], hasAdminPin: false, maxAccessLogs: 500 };
+var authConfigState = { authMode: 'shared', requireOperatorName: false, staffAccounts: [], hasAdminPin: false, maxAccessLogs: 500 };
+var activeSessionActor = { name: 'Admin', role: 'Admin', authMode: 'shared', username: '' };
+var activeLoginTab = 'shared';
+var adminSettingsUnlocked = false;
+var accessLogsState = { loaded: false, loading: false, logs: [], totalCount: 0, maxAccessLogs: 500, search: '', statusFilter: 'ALL' };
 var DEFAULT_RUMPUN_LIST = [
   { id: 'SAINTEK', label: 'SAINTEK', icon: '🔬', color: 'blue', mapelHint: 'FIS, KIM, BIO, MTK TL' },
   { id: 'SOSHUM', label: 'SOSHUM', icon: '⚖️', color: 'rose', mapelHint: 'SOS, EKO, GEO, SEJ TL, ANTRO' }
@@ -567,7 +601,7 @@ var THEME_PRESETS = [
   { id: 'amber', name: 'Amber Gold', primary: '#b45309', secondary: '#9a3412', tabColor: '#b45309', headerTitle: '#451a03', sidebarBg: '#1c1917', sidebarActive: '#fcd34d', gridHighlightColor: '#fbbf24', gridHighlightOpacity: 28 },
   { id: 'slate', name: 'Slate Minimalis', primary: '#334155', secondary: '#0f766e', tabColor: '#334155', headerTitle: '#0f172a', sidebarBg: '#0f172a', sidebarActive: '#e2e8f0', gridHighlightColor: '#38bdf8', gridHighlightOpacity: 26 }
 ];
-var appState = { students:[], classes:[], subjects:JSON.parse(JSON.stringify(MASTER_SUBJECTS)), curriculum:{name:'Kurikulum Merdeka',labelFaseE:'Fase E (Kelas X)',labelFaseF:'Fase F (Kelas XI–XII)',faseESemLimit:2,faseE:[],faseFWajib:[],faseFPilihan:{}}, settings:{quotaPercent:40,quotaRounding:'floor',rankingScheme:'direct_parallel',extraSlotMode:'pick_student',rumpunExtraSlots:{},manualEligibleIds:[],eligibleSwaps:[],uiLayout:null,calcMethod:'pure',semMode:'auto',appAcronym:APP_ACRONYM_DEFAULT,themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)),rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST))}, sortConfig:{key:null,direction:'asc'}, skConfig:JSON.parse(JSON.stringify(DEFAULT_SK_CONFIG)) };
+var appState = { students:[], classes:[], subjects:JSON.parse(JSON.stringify(MASTER_SUBJECTS)), curriculum:{name:'Kurikulum Merdeka',labelFaseE:'Fase E (Kelas X)',labelFaseF:'Fase F (Kelas XI–XII)',faseESemLimit:2,faseE:[],faseFWajib:[],faseFPilihan:{}}, settings:{quotaPercent:40,quotaRounding:'floor',rankingScheme:'direct_parallel',extraSlotMode:'pick_student',rumpunExtraSlots:{},manualEligibleIds:[],eligibleSwaps:[],uiLayout:null,eligibleFinalization:null,calcMethod:'pure',semMode:'auto',appAcronym:APP_ACRONYM_DEFAULT,themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)),rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST))}, sortConfig:{key:null,direction:'asc'}, skConfig:JSON.parse(JSON.stringify(DEFAULT_SK_CONFIG)) };
 var currentTab = 'dashboard', dashFilterRumpun = 'PARALEL', dashShowAllMissing = false, rankingSubTab = 'ranking', rankingShowTakeOut = true, rankingOnlyStage1Eligible = false, takeOutFilter = 'ALL', studentMutasiFilter = 'ALL', settingsSubTab = 'calc', currSubTab = 'core', currClassFilter = 'ALL', gridSubTab = 'single', gridParallelFilter = 'ALL', gridParallelSort = 'RANK', gridParallelShowLegend = false, gridFullScreen = false, eligibleFullScreen = false, skModalFullScreen = false, showHighlightNotes = false, showClassBreakdown = false, studentFullScreen = false, legerParseState = null, tempStudentData = [], currentQuotaCount = 0;
 var gridCrosshair = { enabled: true, mode: 'click', singleRow: '', singleCol: -1, parRow: '', parCol: -1, genTableId: '', genRowIdx: -1, genColIdx: -1 };
 var mobileViewMode = (function() {
@@ -706,6 +740,7 @@ function getRankingScheme() {
 }
 
 window.setRankingSchemeQuick = function(mode) {
+  if (guardIfEligibleLocked('Ubah Skema Pemeringkatan')) return;
   if (!appState.settings) appState.settings = {};
   appState.settings.rankingScheme = (mode === 'rumpun_then_parallel') ? 'rumpun_then_parallel' : 'direct_parallel';
   scheduleCloudSave(false);
@@ -1025,6 +1060,7 @@ function buildTwoStageSlotStatusButtonHtml(tsMeta) {
 var _slotDraftMap = {}, _slotDraftMode = 'pick_student', _slotDraftManualIds = [], _slotDraftSearch = '', _slotDraftRumpunFilter = 'ALL', _slotModalReturnSk = false;
 
 window.openRumpunSlotModal = function(fromSkModal) {
+  if (guardIfEligibleLocked('Atur Slot Rumpun')) return;
   _slotModalReturnSk = Boolean(fromSkModal);
   _slotDraftMap = Object.assign({}, getRumpunExtraSlotsMap());
   _slotDraftMode = getExtraSlotMode();
@@ -1313,6 +1349,405 @@ function renderRumpunSlotModalInner() {
 }
 
 
+
+// ==================== IDENTITAS PERANGKAT, MENU ADMIN TERSEMBUNYI & PIN ADMIN ====================
+function getClientDeviceLabel() {
+  var ua = String(navigator.userAgent || '');
+  var os = 'Perangkat';
+  if (/Android/i.test(ua)) os = 'HP Android';
+  else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iPhone/iPad';
+  else if (/Windows/i.test(ua)) os = 'Laptop Windows';
+  else if (/Macintosh|Mac OS/i.test(ua)) os = 'Mac';
+  else if (/Linux/i.test(ua)) os = 'Linux';
+  var br = 'Browser';
+  if (/Edg\//i.test(ua)) br = 'Edge';
+  else if (/OPR\//i.test(ua)) br = 'Opera';
+  else if (/Chrome\//i.test(ua)) br = 'Chrome';
+  else if (/Firefox\//i.test(ua)) br = 'Firefox';
+  else if (/Safari\//i.test(ua)) br = 'Safari';
+  return os + ' • ' + br;
+}
+
+function getActorPayload() {
+  return {
+    name: (activeSessionActor && activeSessionActor.name) || currentUserEmail || 'Petugas',
+    role: (activeSessionActor && activeSessionActor.role) || 'Petugas',
+    authMode: (activeSessionActor && activeSessionActor.authMode) || window._eligioAuthModeUsed || 'shared',
+    device: getClientDeviceLabel()
+  };
+}
+
+function renderSidebarActorPill() {
+  var pill = document.getElementById('sidebar-actor-pill');
+  if (!pill) return;
+  var nm = (activeSessionActor && activeSessionActor.name) || '';
+  var rl = (activeSessionActor && activeSessionActor.role) || '';
+  if (!nm) {
+    pill.classList.add('hidden');
+    return;
+  }
+  pill.classList.remove('hidden');
+  pill.innerHTML = '\x3cspan class="truncate">👤 ' + escHtml(nm) + '\x3c/span>\x3cspan class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9.5px] font-black shrink-0">' + escHtml(rl || 'Petugas') + '\x3c/span>';
+}
+
+function updateAdminSettingsVisibilityUI() {
+  var sec = document.getElementById('nav-settings-section');
+  if (sec) sec.classList.toggle('hidden', !adminSettingsUnlocked);
+  if (typeof renderFloatingNavDock === 'function') renderFloatingNavDock();
+}
+
+var _sbBrandTapCount = 0, _sbBrandTapTimer = null;
+window.handleSidebarBrandTap = function(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  _sbBrandTapCount++;
+  if (_sbBrandTapTimer) clearTimeout(_sbBrandTapTimer);
+  if (_sbBrandTapCount >= 5) {
+    _sbBrandTapCount = 0;
+    requestOpenAdminSettings();
+    return;
+  }
+  _sbBrandTapTimer = setTimeout(function() { _sbBrandTapCount = 0; }, 2200);
+};
+
+window.hideAdminSettingsMenu = function() {
+  adminSettingsUnlocked = false;
+  updateAdminSettingsVisibilityUI();
+  if (currentTab === 'settings') switchTab('dashboard');
+};
+
+window.requestOpenAdminSettings = async function() {
+  if (adminSettingsUnlocked) {
+    toggleSidebar(false);
+    switchTab('settings');
+    return;
+  }
+  var hasPin = Boolean((authConfigState && authConfigState.hasAdminPin) || (authMetaPublic && authMetaPublic.hasAdminPin));
+  if (!hasPin) {
+    adminSettingsUnlocked = true;
+    updateAdminSettingsVisibilityUI();
+    toggleSidebar(false);
+    switchTab('settings');
+    try { gasCall('verifyAdminSettingsPin', ['', getActorPayload()], 15000).catch(function() {}); } catch (e) {}
+    return;
+  }
+  var pinVal = '';
+  if (typeof Swal !== 'undefined') {
+    var ask = await Swal.fire({
+      title: '🔐 PIN Admin Khusus',
+      html: '\x3cp class="text-xs text-slate-500 mb-2">Masukkan PIN Admin Khusus untuk membuka menu \x3cb>Pengaturan Sistem\x3c/b>.\x3c/p>',
+      input: 'password',
+      inputPlaceholder: 'Masukkan PIN Admin...',
+      inputAttributes: { autocomplete: 'new-password' },
+      showCancelButton: true,
+      confirmButtonColor: '#059669',
+      confirmButtonText: '🔓 Buka Pengaturan',
+      cancelButtonText: 'Batal'
+    });
+    if (!ask || !ask.isConfirmed) return;
+    pinVal = String(ask.value || '').trim();
+  } else {
+    var p = prompt('Masukkan PIN Admin Khusus untuk membuka Pengaturan Sistem:');
+    if (p === null) return;
+    pinVal = String(p).trim();
+  }
+  if (!pinVal) return showAlert('PIN Kosong', 'Masukkan PIN Admin Khusus terlebih dahulu.', 'warning');
+  setLoader(true, 'Memverifikasi PIN Admin...');
+  try {
+    var res = await gasCall('verifyAdminSettingsPin', [pinVal, getActorPayload()], 25000);
+    setLoader(false);
+    if (res && res.ok) {
+      adminSettingsUnlocked = true;
+      updateAdminSettingsVisibilityUI();
+      toggleSidebar(false);
+      switchTab('settings');
+    } else {
+      showAlert('Akses Ditolak', (res && res.error) || 'PIN Admin Khusus salah!', 'error');
+    }
+  } catch (e) {
+    setLoader(false);
+    showAlert('Gagal Verifikasi', e.message, 'error');
+  }
+};
+
+// ==================== FINALISASI & KUNCI MURID ELIGIBLE (SNAPSHOT PERMANEN) ====================
+function getFinalizedEligibleMeta() {
+  var ef = appState.settings && appState.settings.eligibleFinalization;
+  if (ef && ef.locked && Array.isArray(ef.students) && ef.students.length > 0) return ef;
+  return null;
+}
+
+function isEligibleLocked() {
+  return Boolean(getFinalizedEligibleMeta());
+}
+
+function guardIfEligibleLocked(actionName) {
+  if (!isEligibleLocked()) return false;
+  var ef = getFinalizedEligibleMeta();
+  showAlert(
+    '🔒 Data Eligible Sudah Difinalisasi',
+    'Aksi "' + (actionName || 'ubah data') + '" dinonaktifkan karena daftar Murid Eligible (' + ef.students.length + ' murid) sudah dikunci pada ' + ef.lockedAt + ' oleh ' + (ef.lockedBy || 'Admin') + '.\n\nJika diperlukan revisi, buka kunci terlebih dahulu melalui menu Pengaturan Sistem.',
+    'warning'
+  );
+  return true;
+}
+
+function getFinalizedEligibleStudentsAsObjects(filterRumpun) {
+  var ef = getFinalizedEligibleMeta();
+  if (!ef) return [];
+  var stuById = {};
+  (appState.students || []).forEach(function(s) { stuById[s.id] = s; });
+  var list = ef.students.map(function(sn, idx) {
+    var live = stuById[sn.id] || null;
+    var finalVal = Number(sn.finalScore || 0);
+    return {
+      id: sn.id,
+      nisn: sn.nisn || (live ? live.nisn : ''),
+      nis: sn.nis || (live ? live.nis : ''),
+      name: sn.name || (live ? live.name : ''),
+      gender: sn.gender || (live ? live.gender : '-'),
+      classId: sn.classId || (live ? live.classId : ''),
+      rumpun: sn.rumpun || (live ? live.rumpun : ''),
+      rank: sn.rankParalel || (idx + 1),
+      _rankParalel: sn.rankParalel || (idx + 1),
+      _rankRumpun: sn.rankRumpun || '-',
+      _rankKelas: sn.rankKelas || '-',
+      _sourceTag: sn.sourceTag || 'FINAL',
+      grades: live ? (live.grades || {}) : {},
+      calc: Object.assign({}, live && live.calc ? live.calc : {}, { final: finalVal })
+    };
+  });
+  if (filterRumpun && filterRumpun !== 'ALL') {
+    list = list.filter(function(s) { return s.rumpun === filterRumpun; });
+  }
+  return list;
+}
+
+window.openFinalizeEligibleModal = function() {
+  if (isEligibleLocked()) {
+    return guardIfEligibleLocked('Finalisasi ulang');
+  }
+  var rmpEl = document.getElementById('eligRumpun');
+  var rmp = rmpEl ? rmpEl.value : 'ALL';
+  var isTwoStage = getRankingScheme() === 'rumpun_then_parallel';
+  var schemeLbl = isTwoStage ? 'Bertahap (Rumpun → Paralel)' : (rmp === 'ALL' ? 'Paralel Langsung' : ('Rumpun ' + rmp));
+  var eligList = [], officialQ = 0, totalAct = 0;
+  var stage1Map = {}, swapInMap = {};
+  if (isTwoStage) {
+    var ts = computeTwoStageEligibility();
+    stage1Map = ts.stage1Map || {};
+    swapInMap = ts.swapInMap || {};
+    if (rmp === 'ALL') {
+      eligList = ts.stage2Eligible.slice();
+      officialQ = ts.officialQuota;
+      totalAct = ts.activeSchoolCount;
+    } else {
+      var rs = ts.rumpunById[rmp];
+      eligList = rs ? rs.eligibleList.slice() : [];
+      officialQ = rs ? rs.quota : 0;
+      totalAct = rs ? rs.activeCount : 0;
+    }
+  } else {
+    var dp = computeDirectParallelEligibility(rmp);
+    swapInMap = dp.swapInMap || {};
+    eligList = dp.eligibleList.slice();
+    officialQ = dp.officialQuota;
+    totalAct = dp.totalActive;
+  }
+  if (!eligList.length) {
+    return showAlert('Belum Ada Murid Eligible', 'Tidak ada murid eligible yang dapat difinalisasi saat ini.', 'warning');
+  }
+  var cutScore = eligList[eligList.length - 1].calc.final.toFixed(2);
+  var swapCnt = Object.keys(swapInMap).length;
+
+  document.getElementById('modal-container').innerHTML =
+    '\x3cdiv class="bg-white rounded-2xl shadow-2xl w-full max-w-lg flex flex-col overflow-hidden" style="max-height:92dvh;">' +
+      '\x3cdiv class="bg-emerald-900 px-4 py-3.5 flex items-center justify-between gap-2 text-white">' +
+        '\x3cdiv>\x3ch3 class="font-black text-sm sm:text-base">🔒 Finalisasi &amp; Kunci Murid Eligible\x3c/h3>\x3cp class="text-[11px] text-emerald-200 mt-0.5">Membekukan daftar final murid eligible sebagai dasar resmi SK, PDSS, &amp; Portal SNBP.\x3c/p>\x3c/div>' +
+        '\x3cbutton type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-lg bg-emerald-800 hover:bg-emerald-700 font-bold cursor-pointer">✕\x3c/button>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-4 space-y-3 bg-slate-50 text-xs overflow-y-auto">' +
+        '\x3cdiv class="grid grid-cols-3 gap-2">' +
+          '\x3cdiv class="p-2.5 rounded-xl bg-white border text-center">\x3cdiv class="text-[9.5px] font-black text-slate-400">MURID ELIGIBLE\x3c/div>\x3cdiv class="text-xl font-black text-emerald-700">' + eligList.length + '\x3c/div>\x3c/div>' +
+          '\x3cdiv class="p-2.5 rounded-xl bg-white border text-center">\x3cdiv class="text-[9.5px] font-black text-slate-400">KUOTA RESMI\x3c/div>\x3cdiv class="text-xl font-black text-slate-900">' + officialQ + '\x3c/div>\x3c/div>' +
+          '\x3cdiv class="p-2.5 rounded-xl bg-white border text-center">\x3cdiv class="text-[9.5px] font-black text-slate-400">NILAI CUT-OFF\x3c/div>\x3cdiv class="text-xl font-black text-indigo-700">' + cutScore + '\x3c/div>\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="p-3 rounded-xl bg-white border space-y-1.5">' +
+          '\x3cdiv class="flex justify-between">\x3cspan class="text-slate-500">Skema yang Dikunci:\x3c/span>\x3cb class="text-slate-800">' + escHtml(schemeLbl) + '\x3c/b>\x3c/div>' +
+          '\x3cdiv class="flex justify-between">\x3cspan class="text-slate-500">Cakupan / Filter:\x3c/span>\x3cb class="text-slate-800">' + escHtml(rmp === 'ALL' ? 'Semua Rumpun (Paralel)' : rmp) + '\x3c/b>\x3c/div>' +
+          '\x3cdiv class="flex justify-between">\x3cspan class="text-slate-500">Populasi Murid Aktif:\x3c/span>\x3cb class="text-slate-800">' + totalAct + ' murid (Kuota ' + formatQuotaPct(appState.settings.quotaPercent || 40) + '%)\x3c/b>\x3c/div>' +
+          (swapCnt > 0 ? '\x3cdiv class="flex justify-between">\x3cspan class="text-slate-500">Termasuk Penukaran (Swap):\x3c/span>\x3cb class="text-teal-700">' + swapCnt + ' murid\x3c/b>\x3c/div>' : '') +
+        '\x3c/div>' +
+        '\x3cdiv>' +
+          '\x3clabel class="block font-bold text-slate-700 mb-1">Catatan Finalisasi / Berita Acara (Opsional):\x3c/label>' +
+          '\x3cinput type="text" id="fin-elig-note" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white text-xs font-semibold" placeholder="Contoh: Hasil Rapat Pleno Verifikasi PDSS">' +
+        '\x3c/div>' +
+        '\x3cdiv class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 space-y-1">' +
+          '\x3cdiv class="font-black">⚠️ Dampak Setelah Dikunci:\x3c/div>' +
+          '\x3cul class="list-disc pl-4 space-y-0.5">' +
+            '\x3cli>Daftar murid eligible, Cetak SK A4, Excel, &amp; PDSS akan terkunci pada hasil final ini (dan disimpan otomatis ke tab \x3cb>Final_Eligible\x3c/b> di Spreadsheet).\x3c/li>' +
+            '\x3cli>Edit nilai, Ubah Rank, Take Out, Tukar Murid, &amp; perubahan skema otomatis dikunci.\x3c/li>' +
+            '\x3cli>Pembukaan kunci hanya dapat dilakukan oleh Admin melalui menu tersembunyi \x3cb>Pengaturan Sistem\x3c/b>.\x3c/li>' +
+          '\x3c/ul>' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-3 bg-white border-t flex items-center justify-between gap-2">' +
+        '\x3cbutton type="button" onclick="closeModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-xs cursor-pointer">Batal\x3c/button>' +
+        '\x3cbutton type="button" onclick="commitFinalizeEligible(\'' + escHtml(rmp) + '\')" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs shadow-sm cursor-pointer">🔒 Kunci &amp; Finalisasi Sekarang\x3c/button>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+  document.getElementById('modal-container').classList.remove('hidden');
+};
+
+window.commitFinalizeEligible = async function(scopeRmp) {
+  var rmp = scopeRmp || 'ALL';
+  var noteEl = document.getElementById('fin-elig-note');
+  var note = noteEl ? noteEl.value.trim() : '';
+  var isTwoStage = getRankingScheme() === 'rumpun_then_parallel';
+  var schemeLbl = isTwoStage ? 'Bertahap (Rumpun → Paralel)' : (rmp === 'ALL' ? 'Paralel Langsung' : ('Rumpun ' + rmp));
+
+  var allRanked = getActiveSchoolStudents().filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
+    .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
+  var rmpCnt = {}, clsCnt = {}, rkMap = {};
+  allRanked.forEach(function(s, i) {
+    var rm = s.rumpun || 'UMUM', cl = s.classId || 'UMUM';
+    rmpCnt[rm] = (rmpCnt[rm] || 0) + 1;
+    clsCnt[cl] = (clsCnt[cl] || 0) + 1;
+    rkMap[s.id] = { paralel: i + 1, rumpun: rmpCnt[rm], kelas: clsCnt[cl] };
+  });
+
+  var eligList = [], officialQ = 0, totalAct = 0, stage1Map = {}, swapInMap = {};
+  if (isTwoStage) {
+    var ts = computeTwoStageEligibility();
+    stage1Map = ts.stage1Map || {};
+    swapInMap = ts.swapInMap || {};
+    if (rmp === 'ALL') {
+      eligList = ts.stage2Eligible.slice();
+      officialQ = ts.officialQuota;
+      totalAct = ts.activeSchoolCount;
+    } else {
+      var rs = ts.rumpunById[rmp];
+      eligList = rs ? rs.eligibleList.slice() : [];
+      officialQ = rs ? rs.quota : 0;
+      totalAct = rs ? rs.activeCount : 0;
+    }
+  } else {
+    var dp = computeDirectParallelEligibility(rmp);
+    swapInMap = dp.swapInMap || {};
+    eligList = dp.eligibleList.slice();
+    officialQ = dp.officialQuota;
+    totalAct = dp.totalActive;
+  }
+
+  var snapStudents = eligList.map(function(s, idx) {
+    var s1 = stage1Map[s.id] || null;
+    var sw = swapInMap[s.id] || null;
+    var rk = rkMap[s.id] || { paralel: idx + 1, rumpun: '-', kelas: '-' };
+    var tag = sw ? 'TUKAR' : (s1 && s1.isManualPickedSlot ? 'PILIHAN SEKOLAH' : (s1 && s1.isWildcardSlot ? 'SLOT SISA' : (s1 && s1.isExtraManualSlot ? '+SLOT RUMPUN' : 'ELIGIBLE')));
+    return {
+      id: s.id,
+      nisn: s.nisn || '',
+      nis: s.nis || '',
+      name: s.name || '',
+      gender: s.gender || '-',
+      classId: s.classId || '',
+      rumpun: s.rumpun || '',
+      rankParalel: idx + 1,
+      rankRumpun: s1 ? s1.rankInRumpun : rk.rumpun,
+      rankKelas: rk.kelas,
+      finalScore: Number((s.calc && s.calc.final ? s.calc.final : 0).toFixed(4)),
+      sourceTag: tag
+    };
+  });
+
+  var actor = getActorPayload();
+  var finObj = {
+    locked: true,
+    lockedAt: formatLocalDateTimeWib(),
+    lockedBy: actor.name + (actor.role ? (' (' + actor.role + ')') : ''),
+    scheme: getRankingScheme(),
+    schemeLabel: schemeLbl,
+    scopeRumpun: rmp,
+    quotaPercent: Number(appState.settings.quotaPercent || 40),
+    totalActive: totalAct,
+    officialQuota: officialQ,
+    cutoffScore: snapStudents.length ? snapStudents[snapStudents.length - 1].finalScore : 0,
+    note: note,
+    students: snapStudents
+  };
+
+  if (!appState.settings) appState.settings = {};
+  appState.settings.eligibleFinalization = finObj;
+  closeModal();
+  setLoader(true, 'Menyimpan Snapshot Final Eligible ke Google Sheets...');
+  try {
+    await window.syncToCloud(false);
+    try {
+      await gasCall('recordClientAuditEvent', ['FINALISASI_ELIGIBLE', snapStudents.length + ' murid dikunci (' + schemeLbl + ')' + (note ? ' • ' + note : ''), actor], 15000);
+    } catch (e) {}
+    setLoader(false);
+    renderEligible(document.getElementById('main-content'));
+    showAlert('🔒 Finalisasi Berhasil!', snapStudents.length + ' murid eligible telah dikunci permanen dan disimpan ke tab Final_Eligible di Google Sheets.', 'success');
+  } catch (e) {
+    setLoader(false);
+    renderEligible(document.getElementById('main-content'));
+    showAlert('Tersimpan Lokal', 'Finalisasi aktif, namun gagal menyinkronkan ke Sheets: ' + e.message, 'warning');
+  }
+};
+
+window.unlockEligibleFinalizationFromSettings = async function() {
+  var ef = getFinalizedEligibleMeta();
+  if (!ef) return showAlert('Info', 'Daftar Murid Eligible saat ini belum dikunci.', 'info');
+  var reason = '';
+  if (typeof Swal !== 'undefined') {
+    var ask = await Swal.fire({
+      title: '🔓 Buka Kunci Finalisasi Eligible?',
+      html: '\x3cp class="text-xs text-slate-600 mb-2">Daftar final \x3cb>' + ef.students.length + ' murid eligible\x3c/b> (' + escHtml(ef.schemeLabel) + ') akan dibuka kembali agar data nilai/peringkat dapat direvisi. Tindakan ini akan dicatat di \x3cb>Log Akses\x3c/b>.\x3c/p>',
+      input: 'text',
+      inputPlaceholder: 'Tuliskan alasan membuka kunci (wajib)...',
+      showCancelButton: true,
+      confirmButtonColor: '#e11d48',
+      confirmButtonText: '🔓 Ya, Buka Kunci',
+      cancelButtonText: 'Batal',
+      preConfirm: function(val) {
+        if (!String(val || '').trim()) {
+          Swal.showValidationMessage('Alasan membuka kunci wajib diisi untuk catatan Log Akses.');
+          return false;
+        }
+        return String(val).trim();
+      }
+    });
+    if (!ask || !ask.isConfirmed) return;
+    reason = ask.value;
+  } else {
+    var p = prompt('Masukkan alasan membuka kunci Finalisasi Eligible:');
+    if (!p || !p.trim()) return;
+    reason = p.trim();
+  }
+
+  var actor = getActorPayload();
+  appState.settings.eligibleFinalization = {
+    locked: false,
+    unlockedAt: formatLocalDateTimeWib(),
+    unlockedBy: actor.name,
+    unlockReason: reason,
+    students: []
+  };
+  setLoader(true, 'Membuka kunci Finalisasi Eligible...');
+  try {
+    await window.syncToCloud(false);
+    try {
+      await gasCall('recordClientAuditEvent', ['BUKA_KUNCI_ELIGIBLE', 'Alasan: ' + reason, actor], 15000);
+    } catch (e) {}
+    setLoader(false);
+    if (currentTab === 'settings') renderSettings(document.getElementById('main-content'));
+    else if (currentTab === 'eligible') renderEligible(document.getElementById('main-content'));
+    showAlert('🔓 Kunci Dibuka', 'Daftar Murid Eligible kini dapat diedit kembali. Jangan lupa klik Finalisasi lagi setelah revisi selesai.', 'success');
+  } catch (e) {
+    setLoader(false);
+    showAlert('Gagal', e.message, 'error');
+  }
+};
+
 // ==================== FITUR TUKAR MURID ELIGIBLE (SWAP) ====================
 var _swapDraftOutId = '', _swapDraftInId = '', _swapSearchOut = '', _swapSearchIn = '', _swapRumpunIn = 'ALL', _swapReasonDraft = '', _swapReturnSk = false;
 
@@ -1331,6 +1766,7 @@ function getCurrentEffectiveEligibilityForSwap() {
 }
 
 window.openEligibleSwapModal = function(preOutId, fromSkModal) {
+  if (guardIfEligibleLocked('Tukar Murid Eligible')) return;
   _swapReturnSk = Boolean(fromSkModal);
   _swapDraftOutId = preOutId || '';
   _swapDraftInId = '';
@@ -1864,11 +2300,16 @@ window.navHistoryForward = function() {
   }
 };
 
+function getVisibleNavMenuOrder() {
+  return NAV_MENU_ORDER.filter(function(m) { return m.id !== 'settings' || adminSettingsUnlocked; });
+}
+
 window.navStepMenu = function(delta) {
-  var idx = NAV_MENU_ORDER.findIndex(function(m) { return m.id === currentTab; });
+  var vis = getVisibleNavMenuOrder();
+  var idx = vis.findIndex(function(m) { return m.id === currentTab; });
   if (idx === -1) idx = 0;
-  var nextIdx = (idx + delta + NAV_MENU_ORDER.length) % NAV_MENU_ORDER.length;
-  switchTab(NAV_MENU_ORDER[nextIdx].id);
+  var nextIdx = (idx + delta + vis.length) % vis.length;
+  switchTab(vis[nextIdx].id);
 };
 
 function findActiveScrollTargets() {
@@ -1935,7 +2376,7 @@ window.toggleQuickMenuPop = function(forceVal) {
     pop.innerHTML = '';
     return;
   }
-  var itemsHtml = NAV_MENU_ORDER.map(function(m, i) {
+  var itemsHtml = getVisibleNavMenuOrder().map(function(m, i) {
     var isAct = m.id === currentTab;
     return '\x3cbutton type="button" onclick="toggleQuickMenuPop(false);switchTab(\'' + m.id + '\')" class="w-full px-3 py-2 rounded-xl text-left flex items-center justify-between gap-2 text-xs transition-colors cursor-pointer ' +
       (isAct ? 'bg-emerald-600 text-white font-black shadow-sm' : 'hover:bg-slate-100 text-slate-700 font-bold') + '">' +
@@ -1967,9 +2408,11 @@ window.renderFloatingNavDock = function() {
   dock.classList.remove('hidden', 'el-pos-br', 'el-pos-bl', 'el-pos-mr');
   dock.classList.add(prefs.navPos === 'bl' ? 'el-pos-bl' : (prefs.navPos === 'mr' ? 'el-pos-mr' : 'el-pos-br'));
 
-  var curIdx = NAV_MENU_ORDER.findIndex(function(m) { return m.id === currentTab; });
-  var prevMenu = NAV_MENU_ORDER[(curIdx - 1 + NAV_MENU_ORDER.length) % NAV_MENU_ORDER.length];
-  var nextMenu = NAV_MENU_ORDER[(curIdx + 1) % NAV_MENU_ORDER.length];
+  var visNav = getVisibleNavMenuOrder();
+  var curIdx = visNav.findIndex(function(m) { return m.id === currentTab; });
+  if (curIdx === -1) curIdx = 0;
+  var prevMenu = visNav[(curIdx - 1 + visNav.length) % visNav.length];
+  var nextMenu = visNav[(curIdx + 1) % visNav.length];
   var targets = findActiveScrollTargets();
   var hasH = Boolean(targets.hTarget);
   var isComfort = prefs.navSize === 'comfort';
@@ -2514,7 +2957,7 @@ function gasCall(fn, args, timeoutMs) {
   }
   var apiUrl = getActiveApiUrl();
   if (apiUrl) {
-    var bodyStr = JSON.stringify({ fn: fn, args: args, authPass: window._eligioAuthPass || '' });
+    var bodyStr = JSON.stringify({ fn: fn, args: args, authPass: window._eligioAuthPass || '', authUser: window._eligioAuthUser || '', authMode: window._eligioAuthModeUsed || 'shared' });
     var parseApiText = function(txt) {
       var parsed = null;
       try { parsed = JSON.parse(txt); } catch (e) {}
@@ -2759,11 +3202,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.1.0\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.0.0\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.1.0",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.0.0",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv class="grid grid-cols-2 gap-2">' +
           '\x3cbutton type="button" onclick="Swal.close();checkStandaloneForUpdate({manual:true})" class="py-2 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg font-black text-[11px] cursor-pointer">🔍 Cek Pembaruan\x3c/button>' +
           '\x3cbutton type="button" onclick="Swal.close();forceBustCacheNow()" class="py-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg font-black text-[11px] cursor-pointer">🔄 Paksa Segarkan\x3c/button>' +
@@ -2841,7 +3284,7 @@ function applyYearData(yd) {
     faseFPilihan: rawCur.faseFPilihan || {}
   };
   appState.subjects = (yd.subjects && yd.subjects.length) ? yd.subjects : JSON.parse(JSON.stringify(MASTER_SUBJECTS));
-  appState.settings = Object.assign({ quotaPercent:40, quotaRounding:'floor', rankingScheme:'direct_parallel', extraSlotMode:'pick_student', rumpunExtraSlots:{}, manualEligibleIds:[], eligibleSwaps:[], uiLayout:null, calcMethod:'pure', semMode:'auto', appAcronym:APP_ACRONYM_DEFAULT, themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)), rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST)) }, yd.settings || {});
+  appState.settings = Object.assign({ quotaPercent:40, quotaRounding:'floor', rankingScheme:'direct_parallel', extraSlotMode:'pick_student', rumpunExtraSlots:{}, manualEligibleIds:[], eligibleSwaps:[], uiLayout:null, eligibleFinalization:null, calcMethod:'pure', semMode:'auto', appAcronym:APP_ACRONYM_DEFAULT, themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)), rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST)) }, yd.settings || {});
   if (!appState.settings.rumpunExtraSlots || typeof appState.settings.rumpunExtraSlots !== 'object') appState.settings.rumpunExtraSlots = {};
   if (!Array.isArray(appState.settings.manualEligibleIds)) appState.settings.manualEligibleIds = [];
   if (!Array.isArray(appState.settings.eligibleSwaps)) appState.settings.eligibleSwaps = [];
@@ -3164,6 +3607,14 @@ window.recheckDevToolsShield = function() {
       e.stopPropagation();
       return false;
     }
+    if (e.ctrlKey && e.shiftKey && e.altKey && k === 'S') {
+      var lkScr = document.getElementById('lock-screen');
+      if (!lkScr || lkScr.style.display === 'none') {
+        e.preventDefault(); e.stopPropagation();
+        requestOpenAdminSettings();
+        return false;
+      }
+    }
     if (k === 'ESCAPE' && document.getElementById('eligio-toolbar-pop') && !document.getElementById('eligio-toolbar-pop').classList.contains('hidden')) { closeToolbarMenu(); return; }
     if (k === 'ESCAPE' && _activeMobSelectEl) { closeMobileSelectSheet(); return; }
     if (k === 'ESCAPE' && skModalFullScreen) { toggleSkModalFullscreen(false); return; }
@@ -3284,12 +3735,74 @@ function hydrateAuthenticatedBoot(boot) {
     }
   }
   applyAntiScreenshotBodyClass();
+  if (boot.authMeta) authMetaPublic = Object.assign({}, authMetaPublic, boot.authMeta);
+  if (boot.authConfig) authConfigState = Object.assign({}, authConfigState, boot.authConfig);
+  if (boot.activeSessionActor) activeSessionActor = Object.assign({}, activeSessionActor, boot.activeSessionActor);
+  renderSidebarActorPill();
+  updateAdminSettingsVisibilityUI();
   if (boot.linkConfig) linkConfig = Object.assign({}, linkConfig, boot.linkConfig);
   if (window.ELIGIO_API_URL && !linkConfig.webAppUrl) linkConfig.webAppUrl = window.ELIGIO_API_URL;
   if (boot.currentUserEmail) currentUserEmail = boot.currentUserEmail;
   applyYearData(boot.yearData);
   if (!lastSavedTime) lastSavedTime = boot.loadedAt || formatLocalDateTimeWib();
   renderYearSelector();
+}
+
+
+window.switchLoginTab = function(tab) {
+  activeLoginTab = (tab === 'staff') ? 'staff' : 'shared';
+  syncLockAuthFields();
+};
+
+function syncLockAuthFields() {
+  var am = authMetaPublic || {};
+  var mode = am.authMode || 'shared';
+  var tabsWrap = document.getElementById('lock-auth-tabs');
+  var tabStaff = document.getElementById('lock-tab-staff');
+  var tabShared = document.getElementById('lock-tab-shared');
+  var userWrap = document.getElementById('app-username-wrap');
+  var userInp = document.getElementById('app-username');
+  var passInp = document.getElementById('app-password');
+  var dl = document.getElementById('staff-username-hints');
+
+  if (dl) {
+    var hints = Array.isArray(am.staffHints) ? am.staffHints : [];
+    dl.innerHTML = hints.map(function(h) {
+      return '\x3coption value="' + escHtml(h.username) + '">' + escHtml(h.name + ' (' + h.role + ')') + '\x3c/option>';
+    }).join('');
+  }
+
+  if (lockMode === 'denied' || lockMode === 'setup') {
+    if (tabsWrap) tabsWrap.style.display = 'none';
+    if (userWrap) userWrap.style.display = 'none';
+    if (passInp) passInp.placeholder = '••••';
+    return;
+  }
+
+  if (mode === 'both' && am.hasStaffAccounts) {
+    if (tabsWrap) tabsWrap.style.display = 'flex';
+    if (tabStaff) {
+      tabStaff.style.background = activeLoginTab === 'staff' ? '#0f172a' : 'transparent';
+      tabStaff.style.color = activeLoginTab === 'staff' ? '#ffffff' : '#475569';
+    }
+    if (tabShared) {
+      tabShared.style.background = activeLoginTab === 'shared' ? '#0f172a' : 'transparent';
+      tabShared.style.color = activeLoginTab === 'shared' ? '#ffffff' : '#475569';
+    }
+  } else {
+    if (tabsWrap) tabsWrap.style.display = 'none';
+    activeLoginTab = (mode === 'staff' && am.hasStaffAccounts) ? 'staff' : 'shared';
+  }
+
+  if (activeLoginTab === 'staff') {
+    if (userWrap) userWrap.style.display = 'block';
+    if (userInp) userInp.placeholder = 'Username Petugas (misal: nino)';
+    if (passInp) passInp.placeholder = 'PIN Petugas';
+  } else {
+    if (userWrap) userWrap.style.display = 'block';
+    if (userInp) userInp.placeholder = am.requireOperatorName ? 'Nama Petugas (Wajib diisi)' : 'Nama Petugas (Opsional, utk Log Akses)';
+    if (passInp) passInp.placeholder = 'Password';
+  }
 }
 
 function showLockScreen(mode, customMsg, isConnErr) {
@@ -3329,10 +3842,11 @@ function showLockScreen(mode, customMsg, isConnErr) {
     if (bypass) bypass.style.display = 'block';
   } else {
     title.textContent = 'Eligio Terkunci';
-    desc.textContent = customMsg || 'Data terenkripsi di server. Masukkan password untuk membuka sistem.';
+    desc.textContent = customMsg || 'Data terenkripsi di server. Masukkan kredensial untuk membuka sistem.';
     btn.textContent = 'Buka Eligio';
     if (bypass) bypass.style.display = 'none';
   }
+  syncLockAuthFields();
 }
 
 var _passPeekTimer = null, _passPeekDownAt = 0, _passPeekWasVisible = false, _passPeekHolding = false;
@@ -3404,18 +3918,32 @@ window.handleLockSubmit = async function() {
       btn.disabled = false; btn.textContent = 'Simpan Password';
     }
   } else {
-    if (!val) return showAlert('Perhatian', 'Masukkan password terlebih dahulu.', 'warning');
+    var userInp = document.getElementById('app-username');
+    var userVal = userInp ? userInp.value.trim() : '';
+    var amCur = authMetaPublic || {};
+    var useMode = activeLoginTab || (amCur.authMode === 'staff' ? 'staff' : 'shared');
+    if (useMode === 'staff' && !userVal) {
+      return showAlert('Perhatian', 'Masukkan username petugas terlebih dahulu.', 'warning');
+    }
+    if (useMode === 'shared' && amCur.requireOperatorName && !userVal) {
+      return showAlert('Perhatian', 'Masukkan Nama Petugas terlebih dahulu (tercatat di Log Akses).', 'warning');
+    }
+    if (!val) return showAlert('Perhatian', useMode === 'staff' ? 'Masukkan PIN petugas terlebih dahulu.' : 'Masukkan password terlebih dahulu.', 'warning');
     btn.disabled = true; btn.textContent = 'Memverifikasi & Memuat Data...';
     try {
-      var res = await gasCall('loginAndLoadData', [val]);
+      var loginMeta = { username: userVal, operatorName: userVal, mode: useMode, device: getClientDeviceLabel() };
+      var res = await gasCall('loginAndLoadData', [val, loginMeta]);
       if (res && res.ok && res.data) {
         window._eligioAuthPass = val;
+        window._eligioAuthUser = userVal;
+        window._eligioAuthModeUsed = useMode;
+        if (userInp) userInp.value = '';
         hydrateAuthenticatedBoot(res.data);
         lock.style.display = 'none';
         if (typeof calculateGlobal === 'function') calculateGlobal(false);
         if (typeof switchTab === 'function') switchTab('dashboard');
       } else {
-        showAlert('Akses Ditolak', (res && res.error) || 'Password yang Anda masukkan salah!', 'error');
+        showAlert('Akses Ditolak', (res && res.error) || 'Kredensial yang Anda masukkan salah!', 'error');
         input.value = '';
       }
     } catch (e) {
@@ -3501,6 +4029,12 @@ window.handleLogout = async function() {
 
   // Zero-Data-Leak Wipe: bersihkan seluruh data sensitif dari memori JS & DOM
   window._eligioAuthPass = '';
+  window._eligioAuthUser = '';
+  window._eligioAuthModeUsed = 'shared';
+  adminSettingsUnlocked = false;
+  activeSessionActor = { name: '', role: '', authMode: 'shared', username: '' };
+  renderSidebarActorPill();
+  updateAdminSettingsVisibilityUI();
   yearsList = [];
   activeYear = null;
   customAliases = {};
@@ -3573,6 +4107,10 @@ window.showForgotPassHelp = function() {
         showLockScreen('denied', boot.accessDeniedReason);
         return;
       }
+      if (boot.authMeta) {
+        authMetaPublic = Object.assign({}, authMetaPublic, boot.authMeta);
+        activeLoginTab = (authMetaPublic.authMode === 'staff' && authMetaPublic.hasStaffAccounts) ? 'staff' : (authMetaPublic.authMode === 'both' && authMetaPublic.hasStaffAccounts ? 'staff' : 'shared');
+      }
       hasAppPassword = Boolean(boot.hasPassword);
       if (boot.hasPassword && boot.locked) {
         showLockScreen('login');
@@ -3606,6 +4144,10 @@ window.showForgotPassHelp = function() {
             try { localStorage.setItem('ELIGIO_BLUR_HK', securityConfig.blurHotkey); } catch (e) {}
           }
           applyAntiScreenshotBodyClass();
+          if (meta.authMeta) {
+            authMetaPublic = Object.assign({}, authMetaPublic, meta.authMeta);
+            activeLoginTab = (authMetaPublic.authMode === 'staff' && authMetaPublic.hasStaffAccounts) ? 'staff' : (authMetaPublic.authMode === 'both' && authMetaPublic.hasStaffAccounts ? 'staff' : 'shared');
+          }
           hasAppPassword = Boolean(meta.hasPassword);
           showLockScreen(hasAppPassword ? 'login' : 'setup', hasAppPassword
             ? 'Masukkan password untuk membuka ELIGIO.'
@@ -3998,6 +4540,10 @@ function renderHeader(titleText) {
 }
 
 window.switchTab = function(tabId, skipHistory) {
+  if (tabId === 'settings' && !adminSettingsUnlocked) {
+    requestOpenAdminSettings();
+    return;
+  }
   currentTab = tabId;
   if (!skipHistory) recordNavHistory(tabId);
   if (tabId !== 'students') studentFullScreen = false;
@@ -4811,6 +5357,7 @@ window.bulkHighlightStudents = async function() {
 };
 
 window.openMutasiModal = async function(id) {
+  if (guardIfEligibleLocked('Ubah Status Mutasi/Keluar')) return;
   var s = appState.students.find(function(x) { return x.id === id; });
   if (!s) return;
   var curTipe = s.mutasiType || '';
@@ -4851,6 +5398,7 @@ window.openMutasiModal = async function(id) {
 };
 
 window.bulkMutasiStudents = async function() {
+  if (guardIfEligibleLocked('Ubah Status Massal')) return;
   var ids = getSelectedStudentIds();
   if (!ids.length) return showAlert('Pilih Murid', 'Centang minimal 1 murid terlebih dahulu.', 'info');
   var out = await Swal.fire({
@@ -4914,9 +5462,9 @@ window.toggleSelectAllStu = function(isMob) {
   });
   updateStuBulkBar();
 };
-window.deleteStudent = function(id) { Swal.fire({title:'Hapus Murid?',icon:'warning',showCancelButton:true,confirmButtonColor:'#ef4444'}).then(function(r) { if (r.isConfirmed) { delete selectedStuIds[id]; appState.students = appState.students.filter(function(s) { return s.id !== id; }); forceCalculateAndRender(true); } }); };
-window.bulkDeleteStudents = function() { var ids = getSelectedStudentIds(); if (!ids.length) return showAlert('Pilih Murid','Centang murid dulu.','info'); Swal.fire({title:'Hapus ' + ids.length + ' Murid?',icon:'warning',showCancelButton:true,confirmButtonColor:'#ef4444'}).then(function(r) { if (r.isConfirmed) { selectedStuIds = {}; appState.students = appState.students.filter(function(s) { return ids.indexOf(s.id) === -1; }); forceCalculateAndRender(true); } }); };
-window.clearAllStudents = function() { Swal.fire({title:'Kosongkan Semua Murid?',icon:'error',showCancelButton:true,confirmButtonColor:'#ef4444'}).then(function(r) { if (r.isConfirmed) { appState.students = []; forceCalculateAndRender(true); } }); };
+window.deleteStudent = function(id) { if (guardIfEligibleLocked('Hapus Murid')) return; Swal.fire({title:'Hapus Murid?',icon:'warning',showCancelButton:true,confirmButtonColor:'#ef4444'}).then(function(r) { if (r.isConfirmed) { delete selectedStuIds[id]; appState.students = appState.students.filter(function(s) { return s.id !== id; }); forceCalculateAndRender(true); } }); };
+window.bulkDeleteStudents = function() { if (guardIfEligibleLocked('Hapus Massal Murid')) return; var ids = getSelectedStudentIds(); if (!ids.length) return showAlert('Pilih Murid','Centang murid dulu.','info'); Swal.fire({title:'Hapus ' + ids.length + ' Murid?',icon:'warning',showCancelButton:true,confirmButtonColor:'#ef4444'}).then(function(r) { if (r.isConfirmed) { selectedStuIds = {}; appState.students = appState.students.filter(function(s) { return ids.indexOf(s.id) === -1; }); forceCalculateAndRender(true); } }); };
+window.clearAllStudents = function() { if (guardIfEligibleLocked('Kosongkan Data Murid')) return; Swal.fire({title:'Kosongkan Semua Murid?',icon:'error',showCancelButton:true,confirmButtonColor:'#ef4444'}).then(function(r) { if (r.isConfirmed) { appState.students = []; forceCalculateAndRender(true); } }); };
 
 function normalizeClassId(raw) {
   if (!raw) return '';
@@ -5899,6 +6447,7 @@ function syncCurriculumFromRecords_(records, semOverride) {
 }
 
 window.applyLegerToDatabase = function() {
+  if (guardIfEligibleLocked('Apply Nilai Leger')) return;
   if (!legerParseState) return;
   var ov = document.getElementById('targetSemOverride').value;
   var autoAdd = document.getElementById('autoCreateStudents').checked;
@@ -6008,6 +6557,7 @@ window.switchManualSemMob = function(semNum) {
 };
 
 window.editStudentManual = function(id) {
+  if (guardIfEligibleLocked('Edit Nilai Rapor')) return;
   var s = appState.students.find(function(x) { return x.id === id; }); if (!s) return;
   var mps = Array.from(new Set([].concat(appState.curriculum.faseE||[], appState.curriculum.faseFWajib||[], appState.curriculum.faseFPilihan[s.classId]||[])));
   var si = getActiveSemesterInfo();
@@ -6477,6 +7027,7 @@ window.exportRankingExcel = async function() {
 };
 
 window.openEditRankModal = async function(id) {
+  if (guardIfEligibleLocked('Ubah Peringkat Manual')) return;
   var stu = appState.students.find(function(s) { return s.id === id; });
   if (!stu || stu.excluded) return;
   var pool = (window.currentRankingActivePool && window.currentRankingActivePool.length) ? window.currentRankingActivePool : window.currentRankingData.filter(function(x) { return !x.excluded; });
@@ -6595,11 +7146,12 @@ window.updateTakeOutView = function() {
 };
 
 window.takeOutStudent = async function(id) {
+  if (guardIfEligibleLocked('Take Out Murid')) return;
   var s = appState.students.find(function(x) { return x.id === id; });
   var out = await Swal.fire({ title: 'Keluarkan ' + s.name + '?', input: 'textarea', inputPlaceholder: 'Alasan...', showCancelButton: true, confirmButtonColor: '#ef4444' });
   if (out.value !== undefined) { s.excluded = true; s.excludeReason = out.value || 'Tanpa keterangan'; scheduleCloudSave(false); renderRanking(document.getElementById('main-content')); }
 };
-window.restoreStudent = function(id) { var s = appState.students.find(function(x) { return x.id === id; }); if (s) { s.excluded = false; s.excludeReason = ''; if (s.mutasiType === 'UNDUR_DIRI') { s.mutasiType = ''; s.mutasiNote = ''; } } scheduleCloudSave(false); renderRanking(document.getElementById('main-content')); };
+window.restoreStudent = function(id) { if (guardIfEligibleLocked('Restore Murid Take Out')) return; var s = appState.students.find(function(x) { return x.id === id; }); if (s) { s.excluded = false; s.excludeReason = ''; if (s.mutasiType === 'UNDUR_DIRI') { s.mutasiType = ''; s.mutasiNote = ''; } } scheduleCloudSave(false); renderRanking(document.getElementById('main-content')); };
 
 window.toggleEligibleFullscreen = function(forceVal) {
   eligibleFullScreen = forceVal !== undefined ? Boolean(forceVal) : !eligibleFullScreen;
@@ -6611,14 +7163,26 @@ function renderEligible(c) {
   var sk = appState.skConfig || DEFAULT_SK_CONFIG;
   var showRk = sk.rankDisplay && sk.rankDisplay !== 'NONE';
   var isMobCard = mobileViewMode !== 'table';
-  var isTwoStageEl = getRankingScheme() === 'rumpun_then_parallel';
-  var tsElMeta = isTwoStageEl ? computeTwoStageEligibility() : null;
-  var activeSwapCnt = isTwoStageEl
+  var finMeta = getFinalizedEligibleMeta();
+  var isLocked = Boolean(finMeta);
+  var isTwoStageEl = isLocked ? (finMeta.scheme === 'rumpun_then_parallel') : (getRankingScheme() === 'rumpun_then_parallel');
+  var tsElMeta = (!isLocked && isTwoStageEl) ? computeTwoStageEligibility() : null;
+  var activeSwapCnt = isLocked ? 0 : (isTwoStageEl
     ? ((tsElMeta && tsElMeta.activeSwaps) ? tsElMeta.activeSwaps.length : 0)
-    : computeDirectParallelEligibility('ALL').activeSwaps.length;
+    : computeDirectParallelEligibility('ALL').activeSwaps.length);
 
   var eligSchemeBanner = '';
-  if (isTwoStageEl && tsElMeta) {
+  if (isLocked) {
+    eligSchemeBanner =
+      '\x3cdiv class="px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-[11px]">' +
+        '\x3cdiv class="flex flex-wrap items-center gap-2 min-w-0">' +
+          '\x3cspan class="px-2 py-0.5 rounded-md bg-emerald-700 text-white font-black text-[10px]">🔒 FINAL TERKUNCI\x3c/span>' +
+          '\x3cspan class="font-bold text-emerald-950">' + escHtml(finMeta.schemeLabel) + ' • \x3cb>' + finMeta.students.length + ' Murid Eligible\x3c/b> • ' + escHtml(finMeta.lockedAt) + ' oleh ' + escHtml(finMeta.lockedBy || 'Admin') + '\x3c/span>' +
+          (finMeta.note ? '\x3cspan class="text-emerald-800 italic">(' + escHtml(finMeta.note) + ')\x3c/span>' : '') +
+        '\x3c/div>' +
+        '\x3cspan class="text-[10.5px] font-bold text-emerald-700 shrink-0">Buka kunci hanya via Pengaturan Sistem\x3c/span>' +
+      '\x3c/div>';
+  } else if (isTwoStageEl && tsElMeta) {
     var rPillsE = tsElMeta.rumpunSummaries.map(function(rs) {
       var st = getRumpunStyle(rs.id);
       var xTag = rs.extraSlot > 0 ? (' (+' + rs.extraSlot + ')') : (0 > rs.extraSlot ? (' (' + rs.extraSlot + ')') : '');
@@ -6655,7 +7219,10 @@ function renderEligible(c) {
             '\x3cdiv class="min-w-0">\x3ch3 class="font-black text-sm sm:text-lg leading-tight truncate">Daftar Murid Eligible SNBP\x3c/h3>\x3cp class="text-[11px] text-slate-500 font-semibold mt-0.5 truncate">' + (isTwoStageEl ? '🧬 Rumpun → Paralel' : '🌐 Paralel Langsung') + ' • Kuota ' + formatQuotaPct(appState.settings.quotaPercent || 40) + '% • ' + (getActiveSemesterInfo().isFullSNBP ? '5/5 Sem' : getActiveSemesterInfo().activeSem + '/5 Sem') + '\x3c/p>\x3c/div>' +
           '\x3c/div>' +
           '\x3cdiv class="flex items-center gap-1.5 shrink-0">' +
-            '\x3cbutton type="button" onclick="openEligibleSwapModal(\'\')" title="Tukar murid eligible dengan murid non-eligible pilihan sekolah" class="h-8 md:h-9 px-2.5 md:px-3 rounded-xl font-black text-[11px] sm:text-xs border transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ' + (activeSwapCnt > 0 ? 'bg-teal-600 hover:bg-teal-700 text-white border-teal-600 shadow-xs' : 'bg-teal-50 hover:bg-teal-100 text-teal-800 border-teal-200') + '">⇄ Tukar' + (activeSwapCnt > 0 ? ' \x3cspan class="px-1.5 py-0.2 bg-white/25 rounded-full text-[10px]">' + activeSwapCnt + '\x3c/span>' : '') + '\x3c/button>' +
+            (isLocked
+              ? '\x3cspan class="h-8 md:h-9 px-2.5 md:px-3 rounded-xl font-black text-[11px] sm:text-xs bg-emerald-100 text-emerald-800 border border-emerald-300 inline-flex items-center gap-1 whitespace-nowrap">🔒 Final\x3c/span>'
+              : ('\x3cbutton type="button" onclick="openFinalizeEligibleModal()" title="Kunci daftar murid eligible sebagai hasil final resmi" class="h-8 md:h-9 px-2.5 md:px-3 rounded-xl font-black text-[11px] sm:text-xs bg-amber-500 hover:bg-amber-600 text-white shadow-xs cursor-pointer whitespace-nowrap inline-flex items-center gap-1">🔒 Finalisasi\x3c/button>' +
+                 '\x3cbutton type="button" onclick="openEligibleSwapModal(\'\')" title="Tukar murid eligible dengan murid non-eligible pilihan sekolah" class="h-8 md:h-9 px-2.5 md:px-3 rounded-xl font-black text-[11px] sm:text-xs border transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ' + (activeSwapCnt > 0 ? 'bg-teal-600 hover:bg-teal-700 text-white border-teal-600 shadow-xs' : 'bg-teal-50 hover:bg-teal-100 text-teal-800 border-teal-200') + '">⇄ Tukar' + (activeSwapCnt > 0 ? ' \x3cspan class="px-1.5 py-0.2 bg-white/25 rounded-full text-[10px]">' + activeSwapCnt + '\x3c/span>' : '') + '\x3c/button>')) +
             '\x3cbutton type="button" onclick="openEligibleExportMenu()" class="h-8 md:h-9 px-2.5 md:px-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl font-bold text-[11px] sm:text-xs cursor-pointer whitespace-nowrap inline-flex items-center gap-1">📥 Export \x3cspan class="text-[9px] opacity-60">▾\x3c/span>\x3c/button>' +
             '\x3cbutton type="button" onclick="showSKModal()" class="el-btn-primary h-8 md:h-9 px-3 md:px-3.5 rounded-xl font-black text-[11px] sm:text-xs shadow-sm cursor-pointer whitespace-nowrap inline-flex items-center gap-1">🖨️ Cetak SK\x3c/button>' +
             '\x3cbutton type="button" onclick="toggleEligibleFullscreen()" title="' + (eligibleFullScreen ? 'Keluar layar penuh (ESC)' : 'Layar Penuh') + '" class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-xl text-sm font-bold border transition-colors cursor-pointer ' + (eligibleFullScreen ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-300') + '">' + (eligibleFullScreen ? '✕' : '⛶') + '\x3c/button>' +
@@ -6667,10 +7234,10 @@ function renderEligible(c) {
             '\x3cselect id="eligRumpun" onchange="calcEligibleView()" class="h-9 px-2.5 border border-indigo-200 rounded-xl font-black text-indigo-700 bg-indigo-50/80 text-[11.5px] sm:text-xs shrink-0 cursor-pointer">\x3coption value="ALL">🌐 PARALEL\x3c/option>' + getRumpunList().map(function(rm) { return '\x3coption value="' + escHtml(rm.id) + '">' + escHtml(rm.icon + ' ' + rm.label) + '\x3c/option>'; }).join('') + '\x3c/select>' +
           '\x3c/div>' +
           '\x3cdiv class="flex items-center justify-between md:justify-end gap-2 shrink-0">' +
-            '\x3cdiv class="inline-flex flex-nowrap items-center bg-slate-100 border border-slate-200 rounded-xl p-0.5 shrink-0" title="Pilih skema penentuan murid eligible">' +
+            (isLocked ? '' : ('\x3cdiv class="inline-flex flex-nowrap items-center bg-slate-100 border border-slate-200 rounded-xl p-0.5 shrink-0" title="Pilih skema penentuan murid eligible">' +
               '\x3cbutton type="button" onclick="setRankingSchemeQuick(\'direct_parallel\')" class="h-7 px-2.5 rounded-lg text-[10.5px] leading-none font-black transition-colors cursor-pointer whitespace-nowrap ' + (!isTwoStageEl ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-500 hover:text-slate-800') + '">🌐 Paralel\x3c/button>' +
               '\x3cbutton type="button" onclick="setRankingSchemeQuick(\'rumpun_then_parallel\')" class="h-7 px-2.5 rounded-lg text-[10.5px] leading-none font-black transition-colors cursor-pointer whitespace-nowrap ' + (isTwoStageEl ? 'bg-indigo-600 text-white shadow-xs' : 'text-indigo-700 hover:bg-white') + '">🧬 Rumpun → Paralel\x3c/button>' +
-            '\x3c/div>' +
+            '\x3c/div>')) +
             '\x3clabel class="hidden sm:flex items-center gap-1.5 h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-bold cursor-pointer select-none whitespace-nowrap" title="Tampilkan kolom Ranking di tabel &amp; SK">' +
               '\x3cinput type="checkbox" id="eligToggleRank" ' + (showRk ? 'checked' : '') + ' onchange="toggleEligibleRankQuick(this.checked)" class="accent-emerald-600"> Ranking' +
             '\x3c/label>' +
@@ -6704,11 +7271,17 @@ window.calcEligibleView = function() {
   var rmp = document.getElementById('eligRumpun').value, qEl = document.getElementById('eligSearch'), q = (qEl ? qEl.value : '').toLowerCase();
   var sk = appState.skConfig || DEFAULT_SK_CONFIG;
   var showRk = sk.rankDisplay && sk.rankDisplay !== 'NONE';
-  var isTwoStage = getRankingScheme() === 'rumpun_then_parallel';
-  var tsE = isTwoStage ? computeTwoStageEligibility() : null;
+  var finMeta = getFinalizedEligibleMeta();
+  var isLocked = Boolean(finMeta);
+  var isTwoStage = isLocked ? (finMeta.scheme === 'rumpun_then_parallel') : (getRankingScheme() === 'rumpun_then_parallel');
+  var tsE = (!isLocked && isTwoStage) ? computeTwoStageEligibility() : null;
   var base = getActiveSchoolStudents(); if (rmp !== 'ALL') base = base.filter(function(s) { return s.rumpun === rmp; });
   var eligOnly = [], officialDisplayQ = 0;
-  if (isTwoStage && tsE) {
+  if (isLocked) {
+    eligOnly = getFinalizedEligibleStudentsAsObjects(rmp);
+    currentQuotaCount = finMeta.students.length;
+    officialDisplayQ = finMeta.officialQuota || finMeta.students.length;
+  } else if (isTwoStage && tsE) {
     if (rmp === 'ALL') {
       currentQuotaCount = tsE.totalQuota;
       officialDisplayQ = tsE.officialQuota;
@@ -6754,7 +7327,7 @@ window.calcEligibleView = function() {
   var thead = document.getElementById('eligThead');
   var swInMapEl = (isTwoStage && tsE) ? (tsE.swapInMap || {}) : (window._lastDirectSwapInMap || {});
   if (thead) {
-    thead.innerHTML = '\x3ctr>\x3cth class="p-3 text-center">No\x3c/th>' + (showRk ? '\x3cth class="p-3 text-center">Rank\x3c/th>' : '') + '\x3cth class="p-3">Nama Murid\x3c/th>\x3cth class="p-3">NISN\x3c/th>\x3cth class="p-3 text-center">L/P\x3c/th>\x3cth class="p-3 text-center">Kelas\x3c/th>\x3cth class="p-3 text-center">Rumpun\x3c/th>\x3cth class="p-3 text-right">N.Akhir\x3c/th>\x3cth class="p-3 text-center">Status\x3c/th>\x3cth class="p-3 text-center !pr-3">Tukar\x3c/th>\x3c/tr>';
+    thead.innerHTML = '\x3ctr>\x3cth class="p-3 text-center">No\x3c/th>' + (showRk ? '\x3cth class="p-3 text-center">Rank\x3c/th>' : '') + '\x3cth class="p-3">Nama Murid\x3c/th>\x3cth class="p-3">NISN\x3c/th>\x3cth class="p-3 text-center">L/P\x3c/th>\x3cth class="p-3 text-center">Kelas\x3c/th>\x3cth class="p-3 text-center">Rumpun\x3c/th>\x3cth class="p-3 text-right">N.Akhir\x3c/th>\x3cth class="p-3 text-center">Status\x3c/th>' + (isLocked ? '' : '\x3cth class="p-3 text-center !pr-3">Tukar\x3c/th>') + '\x3c/tr>';
   }
   var tb = document.getElementById('eligTbody');
   if (tb) {
@@ -6785,7 +7358,7 @@ window.calcEligibleView = function() {
         '\x3ctd class="p-3 text-center text-xs">' + rmpCell + '\x3c/td>' +
         '\x3ctd class="p-3 text-right font-black text-emerald-700">' + s.calc.final.toFixed(2) + '\x3c/td>' +
         '\x3ctd class="p-3 text-center">' + badge + '\x3c/td>' +
-        '\x3ctd class="p-3 text-center">\x3cbutton type="button" onclick="openEligibleSwapModal(\'' + escHtml(s.id) + '\')" title="Tukar murid ini dengan murid lain" class="w-7 h-7 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 font-black text-xs inline-flex items-center justify-center cursor-pointer">⇄\x3c/button>\x3c/td>' +
+        (isLocked ? '' : '\x3ctd class="p-3 text-center">\x3cbutton type="button" onclick="openEligibleSwapModal(\'' + escHtml(s.id) + '\')" title="Tukar murid ini dengan murid lain" class="w-7 h-7 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 font-black text-xs inline-flex items-center justify-center cursor-pointer">⇄\x3c/button>\x3c/td>') +
       '\x3c/tr>';
     }).join('') || '\x3ctr>\x3ctd colspan="' + (showRk ? 10 : 9) + '" class="p-8 text-center text-slate-400">Belum ada murid eligible pada filter ini.\x3c/td>\x3c/tr>';
   }
@@ -6816,7 +7389,7 @@ window.calcEligibleView = function() {
         '\x3c/div>' +
         '\x3cdiv class="flex flex-col items-end gap-1.5 shrink-0 pl-1">' +
           '\x3cdiv class="text-right">\x3cdiv class="text-[9px] font-bold text-slate-400 uppercase leading-none">Akhir\x3c/div>\x3cdiv class="text-base font-black text-emerald-700 leading-tight mt-0.5">' + s.calc.final.toFixed(2) + '\x3c/div>\x3c/div>' +
-          '\x3cbutton type="button" onclick="openEligibleSwapModal(\'' + escHtml(s.id) + '\')" title="Tukar murid ini" class="px-2 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 font-black text-[10px] cursor-pointer">⇄ Tukar\x3c/button>' +
+          (isLocked ? '\x3cspan class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-black text-[9.5px]">🔒 Final\x3c/span>' : '\x3cbutton type="button" onclick="openEligibleSwapModal(\'' + escHtml(s.id) + '\')" title="Tukar murid ini" class="px-2 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 font-black text-[10px] cursor-pointer">⇄ Tukar\x3c/button>') +
         '\x3c/div>' +
       '\x3c/div>';
     }).join('') || '\x3cdiv class="p-8 text-center text-xs text-slate-400 bg-white rounded-xl border">Belum ada murid eligible pada filter ini.\x3c/div>';
@@ -6999,8 +7572,12 @@ function getPdssStudentPool(eligibleOnly, sortByRank, filterByClass, selectedCla
   var rmpEl = document.getElementById('eligRumpun');
   var rmp = rmpEl ? rmpEl.value : 'ALL';
   var isTwoStage = getRankingScheme() === 'rumpun_then_parallel';
+  var finPdss = getFinalizedEligibleMeta();
   var list = [];
-  if (rmp === 'ALL' && isTwoStage) {
+  if (eligibleOnly && finPdss) {
+    list = getFinalizedEligibleStudentsAsObjects(rmp);
+    list.forEach(function(s, idx) { s._pdssRank = s._rankParalel || (idx + 1); });
+  } else if (rmp === 'ALL' && isTwoStage) {
     var tsP = computeTwoStageEligibility();
     var fullPool = tsP.combinedPool.slice();
     fullPool.forEach(function(s, idx) { s._pdssRank = idx + 1; });
@@ -7571,9 +8148,15 @@ function buildSkDocumentData(sk) {
     rankMap[s.id] = { paralel: i + 1, rumpun: rumpunCnt[rm], kelas: kelasCnt[cl] };
   });
 
-  var isTwoStageSk = getRankingScheme() === 'rumpun_then_parallel';
+  var finSk = getFinalizedEligibleMeta();
+  var isTwoStageSk = finSk ? (finSk.scheme === 'rumpun_then_parallel') : (getRankingScheme() === 'rumpun_then_parallel');
   var elig = [];
-  if (isTwoStageSk) {
+  if (finSk) {
+    elig = getFinalizedEligibleStudentsAsObjects(rmp);
+    elig.forEach(function(s, idx) {
+      rankMap[s.id] = { paralel: s._rankParalel || (idx + 1), rumpun: s._rankRumpun || '-', kelas: s._rankKelas || '-' };
+    });
+  } else if (isTwoStageSk) {
     var tsSk = computeTwoStageEligibility();
     if (rmp === 'ALL') {
       elig = tsSk.stage2Eligible.slice();
@@ -7707,8 +8290,13 @@ function renderSkModalInner() {
       (act ? 'bg-white text-indigo-900 border-t border-x border-slate-200' : 'text-indigo-200 hover:text-white') + '">' + lbl + '\x3c/button>';
   };
 
-  var skSchemeBar =
-    '\x3cdiv class="bg-white p-3 border border-indigo-200 rounded-xl flex flex-wrap items-center justify-between gap-2">' +
+  var finSkBar = getFinalizedEligibleMeta();
+  var skSchemeBar = finSkBar
+    ? ('\x3cdiv class="bg-emerald-50 p-3 border border-emerald-300 rounded-xl flex flex-wrap items-center justify-between gap-2">' +
+        '\x3cdiv class="flex flex-wrap items-center gap-2">\x3cspan class="px-2 py-0.5 bg-emerald-700 text-white rounded-md font-black text-[10.5px]">🔒 FINAL TERKUNCI\x3c/span>\x3cspan class="font-bold text-emerald-950 text-xs">SK menggunakan Snapshot Final (' + dInfo.elig.length + ' Murid • ' + escHtml(finSkBar.schemeLabel) + ' • ' + escHtml(finSkBar.lockedAt) + ')\x3c/span>\x3c/div>' +
+        '\x3cspan class="text-[10.5px] font-bold text-emerald-700">Buka kunci di Pengaturan Sistem\x3c/span>' +
+      '\x3c/div>')
+    : ('\x3cdiv class="bg-white p-3 border border-indigo-200 rounded-xl flex flex-wrap items-center justify-between gap-2">' +
       '\x3cdiv class="flex flex-wrap items-center gap-2 min-w-0">' +
         '\x3cspan class="font-black text-indigo-950 text-xs">🧬 Skema Daftar Murid SK:\x3c/span>' +
         '\x3cdiv class="inline-flex items-center bg-slate-100 border border-indigo-200 rounded-lg p-0.5">' +
@@ -7723,7 +8311,7 @@ function renderSkModalInner() {
           ? '\x3cbutton type="button" onclick="openRumpunSlotModal(true)" class="px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer ' + (tsSkMeta.unallocatedSlots > 0 ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200') + '">' + (tsSkMeta.unallocatedSlots > 0 ? ('⚠️ Sisa +' + tsSkMeta.unallocatedSlots + ' Slot • Atur') : '🎛️ Atur Slot') + '\x3c/button>'
           : '') +
       '\x3c/div>' +
-    '\x3c/div>';
+    '\x3c/div>');
 
   var bodyContent = '';
   if (!isPrev) {
@@ -10067,7 +10655,7 @@ window.resetThemeSettings = function() {
 };
 
 function renderSettings(c) {
-  if (['calc', 'theme', 'links', 'security', 'years', 'maintenance'].indexOf(settingsSubTab) === -1) settingsSubTab = 'calc';
+  if (['calc', 'theme', 'links', 'security', 'logs', 'years', 'maintenance'].indexOf(settingsSubTab) === -1) settingsSubTab = 'calc';
   var q = Number(appState.settings.quotaPercent || 40);
   var qRnd = (appState.settings && appState.settings.quotaRounding) || 'floor';
   var isPresetQ = [40, 45, 25, 5].indexOf(q) !== -1;
@@ -10518,10 +11106,13 @@ function renderSettings(c) {
                 '\x3cinput type="password" id="sec-new-pass" class="w-full p-2.5 border rounded-lg font-bold bg-white" placeholder="Password Baru (Min. 4 karakter)">' +
               '\x3c/div>' +
             '\x3c/div>' +
-            '\x3cdiv>\x3cbutton type="button" onclick="saveNewPasswordFromSettings()" class="el-btn-secondary h-9 px-4 font-black rounded-lg text-xs cursor-pointer w-full sm:w-auto">🔑 Perbarui Password\x3c/button>\x3c/div>' +
+            '\x3cdiv>\x3cbutton type="button" onclick="saveNewPasswordFromSettings()" class="el-btn-secondary h-9 px-4 font-black rounded-lg text-xs cursor-pointer w-full sm:w-auto">🔑 Perbarui Password Bersama\x3c/button>\x3c/div>' +
           '\x3c/div>' +
         '\x3c/div>' +
+        buildSecurityAdminAndAuthPanelsHtml() +
       '\x3c/div>';
+  } else if (settingsSubTab === 'logs') {
+    bodyHtml = buildAccessLogsTabHtml();
   } else if (settingsSubTab === 'years') {
     bodyHtml =
       '\x3cdiv class="bg-white rounded-2xl border p-3.5 sm:p-5 md:p-6 space-y-3">' +
@@ -10568,17 +11159,22 @@ function renderSettings(c) {
 
   c.innerHTML =
     '\x3cdiv class="max-w-5xl mx-auto w-full flex flex-col gap-5 pb-8">' +
-      '\x3cdiv class="bg-white rounded-2xl border border-slate-200 px-2.5 md:px-3 pt-1.5 md:pt-2 mob-scroll-strip items-center gap-0.5 md:gap-1 shrink-0">' +
-        sTab('calc', '⚙️', 'Kuota & Rumus Nilai') +
-        sTab('theme', '🎨', 'Tema & Warna') +
-        sTab('links', '🔗', 'Link & Akses Mobile') +
-        sTab('security', '🛡️', 'Keamanan & Password') +
-        sTab('years', '📁', 'Arsip Tahun Ajaran') +
-        sTab('maintenance', '🧰', 'Backup & Reset Data') +
+      '\x3cdiv class="bg-white rounded-2xl border border-slate-200 px-2.5 md:px-3 pt-1.5 md:pt-2 flex items-center justify-between gap-2 shrink-0">' +
+        '\x3cdiv class="mob-scroll-strip items-center gap-0.5 md:gap-1 flex-1 min-w-0">' +
+          sTab('calc', '⚙️', 'Kuota & Rumus') +
+          sTab('theme', '🎨', 'Tema & Tata Letak') +
+          sTab('links', '🔗', 'Link & Mobile') +
+          sTab('security', '🛡️', 'Keamanan & Akun') +
+          sTab('logs', '📜', 'Log Akses') +
+          sTab('years', '📁', 'Tahun Ajaran') +
+          sTab('maintenance', '🧰', 'Backup & Reset') +
+        '\x3c/div>' +
+        '\x3cbutton type="button" onclick="hideAdminSettingsMenu()" title="Sembunyikan menu Pengaturan Sistem dari sidebar" class="mb-1.5 h-8 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 text-[11px] font-black whitespace-nowrap shrink-0 cursor-pointer">🔒 Sembunyikan\x3c/button>' +
       '\x3c/div>' +
       bodyHtml +
     '\x3c/div>';
   if (settingsSubTab === 'calc') updateQuotaLivePreview();
+  if (settingsSubTab === 'logs' && !accessLogsState.loaded && !accessLogsState.loading) loadAccessLogsFromServer(false);
 }
 
 window.copyTextQuick = function(txt) {
@@ -10697,6 +11293,335 @@ window.confirmDeleteYear = async function(id, lbl) {
     }
   }
 };
+  
+function buildSecurityAdminAndAuthPanelsHtml() {
+  var fin = getFinalizedEligibleMeta();
+  var ac = authConfigState || { authMode: 'shared', requireOperatorName: false, staffAccounts: [], hasAdminPin: false, maxAccessLogs: 500 };
+  var curMode = ac.authMode || 'shared';
+  var staffs = Array.isArray(ac.staffAccounts) ? ac.staffAccounts : [];
+
+  var finPanel =
+    '\x3cdiv class="p-4 rounded-xl border ' + (fin ? 'bg-emerald-50/80 border-emerald-300' : 'bg-slate-50/70 border-slate-200') + ' flex flex-wrap items-center justify-between gap-3 text-xs">' +
+      '\x3cdiv class="min-w-0 flex-1 space-y-1">' +
+        '\x3cdiv class="flex flex-wrap items-center gap-2">' +
+          '\x3ch4 class="font-black text-sm text-slate-800">🎯 Status Finalisasi Murid Eligible\x3c/h4>' +
+          (fin ? '\x3cspan class="px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-black">🔒 TERKUNCI (' + fin.students.length + ' Murid)\x3c/span>' : '\x3cspan class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-black">🔓 BELUM DIKUNCI\x3c/span>') +
+        '\x3c/div>' +
+        (fin
+          ? '\x3cp class="text-[11px] text-emerald-900">Skema: \x3cb>' + escHtml(fin.schemeLabel) + '\x3c/b> • Dikunci pada \x3cb>' + escHtml(fin.lockedAt) + '\x3c/b> oleh \x3cb>' + escHtml(fin.lockedBy || 'Admin') + '\x3c/b>' + (fin.note ? (' • Catatan: ' + escHtml(fin.note)) : '') + '\x3c/p>'
+          : '\x3cp class="text-[11px] text-slate-500">Daftar murid eligible belum dikunci. Penguncian dilakukan lewat tombol \x3cb>🔒 Finalisasi\x3c/b> di menu Murid Eligible &amp; SK.\x3c/p>') +
+      '\x3c/div>' +
+      (fin
+        ? '\x3cbutton type="button" onclick="unlockEligibleFinalizationFromSettings()" class="h-9 px-4 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-black text-xs shadow-sm cursor-pointer whitespace-nowrap">🔓 Buka Kunci Finalisasi\x3c/button>'
+        : '') +
+    '\x3c/div>';
+
+  var adminPinPanel =
+    '\x3cdiv class="p-4 rounded-xl border border-amber-200 bg-amber-50/50 space-y-3 text-xs">' +
+      '\x3cdiv class="flex flex-wrap items-center justify-between gap-2">' +
+        '\x3cdiv>' +
+          '\x3ch4 class="font-black text-sm text-slate-800">3. PIN Admin Khusus (Buka Menu Pengaturan Sistem Tersembunyi)\x3c/h4>' +
+          '\x3cp class="text-[11px] text-slate-600 mt-0.5">Menu Pengaturan Sistem tersembunyi di sidebar. Buka dengan \x3cb>ketuk tulisan/logo ELIGIO 5x\x3c/b> di sidebar atau tekan \x3cb>Ctrl + Shift + Alt + S\x3c/b>.\x3c/p>' +
+        '\x3c/div>' +
+        '\x3cspan class="px-2.5 py-1 rounded-full text-[10px] font-black ' + (ac.hasAdminPin ? 'bg-emerald-600 text-white' : 'bg-amber-200 text-amber-900') + '">' + (ac.hasAdminPin ? '🔒 PIN ADMIN AKTIF' : '⚠️ BELUM DIATUR') + '\x3c/span>' +
+      '\x3c/div>' +
+      '\x3cdiv class="grid grid-cols-1 sm:grid-cols-3 gap-2">' +
+        '\x3cinput type="password" id="sec-admin-old-pin" class="p-2.5 border rounded-lg font-bold bg-white" placeholder="' + (ac.hasAdminPin ? 'PIN Admin Lama (wajib)' : 'PIN Lama (kosongkan)') + '">' +
+        '\x3cinput type="password" id="sec-admin-new-pin" class="p-2.5 border rounded-lg font-bold bg-white" placeholder="PIN Admin Baru (min. 4 karakter)">' +
+        '\x3cbutton type="button" onclick="saveAdminPinFromSettings()" class="h-10 px-4 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-black text-xs cursor-pointer">🔐 Simpan PIN Admin\x3c/button>' +
+      '\x3c/div>' +
+      (ac.hasAdminPin ? '\x3cp class="text-[10.5px] text-slate-500">Tip: Kosongkan kolom PIN Admin Baru (isi PIN Lama) lalu klik Simpan untuk menonaktifkan PIN Admin.\x3c/p>' : '') +
+    '\x3c/div>';
+
+  var modeCard = function(val, icon, title, desc) {
+    var act = curMode === val;
+    return '\x3clabel class="p-3 rounded-xl border-2 cursor-pointer flex items-start gap-2 transition-all ' + (act ? 'border-emerald-600 bg-white shadow-xs' : 'border-slate-200 bg-white/70') + '">' +
+      '\x3cinput type="radio" name="authModeRadio" value="' + val + '" ' + (act ? 'checked' : '') + ' class="mt-0.5 accent-emerald-600">' +
+      '\x3cdiv>\x3cdiv class="font-black text-slate-800">' + icon + ' ' + title + '\x3c/div>\x3cdiv class="text-[10.5px] text-slate-500 mt-0.5">' + desc + '\x3c/div>\x3c/div>' +
+    '\x3c/label>';
+  };
+
+  var staffRowsHtml = staffs.length
+    ? staffs.map(function(st, idx) {
+        var on = st.active !== false;
+        return '\x3ctr class="hover:bg-slate-50">' +
+          '\x3ctd class="px-3 py-2 font-bold text-slate-800">' + escHtml(st.name) + '\x3c/td>' +
+          '\x3ctd class="px-3 py-2 font-mono text-indigo-700 font-bold">' + escHtml(st.username) + '\x3c/td>' +
+          '\x3ctd class="px-3 py-2 font-mono text-slate-500">' + escHtml(st.pin) + '\x3c/td>' +
+          '\x3ctd class="px-3 py-2">\x3cspan class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-black">' + escHtml(st.role || 'Petugas') + '\x3c/span>\x3c/td>' +
+          '\x3ctd class="px-3 py-2 text-center">\x3cbutton type="button" onclick="toggleStaffAccountActive(' + idx + ')" class="px-2 py-0.5 rounded-full text-[10px] font-black cursor-pointer ' + (on ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-500') + '">' + (on ? 'AKTIF' : 'NONAKTIF') + '\x3c/button>\x3c/td>' +
+          '\x3ctd class="px-3 py-2 text-center">\x3cbutton type="button" onclick="deleteStaffAccountAt(' + idx + ')" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-black text-[10px] cursor-pointer">🗑️\x3c/button>\x3c/td>' +
+        '\x3c/tr>';
+      }).join('')
+    : '\x3ctr>\x3ctd colspan="6" class="p-5 text-center text-slate-400">Belum ada akun petugas. Tambahkan akun di bawah untuk mengaktifkan login per petugas.\x3c/td>\x3c/tr>';
+
+  var authPanel =
+    '\x3cdiv class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/40 space-y-3.5 text-xs">' +
+      '\x3cdiv class="flex flex-wrap items-center justify-between gap-2">' +
+        '\x3cdiv>' +
+          '\x3ch4 class="font-black text-sm text-slate-800">4. Mode Login (Password Bersama vs Akun/PIN Per Petugas)\x3c/h4>' +
+          '\x3cp class="text-[11px] text-slate-600 mt-0.5">Anda dapat mengaktifkan salah satu mode atau keduanya sekaligus, dan seluruh aktivitas masuk tercatat otomatis di \x3cb>Log Akses\x3c/b>.\x3c/p>' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="grid grid-cols-1 md:grid-cols-3 gap-2">' +
+        modeCard('shared', '🔑', 'Password Bersama', '1 password login bersama (+ kolom Nama Petugas untuk Log Akses).') +
+        modeCard('staff', '👤', 'Akun / PIN Petugas', 'Setiap petugas login memakai Username & PIN masing-masing.') +
+        modeCard('both', '⚡', 'Keduanya Aktif', 'Di layar login tersedia pilihan masuk via Akun Petugas atau Password Bersama.') +
+      '\x3c/div>' +
+      '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+        '\x3clabel class="p-2.5 rounded-xl bg-white border flex items-center gap-2 cursor-pointer">' +
+          '\x3cinput type="checkbox" id="sec-req-op-name" ' + (ac.requireOperatorName ? 'checked' : '') + ' class="accent-emerald-600">' +
+          '\x3cspan class="font-bold text-slate-700 text-[11px]">Wajib isi Nama Petugas saat login pakai Password Bersama\x3c/span>' +
+        '\x3c/label>' +
+        '\x3cdiv class="p-2.5 rounded-xl bg-white border flex items-center justify-between gap-2">' +
+          '\x3cspan class="font-bold text-slate-700 text-[11px]">Batas Maksimal Log Akses (Auto-Hapus Terlama):\x3c/span>' +
+          '\x3cinput type="number" id="sec-max-logs" min="50" max="5000" step="50" value="' + (ac.maxAccessLogs || 500) + '" class="w-20 px-2 py-1 border rounded-lg font-black text-center text-xs bg-slate-50">' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="bg-white rounded-xl border border-slate-200 overflow-hidden">' +
+        '\x3cdiv class="px-3.5 py-2.5 bg-slate-50 border-b flex flex-wrap items-center justify-between gap-2">' +
+          '\x3cspan class="font-black text-slate-700 text-xs">👥 Daftar Akun / PIN Petugas (' + staffs.length + ')\x3c/span>' +
+          '\x3cbutton type="button" onclick="openAddStaffAccountModal()" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-[11px] font-black cursor-pointer">+ Tambah Petugas\x3c/button>' +
+        '\x3c/div>' +
+        '\x3cdiv class="overflow-x-auto mob-touch-scroll">' +
+          '\x3ctable class="w-full text-left text-xs whitespace-nowrap">' +
+            '\x3cthead class="bg-slate-800 text-slate-200 text-[10.5px] uppercase">\x3ctr>\x3cth class="px-3 py-2 !pr-3">Nama Petugas\x3c/th>\x3cth class="px-3 py-2 !pr-3">Username\x3c/th>\x3cth class="px-3 py-2 !pr-3">PIN\x3c/th>\x3cth class="px-3 py-2 !pr-3">Peran\x3c/th>\x3cth class="px-3 py-2 text-center !pr-3">Status\x3c/th>\x3cth class="px-3 py-2 text-center !pr-3">Hapus\x3c/th>\x3c/tr>\x3c/thead>' +
+            '\x3ctbody class="divide-y">' + staffRowsHtml + '\x3c/tbody>' +
+          '\x3c/table>' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="flex flex-wrap gap-2">' +
+        '\x3cbutton type="button" onclick="saveAuthConfigFromSettings()" class="el-btn-primary h-9 px-5 rounded-xl font-black text-xs shadow-sm cursor-pointer w-full sm:w-auto">💾 Simpan Mode Login &amp; Daftar Petugas\x3c/button>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+
+  return finPanel + adminPinPanel + authPanel;
+}
+
+window.saveAdminPinFromSettings = async function() {
+  var oldEl = document.getElementById('sec-admin-old-pin');
+  var newEl = document.getElementById('sec-admin-new-pin');
+  var oldP = oldEl ? oldEl.value.trim() : '';
+  var newP = newEl ? newEl.value.trim() : '';
+  if (newP && 4 > newP.length) return showAlert('PIN Terlalu Pendek', 'PIN Admin Khusus minimal 4 karakter (atau kosongkan untuk menonaktifkan).', 'warning');
+  setLoader(true, 'Menyimpan PIN Admin Khusus...');
+  try {
+    var res = await gasCall('saveAdminSettingsPin', [oldP, newP, getActorPayload()]);
+    authConfigState.hasAdminPin = Boolean(res && res.hasAdminPin);
+    authMetaPublic.hasAdminPin = authConfigState.hasAdminPin;
+    setLoader(false);
+    renderSettings(document.getElementById('main-content'));
+    showAlert('Tersimpan!', authConfigState.hasAdminPin ? 'PIN Admin Khusus berhasil diaktifkan.' : 'PIN Admin Khusus dinonaktifkan.', 'success');
+  } catch (e) {
+    setLoader(false);
+    showAlert('Gagal', e.message, 'error');
+  }
+};
+
+window.openAddStaffAccountModal = async function() {
+  if (typeof Swal === 'undefined') return;
+  var out = await Swal.fire({
+    title: '➕ Tambah Akun Petugas',
+    html:
+      '\x3cdiv class="text-left space-y-2.5 text-xs mt-1">' +
+        '\x3cdiv>\x3clabel class="block font-bold mb-1">Nama Lengkap Petugas:\x3c/label>\x3cinput id="stf-name" class="w-full p-2 border rounded-lg font-bold" placeholder="Contoh: Ibu Neni Sukaeni">\x3c/div>' +
+        '\x3cdiv>\x3clabel class="block font-bold mb-1">Username Login (tanpa spasi):\x3c/label>\x3cinput id="stf-user" class="w-full p-2 border rounded-lg font-mono font-bold" placeholder="Contoh: neni">\x3c/div>' +
+        '\x3cdiv>\x3clabel class="block font-bold mb-1">PIN / Password Petugas (min. 4 karakter):\x3c/label>\x3cinput id="stf-pin" class="w-full p-2 border rounded-lg font-mono font-bold" placeholder="Contoh: 2027">\x3c/div>' +
+        '\x3cdiv>\x3clabel class="block font-bold mb-1">Peran / Jabatan:\x3c/label>\x3cselect id="stf-role" class="w-full p-2 border rounded-lg font-bold bg-white">\x3coption value="Admin">Admin\x3c/option>\x3coption value="Guru BK" selected>Guru BK / Konselor\x3c/option>\x3coption value="Operator PDSS">Operator PDSS\x3c/option>\x3coption value="Wakasek">Wakasek / Pimpinan\x3c/option>\x3c/select>\x3c/div>' +
+      '\x3c/div>',
+    showCancelButton: true,
+    confirmButtonColor: '#4f46e5',
+    confirmButtonText: '➕ Tambahkan',
+    preConfirm: function() {
+      var name = String(document.getElementById('stf-name').value || '').trim();
+      var username = String(document.getElementById('stf-user').value || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+      var pin = String(document.getElementById('stf-pin').value || '').trim();
+      var role = String(document.getElementById('stf-role').value || 'Guru BK').trim();
+      if (!name || !username) { Swal.showValidationMessage('Nama & Username wajib diisi.'); return false; }
+      if (4 > pin.length) { Swal.showValidationMessage('PIN minimal 4 karakter.'); return false; }
+      return { id: 'STF_' + Date.now(), name: name, username: username, pin: pin, role: role, active: true };
+    }
+  });
+  if (out && out.isConfirmed && out.value) {
+    if (!Array.isArray(authConfigState.staffAccounts)) authConfigState.staffAccounts = [];
+    if (authConfigState.staffAccounts.some(function(a) { return a.username === out.value.username; })) {
+      return showAlert('Duplikat', 'Username "' + out.value.username + '" sudah digunakan.', 'warning');
+    }
+    authConfigState.staffAccounts.push(out.value);
+    renderSettings(document.getElementById('main-content'));
+    showAlert('Ditambahkan', 'Klik "💾 Simpan Mode Login & Daftar Petugas" agar tersimpan permanen ke Google Sheets.', 'info');
+  }
+};
+
+window.toggleStaffAccountActive = function(idx) {
+  if (!authConfigState.staffAccounts || !authConfigState.staffAccounts[idx]) return;
+  authConfigState.staffAccounts[idx].active = authConfigState.staffAccounts[idx].active === false;
+  renderSettings(document.getElementById('main-content'));
+};
+
+window.deleteStaffAccountAt = function(idx) {
+  if (!authConfigState.staffAccounts || !authConfigState.staffAccounts[idx]) return;
+  authConfigState.staffAccounts.splice(idx, 1);
+  renderSettings(document.getElementById('main-content'));
+};
+
+window.saveAuthConfigFromSettings = async function() {
+  var radio = document.querySelector('input[name="authModeRadio"]:checked');
+  var mode = radio ? radio.value : (authConfigState.authMode || 'shared');
+  var reqOpEl = document.getElementById('sec-req-op-name');
+  var reqOp = reqOpEl ? reqOpEl.checked : false;
+  var maxEl = document.getElementById('sec-max-logs');
+  var maxLogs = maxEl ? parseInt(maxEl.value, 10) : 500;
+  var staffs = Array.isArray(authConfigState.staffAccounts) ? authConfigState.staffAccounts : [];
+  if (mode === 'staff' && !staffs.some(function(a) { return a.active !== false; })) {
+    return showAlert('Belum Ada Akun Petugas Aktif', 'Tambahkan minimal 1 akun petugas aktif sebelum mengaktifkan mode "Akun / PIN Petugas" saja.', 'warning');
+  }
+  setLoader(true, 'Menyimpan Mode Login & Daftar Petugas...');
+  try {
+    var res = await gasCall('saveAuthConfig', [mode, reqOp, staffs, maxLogs, getActorPayload()]);
+    if (res && res.authConfig) authConfigState = Object.assign({}, authConfigState, res.authConfig);
+    if (res && res.authMeta) authMetaPublic = Object.assign({}, authMetaPublic, res.authMeta);
+    setLoader(false);
+    renderSettings(document.getElementById('main-content'));
+    showAlert('Tersimpan!', 'Konfigurasi Mode Login & Daftar Akun Petugas berhasil disimpan ke Google Sheets.', 'success');
+  } catch (e) {
+    setLoader(false);
+    showAlert('Gagal', e.message, 'error');
+  }
+};
+
+// ==================== SUB-TAB LOG AKSES (ROLLING AUTO-PRUNE) ====================
+window.loadAccessLogsFromServer = async function(showToast) {
+  accessLogsState.loading = true;
+  if (currentTab === 'settings' && settingsSubTab === 'logs') renderSettings(document.getElementById('main-content'));
+  try {
+    var res = await gasCall('getAccessLogs', [400], 30000);
+    accessLogsState.logs = (res && Array.isArray(res.logs)) ? res.logs : [];
+    accessLogsState.totalCount = (res && res.totalCount) || accessLogsState.logs.length;
+    accessLogsState.maxAccessLogs = (res && res.maxAccessLogs) || authConfigState.maxAccessLogs || 500;
+    accessLogsState.loaded = true;
+    accessLogsState.loading = false;
+    if (currentTab === 'settings' && settingsSubTab === 'logs') renderSettings(document.getElementById('main-content'));
+    if (showToast && typeof Swal !== 'undefined') Swal.fire({ title: 'Log Akses Diperbarui', icon: 'success', timer: 1100, showConfirmButton: false });
+  } catch (e) {
+    accessLogsState.loading = false;
+    if (currentTab === 'settings' && settingsSubTab === 'logs') renderSettings(document.getElementById('main-content'));
+    if (showToast) showAlert('Gagal Memuat Log', e.message, 'error');
+  }
+};
+
+window.onAccessLogFilterChange = function(searchVal, statusVal) {
+  if (searchVal !== null && searchVal !== undefined) accessLogsState.search = String(searchVal);
+  if (statusVal !== null && statusVal !== undefined) accessLogsState.statusFilter = String(statusVal);
+  renderAccessLogRowsOnly();
+};
+
+function getFilteredAccessLogs() {
+  var term = String(accessLogsState.search || '').toLowerCase().trim();
+  var stf = accessLogsState.statusFilter || 'ALL';
+  return (accessLogsState.logs || []).filter(function(l) {
+    if (stf !== 'ALL' && String(l.status || '').toUpperCase() !== stf) return false;
+    if (!term) return true;
+    return (l.actorName || '').toLowerCase().indexOf(term) !== -1 ||
+      (l.action || '').toLowerCase().indexOf(term) !== -1 ||
+      (l.device || '').toLowerCase().indexOf(term) !== -1 ||
+      (l.detail || '').toLowerCase().indexOf(term) !== -1 ||
+      (l.timestamp || '').indexOf(term) !== -1;
+  });
+}
+
+function renderAccessLogRowsOnly() {
+  var tb = document.getElementById('accessLogTbody');
+  if (!tb) return;
+  var list = getFilteredAccessLogs();
+  tb.innerHTML = list.map(function(l) {
+    var isFail = String(l.status || '').toUpperCase() === 'GAGAL';
+    var stBadge = isFail
+      ? '\x3cspan class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-black text-[10px]">✕ GAGAL\x3c/span>'
+      : '\x3cspan class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-black text-[10px]">✓ BERHASIL\x3c/span>';
+    return '\x3ctr class="' + (isFail ? 'bg-rose-50/40' : 'hover:bg-slate-50') + '">' +
+      '\x3ctd class="px-3 py-2 font-mono text-[11px] text-slate-600">' + escHtml(l.timestamp) + '\x3c/td>' +
+      '\x3ctd class="px-3 py-2 font-bold text-slate-800">' + escHtml(l.actorName) + ' \x3cspan class="text-[10px] font-semibold text-slate-400">(' + escHtml(l.actorRole || '-') + ')\x3c/span>\x3c/td>' +
+      '\x3ctd class="px-3 py-2 font-black text-[11px] text-indigo-700">' + escHtml(l.action) + '\x3c/td>' +
+      '\x3ctd class="px-3 py-2 text-center">' + stBadge + '\x3c/td>' +
+      '\x3ctd class="px-3 py-2 text-[11px] text-slate-600">' + escHtml(l.device || '-') + '\x3c/td>' +
+      '\x3ctd class="px-3 py-2 text-[11px] text-slate-500 max-w-[260px] truncate" title="' + escHtml(l.detail || '') + '">' + escHtml(l.detail || '-') + '\x3c/td>' +
+    '\x3c/tr>';
+  }).join('') || '\x3ctr>\x3ctd colspan="6" class="p-8 text-center text-slate-400 text-xs">' + (accessLogsState.loading ? '⏳ Memuat riwayat akses dari Google Sheets...' : 'Belum ada catatan akses pada filter ini.') + '\x3c/td>\x3c/tr>';
+}
+
+function buildAccessLogsTabHtml() {
+  var cap = accessLogsState.maxAccessLogs || 500;
+  var tot = accessLogsState.totalCount || 0;
+  var pct = Math.min(100, Math.round((tot / cap) * 100));
+  setTimeout(renderAccessLogRowsOnly, 0);
+  return '\x3cdiv class="bg-white rounded-2xl border p-3.5 sm:p-5 md:p-6 space-y-4">' +
+    '\x3cdiv class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">' +
+      '\x3cdiv class="min-w-0">' +
+        '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">📜 Riwayat Log Akses ELIGIO (Auto-Prune)\x3c/h3>' +
+        '\x3cp class="text-[11px] text-slate-500">Mencatat seluruh login, verifikasi PIN Admin, &amp; finalisasi/buka kunci. Jika mencapai \x3cb>' + cap + ' baris\x3c/b>, catatan paling lama otomatis terhapus.\x3c/p>' +
+      '\x3c/div>' +
+      '\x3cdiv class="flex flex-wrap items-center gap-1.5">' +
+        '\x3cbutton type="button" onclick="loadAccessLogsFromServer(true)" class="h-8 px-3 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-xs font-black cursor-pointer">🔄 Muat Ulang\x3c/button>' +
+        '\x3cbutton type="button" onclick="exportAccessLogsExcel()" class="h-8 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-black cursor-pointer">📥 Export Excel\x3c/button>' +
+        '\x3cbutton type="button" onclick="clearAccessLogsConfirm()" class="h-8 px-3 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-xs font-black cursor-pointer">🗑️ Bersihkan\x3c/button>' +
+      '\x3c/div>' +
+    '\x3c/div>' +
+    '\x3cdiv class="p-3 rounded-xl bg-slate-50 border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">' +
+      '\x3cdiv class="flex items-center gap-2 flex-1 min-w-0">' +
+        '\x3cinput type="text" value="' + escHtml(accessLogsState.search) + '" oninput="onAccessLogFilterChange(this.value, null)" placeholder="🔍 Cari nama petugas, aksi, atau perangkat..." class="h-8 px-3 bg-white border border-slate-300 rounded-lg text-xs flex-1 min-w-0">' +
+        '\x3cselect onchange="onAccessLogFilterChange(null, this.value)" class="h-8 px-2.5 bg-white border border-slate-300 rounded-lg text-xs font-bold cursor-pointer">' +
+          '\x3coption value="ALL"' + (accessLogsState.statusFilter === 'ALL' ? ' selected' : '') + '>Semua Status\x3c/option>' +
+          '\x3coption value="BERHASIL"' + (accessLogsState.statusFilter === 'BERHASIL' ? ' selected' : '') + '>✓ Berhasil\x3c/option>' +
+          '\x3coption value="GAGAL"' + (accessLogsState.statusFilter === 'GAGAL' ? ' selected' : '') + '>✕ Gagal\x3c/option>' +
+        '\x3c/select>' +
+      '\x3c/div>' +
+      '\x3cdiv class="flex items-center gap-2 shrink-0">' +
+        '\x3cspan class="font-bold text-slate-600 text-[11px]">Kapasitas: \x3cb>' + tot + '/' + cap + '\x3c/b> (' + pct + '%)\x3c/span>' +
+        '\x3cdiv class="w-20 h-2 bg-slate-200 rounded-full overflow-hidden">\x3cdiv class="h-full ' + (pct >= 85 ? 'bg-amber-500' : 'bg-emerald-500') + '" style="width:' + pct + '%;">\x3c/div>\x3c/div>' +
+      '\x3c/div>' +
+    '\x3c/div>' +
+    '\x3cdiv class="border rounded-xl overflow-hidden">' +
+      '\x3cdiv class="overflow-x-auto max-h-[56vh] overflow-y-auto custom-scrollbar mob-touch-scroll">' +
+        '\x3ctable class="el-hl-table w-full text-left text-xs whitespace-nowrap">' +
+          '\x3cthead class="bg-slate-800 text-slate-200 sticky top-0 text-[10.5px] uppercase">\x3ctr>\x3cth class="px-3 py-2.5 !pr-3">Waktu (WIB)\x3c/th>\x3cth class="px-3 py-2.5 !pr-3">Petugas\x3c/th>\x3cth class="px-3 py-2.5 !pr-3">Aksi\x3c/th>\x3cth class="px-3 py-2.5 text-center !pr-3">Status\x3c/th>\x3cth class="px-3 py-2.5 !pr-3">Perangkat\x3c/th>\x3cth class="px-3 py-2.5 !pr-3">Keterangan\x3c/th>\x3c/tr>\x3c/thead>' +
+          '\x3ctbody id="accessLogTbody" class="divide-y bg-white">\x3c/tbody>' +
+        '\x3c/table>' +
+      '\x3c/div>' +
+    '\x3c/div>' +
+  '\x3c/div>';
+}
+
+window.exportAccessLogsExcel = async function() {
+  await ensureXlsxLoaded();
+  var list = getFilteredAccessLogs();
+  var wb = XLSX.utils.book_new();
+  var rows = [['Waktu (WIB)', 'Petugas', 'Peran', 'Mode Auth', 'Aksi', 'Status', 'Perangkat', 'Keterangan']].concat(
+    list.map(function(l) { return [l.timestamp, l.actorName, l.actorRole, l.authMode, l.action, l.status, l.device, l.detail]; })
+  );
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Log Akses');
+  XLSX.writeFile(wb, 'Eligio_Log_Akses.xlsx');
+};
+
+window.clearAccessLogsConfirm = async function() {
+  if (typeof Swal !== 'undefined') {
+    var ask = await Swal.fire({ title: 'Bersihkan Semua Log Akses?', text: 'Riwayat akses yang tersimpan di tab Log_Akses akan dikosongkan.', icon: 'warning', showCancelButton: true, confirmButtonColor: '#e11d48', confirmButtonText: '🗑️ Ya, Bersihkan', cancelButtonText: 'Batal' });
+    if (!ask || !ask.isConfirmed) return;
+  } else if (!confirm('Bersihkan semua Log Akses?')) return;
+  setLoader(true, 'Membersihkan Log Akses...');
+  try {
+    var res = await gasCall('clearAccessLogs', [getActorPayload()]);
+    accessLogsState.logs = (res && Array.isArray(res.logs)) ? res.logs : [];
+    accessLogsState.totalCount = (res && res.totalCount) || accessLogsState.logs.length;
+    setLoader(false);
+    renderSettings(document.getElementById('main-content'));
+    showAlert('Selesai', 'Log Akses berhasil dibersihkan.', 'success');
+  } catch (e) {
+    setLoader(false);
+    showAlert('Gagal', e.message, 'error');
+  }
+};
+
   </script>
 </body>
 </html>
