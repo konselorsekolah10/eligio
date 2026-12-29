@@ -9,7 +9,7 @@
   <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ELIGIO v1.0.9 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <title>ELIGIO v1.0.10 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -104,11 +104,21 @@
     #mobile-bottom-nav { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
     body.el-anti-capture { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     body.el-anti-capture input, body.el-anti-capture textarea, body.el-anti-capture select, body.el-anti-capture [contenteditable="true"] { user-select: text; -webkit-user-select: text; }
-    body.el-capture-blur #eligio-app-shell, body.el-capture-blur #lock-screen, body.el-capture-blur #modal-container, body.el-capture-blur #eligio-nav-dock, body.el-capture-blur #eligio-quick-menu-pop,
-    body.el-manual-blur #eligio-app-shell, body.el-manual-blur #lock-screen, body.el-manual-blur #modal-container, body.el-manual-blur #mob-select-sheet, body.el-manual-blur #eligio-nav-dock, body.el-manual-blur #eligio-quick-menu-pop { filter: blur(26px) !important; -webkit-filter: blur(26px) !important; transition: filter 0.04s linear; pointer-events: none !important; }
-    #eligio-nav-dock { right: 14px; bottom: 14px; }
-    @media (max-width: 1023px) { #eligio-nav-dock { right: 10px; bottom: 68px; } }
-    @media print { #eligio-nav-dock, #eligio-quick-menu-pop { display: none !important; } }
+    body.el-capture-blur #eligio-app-shell, body.el-capture-blur #lock-screen, body.el-capture-blur #modal-container, body.el-capture-blur #eligio-nav-dock, body.el-capture-blur #eligio-quick-menu-pop, body.el-capture-blur #eligio-toolbar-pop,
+    body.el-manual-blur #eligio-app-shell, body.el-manual-blur #lock-screen, body.el-manual-blur #modal-container, body.el-manual-blur #mob-select-sheet, body.el-manual-blur #eligio-nav-dock, body.el-manual-blur #eligio-quick-menu-pop, body.el-manual-blur #eligio-toolbar-pop { filter: blur(26px) !important; -webkit-filter: blur(26px) !important; transition: filter 0.04s linear; pointer-events: none !important; }
+    #eligio-nav-dock { transition: opacity .18s ease, transform .18s ease; }
+    #eligio-nav-dock.el-pos-br { right: 14px; bottom: 14px; left: auto; top: auto; transform: none; }
+    #eligio-nav-dock.el-pos-bl { left: 14px; bottom: 14px; right: auto; top: auto; transform: none; }
+    #eligio-nav-dock.el-pos-mr { right: 12px; top: 50%; bottom: auto; left: auto; transform: translateY(-50%); }
+    @media (min-width: 1024px) { #eligio-nav-dock.el-pos-bl { left: 270px; } }
+    @media (max-width: 1023px) {
+      #eligio-nav-dock.el-pos-br { right: 10px; bottom: 68px; }
+      #eligio-nav-dock.el-pos-bl { left: 10px; bottom: 68px; }
+      #eligio-nav-dock.el-pos-mr { right: 8px; top: 54%; }
+    }
+    body.el-density-compact table.el-hl-table th { padding-top: 6px !important; padding-bottom: 6px !important; font-size: 10.5px !important; }
+    body.el-density-compact table.el-hl-table td { padding-top: 5px !important; padding-bottom: 5px !important; font-size: 12px !important; }
+    @media print { #eligio-nav-dock, #eligio-quick-menu-pop, #eligio-toolbar-pop { display: none !important; } }
     #main-content { overscroll-behavior-y: contain; }
     @keyframes elSheetUp { from { transform: translateY(28px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
     .el-mob-sheet-panel { animation: elSheetUp 0.16s ease-out; }
@@ -173,8 +183,8 @@
     <div style="background:#fff;padding:30px;border-radius:16px;width:100%;max-width:410px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);">
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
-        <h2 id="lock-title" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.0.9</span>
+        <h2 id="lock-title" onclick="handleLockTitleTap(event)" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default;">Eligio</h2>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.0.10</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -191,9 +201,8 @@
         </div>
         <button id="btn-lock-action" type="button" onclick="handleLockSubmit()" style="width:100%;padding:13px;background:#059669;color:#fff;border:none;border-radius:12px;font-weight:900;font-size:14px;cursor:pointer;">Lanjutkan</button>
         <button id="btn-bypass-lock" type="button" onclick="bypassLockForSession()" style="display:none;width:100%;padding:10px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer;">Masuk Langsung (Tanpa Password)</button>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:6px;">
+        <div style="display:flex;justify-content:center;align-items:center;padding-top:6px;">
           <button type="button" onclick="showForgotPassHelp()" style="background:none;border:none;color:#2563eb;font-size:12px;font-weight:700;cursor:pointer;padding:2px 0;">Lupa Password?</button>
-          <button type="button" id="btn-api-diag" onclick="openApiDiagnosticsModal()" style="display:none;background:none;border:none;color:#64748b;font-size:12px;font-weight:700;cursor:pointer;padding:2px 0;">⚙️ Cek Server</button>
         </div>
         <div style="margin-top:6px;padding-top:10px;border-top:1px solid #f1f5f9;font-size:11px;font-weight:700;color:#94a3b8;letter-spacing:0.2px;">
           by <span style="color:#059669;font-weight:800;">onnino</span> &copy; 2026
@@ -213,7 +222,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 class="font-black text-slate-100 leading-tight text-base tracking-tight">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.0.9</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.0.10</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -270,6 +279,7 @@
   <div id="modal-container" class="fixed inset-0 modal-overlay z-[100] hidden flex items-center justify-center p-4"></div>
   <div id="mob-select-sheet" class="fixed inset-0 z-[10000] hidden flex-col justify-end bg-slate-900/60 backdrop-blur-[2px]" onclick="if(event.target===this)closeMobileSelectSheet()"></div>
   <div id="eligio-quick-menu-pop" class="fixed inset-0 z-[96] hidden items-end sm:items-end justify-end p-3 sm:p-4 bg-slate-900/35" onclick="if(event.target===this)toggleQuickMenuPop(false)"></div>
+  <div id="eligio-toolbar-pop" class="fixed inset-0 z-[97] hidden items-end md:items-start md:justify-end bg-slate-900/40 md:bg-transparent p-0 md:p-4" onclick="if(event.target===this)closeToolbarMenu()"></div>
   <div id="eligio-nav-dock" class="fixed z-[95] hidden select-none"></div>
   <input type="file" id="backupUpload" class="hidden" accept=".json" onchange="handleRestore(event)">
 
@@ -317,9 +327,17 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v1.0.9';
+var APP_VERSION = 'v1.0.10';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v1.0.10', date: 'Des 2026', title: 'Tukar Murid Eligible (Swap), Pengaturan Tata Letak & Tombol Lega (Laptop + HP) & Cek Server via Ketuk Eligio 2x',
+    items: [
+      'Menambahkan fitur "⇄ Tukar Murid Eligible": sekolah dapat menukar murid yang sudah eligible dengan murid non-eligible lain (mendukung Skema Paralel maupun Bertahap Rumpun → Paralel, lengkap dengan pencarian, filter rumpun, catatan alasan, tombol tukar cepat di setiap baris/kartu Murid Eligible, serta batal tukar 1-klik — tersinkron otomatis ke Dashboard, Pemeringkatan, Murid Eligible, Cetak SK A4, Excel, PDSS, & Google Sheets).',
+      'Merapikan tata letak tombol agar lebih lega, seamless, dan tidak penuh di Laptop maupun HP: toolbar Data Murid & Murid Eligible kini merangkum aksi sekunder ke menu dropdown/sheet rapi ("⚙️ Alat" & "📥 Export"), serta Floating Navigation Dock (🧭) diringkas menjadi 1 tombol kaca minimalis dilengkapi Pengaturan Tata Letak (posisi Kanan Bawah / Kiri Bawah / Kanan Tengah / Sembunyikan, ukuran tombol, panah riwayat header, & kepadatan tabel).',
+      'Menghilangkan tombol "⚙️ Cek Server" dari layar login agar tampilan masuk lebih bersih, dan menggantinya dengan gestur rahasia mengetuk tulisan "Eligio" 2 kali.'
+    ]
+  },
   {
     ver: 'v1.0.9', date: 'Des 2026', title: 'Pilih Murid Eligible Manual (Kustom Sekolah), Tombol Navigasi Universal Menu & Kolom/Tabel (Desktop + Mobile) & Perapian Dashboard',
     items: [
@@ -535,7 +553,7 @@ var THEME_PRESETS = [
   { id: 'amber', name: 'Amber Gold', primary: '#b45309', secondary: '#9a3412', tabColor: '#b45309', headerTitle: '#451a03', sidebarBg: '#1c1917', sidebarActive: '#fcd34d', gridHighlightColor: '#fbbf24', gridHighlightOpacity: 28 },
   { id: 'slate', name: 'Slate Minimalis', primary: '#334155', secondary: '#0f766e', tabColor: '#334155', headerTitle: '#0f172a', sidebarBg: '#0f172a', sidebarActive: '#e2e8f0', gridHighlightColor: '#38bdf8', gridHighlightOpacity: 26 }
 ];
-var appState = { students:[], classes:[], subjects:JSON.parse(JSON.stringify(MASTER_SUBJECTS)), curriculum:{name:'Kurikulum Merdeka',labelFaseE:'Fase E (Kelas X)',labelFaseF:'Fase F (Kelas XI–XII)',faseESemLimit:2,faseE:[],faseFWajib:[],faseFPilihan:{}}, settings:{quotaPercent:40,quotaRounding:'floor',rankingScheme:'direct_parallel',extraSlotMode:'pick_student',rumpunExtraSlots:{},manualEligibleIds:[],calcMethod:'pure',semMode:'auto',appAcronym:APP_ACRONYM_DEFAULT,themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)),rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST))}, sortConfig:{key:null,direction:'asc'}, skConfig:JSON.parse(JSON.stringify(DEFAULT_SK_CONFIG)) };
+var appState = { students:[], classes:[], subjects:JSON.parse(JSON.stringify(MASTER_SUBJECTS)), curriculum:{name:'Kurikulum Merdeka',labelFaseE:'Fase E (Kelas X)',labelFaseF:'Fase F (Kelas XI–XII)',faseESemLimit:2,faseE:[],faseFWajib:[],faseFPilihan:{}}, settings:{quotaPercent:40,quotaRounding:'floor',rankingScheme:'direct_parallel',extraSlotMode:'pick_student',rumpunExtraSlots:{},manualEligibleIds:[],eligibleSwaps:[],uiLayout:null,calcMethod:'pure',semMode:'auto',appAcronym:APP_ACRONYM_DEFAULT,themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)),rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST))}, sortConfig:{key:null,direction:'asc'}, skConfig:JSON.parse(JSON.stringify(DEFAULT_SK_CONFIG)) };
 var currentTab = 'dashboard', dashFilterRumpun = 'PARALEL', dashShowAllMissing = false, rankingSubTab = 'ranking', rankingShowTakeOut = true, rankingOnlyStage1Eligible = false, takeOutFilter = 'ALL', studentMutasiFilter = 'ALL', settingsSubTab = 'calc', currSubTab = 'core', currClassFilter = 'ALL', gridSubTab = 'single', gridParallelFilter = 'ALL', gridParallelSort = 'RANK', gridParallelShowLegend = false, gridFullScreen = false, eligibleFullScreen = false, skModalFullScreen = false, showHighlightNotes = false, showClassBreakdown = false, studentFullScreen = false, legerParseState = null, tempStudentData = [], currentQuotaCount = 0;
 var gridCrosshair = { enabled: true, mode: 'click', singleRow: '', singleCol: -1, parRow: '', parCol: -1, genTableId: '', genRowIdx: -1, genColIdx: -1 };
 var mobileViewMode = (function() {
@@ -702,6 +720,62 @@ function getManualEligibleIds() {
     : [];
 }
 
+function getEligibleSwaps() {
+  var raw = (appState.settings && Array.isArray(appState.settings.eligibleSwaps)) ? appState.settings.eligibleSwaps : [];
+  return raw.filter(function(sw) { return sw && sw.outId && sw.inId && sw.outId !== sw.inId; });
+}
+
+function applyEligibleSwapsToLists_(eligList, nonEligList, overrideSwaps) {
+  var swaps = overrideSwaps !== undefined ? (Array.isArray(overrideSwaps) ? overrideSwaps : []) : getEligibleSwaps();
+  var swapInMap = {}, swapOutMap = {}, activeSwaps = [];
+  swaps.forEach(function(sw) {
+    if (!sw || !sw.outId || !sw.inId || sw.outId === sw.inId) return;
+    var outIdx = eligList.findIndex(function(s) { return s.id === sw.outId; });
+    var inIdx = nonEligList.findIndex(function(s) { return s.id === sw.inId; });
+    if (outIdx !== -1 && inIdx !== -1) {
+      var outStu = eligList[outIdx];
+      var inStu = nonEligList[inIdx];
+      eligList[outIdx] = inStu;
+      nonEligList[inIdx] = outStu;
+      var rec = { outId: outStu.id, inId: inStu.id, outStu: outStu, inStu: inStu, reason: String(sw.reason || '').trim() };
+      swapInMap[inStu.id] = rec;
+      swapOutMap[outStu.id] = rec;
+      activeSwaps.push(rec);
+    }
+  });
+  return { swapInMap: swapInMap, swapOutMap: swapOutMap, activeSwaps: activeSwaps };
+}
+
+function computeDirectParallelEligibility(scopeRumpun, overrideSwaps) {
+  var activeSchool = getActiveSchoolStudents();
+  var scopedActive = (!scopeRumpun || scopeRumpun === 'ALL' || scopeRumpun === 'PARALEL')
+    ? activeSchool
+    : activeSchool.filter(function(s) { return s.rumpun === scopeRumpun; });
+  var quota = calcQuotaCount(scopedActive.length);
+  var pool = scopedActive.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
+    .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
+  var eligList = quota > 0 ? pool.slice(0, quota) : [];
+  var nonEligList = quota > 0 ? pool.slice(quota) : pool.slice();
+  var swRes = applyEligibleSwapsToLists_(eligList, nonEligList, overrideSwaps);
+  eligList.sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
+  nonEligList.sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
+  var combinedPool = eligList.concat(nonEligList);
+  var finalCutoffStu = eligList.length ? eligList[eligList.length - 1] : null;
+  return {
+    totalActive: scopedActive.length,
+    quota: quota,
+    officialQuota: quota,
+    eligibleList: eligList,
+    nonEligibleList: nonEligList,
+    combinedPool: combinedPool,
+    finalCutoffStu: finalCutoffStu,
+    finalCutoffScore: finalCutoffStu ? finalCutoffStu.calc.final : 0,
+    swapInMap: swRes.swapInMap,
+    swapOutMap: swRes.swapOutMap,
+    activeSwaps: swRes.activeSwaps
+  };
+}
+
 function getExtraSlotMode() {
   var m = appState.settings && appState.settings.extraSlotMode;
   if (m === 'wildcard' || m === 'manual' || m === 'pick_student') return m;
@@ -850,8 +924,33 @@ function computeTwoStageEligibility(overrideExtraMap, overrideExtraMode, overrid
   var unallocatedSlots = Math.max(0, officialQuota - totalQuota);
   var overAllocatedSlots = Math.max(0, totalQuota - officialQuota);
 
-  // Tahap 2: Re-ranking paralel dari hasil eligible masing-masing rumpun (+ slot tambahan/pilihan manual/wildcard)
+  // Terapkan Penukaran Murid Eligible (Swap) secara konsisten ke daftar eligible & non-eligible
+  var swResTs = applyEligibleSwapsToLists_(stage1EligibleAll, stage1NonEligibleAll);
+  swResTs.activeSwaps.forEach(function(rec) {
+    if (stage1Map[rec.inId]) {
+      stage1Map[rec.inId].eligibleStage1 = true;
+      stage1Map[rec.inId].isSwappedIn = true;
+      stage1Map[rec.inId].swapInfo = rec;
+    }
+    if (stage1Map[rec.outId]) {
+      stage1Map[rec.outId].eligibleStage1 = false;
+      stage1Map[rec.outId].isSwappedOut = true;
+      stage1Map[rec.outId].swapInfo = rec;
+    }
+  });
+  if (swResTs.activeSwaps.length > 0) {
+    rumpunSummaries.forEach(function(rs) {
+      rs.eligibleList = stage1EligibleAll.filter(function(s) { return (String(s.rumpun || 'UMUM').trim().toUpperCase() || 'UMUM') === rs.id; });
+      rs.nonEligibleList = stage1NonEligibleAll.filter(function(s) { return (String(s.rumpun || 'UMUM').trim().toUpperCase() || 'UMUM') === rs.id; });
+      rs.eligibleCount = rs.eligibleList.length;
+    });
+  }
+
+  // Tahap 2: Re-ranking paralel dari hasil eligible masing-masing rumpun (+ slot tambahan/pilihan manual/wildcard/tukar)
   stage1EligibleAll.sort(function(a, b) {
+    return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || '');
+  });
+  stage1NonEligibleAll.sort(function(a, b) {
     return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || '');
   });
   var stage2RankMap = {};
@@ -878,6 +977,9 @@ function computeTwoStageEligibility(overrideExtraMap, overrideExtraMode, overrid
     manualPickedCount: manualPickedList.length,
     wildcardList: wildcardList,
     wildcardCount: wildcardList.length,
+    swapInMap: swResTs.swapInMap,
+    swapOutMap: swResTs.swapOutMap,
+    activeSwaps: swResTs.activeSwaps,
     rumpunSummaries: rumpunSummaries,
     rumpunById: rumpunById,
     stage1Map: stage1Map,
@@ -1196,6 +1298,263 @@ function renderRumpunSlotModalInner() {
   if (isPick) renderSlotPickerCandidateList();
 }
 
+
+// ==================== FITUR TUKAR MURID ELIGIBLE (SWAP) ====================
+var _swapDraftOutId = '', _swapDraftInId = '', _swapSearchOut = '', _swapSearchIn = '', _swapRumpunIn = 'ALL', _swapReasonDraft = '', _swapReturnSk = false;
+
+function getCurrentEffectiveEligibilityForSwap() {
+  if (getRankingScheme() === 'rumpun_then_parallel') {
+    var ts = computeTwoStageEligibility();
+    return {
+      eligibleList: ts.stage2Eligible,
+      nonEligibleList: ts.stage2NonEligible,
+      swapInMap: ts.swapInMap || {},
+      swapOutMap: ts.swapOutMap || {},
+      activeSwaps: ts.activeSwaps || []
+    };
+  }
+  return computeDirectParallelEligibility('ALL');
+}
+
+window.openEligibleSwapModal = function(preOutId, fromSkModal) {
+  _swapReturnSk = Boolean(fromSkModal);
+  _swapDraftOutId = preOutId || '';
+  _swapDraftInId = '';
+  _swapSearchOut = '';
+  _swapSearchIn = '';
+  _swapRumpunIn = 'ALL';
+  _swapReasonDraft = '';
+  renderEligibleSwapModalInner();
+};
+
+window.selectSwapOutStudent = function(id) {
+  _swapDraftOutId = (_swapDraftOutId === id) ? '' : id;
+  renderEligibleSwapModalInner();
+};
+
+window.selectSwapInStudent = function(id) {
+  _swapDraftInId = (_swapDraftInId === id) ? '' : id;
+  renderEligibleSwapModalInner();
+};
+
+window.onSwapSearchOut = function(v) {
+  _swapSearchOut = String(v || '');
+  renderSwapOutList();
+};
+
+window.onSwapSearchIn = function(v) {
+  _swapSearchIn = String(v || '');
+  renderSwapInList();
+};
+
+window.setSwapRumpunIn = function(rmp) {
+  _swapRumpunIn = rmp || 'ALL';
+  renderEligibleSwapModalInner();
+};
+
+window.commitEligibleSwap = function() {
+  if (!_swapDraftOutId || !_swapDraftInId) {
+    return showAlert('Pilih Kedua Murid', 'Pilih 1 murid yang sedang Eligible (Langkah 1) dan 1 murid pengganti Non-Eligible (Langkah 2).', 'warning');
+  }
+  if (!appState.settings) appState.settings = {};
+  if (!Array.isArray(appState.settings.eligibleSwaps)) appState.settings.eligibleSwaps = [];
+  var rsnEl = document.getElementById('swap-reason-inp');
+  var rsn = (rsnEl ? rsnEl.value : _swapReasonDraft || '').trim();
+  appState.settings.eligibleSwaps.push({
+    outId: _swapDraftOutId,
+    inId: _swapDraftInId,
+    reason: rsn,
+    createdAt: formatLocalDateTimeWib()
+  });
+  _swapDraftOutId = '';
+  _swapDraftInId = '';
+  _swapReasonDraft = '';
+  scheduleCloudSave(false);
+  refreshCurrentViewAfterSwap();
+  renderEligibleSwapModalInner();
+};
+
+window.removeEligibleSwapAt = function(outId, inId) {
+  if (!appState.settings || !Array.isArray(appState.settings.eligibleSwaps)) return;
+  appState.settings.eligibleSwaps = appState.settings.eligibleSwaps.filter(function(sw) {
+    return !(sw.outId === outId && sw.inId === inId);
+  });
+  scheduleCloudSave(false);
+  refreshCurrentViewAfterSwap();
+  renderEligibleSwapModalInner();
+};
+
+window.clearAllEligibleSwaps = function() {
+  if (!appState.settings) appState.settings = {};
+  appState.settings.eligibleSwaps = [];
+  scheduleCloudSave(false);
+  refreshCurrentViewAfterSwap();
+  renderEligibleSwapModalInner();
+};
+
+function refreshCurrentViewAfterSwap() {
+  if (currentTab === 'eligible') renderEligible(document.getElementById('main-content'));
+  else if (currentTab === 'ranking') renderRanking(document.getElementById('main-content'));
+  else if (currentTab === 'dashboard') renderDashboard(document.getElementById('main-content'));
+  else if (currentTab === 'gridmapel') renderGridMapel(document.getElementById('main-content'));
+}
+
+function renderSwapOutList() {
+  var box = document.getElementById('swap-out-list');
+  if (!box) return;
+  var eff = getCurrentEffectiveEligibilityForSwap();
+  var term = String(_swapSearchOut || '').toLowerCase().trim();
+  var list = eff.eligibleList.filter(function(s) {
+    if (!term) return true;
+    return (s.name || '').toLowerCase().indexOf(term) !== -1 ||
+      String(s.nisn || '').indexOf(term) !== -1 ||
+      (s.classId || '').toLowerCase().indexOf(term) !== -1;
+  });
+  if (!list.length) {
+    box.innerHTML = '\x3cp class="text-center text-xs text-slate-400 py-6">Murid eligible tidak ditemukan.\x3c/p>';
+    return;
+  }
+  box.innerHTML = list.slice(0, 80).map(function(s) {
+    var isSel = s.id === _swapDraftOutId;
+    var st = getRumpunStyle(s.rumpun);
+    var origRk = eff.eligibleList.indexOf(s) + 1;
+    return '\x3cdiv onclick="selectSwapOutStudent(\'' + escHtml(s.id) + '\')" class="px-2.5 py-2 rounded-xl border flex items-center justify-between gap-2 cursor-pointer transition-colors ' +
+      (isSel ? 'bg-rose-50 border-rose-400 ring-1 ring-rose-300' : 'bg-white hover:bg-slate-50 border-slate-200') + '">' +
+      '\x3cdiv class="min-w-0 flex-1">' +
+        '\x3cdiv class="font-bold text-slate-800 text-xs truncate">\x3cspan class="text-slate-400 mr-1">#' + origRk + '\x3c/span>' + escHtml(s.name) + '\x3c/div>' +
+        '\x3cdiv class="flex items-center gap-1 mt-0.5 text-[10px] text-slate-500">' +
+          '\x3cspan class="px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded font-black">' + escHtml(s.classId || '-') + '\x3c/span>' +
+          '\x3cspan class="px-1.5 py-0.5 rounded font-black ' + st.pill + '">' + escHtml(s.rumpun || '-') + '\x3c/span>' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="flex items-center gap-1.5 shrink-0">' +
+        '\x3cspan class="font-black text-emerald-700 text-xs">' + s.calc.final.toFixed(2) + '\x3c/span>' +
+        '\x3cspan class="px-2 py-0.5 rounded-lg text-[10px] font-black ' + (isSel ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-600') + '">' + (isSel ? '✓ Diganti' : 'Pilih') + '\x3c/span>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+  }).join('');
+}
+
+function renderSwapInList() {
+  var box = document.getElementById('swap-in-list');
+  if (!box) return;
+  var eff = getCurrentEffectiveEligibilityForSwap();
+  var term = String(_swapSearchIn || '').toLowerCase().trim();
+  var list = eff.nonEligibleList.filter(function(s) {
+    if (_swapRumpunIn !== 'ALL' && s.rumpun !== _swapRumpunIn) return false;
+    if (!term) return true;
+    return (s.name || '').toLowerCase().indexOf(term) !== -1 ||
+      String(s.nisn || '').indexOf(term) !== -1 ||
+      (s.classId || '').toLowerCase().indexOf(term) !== -1;
+  });
+  if (!list.length) {
+    box.innerHTML = '\x3cp class="text-center text-xs text-slate-400 py-6">Kandidat pengganti tidak ditemukan.\x3c/p>';
+    return;
+  }
+  box.innerHTML = list.slice(0, 80).map(function(s) {
+    var isSel = s.id === _swapDraftInId;
+    var st = getRumpunStyle(s.rumpun);
+    return '\x3cdiv onclick="selectSwapInStudent(\'' + escHtml(s.id) + '\')" class="px-2.5 py-2 rounded-xl border flex items-center justify-between gap-2 cursor-pointer transition-colors ' +
+      (isSel ? 'bg-emerald-50 border-emerald-400 ring-1 ring-emerald-300' : 'bg-white hover:bg-slate-50 border-slate-200') + '">' +
+      '\x3cdiv class="min-w-0 flex-1">' +
+        '\x3cdiv class="font-bold text-slate-800 text-xs truncate">' + escHtml(s.name) + '\x3c/div>' +
+        '\x3cdiv class="flex items-center gap-1 mt-0.5 text-[10px] text-slate-500">' +
+          '\x3cspan class="px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded font-black">' + escHtml(s.classId || '-') + '\x3c/span>' +
+          '\x3cspan class="px-1.5 py-0.5 rounded font-black ' + st.pill + '">' + escHtml(s.rumpun || '-') + '\x3c/span>' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="flex items-center gap-1.5 shrink-0">' +
+        '\x3cspan class="font-black text-blue-700 text-xs">' + s.calc.final.toFixed(2) + '\x3c/span>' +
+        '\x3cspan class="px-2 py-0.5 rounded-lg text-[10px] font-black ' + (isSel ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600') + '">' + (isSel ? '✓ Pengganti' : 'Pilih') + '\x3c/span>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+  }).join('');
+}
+
+function renderEligibleSwapModalInner() {
+  var eff = getCurrentEffectiveEligibilityForSwap();
+  var outStu = eff.eligibleList.find(function(s) { return s.id === _swapDraftOutId; }) || null;
+  var inStu = eff.nonEligibleList.find(function(s) { return s.id === _swapDraftInId; }) || null;
+  var rList = getRumpunList();
+
+  var activeListHtml = eff.activeSwaps.length
+    ? '\x3cdiv class="p-3 rounded-xl bg-teal-50/90 border border-teal-200 space-y-2">' +
+        '\x3cdiv class="flex items-center justify-between gap-2">' +
+          '\x3cspan class="font-black text-teal-950 text-[11px]">⇄ Penukaran Eligible Aktif (' + eff.activeSwaps.length + '):\x3c/span>' +
+          '\x3cbutton type="button" onclick="clearAllEligibleSwaps()" class="text-[10.5px] font-bold text-rose-600 hover:underline cursor-pointer">↺ Reset Semua\x3c/button>' +
+        '\x3c/div>' +
+        '\x3cdiv class="space-y-1.5">' +
+          eff.activeSwaps.map(function(sw) {
+            return '\x3cdiv class="px-2.5 py-2 rounded-lg bg-white border border-teal-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">' +
+              '\x3cdiv class="min-w-0 flex-1">' +
+                '\x3cspan class="line-through text-rose-600 font-bold">' + escHtml(sw.outStu.name) + ' (' + escHtml(sw.outStu.classId) + ')\x3c/span>' +
+                ' \x3cspan class="font-black text-teal-700 mx-1">⇄\x3c/span> ' +
+                '\x3cspan class="text-emerald-800 font-black">' + escHtml(sw.inStu.name) + ' (' + escHtml(sw.inStu.classId) + ' • ' + sw.inStu.calc.final.toFixed(2) + ')\x3c/span>' +
+                (sw.reason ? '\x3cdiv class="text-[10px] text-slate-500 mt-0.5">Catatan: ' + escHtml(sw.reason) + '\x3c/div>' : '') +
+              '\x3c/div>' +
+              '\x3cbutton type="button" onclick="removeEligibleSwapAt(\'' + escHtml(sw.outId) + '\',\'' + escHtml(sw.inId) + '\')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-black text-[10px] shrink-0 cursor-pointer">✕ Batal\x3c/button>' +
+            '\x3c/div>';
+          }).join('') +
+        '\x3c/div>' +
+      '\x3c/div>'
+    : '';
+
+  var rBtns = '\x3cbutton type="button" onclick="setSwapRumpunIn(\'ALL\')" class="px-2 py-1 rounded-lg text-[10px] font-black cursor-pointer ' + (_swapRumpunIn === 'ALL' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border') + '">Semua\x3c/button>' +
+    rList.map(function(rm) {
+      return '\x3cbutton type="button" onclick="setSwapRumpunIn(\'' + escHtml(rm.id) + '\')" class="px-2 py-1 rounded-lg text-[10px] font-black cursor-pointer ' + (_swapRumpunIn === rm.id ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 border') + '">' + escHtml(rm.label) + '\x3c/button>';
+    }).join('');
+
+  var previewBar =
+    '\x3cdiv class="p-3 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-2">' +
+      '\x3cdiv class="flex-1 min-w-0 flex flex-wrap items-center gap-1.5 text-[11px]">' +
+        (outStu ? '\x3cspan class="px-2 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 font-bold">Keluar: \x3cb>' + escHtml(outStu.name) + '\x3c/b> (' + escHtml(outStu.classId) + ')\x3c/span>' : '\x3cspan class="px-2 py-1 rounded-lg bg-slate-100 text-slate-400 font-bold">1. Pilih murid eligible...\x3c/span>') +
+        '\x3cspan class="font-black text-slate-400">⇄\x3c/span>' +
+        (inStu ? '\x3cspan class="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">Masuk: \x3cb>' + escHtml(inStu.name) + '\x3c/b> (' + escHtml(inStu.classId) + ')\x3c/span>' : '\x3cspan class="px-2 py-1 rounded-lg bg-slate-100 text-slate-400 font-bold">2. Pilih pengganti...\x3c/span>') +
+      '\x3c/div>' +
+      '\x3cdiv class="flex items-center gap-1.5 shrink-0">' +
+        '\x3cinput type="text" id="swap-reason-inp" value="' + escHtml(_swapReasonDraft) + '" oninput="_swapReasonDraft=this.value" placeholder="Catatan alasan (opsional)..." class="h-8 px-2.5 border border-slate-300 rounded-lg text-[11px] bg-slate-50 w-44 sm:w-48">' +
+        '\x3cbutton type="button" onclick="commitEligibleSwap()"' + (outStu && inStu ? '' : ' disabled') + ' class="h-8 px-3 rounded-lg text-[11px] font-black whitespace-nowrap ' + (outStu && inStu ? 'el-btn-primary shadow-sm cursor-pointer' : 'bg-slate-200 text-slate-400 cursor-not-allowed') + '">⇄ Tukar\x3c/button>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+
+  document.getElementById('modal-container').innerHTML =
+    '\x3cdiv class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl flex flex-col overflow-hidden" style="max-height:92dvh;">' +
+      '\x3cdiv class="bg-slate-900 px-4 py-3.5 flex items-center justify-between gap-2 text-white shrink-0">' +
+        '\x3cdiv class="min-w-0">' +
+          '\x3ch3 class="font-black text-sm sm:text-base">⇄ Tukar Murid Eligible (Kustom Sekolah)\x3c/h3>' +
+          '\x3cp class="text-[11px] text-slate-300 mt-0.5">Jumlah total kuota eligible tetap sama (' + eff.eligibleList.length + ' murid) — hasil langsung tersinkron ke SK, Excel, PDSS, &amp; Dashboard.\x3c/p>' +
+        '\x3c/div>' +
+        '\x3cbutton type="button" onclick="' + (_swapReturnSk ? '_swapReturnSk=false;renderSkModalInner();' : 'closeModal()') + '" class="font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 cursor-pointer shrink-0">✕\x3c/button>' +
+      '\x3c/div>' +
+      '\x3cdiv class="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-3 bg-slate-50 custom-scrollbar text-xs">' +
+        activeListHtml +
+        previewBar +
+        '\x3cdiv class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+          '\x3cdiv class="bg-white rounded-xl border border-rose-200/80 p-3 flex flex-col gap-2">' +
+            '\x3cdiv class="font-black text-rose-800 text-xs">1. Murid Eligible yang Diganti (Keluar)\x3c/div>' +
+            '\x3cinput type="text" value="' + escHtml(_swapSearchOut) + '" oninput="onSwapSearchOut(this.value)" placeholder="🔍 Cari murid eligible..." class="h-8 px-2.5 border border-slate-300 rounded-lg text-xs bg-slate-50">' +
+            '\x3cdiv id="swap-out-list" class="space-y-1.5 max-h-[250px] overflow-y-auto custom-scrollbar pr-0.5">\x3c/div>' +
+          '\x3c/div>' +
+          '\x3cdiv class="bg-white rounded-xl border border-emerald-200/80 p-3 flex flex-col gap-2">' +
+            '\x3cdiv class="flex flex-wrap items-center justify-between gap-1.5">' +
+              '\x3cspan class="font-black text-emerald-800 text-xs">2. Murid Pengganti (Masuk Eligible)\x3c/span>' +
+              '\x3cdiv class="flex flex-wrap gap-1">' + rBtns + '\x3c/div>' +
+            '\x3c/div>' +
+            '\x3cinput type="text" value="' + escHtml(_swapSearchIn) + '" oninput="onSwapSearchIn(this.value)" placeholder="🔍 Cari murid pengganti..." class="h-8 px-2.5 border border-slate-300 rounded-lg text-xs bg-slate-50">' +
+            '\x3cdiv id="swap-in-list" class="space-y-1.5 max-h-[250px] overflow-y-auto custom-scrollbar pr-0.5">\x3c/div>' +
+          '\x3c/div>' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-3 bg-white border-t flex items-center justify-between gap-2 shrink-0">' +
+        '\x3cspan class="text-[11px] font-bold text-slate-500">' + eff.activeSwaps.length + ' penukaran aktif\x3c/span>' +
+        '\x3cbutton type="button" onclick="' + (_swapReturnSk ? '_swapReturnSk=false;renderSkModalInner();' : 'closeModal()') + '" class="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-black text-xs cursor-pointer">' + (_swapReturnSk ? '← Kembali ke SK' : 'Selesai') + '\x3c/button>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+  document.getElementById('modal-container').classList.remove('hidden');
+  renderSwapOutList();
+  renderSwapInList();
+}
+
 // ==================== MOBILE BOTTOM-SHEET SELECT PICKER & SCROLL-TO-TOP ====================
 var _activeMobSelectEl = null;
 
@@ -1313,11 +1672,152 @@ var NAV_MENU_ORDER = [
   { id: 'gridmapel', icon: '📊', label: 'Rekap Grid Mapel' },
   { id: 'settings', icon: '⚙️', label: 'Pengaturan Sistem' }
 ];
+var DEFAULT_UI_LAYOUT = { navPos: 'br', navSize: 'compact', headerHistory: true, density: 'comfort' };
 var navHistoryStack = [];
 var navHistoryPos = -1;
-var navDockExpanded = (function() {
-  try { return localStorage.getItem('ELIGIO_NAV_DOCK') === '1'; } catch (e) { return false; }
-})();
+var navDockExpanded = false;
+
+function getUiLayoutPrefs() {
+  var saved = null;
+  if (appState.settings && appState.settings.uiLayout && typeof appState.settings.uiLayout === 'object') {
+    saved = appState.settings.uiLayout;
+  } else {
+    try {
+      var ls = localStorage.getItem('ELIGIO_UI_LAYOUT');
+      if (ls) saved = JSON.parse(ls);
+    } catch (e) {}
+  }
+  return Object.assign({}, DEFAULT_UI_LAYOUT, saved || {});
+}
+
+window.applyUiLayoutPrefs = function() {
+  var p = getUiLayoutPrefs();
+  if (document.body) {
+    document.body.classList.toggle('el-density-compact', p.density === 'compact');
+  }
+  if (typeof renderFloatingNavDock === 'function') renderFloatingNavDock();
+};
+
+window.updateUiLayoutPref = function(key, val, rerenderModal) {
+  var cur = getUiLayoutPrefs();
+  cur[key] = val;
+  if (!appState.settings) appState.settings = {};
+  appState.settings.uiLayout = cur;
+  try { localStorage.setItem('ELIGIO_UI_LAYOUT', JSON.stringify(cur)); } catch (e) {}
+  applyUiLayoutPrefs();
+  scheduleCloudSave(false);
+  if (key === 'headerHistory') {
+    var titles = { dashboard:'Dashboard Analisis', students:'Master Data Murid', grades:'Input & Smart Leger Reader', ranking:'Pemeringkatan Murid', eligible:'Murid Eligible & SK', gridmapel:'Rekap Grid Mapel', curriculum:'Konfigurasi Kurikulum', classes:'Master Kelas', settings:'Pengaturan Sistem' };
+    if (document.getElementById('top-header') && document.getElementById('top-header').innerHTML) renderHeader(titles[currentTab] || 'ELIGIO');
+  }
+  if (rerenderModal) openLayoutPrefsModal();
+  else if (currentTab === 'settings' && settingsSubTab === 'theme') renderSettings(document.getElementById('main-content'));
+};
+
+window.openLayoutPrefsModal = function() {
+  closeToolbarMenu();
+  var p = getUiLayoutPrefs();
+  var optBtn = function(key, val, lbl, cur) {
+    var act = cur === val;
+    return '\x3cbutton type="button" onclick="updateUiLayoutPref(\'' + key + '\',' + JSON.stringify(val).replace(/"/g, '&quot;') + ',true)" class="px-3 py-2 rounded-xl text-xs font-black border transition-all cursor-pointer ' +
+      (act ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200') + '">' + lbl + '\x3c/button>';
+  };
+  document.getElementById('modal-container').innerHTML =
+    '\x3cdiv class="bg-white rounded-2xl shadow-2xl w-full max-w-md flex flex-col overflow-hidden" style="max-height:90dvh;">' +
+      '\x3cdiv class="bg-slate-900 px-4 py-3.5 flex items-center justify-between gap-2 text-white">' +
+        '\x3cdiv>\x3ch3 class="font-black text-sm">🎛️ Pengaturan Tata Letak &amp; Navigasi\x3c/h3>\x3cp class="text-[11px] text-slate-300 mt-0.5">Sesuaikan agar layar terasa lega dan nyaman di laptop maupun HP.\x3c/p>\x3c/div>' +
+        '\x3cbutton type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold cursor-pointer">✕\x3c/button>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-4 space-y-4 bg-slate-50 text-xs overflow-y-auto">' +
+        '\x3cdiv class="space-y-1.5">' +
+          '\x3cdiv class="font-black text-slate-700">Posisi Tombol Navigasi Mengambang (🧭)\x3c/div>' +
+          '\x3cdiv class="grid grid-cols-2 gap-2">' +
+            optBtn('navPos', 'br', '↘ Kanan Bawah', p.navPos) +
+            optBtn('navPos', 'bl', '↙ Kiri Bawah', p.navPos) +
+            optBtn('navPos', 'mr', '➡ Kanan Tengah', p.navPos) +
+            optBtn('navPos', 'hidden', '🙈 Sembunyikan', p.navPos) +
+          '\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="space-y-1.5">' +
+          '\x3cdiv class="font-black text-slate-700">Ukuran Tombol Navigasi\x3c/div>' +
+          '\x3cdiv class="grid grid-cols-2 gap-2">' +
+            optBtn('navSize', 'compact', '✨ Ringkas (Minimalis)', p.navSize) +
+            optBtn('navSize', 'comfort', '👆 Nyaman (Besar)', p.navSize) +
+          '\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="space-y-1.5">' +
+          '\x3cdiv class="font-black text-slate-700">Kepadatan Baris Tabel\x3c/div>' +
+          '\x3cdiv class="grid grid-cols-2 gap-2">' +
+            optBtn('density', 'comfort', '🌿 Lega & Nyaman', p.density) +
+            optBtn('density', 'compact', '📋 Ringkas (Muat Banyak)', p.density) +
+          '\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="p-3 rounded-xl bg-white border flex items-center justify-between gap-2">' +
+          '\x3cdiv>\x3cdiv class="font-black text-slate-800">Panah Riwayat (← →) di Header Atas\x3c/div>\x3cdiv class="text-[10.5px] text-slate-500">Memudahkan mundur/maju antar menu yang baru dibuka.\x3c/div>\x3c/div>' +
+          '\x3cinput type="checkbox" ' + (p.headerHistory !== false ? 'checked' : '') + ' onchange="updateUiLayoutPref(\'headerHistory\', this.checked, true)" class="w-4 h-4 accent-emerald-600 cursor-pointer shrink-0">' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-3 bg-white border-t flex justify-end">' +
+        '\x3cbutton type="button" onclick="closeModal()" class="px-5 py-2 bg-slate-900 text-white rounded-xl font-black text-xs cursor-pointer">Selesai\x3c/button>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+  document.getElementById('modal-container').classList.remove('hidden');
+};
+
+window.closeToolbarMenu = function() {
+  var pop = document.getElementById('eligio-toolbar-pop');
+  if (!pop) return;
+  pop.classList.add('hidden');
+  pop.classList.remove('flex');
+  pop.innerHTML = '';
+};
+
+window.openToolbarMenu = function(title, items) {
+  var pop = document.getElementById('eligio-toolbar-pop');
+  if (!pop) return;
+  var rowsHtml = (items || []).map(function(it) {
+    if (it.divider) return '\x3cdiv class="my-1 border-t border-slate-100">\x3c/div>';
+    var cls = it.active ? 'bg-emerald-50 text-emerald-800 font-black' : 'hover:bg-slate-100 text-slate-700 font-bold';
+    return '\x3cbutton type="button" onclick="closeToolbarMenu();' + it.action + '" class="w-full px-3.5 py-2.5 md:py-2 rounded-xl text-left flex items-center justify-between gap-2 text-xs transition-colors cursor-pointer ' + cls + '">' +
+      '\x3cspan class="flex items-center gap-2.5">\x3cspan class="text-sm leading-none">' + it.icon + '\x3c/span>\x3cspan>' + escHtml(it.label) + '\x3c/span>\x3c/span>' +
+      (it.badge ? '\x3cspan class="px-1.5 py-0.5 rounded-md bg-slate-200/80 text-slate-700 text-[10px] font-black">' + escHtml(it.badge) + '\x3c/span>' : '') +
+    '\x3c/button>';
+  }).join('');
+  pop.innerHTML =
+    '\x3cdiv class="el-mob-sheet-panel bg-white border border-slate-200 rounded-t-3xl md:rounded-2xl shadow-2xl w-full md:w-64 md:mt-28 md:mr-2 overflow-hidden" onclick="event.stopPropagation()">' +
+      '\x3cdiv class="md:hidden w-10 h-1 bg-slate-300 rounded-full mx-auto mt-2.5 mb-1">\x3c/div>' +
+      '\x3cdiv class="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between">' +
+        '\x3cspan class="font-black text-xs text-slate-800">' + escHtml(title || 'Opsi') + '\x3c/span>' +
+        '\x3cbutton type="button" onclick="closeToolbarMenu()" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-black flex items-center justify-center cursor-pointer">✕\x3c/button>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-2 space-y-0.5 max-h-[68dvh] overflow-y-auto custom-scrollbar" style="padding-bottom:max(10px,env(safe-area-inset-bottom));">' + rowsHtml + '\x3c/div>' +
+    '\x3c/div>';
+  pop.classList.remove('hidden');
+  pop.classList.add('flex');
+};
+
+window.openStudentsToolsMenu = function() {
+  openToolbarMenu('⚙️ Alat & Tampilan Murid', [
+    { icon: '📊', label: showClassBreakdown ? 'Sembunyikan Sebaran Kelas' : 'Tampilkan Sebaran per Kelas', active: showClassBreakdown, action: 'toggleClassBreakdown()' },
+    { icon: showHighlightNotes ? '👁️' : '🙈', label: showHighlightNotes ? 'Sembunyikan Catatan Highlight' : 'Tampilkan Catatan Highlight', active: showHighlightNotes, action: 'toggleShowHighlightNotes()' },
+    { icon: '🔍', label: 'Deteksi Otomatis Murid Mutasi', action: 'autoDetectAllMutasiStudents(true)' },
+    { icon: '📥', label: 'Export Data Murid (Excel)', action: 'exportFilteredStudentsExcel()' },
+    { divider: true },
+    { icon: '🔦', label: 'Sorot Baris & Kolom: ' + (gridCrosshair.enabled ? 'ON' : 'OFF'), active: gridCrosshair.enabled, action: 'toggleGridCrosshair()' },
+    { icon: '⛶', label: studentFullScreen ? 'Keluar Layar Penuh' : 'Mode Layar Penuh', active: studentFullScreen, action: 'toggleStudentFullscreen()' },
+    { icon: '🎛️', label: 'Atur Tata Letak & Navigasi', action: 'openLayoutPrefsModal()' }
+  ]);
+};
+
+window.openEligibleExportMenu = function() {
+  openToolbarMenu('📥 Export & Template Eligible', [
+    { icon: '📥', label: 'Auto-Isi Template Resmi PDSS', badge: 'CSV/XLS', action: 'openPdssExportModal()' },
+    { icon: '📊', label: 'Export Daftar Eligible (Excel)', badge: '.xlsx', action: 'exportEligibleExcel()' },
+    { divider: true },
+    { icon: '🔦', label: 'Sorot Baris & Kolom: ' + (gridCrosshair.enabled ? 'ON' : 'OFF'), active: gridCrosshair.enabled, action: 'toggleGridCrosshair()' },
+    { icon: '🎛️', label: 'Atur Tata Letak & Navigasi', action: 'openLayoutPrefsModal()' }
+  ]);
+};
 
 function getMenuMetaById(id) {
   return NAV_MENU_ORDER.find(function(m) { return m.id === id; }) || { id: id, icon: '📌', label: id };
@@ -1408,7 +1908,6 @@ window.navScrollPageV = function(mode) {
 
 window.toggleNavDockExpanded = function(forceVal) {
   navDockExpanded = forceVal !== undefined ? Boolean(forceVal) : !navDockExpanded;
-  try { localStorage.setItem('ELIGIO_NAV_DOCK', navDockExpanded ? '1' : '0'); } catch (e) {}
   renderFloatingNavDock();
 };
 
@@ -1422,7 +1921,6 @@ window.toggleQuickMenuPop = function(forceVal) {
     pop.innerHTML = '';
     return;
   }
-  var curIdx = NAV_MENU_ORDER.findIndex(function(m) { return m.id === currentTab; });
   var itemsHtml = NAV_MENU_ORDER.map(function(m, i) {
     var isAct = m.id === currentTab;
     return '\x3cbutton type="button" onclick="toggleQuickMenuPop(false);switchTab(\'' + m.id + '\')" class="w-full px-3 py-2 rounded-xl text-left flex items-center justify-between gap-2 text-xs transition-colors cursor-pointer ' +
@@ -1447,53 +1945,55 @@ window.renderFloatingNavDock = function() {
   var dock = document.getElementById('eligio-nav-dock');
   if (!dock) return;
   var lock = document.getElementById('lock-screen');
-  if (lock && lock.style.display !== 'none') {
+  var prefs = getUiLayoutPrefs();
+  if ((lock && lock.style.display !== 'none') || prefs.navPos === 'hidden') {
     dock.classList.add('hidden');
     return;
   }
-  dock.classList.remove('hidden');
+  dock.classList.remove('hidden', 'el-pos-br', 'el-pos-bl', 'el-pos-mr');
+  dock.classList.add(prefs.navPos === 'bl' ? 'el-pos-bl' : (prefs.navPos === 'mr' ? 'el-pos-mr' : 'el-pos-br'));
 
-  var canBack = navHistoryPos > 0 || eligibleFullScreen || studentFullScreen || gridFullScreen || skModalFullScreen;
-  var prevTabMeta = navHistoryPos > 0 ? getMenuMetaById(navHistoryStack[navHistoryPos - 1]) : null;
   var curIdx = NAV_MENU_ORDER.findIndex(function(m) { return m.id === currentTab; });
   var prevMenu = NAV_MENU_ORDER[(curIdx - 1 + NAV_MENU_ORDER.length) % NAV_MENU_ORDER.length];
   var nextMenu = NAV_MENU_ORDER[(curIdx + 1) % NAV_MENU_ORDER.length];
   var targets = findActiveScrollTargets();
   var hasH = Boolean(targets.hTarget);
+  var isComfort = prefs.navSize === 'comfort';
 
   if (!navDockExpanded) {
+    var fabSz = isComfort ? 'h-10 px-3.5 text-xs' : 'h-8 w-8 text-xs';
     dock.innerHTML =
-      '\x3cdiv class="flex items-center gap-1.5">' +
-        (canBack ? '\x3cbutton type="button" onclick="navHistoryBack()" title="' + escHtml(prevTabMeta ? ('Kembali ke ' + prevTabMeta.label) : 'Kembali') + '" class="h-9 px-2.5 rounded-full bg-white/95 hover:bg-slate-100 text-slate-800 border border-slate-300 shadow-lg text-xs font-black flex items-center gap-1 cursor-pointer">←\x3c/button>' : '') +
-        '\x3cbutton type="button" onclick="navScrollPageV(\'top\')" title="Gulir ke atas" class="h-9 w-9 rounded-full bg-white/95 hover:bg-slate-100 text-slate-800 border border-slate-300 shadow-lg text-xs font-black flex items-center justify-center cursor-pointer">↑\x3c/button>' +
-        '\x3cbutton type="button" onclick="toggleNavDockExpanded(true)" title="Buka tombol navigasi menu, kolom &amp; tabel" class="h-9 px-3 rounded-full bg-slate-900/95 hover:bg-slate-800 text-white border border-white/15 shadow-xl text-[11px] font-black flex items-center gap-1.5 cursor-pointer">🧭\x3cspan>Nav\x3c/span>\x3c/button>' +
-      '\x3c/div>';
+      '\x3cbutton type="button" onclick="toggleNavDockExpanded(true)" title="Buka Navigasi Cepat (Menu, Kolom &amp; Tabel)" class="' + fabSz + ' rounded-full bg-slate-900/75 hover:bg-slate-900 text-white backdrop-blur-md border border-white/15 shadow-lg font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all">' +
+        '\x3cspan>🧭\x3c/span>' + (isComfort ? '\x3cspan>Nav\x3c/span>' : '') +
+      '\x3c/button>';
     return;
   }
 
-  var btnBase = 'h-7 px-2 rounded-lg text-[11px] font-black transition-colors flex items-center justify-center cursor-pointer whitespace-nowrap ';
+  var btnSz = isComfort ? 'h-8 px-2.5 text-xs' : 'h-7 px-2 text-[11px]';
+  var btnBase = btnSz + ' rounded-lg font-black transition-colors flex items-center justify-center cursor-pointer whitespace-nowrap ';
+  var isVertical = prefs.navPos === 'mr';
   var hBtns = hasH
-    ? ('\x3cdiv class="flex items-center gap-1 pl-1.5 border-l border-white/15">' +
+    ? ('\x3cdiv class="flex ' + (isVertical ? 'flex-col pt-1 border-t' : 'items-center pl-1.5 border-l') + ' gap-1 border-white/15">' +
         '\x3cbutton type="button" onclick="navScrollTableH(\'start\')" title="Kolom paling kiri" class="' + btnBase + 'bg-slate-800 hover:bg-slate-700 text-sky-300">⇤\x3c/button>' +
-        '\x3cbutton type="button" onclick="navScrollTableH(\'left\')" title="Geser kolom ke kiri" class="' + btnBase + 'bg-slate-800 hover:bg-slate-700 text-white">◀\x3c/button>' +
-        '\x3cbutton type="button" onclick="navScrollTableH(\'right\')" title="Geser kolom ke kanan" class="' + btnBase + 'bg-slate-800 hover:bg-slate-700 text-white">▶\x3c/button>' +
+        '\x3cbutton type="button" onclick="navScrollTableH(\'left\')" title="Geser kolom kiri" class="' + btnBase + 'bg-slate-800 hover:bg-slate-700 text-white">◀\x3c/button>' +
+        '\x3cbutton type="button" onclick="navScrollTableH(\'right\')" title="Geser kolom kanan" class="' + btnBase + 'bg-slate-800 hover:bg-slate-700 text-white">▶\x3c/button>' +
         '\x3cbutton type="button" onclick="navScrollTableH(\'end\')" title="Kolom paling kanan" class="' + btnBase + 'bg-slate-800 hover:bg-slate-700 text-sky-300">⇥\x3c/button>' +
       '\x3c/div>')
     : '';
 
   dock.innerHTML =
-    '\x3cdiv class="bg-slate-900/95 text-white border border-white/15 rounded-2xl shadow-2xl p-1.5 flex flex-wrap items-center gap-1 max-w-[94vw]">' +
-      '\x3cdiv class="flex items-center gap-1">' +
-        '\x3cbutton type="button" onclick="navHistoryBack()"' + (canBack ? '' : ' disabled') + ' title="' + escHtml(prevTabMeta ? ('Kembali ke ' + prevTabMeta.label) : 'Kembali') + '" class="' + btnBase + (canBack ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 text-slate-500 opacity-50 cursor-not-allowed') + '">←\x3c/button>' +
+    '\x3cdiv class="bg-slate-900/90 backdrop-blur-md text-white border border-white/15 rounded-2xl shadow-2xl p-1.5 flex ' + (isVertical ? 'flex-col' : 'flex-wrap items-center') + ' gap-1 max-w-[94vw]">' +
+      '\x3cdiv class="flex ' + (isVertical ? 'flex-col' : 'items-center') + ' gap-1">' +
         '\x3cbutton type="button" onclick="navStepMenu(-1)" title="Menu Sebelumnya: ' + escHtml(prevMenu.label) + '" class="' + btnBase + 'bg-slate-800 hover:bg-slate-700 text-slate-200">‹\x3c/button>' +
-        '\x3cbutton type="button" onclick="toggleQuickMenuPop()" title="Lompat cepat ke menu sidebar mana saja" class="' + btnBase + 'bg-indigo-600 hover:bg-indigo-500 text-white gap-1">☰\x3cspan class="hidden sm:inline">Menu\x3c/span>\x3c/button>' +
+        '\x3cbutton type="button" onclick="toggleQuickMenuPop()" title="Lompat cepat ke menu sidebar" class="' + btnBase + 'bg-indigo-600 hover:bg-indigo-500 text-white gap-1">☰' + (isVertical ? '' : '\x3cspan class="hidden sm:inline">Menu\x3c/span>') + '\x3c/button>' +
         '\x3cbutton type="button" onclick="navStepMenu(1)" title="Menu Berikutnya: ' + escHtml(nextMenu.label) + '" class="' + btnBase + 'bg-slate-800 hover:bg-slate-700 text-slate-200">›\x3c/button>' +
       '\x3c/div>' +
       hBtns +
-      '\x3cdiv class="flex items-center gap-1 pl-1.5 border-l border-white/15">' +
-        '\x3cbutton type="button" onclick="navScrollPageV(\'top\')" title="Gulir ke paling atas" class="' + btnBase + 'bg-slate-800 hover:bg-slate-700 text-emerald-300">↑\x3c/button>' +
-        '\x3cbutton type="button" onclick="navScrollPageV(\'bottom\')" title="Gulir ke paling bawah" class="' + btnBase + 'bg-slate-800 hover:bg-slate-700 text-emerald-300">↓\x3c/button>' +
-        '\x3cbutton type="button" onclick="toggleNavDockExpanded(false)" title="Kecilkan panel navigasi" class="' + btnBase + 'bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white">✕\x3c/button>' +
+      '\x3cdiv class="flex ' + (isVertical ? 'flex-col pt-1 border-t' : 'items-center pl-1.5 border-l') + ' gap-1 border-white/15">' +
+        '\x3cbutton type="button" onclick="navScrollPageV(\'top\')" title="Gulir ke atas" class="' + btnBase + 'bg-slate-800 hover:bg-slate-700 text-emerald-300">↑\x3c/button>' +
+        '\x3cbutton type="button" onclick="navScrollPageV(\'bottom\')" title="Gulir ke bawah" class="' + btnBase + 'bg-slate-800 hover:bg-slate-700 text-emerald-300">↓\x3c/button>' +
+        '\x3cbutton type="button" onclick="openLayoutPrefsModal()" title="Atur posisi &amp; tata letak tombol" class="' + btnBase + 'bg-slate-800 hover:bg-amber-600 text-amber-300 hover:text-white">⚙️\x3c/button>' +
+        '\x3cbutton type="button" onclick="toggleNavDockExpanded(false)" title="Tutup panel navigasi" class="' + btnBase + 'bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white">✕\x3c/button>' +
       '\x3c/div>' +
     '\x3c/div>';
 };
@@ -1953,7 +2453,7 @@ window.showApiConnectionHelp = function() {
   var msgText =
     '1. Pastikan Kode.gs terbaru sudah di-deploy (Terapkan → Kelola deployment → Edit → Versi baru → Terapkan).\n' +
     '2. Setelan "Yang memiliki akses" WAJIB dipilih "Siapa saja" (Anyone).\n' +
-    '3. Jika URL /exec berubah karena Deployment baru, klik "⚙️ Cek Server" untuk menempelkan URL /exec aktif.';
+    '3. Jika URL /exec berubah karena Deployment baru, ketuk tulisan "Eligio" 2 kali di layar login untuk menempelkan URL /exec aktif.';
   if (typeof Swal === 'undefined') {
     alert('Bantuan Koneksi Server\n\n' + msgText);
     return;
@@ -1966,7 +2466,7 @@ window.showApiConnectionHelp = function() {
         '\x3col class="list-decimal pl-4 space-y-1.5">' +
           '\x3cli>Di Google Apps Script, tempel \x3cb>Kode.gs ' + escHtml(APP_VERSION) + '\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
           '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
-          '\x3cli>Jika URL /exec berubah karena membuat Deployment baru, klik \x3cb>⚙️ Cek Server\x3c/b> untuk menempelkan URL aktif.\x3c/li>' +
+          '\x3cli>Jika URL /exec berubah karena membuat Deployment baru, ketuk tulisan \x3cb>"Eligio" 2 kali\x3c/b> di layar login (atau klik tombol di bawah) untuk menempelkan URL aktif.\x3c/li>' +
         '\x3c/ol>' +
       '\x3c/div>',
     icon: 'info',
@@ -2005,7 +2505,7 @@ function gasCall(fn, args, timeoutMs) {
       var parsed = null;
       try { parsed = JSON.parse(txt); } catch (e) {}
       if (!parsed || typeof parsed !== 'object') {
-        throw new Error('Respon server tidak valid. Klik "? Bantuan" atau "⚙️ Cek Server".');
+        throw new Error('Respon server tidak valid. Klik "? Bantuan" atau ketuk tulisan "Eligio" 2x.');
       }
       if (!parsed.ok) throw new Error(parsed.error || 'Permintaan API ditolak server.');
       return parsed.result;
@@ -2080,11 +2580,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.0.9\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.0.10\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.0.9",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.0.10",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv>' +
           '\x3clabel class="block font-bold text-slate-700 mb-1">URL Deployment Web App (/exec) Aktif:\x3c/label>' +
           '\x3cinput id="diag-api-url" value="' + escHtml(curUrl) + '" class="w-full p-2 border rounded-lg font-mono text-[11px]" placeholder="https://script.google.com/macros/s/.../exec">' +
@@ -2158,9 +2658,14 @@ function applyYearData(yd) {
     faseFPilihan: rawCur.faseFPilihan || {}
   };
   appState.subjects = (yd.subjects && yd.subjects.length) ? yd.subjects : JSON.parse(JSON.stringify(MASTER_SUBJECTS));
-  appState.settings = Object.assign({ quotaPercent:40, quotaRounding:'floor', rankingScheme:'direct_parallel', extraSlotMode:'pick_student', rumpunExtraSlots:{}, manualEligibleIds:[], calcMethod:'pure', semMode:'auto', appAcronym:APP_ACRONYM_DEFAULT, themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)), rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST)) }, yd.settings || {});
+  appState.settings = Object.assign({ quotaPercent:40, quotaRounding:'floor', rankingScheme:'direct_parallel', extraSlotMode:'pick_student', rumpunExtraSlots:{}, manualEligibleIds:[], eligibleSwaps:[], uiLayout:null, calcMethod:'pure', semMode:'auto', appAcronym:APP_ACRONYM_DEFAULT, themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)), rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST)) }, yd.settings || {});
   if (!appState.settings.rumpunExtraSlots || typeof appState.settings.rumpunExtraSlots !== 'object') appState.settings.rumpunExtraSlots = {};
   if (!Array.isArray(appState.settings.manualEligibleIds)) appState.settings.manualEligibleIds = [];
+  if (!Array.isArray(appState.settings.eligibleSwaps)) appState.settings.eligibleSwaps = [];
+  if (appState.settings.uiLayout && typeof appState.settings.uiLayout === 'object') {
+    try { localStorage.setItem('ELIGIO_UI_LAYOUT', JSON.stringify(appState.settings.uiLayout)); } catch (e) {}
+  }
+  if (typeof applyUiLayoutPrefs === 'function') applyUiLayoutPrefs();
   appState.settings.themeConfig = Object.assign({}, DEFAULT_THEME_CONFIG, appState.settings.themeConfig || {});
   if (!Array.isArray(appState.settings.rumpunList) || !appState.settings.rumpunList.length) appState.settings.rumpunList = JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST));
   lastSavedTime = appState.settings.lastSyncedAt || lastSavedTime || formatLocalDateTimeWib();
@@ -2476,6 +2981,7 @@ window.recheckDevToolsShield = function() {
       e.stopPropagation();
       return false;
     }
+    if (k === 'ESCAPE' && document.getElementById('eligio-toolbar-pop') && !document.getElementById('eligio-toolbar-pop').classList.contains('hidden')) { closeToolbarMenu(); return; }
     if (k === 'ESCAPE' && _activeMobSelectEl) { closeMobileSelectSheet(); return; }
     if (k === 'ESCAPE' && skModalFullScreen) { toggleSkModalFullscreen(false); return; }
     if (k === 'ESCAPE' && eligibleFullScreen && currentTab === 'eligible') { toggleEligibleFullscreen(false); return; }
@@ -2853,6 +3359,19 @@ window.handleLogout = async function() {
   if (pwInp) setTimeout(function() { pwInp.focus(); }, 100);
 };
 
+var _lockTitleTapCount = 0, _lockTitleTapTimer = null;
+window.handleLockTitleTap = function(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  _lockTitleTapCount++;
+  if (_lockTitleTapTimer) clearTimeout(_lockTitleTapTimer);
+  if (_lockTitleTapCount >= 2) {
+    _lockTitleTapCount = 0;
+    if (typeof openApiDiagnosticsModal === 'function') openApiDiagnosticsModal();
+    return;
+  }
+  _lockTitleTapTimer = setTimeout(function() { _lockTitleTapCount = 0; }, 450);
+};
+
 window.showForgotPassHelp = function() {
   showAlert('Bantuan Lupa Password / Keamanan', '1. Buka file Spreadsheet Master ELIGIO di Google Drive.\n2. Buka tab Config_Global.\n3. Cek baris appPassword, allowedEmails, antiInspect, atau antiScreenshot (TRUE/FALSE).', 'info');
 };
@@ -2879,8 +3398,6 @@ window.showForgotPassHelp = function() {
         showLockScreen(boot.hasPassword ? 'login' : 'setup');
       }
     } else if (getActiveApiUrl()) {
-      var diagBtn = document.getElementById('btn-api-diag');
-      if (diagBtn) diagBtn.style.display = 'inline-block';
       document.getElementById('lock-desc').textContent = 'Menghubungkan ke server ELIGIO...';
       document.getElementById('btn-lock-action').disabled = true;
       gasCall('getPublicLockMeta', [], 25000).then(function(meta) {
@@ -3270,11 +3787,13 @@ function renderHeader(titleText) {
   var canFwd = navHistoryStack.length - 1 > navHistoryPos;
   var backTip = canBack ? ('Kembali ke ' + getMenuMetaById(navHistoryStack[navHistoryPos - 1]).label) : 'Belum ada riwayat sebelumnya';
   var fwdTip = canFwd ? ('Maju ke ' + getMenuMetaById(navHistoryStack[navHistoryPos + 1]).label) : 'Belum ada riwayat berikutnya';
-  var histNavHtml =
-    '\x3cdiv class="inline-flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5 shrink-0">' +
-      '\x3cbutton type="button" onclick="navHistoryBack()"' + (canBack ? '' : ' disabled') + ' title="' + escHtml(backTip) + '" class="w-7 h-7 rounded-md text-xs font-black flex items-center justify-center ' + (canBack ? 'bg-white hover:bg-slate-200 text-slate-800 shadow-xs cursor-pointer' : 'text-slate-300 cursor-not-allowed') + '">←\x3c/button>' +
-      '\x3cbutton type="button" onclick="navHistoryForward()"' + (canFwd ? '' : ' disabled') + ' title="' + escHtml(fwdTip) + '" class="hidden sm:flex w-7 h-7 rounded-md text-xs font-black items-center justify-center ' + (canFwd ? 'bg-white hover:bg-slate-200 text-slate-800 shadow-xs cursor-pointer' : 'text-slate-300 cursor-not-allowed') + '">→\x3c/button>' +
-    '\x3c/div>';
+  var showHistNav = getUiLayoutPrefs().headerHistory !== false;
+  var histNavHtml = showHistNav
+    ? ('\x3cdiv class="inline-flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5 shrink-0">' +
+        '\x3cbutton type="button" onclick="navHistoryBack()"' + (canBack ? '' : ' disabled') + ' title="' + escHtml(backTip) + '" class="w-7 h-7 rounded-md text-xs font-black flex items-center justify-center ' + (canBack ? 'bg-white hover:bg-slate-200 text-slate-800 shadow-xs cursor-pointer' : 'text-slate-300 cursor-not-allowed') + '">←\x3c/button>' +
+        '\x3cbutton type="button" onclick="navHistoryForward()"' + (canFwd ? '' : ' disabled') + ' title="' + escHtml(fwdTip) + '" class="hidden sm:flex w-7 h-7 rounded-md text-xs font-black items-center justify-center ' + (canFwd ? 'bg-white hover:bg-slate-200 text-slate-800 shadow-xs cursor-pointer' : 'text-slate-300 cursor-not-allowed') + '">→\x3c/button>' +
+      '\x3c/div>')
+    : '';
   document.getElementById('top-header').innerHTML =
     '\x3cdiv class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">' +
       '\x3cbutton type="button" onclick="toggleSidebar()" class="lg:hidden w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold flex items-center justify-center shrink-0 cursor-pointer">☰\x3c/button>' +
@@ -3359,11 +3878,9 @@ function computeDashboardEligibleByClass(scopeRumpun) {
     quota = ts.totalQuota;
     eligList = ts.stage2Eligible;
   } else {
-    var pool = activeSchool.filter(function(s) { return s.calc && s.calc.final > 0 && !s.excluded; })
-      .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
-    var scopedPool = scopeRumpun === 'PARALEL' ? pool : pool.filter(function(s) { return s.rumpun === scopeRumpun; });
-    quota = calcQuotaCount(scopedActive.length);
-    eligList = scopedPool.slice(0, quota);
+    var dpD = computeDirectParallelEligibility(scopeRumpun === 'PARALEL' ? 'ALL' : scopeRumpun);
+    quota = dpD.quota;
+    eligList = dpD.eligibleList;
   }
 
   var eligByCls = {}, activeByCls = {};
@@ -3450,13 +3967,14 @@ function renderDashboard(c) {
   var tsDash = isTwoStage ? computeTwoStageEligibility() : null;
   var qc = isTwoStage ? tsDash.totalQuota : calcQuotaCount(tot);
   var inc = activeSchool.filter(function(s) { return s.calc && s.calc.missingCount > 0; });
+  var dpDash = !isTwoStage ? computeDirectParallelEligibility(dashFilterRumpun === 'PARALEL' ? 'ALL' : dashFilterRumpun) : null;
   var pool = activeSchool.filter(function(s) { return s.calc && s.calc.final > 0 && !s.excluded; }).sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
-  var cur = dashFilterRumpun === 'PARALEL' ? (isTwoStage ? tsDash.combinedPool : pool) : pool.filter(function(s) { return s.rumpun === dashFilterRumpun; });
+  var cur = dashFilterRumpun === 'PARALEL' ? (isTwoStage ? tsDash.combinedPool : dpDash.combinedPool) : (isTwoStage ? pool.filter(function(s) { return s.rumpun === dashFilterRumpun; }) : dpDash.combinedPool);
   var baseTot = dashFilterRumpun === 'PARALEL' ? tot : activeSchool.filter(function(s) { return s.rumpun === dashFilterRumpun; }).length;
-  var pq = (dashFilterRumpun === 'PARALEL' && isTwoStage) ? tsDash.totalQuota : calcQuotaCount(baseTot);
-  var jk = (dashFilterRumpun === 'PARALEL' && isTwoStage) ? tsDash.finalCutoffStu : (pq > 0 && cur.length >= pq ? cur[pq - 1] : null);
+  var pq = (dashFilterRumpun === 'PARALEL' && isTwoStage) ? tsDash.totalQuota : (dpDash ? dpDash.quota : calcQuotaCount(baseTot));
+  var jk = (dashFilterRumpun === 'PARALEL' && isTwoStage) ? tsDash.finalCutoffStu : (dpDash ? dpDash.finalCutoffStu : (pq > 0 && cur.length >= pq ? cur[pq - 1] : null));
   var cut = jk ? jk.calc.final : 0;
-  var bord = (dashFilterRumpun === 'PARALEL' && isTwoStage) ? tsDash.stage2NonEligible.slice(0, 5) : cur.slice(pq, pq + 5);
+  var bord = (dashFilterRumpun === 'PARALEL' && isTwoStage) ? tsDash.stage2NonEligible.slice(0, 5) : (dpDash ? dpDash.nonEligibleList.slice(0, 5) : cur.slice(pq, pq + 5));
   var nPar = pool[0] ? pool[0].name : '-', cPar = pool[0] ? pool[0].classId : '-', vPar = pool[0] ? pool[0].calc.final.toFixed(2) : '0.00';
   var twoStageQuotaSub = isTwoStage && tsDash.rumpunSummaries.length
     ? '\x3cp class="text-[10px] font-bold text-indigo-700 mt-0.5">🧬 Bertahap: ' + tsDash.rumpunSummaries.map(function(rs) { return escHtml(rs.label) + ' ' + rs.quota; }).join(' + ') + (tsDash.manualPickedCount > 0 ? (' + 👤' + tsDash.manualPickedCount) : '') + (tsDash.wildcardCount > 0 ? (' + ✨' + tsDash.wildcardCount) : '') + (tsDash.unallocatedSlots > 0 ? ' \x3cbutton type="button" onclick="openRumpunSlotModal()" class="ml-1 px-1.5 py-0.5 bg-amber-500 text-white rounded text-[9.5px] font-black cursor-pointer">+' + tsDash.unallocatedSlots + ' Sisa Slot\x3c/button>' : '') + '\x3c/p>'
@@ -3774,20 +4292,13 @@ function renderStudents(c) {
         '\x3c/div>' +
       '\x3c/div>' +
 
-      '\x3cdiv class="px-3 md:px-4 py-2 md:py-2.5 border-b border-slate-200 bg-slate-50/90 flex flex-col md:flex-row md:flex-wrap gap-2 md:justify-between md:items-center shrink-0">' +
-        '\x3cdiv class="flex items-center gap-1.5 md:gap-2 flex-1 min-w-0">' +
-          '\x3cinput type="text" id="stuSearch" onkeyup="filterStudents()" placeholder="🔍 Cari Nama / NISN..." class="h-9 px-3 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm flex-1 min-w-0 md:max-w-xs focus:outline-none focus:border-emerald-500">' +
-          '\x3cselect id="stuClassFilter" onchange="filterStudents()" class="h-9 px-2 md:px-2.5 border border-slate-300 rounded-lg text-[11.5px] md:text-xs font-bold bg-white text-slate-700 cursor-pointer max-w-[136px] md:max-w-none">\x3coption value="">Semua Kelas\x3c/option>\x3c/select>' +
-          '\x3cbutton type="button" onclick="toggleClassBreakdown()" title="Tampilkan atau sembunyikan rincian jumlah murid per kelas" class="hidden md:inline-flex items-center h-9 px-2.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ' +
-            (showClassBreakdown ? 'bg-blue-600 text-white border-blue-600' : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-300') + '">📊 Per Kelas\x3c/button>' +
-          '\x3cbutton type="button" onclick="toggleShowHighlightNotes()" title="Tampilkan atau sembunyikan keterangan kustom pada murid yang diberi highlight" class="hidden md:inline-flex items-center h-9 px-2.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ' +
-            (showHighlightNotes ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-white hover:bg-amber-50 text-slate-600 border-slate-300') + '">' +
-            (showHighlightNotes ? '👁️ Catatan: Tampil' : '🙈 Catatan: Tersembunyi') +
-          '\x3c/button>' +
+      '\x3cdiv class="px-3 md:px-4 py-2.5 border-b border-slate-200 bg-slate-50/80 flex flex-col md:flex-row gap-2 md:justify-between md:items-center shrink-0">' +
+        '\x3cdiv class="flex items-center gap-2 flex-1 min-w-0">' +
+          '\x3cinput type="text" id="stuSearch" onkeyup="filterStudents()" placeholder="🔍 Cari Nama / NISN..." class="h-9 px-3 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm flex-1 min-w-0 md:max-w-xs focus:outline-none focus:border-emerald-500">' +
+          '\x3cselect id="stuClassFilter" onchange="filterStudents()" class="h-9 px-2.5 border border-slate-300 rounded-xl text-[11.5px] md:text-xs font-bold bg-white text-slate-700 cursor-pointer max-w-[136px] md:max-w-none">\x3coption value="">Semua Kelas\x3c/option>\x3c/select>' +
         '\x3c/div>' +
-        '\x3cdiv class="mob-scroll-strip md:flex items-center gap-1.5 shrink-0">' +
-          (isMobCard ? '' : '\x3cdiv class="md:hidden shrink-0">' + buildCrosshairToolbarHtml() + '\x3c/div>') +
-          '\x3cselect onchange="handleMobileStudentSort(this.value)" class="md:hidden h-8 px-2 border border-slate-300 rounded-lg text-[11px] font-bold bg-white text-slate-700 shrink-0">' +
+        '\x3cdiv class="flex items-center justify-between md:justify-end gap-1.5 shrink-0">' +
+          '\x3cselect onchange="handleMobileStudentSort(this.value)" class="md:hidden h-8 px-2.5 border border-slate-300 rounded-xl text-[11px] font-bold bg-white text-slate-700 flex-1 max-w-[140px]">' +
             '\x3coption value="">↕ Urutkan\x3c/option>' +
             '\x3coption value="NAME_ASC">Nama A–Z\x3c/option>' +
             '\x3coption value="SCORE_DESC">Nilai Tertinggi\x3c/option>' +
@@ -3795,12 +4306,11 @@ function renderStudents(c) {
             '\x3coption value="CLASS_ASC">Urut Kelas\x3c/option>' +
             '\x3coption value="MISSING_DESC">Nilai Kosong\x3c/option>' +
           '\x3c/select>' +
-          '\x3cbutton type="button" onclick="toggleClassBreakdown()" class="md:hidden h-8 px-2.5 rounded-lg text-[11px] font-bold border shrink-0 whitespace-nowrap inline-flex items-center ' + (showClassBreakdown ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-300') + '">📊 Kelas\x3c/button>' +
-          '\x3cbutton type="button" onclick="toggleShowHighlightNotes()" class="md:hidden h-8 px-2.5 rounded-lg text-[11px] font-bold border shrink-0 whitespace-nowrap inline-flex items-center ' + (showHighlightNotes ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-600 border-slate-300') + '">' + (showHighlightNotes ? '👁️ Catatan' : '🙈 Catatan') + '\x3c/button>' +
-          '\x3cbutton type="button" onclick="autoDetectAllMutasiStudents(true)" title="Deteksi otomatis murid pindahan dari nama, NIS, & pola rapor" class="h-8 md:h-9 px-2.5 md:px-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-[11px] md:text-xs font-bold shadow-sm cursor-pointer shrink-0 whitespace-nowrap inline-flex items-center">🔍 Deteksi Mutasi\x3c/button>' +
-          '\x3cbutton type="button" onclick="exportFilteredStudentsExcel()" class="h-8 md:h-9 px-2.5 md:px-3 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-[11px] md:text-xs font-bold shadow-sm cursor-pointer shrink-0 whitespace-nowrap inline-flex items-center">📥 Export\x3cspan class="hidden sm:inline"> Excel\x3c/span>\x3c/button>' +
-          '\x3cbutton type="button" onclick="showImportModal()" class="el-btn-primary h-8 md:h-9 px-3 md:px-3.5 rounded-lg text-[11px] md:text-xs font-black shadow-sm cursor-pointer shrink-0 whitespace-nowrap inline-flex items-center">+ Import\x3cspan class="hidden sm:inline"> Excel\x3c/span>\x3c/button>' +
-          '\x3cbutton type="button" onclick="toggleStudentFullscreen()" class="md:hidden h-8 px-2.5 rounded-lg text-[11px] font-bold border shrink-0 whitespace-nowrap inline-flex items-center ' + (studentFullScreen ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300') + '">' + (studentFullScreen ? '✕ Tutup' : '⛶ Full') + '\x3c/button>' +
+          '\x3cdiv class="flex items-center gap-1.5 shrink-0">' +
+            '\x3cbutton type="button" onclick="openStudentsToolsMenu()" class="h-8 md:h-9 px-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-[11px] md:text-xs font-bold shadow-xs cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5">⚙️ Alat \x3cspan class="text-[9px] opacity-60">▾\x3c/span>\x3c/button>' +
+            '\x3cbutton type="button" onclick="exportFilteredStudentsExcel()" class="hidden md:inline-flex items-center h-9 px-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold shadow-xs cursor-pointer whitespace-nowrap">📥 Export\x3c/button>' +
+            '\x3cbutton type="button" onclick="showImportModal()" class="el-btn-primary h-8 md:h-9 px-3 md:px-3.5 rounded-xl text-[11px] md:text-xs font-black shadow-sm cursor-pointer whitespace-nowrap inline-flex items-center">+ Import\x3cspan class="hidden sm:inline"> Excel\x3c/span>\x3c/button>' +
+          '\x3c/div>' +
         '\x3c/div>' +
       '\x3c/div>' +
 
@@ -5535,12 +6045,17 @@ window.updateRankingView = function() {
   else if (f !== 'ALL') scoped = scoped.filter(function(s) { return s.classId === f; });
 
   var activePool;
+  window.currentRankingSwapMeta = null;
   if (isTwoStage && f === 'ALL' && tsMeta) {
-    // Tahap 1: Eligible tiap rumpun -> Tahap 2: Re-ranking paralel di urutan teratas, diikuti non-eligible rumpun
+    window.currentRankingSwapMeta = { swapInMap: tsMeta.swapInMap || {}, swapOutMap: tsMeta.swapOutMap || {} };
     activePool = rankingOnlyStage1Eligible ? tsMeta.stage2Eligible.slice() : tsMeta.combinedPool.slice();
     activePool.forEach(function(s, i) { s.rank = i + 1; });
+  } else if (!isTwoStage && (f === 'ALL' || isKnownRumpun(f))) {
+    var dpRk = computeDirectParallelEligibility(f === 'ALL' ? 'ALL' : f);
+    window.currentRankingSwapMeta = { swapInMap: dpRk.swapInMap || {}, swapOutMap: dpRk.swapOutMap || {} };
+    activePool = dpRk.combinedPool.slice();
+    activePool.forEach(function(s, i) { s.rank = i + 1; });
   } else {
-    // Murid aktif mendapat urutan peringkat berurutan 1..N; jika ada yang di-Take Out, peringkat bawah otomatis naik mengisi!
     activePool = scoped.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
       .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
     activePool.forEach(function(s, i) { s.rank = i + 1; });
@@ -5627,7 +6142,12 @@ window.renderRankingRows = function() {
         : '';
       var hasManual = s.manualScore !== undefined && s.manualScore !== null;
       var mutTag = s.mutasiType === 'UNDUR_DIRI' ? ' \x3cspan class="text-[9px] bg-orange-100 text-orange-800 px-1 rounded">UNDUR DIRI ELIGIBLE\x3c/span>' : (s.mutasiType === 'MASUK' ? ' \x3cspan class="text-[9px] bg-purple-100 text-purple-700 px-1 rounded">MUTASI\x3c/span>' : '');
-      var manTag = (!s.excluded && hasManual) ? ' \x3cspan class="text-[9px] bg-amber-100 text-amber-800 border border-amber-200 px-1 rounded" title="Peringkat manual: ' + escHtml(s.manualReason || 'Penyesuaian manual') + '">📌 MANUAL\x3c/span>' : '';
+      var swInRk = (window.currentRankingSwapMeta && window.currentRankingSwapMeta.swapInMap) ? window.currentRankingSwapMeta.swapInMap[s.id] : null;
+      var swOutRk = (window.currentRankingSwapMeta && window.currentRankingSwapMeta.swapOutMap) ? window.currentRankingSwapMeta.swapOutMap[s.id] : null;
+      var swTagRk = swInRk
+        ? ' \x3cspan class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-black bg-teal-600 text-white" title="Tukar Masuk Eligible menggantikan ' + escHtml(swInRk.outStu.name) + (swInRk.reason ? (' — ' + escHtml(swInRk.reason)) : '') + '">⇄ TUKAR MASUK\x3c/span>'
+        : (swOutRk ? ' \x3cspan class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-black bg-rose-100 text-rose-700 border border-rose-200" title="Digantikan oleh ' + escHtml(swOutRk.inStu.name) + (swOutRk.reason ? (' — ' + escHtml(swOutRk.reason)) : '') + '">⇄ DIGANTI\x3c/span>' : '');
+      var manTag = ((!s.excluded && hasManual) ? ' \x3cspan class="text-[9px] bg-amber-100 text-amber-800 border border-amber-200 px-1 rounded" title="Peringkat manual: ' + escHtml(s.manualReason || 'Penyesuaian manual') + '">📌 MANUAL\x3c/span>' : '') + swTagRk;
       var cutTag = cutInfo ? ' \x3cspan class="ml-1 px-1.5 py-0.5 bg-rose-600 text-white rounded text-[9px] font-black shadow-sm inline-block align-middle" title="' + escHtml(cutInfo.fullLabel) + '">' + escHtml(cutInfo.tag) + '\x3c/span>' : '';
       var nm = (s.excluded
         ? '\x3cspan class="line-through text-slate-400">' + escHtml(s.name) + '\x3c/span> \x3cspan class="text-[9px] bg-rose-100 text-rose-700 px-1 rounded" title="' + escHtml(s.excludeReason || 'Take Out') + '">TAKE OUT\x3c/span>' + (s.excludeReason ? '\x3cdiv class="text-[10px] text-rose-500 font-normal">' + escHtml(s.excludeReason) + '\x3c/div>' : '')
@@ -5904,6 +6424,9 @@ function renderEligible(c) {
   var isMobCard = mobileViewMode !== 'table';
   var isTwoStageEl = getRankingScheme() === 'rumpun_then_parallel';
   var tsElMeta = isTwoStageEl ? computeTwoStageEligibility() : null;
+  var activeSwapCnt = isTwoStageEl
+    ? ((tsElMeta && tsElMeta.activeSwaps) ? tsElMeta.activeSwaps.length : 0)
+    : computeDirectParallelEligibility('ALL').activeSwaps.length;
 
   var eligSchemeBanner = '';
   if (isTwoStageEl && tsElMeta) {
@@ -5913,7 +6436,7 @@ function renderEligible(c) {
       return '\x3cspan class="px-2 py-0.5 rounded-md text-[10.5px] font-black border ' + st.badge + ' whitespace-nowrap">' + escHtml(rs.icon + ' ' + rs.label) + ': ' + rs.eligibleCount + '/' + rs.quota + xTag + '\x3c/span>';
     }).join('');
     eligSchemeBanner =
-      '\x3cdiv class="px-3 py-2 rounded-xl bg-indigo-50/90 border border-indigo-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">' +
+      '\x3cdiv class="px-3 py-2 rounded-xl bg-indigo-50/85 border border-indigo-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">' +
         '\x3cdiv class="flex flex-wrap items-center gap-1.5 min-w-0">' +
           '\x3cspan class="font-black text-indigo-950">🧬 Rumpun → Paralel:\x3c/span>' +
           rPillsE +
@@ -5931,58 +6454,43 @@ function renderEligible(c) {
     ? 'fixed inset-0 z-[85] bg-slate-50 flex flex-col overflow-hidden p-2.5 sm:p-4 gap-2.5'
     : 'flex flex-col md:h-full md:min-h-0';
   var scrollBoxCls = eligibleFullScreen
-    ? 'bg-white rounded-2xl border flex-1 min-h-0 overflow-auto custom-scrollbar mob-touch-scroll shadow-sm'
-    : 'bg-white rounded-2xl border md:flex-1 md:overflow-auto overflow-x-auto custom-scrollbar mob-touch-scroll shadow-sm';
+    ? 'bg-white rounded-2xl border flex-1 min-h-0 overflow-auto custom-scrollbar mob-touch-scroll shadow-sm pb-12'
+    : 'bg-white rounded-2xl border md:flex-1 md:overflow-auto overflow-x-auto custom-scrollbar mob-touch-scroll shadow-sm pb-12 md:pb-10';
 
   c.innerHTML =
     '\x3cdiv class="' + shellCls + '">' +
       '\x3cdiv class="' + (eligibleFullScreen ? '' : 'mb-3 md:mb-4 ') + 'flex flex-col gap-2.5 bg-white p-3 md:p-4 rounded-2xl border shrink-0 shadow-sm">' +
-        '\x3cdiv class="flex items-start justify-between gap-2">' +
-          '\x3cdiv class="flex items-start gap-2 min-w-0">' +
-            (eligibleFullScreen ? '\x3cbutton type="button" onclick="toggleEligibleFullscreen(false)" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-black whitespace-nowrap shrink-0 cursor-pointer">← Kembali\x3c/button>' : '') +
-            '\x3cdiv class="min-w-0">\x3ch3 class="font-black text-sm sm:text-lg leading-tight truncate">Daftar Murid Eligible SNBP\x3c/h3>\x3cp class="text-[11px] sm:text-xs text-slate-500 font-bold mt-0.5">' + (isTwoStageEl ? '🧬 Skema Bertahap (Rumpun → Paralel)' : '🌐 Skema Paralel Langsung') + ' • Kuota ' + formatQuotaPct(appState.settings.quotaPercent || 40) + '% • ' + (getActiveSemesterInfo().isFullSNBP ? 'Final 5/5 Sem' : 'Sementara ' + getActiveSemesterInfo().activeSem + '/5 Sem') + '\x3c/p>\x3c/div>' +
+        '\x3cdiv class="flex flex-wrap items-center justify-between gap-2">' +
+          '\x3cdiv class="flex items-center gap-2 min-w-0">' +
+            (eligibleFullScreen ? '\x3cbutton type="button" onclick="toggleEligibleFullscreen(false)" class="h-8 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-black whitespace-nowrap shrink-0 cursor-pointer">← Kembali\x3c/button>' : '') +
+            '\x3cdiv class="min-w-0">\x3ch3 class="font-black text-sm sm:text-lg leading-tight truncate">Daftar Murid Eligible SNBP\x3c/h3>\x3cp class="text-[11px] text-slate-500 font-semibold mt-0.5 truncate">' + (isTwoStageEl ? '🧬 Rumpun → Paralel' : '🌐 Paralel Langsung') + ' • Kuota ' + formatQuotaPct(appState.settings.quotaPercent || 40) + '% • ' + (getActiveSemesterInfo().isFullSNBP ? '5/5 Sem' : getActiveSemesterInfo().activeSem + '/5 Sem') + '\x3c/p>\x3c/div>' +
           '\x3c/div>' +
           '\x3cdiv class="flex items-center gap-1.5 shrink-0">' +
-            '\x3cdiv class="hidden md:flex items-center gap-1.5">' +
-              buildCrosshairToolbarHtml() +
-              '\x3cbutton type="button" onclick="toggleEligibleFullscreen()" title="' + (eligibleFullScreen ? 'Keluar dari layar penuh (ESC)' : 'Lihat daftar Murid Eligible dalam layar penuh') + '" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ' +
-                (eligibleFullScreen ? 'bg-slate-900 hover:bg-slate-800 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300') + '">' +
-                (eligibleFullScreen ? '✕ Tutup Layar Penuh' : '⛶ Layar Penuh') +
-              '\x3c/button>' +
-            '\x3c/div>' +
-            buildMobileViewToggleHtml() +
+            '\x3cbutton type="button" onclick="openEligibleSwapModal(\'\')" title="Tukar murid eligible dengan murid non-eligible pilihan sekolah" class="h-8 md:h-9 px-2.5 md:px-3 rounded-xl font-black text-[11px] sm:text-xs border transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ' + (activeSwapCnt > 0 ? 'bg-teal-600 hover:bg-teal-700 text-white border-teal-600 shadow-xs' : 'bg-teal-50 hover:bg-teal-100 text-teal-800 border-teal-200') + '">⇄ Tukar' + (activeSwapCnt > 0 ? ' \x3cspan class="px-1.5 py-0.2 bg-white/25 rounded-full text-[10px]">' + activeSwapCnt + '\x3c/span>' : '') + '\x3c/button>' +
+            '\x3cbutton type="button" onclick="openEligibleExportMenu()" class="h-8 md:h-9 px-2.5 md:px-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl font-bold text-[11px] sm:text-xs cursor-pointer whitespace-nowrap inline-flex items-center gap-1">📥 Export \x3cspan class="text-[9px] opacity-60">▾\x3c/span>\x3c/button>' +
+            '\x3cbutton type="button" onclick="showSKModal()" class="el-btn-primary h-8 md:h-9 px-3 md:px-3.5 rounded-xl font-black text-[11px] sm:text-xs shadow-sm cursor-pointer whitespace-nowrap inline-flex items-center gap-1">🖨️ Cetak SK\x3c/button>' +
+            '\x3cbutton type="button" onclick="toggleEligibleFullscreen()" title="' + (eligibleFullScreen ? 'Keluar layar penuh (ESC)' : 'Layar Penuh') + '" class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-xl text-sm font-bold border transition-colors cursor-pointer ' + (eligibleFullScreen ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-300') + '">' + (eligibleFullScreen ? '✕' : '⛶') + '\x3c/button>' +
           '\x3c/div>' +
         '\x3c/div>' +
-        '\x3cdiv class="flex flex-col md:flex-row md:flex-wrap md:items-center gap-2">' +
+        '\x3cdiv class="flex flex-col md:flex-row md:items-center gap-2">' +
           '\x3cdiv class="flex items-center gap-1.5 flex-1 min-w-0">' +
-            '\x3cinput type="text" id="eligSearch" onkeyup="calcEligibleView()" placeholder="🔍 Cari Nama / NISN / Kelas..." class="h-9 px-3 border border-slate-300 rounded-xl text-xs sm:text-sm flex-1 min-w-0 md:max-w-xs bg-white">' +
-            '\x3cselect id="eligRumpun" onchange="calcEligibleView()" class="h-9 px-2.5 md:px-3 border-2 border-indigo-200 rounded-xl font-black text-indigo-700 bg-indigo-50 text-[11.5px] sm:text-xs shrink-0 cursor-pointer">\x3coption value="ALL">🌐 PARALEL\x3c/option>' + getRumpunList().map(function(rm) { return '\x3coption value="' + escHtml(rm.id) + '">' + escHtml(rm.icon + ' ' + rm.label) + '\x3c/option>'; }).join('') + '\x3c/select>' +
+            '\x3cinput type="text" id="eligSearch" onkeyup="calcEligibleView()" placeholder="🔍 Cari Nama / NISN / Kelas..." class="h-9 px-3 border border-slate-300 rounded-xl text-xs sm:text-sm flex-1 min-w-0 md:max-w-xs bg-slate-50/70 focus:bg-white focus:outline-none focus:border-emerald-500">' +
+            '\x3cselect id="eligRumpun" onchange="calcEligibleView()" class="h-9 px-2.5 border border-indigo-200 rounded-xl font-black text-indigo-700 bg-indigo-50/80 text-[11.5px] sm:text-xs shrink-0 cursor-pointer">\x3coption value="ALL">🌐 PARALEL\x3c/option>' + getRumpunList().map(function(rm) { return '\x3coption value="' + escHtml(rm.id) + '">' + escHtml(rm.icon + ' ' + rm.label) + '\x3c/option>'; }).join('') + '\x3c/select>' +
           '\x3c/div>' +
-          '\x3cdiv class="mob-scroll-strip md:flex items-center gap-1.5 shrink-0">' +
-            '\x3cdiv class="inline-flex flex-nowrap items-center bg-slate-50 border border-indigo-200 rounded-xl p-0.5 shrink-0 whitespace-nowrap" title="Pilih skema penentuan murid eligible: Paralel Langsung atau Bertahap (Rumpun dulu lalu Paralel)">' +
-              '\x3cbutton type="button" onclick="setRankingSchemeQuick(\'direct_parallel\')" class="h-8 px-2.5 rounded-lg text-[10.5px] leading-none font-black transition-colors cursor-pointer whitespace-nowrap ' + (!isTwoStageEl ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-100') + '">🌐 Paralel\x3c/button>' +
-              '\x3cbutton type="button" onclick="setRankingSchemeQuick(\'rumpun_then_parallel\')" class="h-8 px-2.5 rounded-lg text-[10.5px] leading-none font-black transition-colors cursor-pointer whitespace-nowrap ' + (isTwoStageEl ? 'bg-indigo-600 text-white shadow-sm' : 'text-indigo-700 hover:bg-indigo-50') + '">🧬 Rumpun → Paralel\x3c/button>' +
+          '\x3cdiv class="flex items-center justify-between md:justify-end gap-2 shrink-0">' +
+            '\x3cdiv class="inline-flex flex-nowrap items-center bg-slate-100 border border-slate-200 rounded-xl p-0.5 shrink-0" title="Pilih skema penentuan murid eligible">' +
+              '\x3cbutton type="button" onclick="setRankingSchemeQuick(\'direct_parallel\')" class="h-7 px-2.5 rounded-lg text-[10.5px] leading-none font-black transition-colors cursor-pointer whitespace-nowrap ' + (!isTwoStageEl ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-500 hover:text-slate-800') + '">🌐 Paralel\x3c/button>' +
+              '\x3cbutton type="button" onclick="setRankingSchemeQuick(\'rumpun_then_parallel\')" class="h-7 px-2.5 rounded-lg text-[10.5px] leading-none font-black transition-colors cursor-pointer whitespace-nowrap ' + (isTwoStageEl ? 'bg-indigo-600 text-white shadow-xs' : 'text-indigo-700 hover:bg-white') + '">🧬 Rumpun → Paralel\x3c/button>' +
             '\x3c/div>' +
-            '\x3clabel class="hidden md:flex items-center gap-1.5 h-9 px-3 bg-slate-100 border rounded-xl text-xs font-bold cursor-pointer select-none whitespace-nowrap" title="Atur apakah kolom Ranking ditampilkan di tabel & SK">' +
-              '\x3cinput type="checkbox" id="eligToggleRank" ' + (showRk ? 'checked' : '') + ' onchange="toggleEligibleRankQuick(this.checked)"> Tampilkan Ranking' +
+            '\x3clabel class="hidden sm:flex items-center gap-1.5 h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-bold cursor-pointer select-none whitespace-nowrap" title="Tampilkan kolom Ranking di tabel &amp; SK">' +
+              '\x3cinput type="checkbox" id="eligToggleRank" ' + (showRk ? 'checked' : '') + ' onchange="toggleEligibleRankQuick(this.checked)" class="accent-emerald-600"> Ranking' +
             '\x3c/label>' +
-            '\x3cbutton type="button" onclick="openPdssExportModal()" class="el-btn-secondary h-9 px-2.5 md:px-3.5 rounded-xl font-black text-[11px] sm:text-xs shadow-sm cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1 shrink-0">📥 PDSS\x3cspan class="hidden sm:inline"> Template\x3c/span>\x3c/button>' +
-            '\x3cbutton type="button" onclick="exportEligibleExcel()" class="h-9 px-2.5 md:px-3.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-black text-[11px] sm:text-xs shadow-sm cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1 shrink-0">📊 Excel\x3c/button>' +
-            '\x3cbutton type="button" onclick="showSKModal()" class="el-btn-primary h-9 px-2.5 md:px-3.5 rounded-xl font-black text-[11px] sm:text-xs shadow-sm cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1 shrink-0">🖨️ Cetak SK\x3c/button>' +
-          '\x3c/div>' +
-          '\x3cdiv class="md:hidden flex items-center justify-between gap-1.5">' +
-            '\x3clabel class="h-8 flex items-center gap-1.5 px-2.5 bg-slate-50 border rounded-lg text-[11px] font-bold cursor-pointer select-none whitespace-nowrap">' +
-              '\x3cinput type="checkbox" id="eligToggleRankMob" ' + (showRk ? 'checked' : '') + ' onchange="toggleEligibleRankQuick(this.checked)"> Tampilkan Ranking' +
-            '\x3c/label>' +
-            '\x3cdiv class="flex items-center gap-1.5 shrink-0">' +
-              (isMobCard ? '' : buildCrosshairToolbarHtml()) +
-              '\x3cbutton type="button" onclick="toggleEligibleFullscreen()" class="h-8 px-2.5 rounded-lg text-[11px] font-bold border shrink-0 whitespace-nowrap cursor-pointer ' + (eligibleFullScreen ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300') + '">' + (eligibleFullScreen ? '✕ Tutup' : '⛶ Full') + '\x3c/button>' +
-            '\x3c/div>' +
+            buildMobileViewToggleHtml() +
           '\x3c/div>' +
         '\x3c/div>' +
         eligSchemeBanner +
       '\x3c/div>' +
-      '\x3cdiv class="grid grid-cols-3 gap-2 sm:gap-4 ' + (eligibleFullScreen ? '' : 'mb-3 md:mb-4 ') + 'shrink-0" id="eligStats">\x3c/div>' +
+      '\x3cdiv class="grid grid-cols-3 gap-2 sm:gap-3 ' + (eligibleFullScreen ? '' : 'mb-3 ') + 'shrink-0" id="eligStats">\x3c/div>' +
       '\x3cdiv class="' + scrollBoxCls + '">' +
         '\x3cdiv id="eligCardList" class="' + (isMobCard ? 'md:hidden p-2.5 space-y-2 bg-slate-50/70' : 'hidden') + '">\x3c/div>' +
         '\x3cdiv class="' + (isMobCard ? 'hidden md:block' : 'block') + '">' +
@@ -6025,11 +6533,12 @@ window.calcEligibleView = function() {
       eligOnly.forEach(function(s, i) { s.rank = i + 1; });
     }
   } else {
-    currentQuotaCount = calcQuotaCount(base.length);
-    officialDisplayQ = currentQuotaCount;
-    var pool = base.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; }).sort(function(a,b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name||'').localeCompare(b.name||''); });
-    pool.forEach(function(s, i) { s.rank = i + 1; });
-    eligOnly = currentQuotaCount > 0 ? pool.slice(0, currentQuotaCount) : [];
+    var dpE = computeDirectParallelEligibility(rmp);
+    currentQuotaCount = dpE.quota;
+    officialDisplayQ = dpE.officialQuota;
+    eligOnly = dpE.eligibleList.slice();
+    eligOnly.forEach(function(s, i) { s.rank = i + 1; });
+    window._lastDirectSwapInMap = dpE.swapInMap || {};
   }
   var cut = eligOnly.length > 0 ? eligOnly[eligOnly.length - 1].calc.final : 0;
   var cutRankNum = eligOnly.length > 0 ? eligOnly[eligOnly.length - 1].rank : 0;
@@ -6054,22 +6563,26 @@ window.calcEligibleView = function() {
     '\x3cdiv class="bg-indigo-50 rounded-xl ' + statPad + ' border border-indigo-200">\x3cp class="text-[9.5px] sm:text-[10px] font-black text-indigo-600">CUT-OFF\x3c/p>\x3ch3 class="' + statNum + ' font-black text-indigo-700">' + (cut > 0 ? cut.toFixed(2) : '0.00') + '\x3c/h3>\x3c/div>';
 
   var thead = document.getElementById('eligThead');
+  var swInMapEl = (isTwoStage && tsE) ? (tsE.swapInMap || {}) : (window._lastDirectSwapInMap || {});
   if (thead) {
-    thead.innerHTML = '\x3ctr>\x3cth class="p-3 text-center">No\x3c/th>' + (showRk ? '\x3cth class="p-3 text-center">Rank\x3c/th>' : '') + '\x3cth class="p-3">Nama Murid\x3c/th>\x3cth class="p-3">NISN\x3c/th>\x3cth class="p-3 text-center">L/P\x3c/th>\x3cth class="p-3 text-center">Kelas\x3c/th>\x3cth class="p-3 text-center">Rumpun\x3c/th>\x3cth class="p-3 text-right">N.Akhir\x3c/th>\x3cth class="p-3 text-center">Status\x3c/th>\x3c/tr>';
+    thead.innerHTML = '\x3ctr>\x3cth class="p-3 text-center">No\x3c/th>' + (showRk ? '\x3cth class="p-3 text-center">Rank\x3c/th>' : '') + '\x3cth class="p-3">Nama Murid\x3c/th>\x3cth class="p-3">NISN\x3c/th>\x3cth class="p-3 text-center">L/P\x3c/th>\x3cth class="p-3 text-center">Kelas\x3c/th>\x3cth class="p-3 text-center">Rumpun\x3c/th>\x3cth class="p-3 text-right">N.Akhir\x3c/th>\x3cth class="p-3 text-center">Status\x3c/th>\x3cth class="p-3 text-center !pr-3">Tukar\x3c/th>\x3c/tr>';
   }
   var tb = document.getElementById('eligTbody');
   if (tb) {
     tb.innerHTML = displayed.map(function(s, idx) {
       var isCut = cutRankNum > 0 && s.rank === cutRankNum;
       var s1e = (isTwoStage && tsE) ? (tsE.stage1Map[s.id] || null) : null;
+      var swRec = swInMapEl[s.id] || null;
       var rmpCell = s1e
         ? '\x3cspan class="px-1.5 py-0.5 rounded text-[10px] font-black ' + getRumpunStyle(s1e.rumpunId).pill + '">' + escHtml(s1e.rumpunLabel) + ' #' + s1e.rankInRumpun + '\x3c/span>'
         : escHtml(s.rumpun);
-      var slotTag = s1e && s1e.isManualPickedSlot
-        ? ' \x3cspan class="px-1.5 py-0.5 bg-teal-600 text-white rounded text-[9.5px] font-black">👤 PILIHAN SEKOLAH\x3c/span>'
-        : (s1e && s1e.isWildcardSlot
-            ? ' \x3cspan class="px-1.5 py-0.5 bg-purple-600 text-white rounded text-[9.5px] font-black">✨ SLOT SISA\x3c/span>'
-            : (s1e && s1e.isExtraManualSlot ? ' \x3cspan class="px-1.5 py-0.5 bg-indigo-600 text-white rounded text-[9.5px] font-black">+SLOT RUMPUN\x3c/span>' : ''));
+      var slotTag = swRec
+        ? ' \x3cspan class="px-1.5 py-0.5 bg-teal-600 text-white rounded text-[9.5px] font-black" title="Menggantikan ' + escHtml(swRec.outStu.name) + (swRec.reason ? (' — ' + escHtml(swRec.reason)) : '') + '">⇄ TUKAR\x3c/span>'
+        : (s1e && s1e.isManualPickedSlot
+            ? ' \x3cspan class="px-1.5 py-0.5 bg-teal-600 text-white rounded text-[9.5px] font-black">👤 PILIHAN SEKOLAH\x3c/span>'
+            : (s1e && s1e.isWildcardSlot
+                ? ' \x3cspan class="px-1.5 py-0.5 bg-purple-600 text-white rounded text-[9.5px] font-black">✨ SLOT SISA\x3c/span>'
+                : (s1e && s1e.isExtraManualSlot ? ' \x3cspan class="px-1.5 py-0.5 bg-indigo-600 text-white rounded text-[9.5px] font-black">+SLOT RUMPUN\x3c/span>' : '')));
       var badge = (isCut
         ? '\x3cspan class="px-2 py-0.5 bg-emerald-600 text-white rounded text-[10px] font-black">✅ ELIGIBLE\x3c/span> \x3cspan class="px-1.5 py-0.5 bg-rose-600 text-white rounded text-[9.5px] font-black">🔑 JURU KUNCI\x3c/span>'
         : '\x3cspan class="px-2 py-0.5 bg-emerald-500 text-white rounded text-[10px] font-black">✅ ELIGIBLE\x3c/span>') + slotTag;
@@ -6083,18 +6596,20 @@ window.calcEligibleView = function() {
         '\x3ctd class="p-3 text-center text-xs">' + rmpCell + '\x3c/td>' +
         '\x3ctd class="p-3 text-right font-black text-emerald-700">' + s.calc.final.toFixed(2) + '\x3c/td>' +
         '\x3ctd class="p-3 text-center">' + badge + '\x3c/td>' +
+        '\x3ctd class="p-3 text-center">\x3cbutton type="button" onclick="openEligibleSwapModal(\'' + escHtml(s.id) + '\')" title="Tukar murid ini dengan murid lain" class="w-7 h-7 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 font-black text-xs inline-flex items-center justify-center cursor-pointer">⇄\x3c/button>\x3c/td>' +
       '\x3c/tr>';
-    }).join('') || '\x3ctr>\x3ctd colspan="' + (showRk ? 9 : 8) + '" class="p-8 text-center text-slate-400">Belum ada murid eligible pada filter ini.\x3c/td>\x3c/tr>';
+    }).join('') || '\x3ctr>\x3ctd colspan="' + (showRk ? 10 : 9) + '" class="p-8 text-center text-slate-400">Belum ada murid eligible pada filter ini.\x3c/td>\x3c/tr>';
   }
   var cardsEl = document.getElementById('eligCardList');
   if (cardsEl) {
     cardsEl.innerHTML = displayed.map(function(s, idx) {
       var isCut = cutRankNum > 0 && s.rank === cutRankNum;
       var s1m = (isTwoStage && tsE) ? (tsE.stage1Map[s.id] || null) : null;
+      var swRecM = swInMapEl[s.id] || null;
       var cardCls = isCut ? 'bg-amber-50/70 border-amber-400 ring-2 ring-amber-300/70' : 'bg-white border-emerald-200/80';
       var cutPill = isCut ? ' \x3cspan class="px-1.5 py-0.5 bg-rose-600 text-white rounded text-[9px] font-black">🔑 JURU KUNCI\x3c/span>' : '';
       var rmpPillM = s1m ? (' \x3cspan class="px-1.5 py-0.5 rounded text-[9px] font-black ' + getRumpunStyle(s1m.rumpunId).pill + '">' + escHtml(s1m.rumpunLabel) + ' #' + s1m.rankInRumpun + '\x3c/span>') : '';
-      var slotPillM = s1m && s1m.isManualPickedSlot ? ' \x3cspan class="px-1.5 py-0.5 bg-teal-600 text-white rounded text-[9px] font-black">👤 PILIHAN SEKOLAH\x3c/span>' : (s1m && s1m.isWildcardSlot ? ' \x3cspan class="px-1.5 py-0.5 bg-purple-600 text-white rounded text-[9px] font-black">✨ SLOT SISA\x3c/span>' : (s1m && s1m.isExtraManualSlot ? ' \x3cspan class="px-1.5 py-0.5 bg-indigo-600 text-white rounded text-[9px] font-black">+SLOT RUMPUN\x3c/span>' : ''));
+      var slotPillM = swRecM ? ' \x3cspan class="px-1.5 py-0.5 bg-teal-600 text-white rounded text-[9px] font-black">⇄ TUKAR\x3c/span>' : (s1m && s1m.isManualPickedSlot ? ' \x3cspan class="px-1.5 py-0.5 bg-teal-600 text-white rounded text-[9px] font-black">👤 PILIHAN SEKOLAH\x3c/span>' : (s1m && s1m.isWildcardSlot ? ' \x3cspan class="px-1.5 py-0.5 bg-purple-600 text-white rounded text-[9px] font-black">✨ SLOT SISA\x3c/span>' : (s1m && s1m.isExtraManualSlot ? ' \x3cspan class="px-1.5 py-0.5 bg-indigo-600 text-white rounded text-[9px] font-black">+SLOT RUMPUN\x3c/span>' : '')));
       return '\x3cdiv class="' + cardCls + ' border rounded-xl p-3 flex items-start justify-between gap-2 shadow-xs">' +
         '\x3cdiv class="flex items-start gap-2.5 min-w-0 flex-1">' +
           '\x3cspan class="w-8 h-8 rounded-lg ' + (isCut ? 'bg-rose-600 text-white' : 'bg-emerald-100 text-emerald-800') + ' flex items-center justify-center text-[11px] font-black shrink-0">' + (showRk ? ('#' + s.rank) : (idx + 1)) + '\x3c/span>' +
@@ -6110,9 +6625,9 @@ window.calcEligibleView = function() {
             '\x3cdiv class="flex flex-wrap items-center gap-1 mt-1.5">\x3cspan class="px-2 py-0.5 bg-emerald-600 text-white rounded text-[9.5px] font-black">✅ ELIGIBLE\x3c/span>' + rmpPillM + slotPillM + cutPill + '\x3c/div>' +
           '\x3c/div>' +
         '\x3c/div>' +
-        '\x3cdiv class="text-right shrink-0 pl-1">' +
-          '\x3cdiv class="text-[9px] font-bold text-slate-400 uppercase leading-none">Akhir\x3c/div>' +
-          '\x3cdiv class="text-base font-black text-emerald-700 leading-tight mt-0.5">' + s.calc.final.toFixed(2) + '\x3c/div>' +
+        '\x3cdiv class="flex flex-col items-end gap-1.5 shrink-0 pl-1">' +
+          '\x3cdiv class="text-right">\x3cdiv class="text-[9px] font-bold text-slate-400 uppercase leading-none">Akhir\x3c/div>\x3cdiv class="text-base font-black text-emerald-700 leading-tight mt-0.5">' + s.calc.final.toFixed(2) + '\x3c/div>\x3c/div>' +
+          '\x3cbutton type="button" onclick="openEligibleSwapModal(\'' + escHtml(s.id) + '\')" title="Tukar murid ini" class="px-2 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 font-black text-[10px] cursor-pointer">⇄ Tukar\x3c/button>' +
         '\x3c/div>' +
       '\x3c/div>';
     }).join('') || '\x3cdiv class="p-8 text-center text-xs text-slate-400 bg-white rounded-xl border">Belum ada murid eligible pada filter ini.\x3c/div>';
@@ -6302,13 +6817,10 @@ function getPdssStudentPool(eligibleOnly, sortByRank, filterByClass, selectedCla
     fullPool.forEach(function(s, idx) { s._pdssRank = idx + 1; });
     list = eligibleOnly ? tsP.stage2Eligible.slice() : fullPool;
   } else {
-    var base = getActiveSchoolStudents();
-    if (rmp !== 'ALL') base = base.filter(function(s) { return s.rumpun === rmp; });
-    var qt = calcQuotaCount(base.length);
-    var pool = base.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
-      .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
-    pool.forEach(function(s, idx) { s._pdssRank = idx + 1; });
-    list = eligibleOnly ? pool.slice(0, qt) : pool.slice();
+    var dpP = computeDirectParallelEligibility(rmp);
+    var fullPoolP = dpP.combinedPool.slice();
+    fullPoolP.forEach(function(s, idx) { s._pdssRank = idx + 1; });
+    list = eligibleOnly ? dpP.eligibleList.slice() : fullPoolP;
   }
   if (filterByClass && selectedClasses) {
     var chosen = Object.keys(selectedClasses).filter(function(k) { return selectedClasses[k]; });
@@ -6885,12 +7397,8 @@ function buildSkDocumentData(sk) {
       elig = rSumSk ? rSumSk.eligibleList.slice() : [];
     }
   } else {
-    var base = getActiveSchoolStudents();
-    if (rmp !== 'ALL') base = base.filter(function(s) { return s.rumpun === rmp; });
-    var qt = calcQuotaCount(base.length);
-    elig = base.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
-      .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); })
-      .slice(0, qt);
+    var dpSk = computeDirectParallelEligibility(rmp);
+    elig = dpSk.eligibleList.slice();
   }
 
   var rkDisp = sk.rankDisplay || 'NONE';
@@ -7020,9 +7528,12 @@ function renderSkModalInner() {
         '\x3c/div>' +
         '\x3cspan class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-md font-black text-[11px]">' + dInfo.elig.length + ' Murid Eligible\x3c/span>' +
       '\x3c/div>' +
-      (isTwoStageSk && tsSkMeta
-        ? '\x3cbutton type="button" onclick="openRumpunSlotModal(true)" class="px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer ' + (tsSkMeta.unallocatedSlots > 0 ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200') + '">' + (tsSkMeta.unallocatedSlots > 0 ? ('⚠️ Sisa +' + tsSkMeta.unallocatedSlots + ' Slot • Atur') : '🎛️ Atur Slot Rumpun') + '\x3c/button>'
-        : '') +
+      '\x3cdiv class="flex items-center gap-1.5">' +
+        '\x3cbutton type="button" onclick="openEligibleSwapModal(\'\', true)" class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 cursor-pointer">⇄ Tukar Murid\x3c/button>' +
+        (isTwoStageSk && tsSkMeta
+          ? '\x3cbutton type="button" onclick="openRumpunSlotModal(true)" class="px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer ' + (tsSkMeta.unallocatedSlots > 0 ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200') + '">' + (tsSkMeta.unallocatedSlots > 0 ? ('⚠️ Sisa +' + tsSkMeta.unallocatedSlots + ' Slot • Atur') : '🎛️ Atur Slot') + '\x3c/button>'
+          : '') +
+      '\x3c/div>' +
     '\x3c/div>';
 
   var bodyContent = '';
@@ -7162,10 +7673,10 @@ var gridParState = { list: [], semSpecs: [], isSingleCls: false, pilMap: {}, act
 function getGridCutoffMeta() {
   var activeSchool = getActiveSchoolStudents();
   var isTwoStage = getRankingScheme() === 'rumpun_then_parallel';
-  var parPool = activeSchool.filter(function(s) { return !s.excluded && s.calc && s.calc.final > 0; })
-    .sort(function(a, b) { return (getStudentScore(b) - getStudentScore(a)) || (a.name || '').localeCompare(b.name || ''); });
-  var parQuota = calcQuotaCount(activeSchool.length);
-  var parStu = (parQuota > 0 && parPool.length >= parQuota) ? parPool[parQuota - 1] : null;
+  var dpG = computeDirectParallelEligibility('ALL');
+  var parPool = dpG.combinedPool;
+  var parQuota = dpG.quota;
+  var parStu = dpG.finalCutoffStu;
   if (isTwoStage) {
     var tsG = computeTwoStageEligibility();
     parQuota = tsG.totalQuota;
@@ -9643,8 +10154,14 @@ function renderSettings(c) {
             '\x3cspan class="px-3 py-1.5 text-xs rounded-t-lg el-tab-active">Tab Aktif\x3c/span>' +
           '\x3c/div>' +
         '\x3c/div>' +
+        '\x3cdiv class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/40 space-y-3">' +
+          '\x3cdiv class="flex flex-wrap items-center justify-between gap-2">' +
+            '\x3cdiv>\x3cdiv class="text-xs font-black text-slate-800 uppercase tracking-wide">4. Tata Letak Tombol &amp; Navigasi (Laptop &amp; HP)\x3c/div>\x3cp class="text-[11px] text-slate-500 mt-0.5">Atur posisi tombol navigasi mengambang (🧭), ukuran, panah header, dan kepadatan baris tabel agar layar tetap lega.\x3c/p>\x3c/div>' +
+            '\x3cbutton type="button" onclick="openLayoutPrefsModal()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-black cursor-pointer whitespace-nowrap">🎛️ Buka Pengaturan Tata Letak\x3c/button>' +
+          '\x3c/div>' +
+        '\x3c/div>' +
         '\x3cdiv class="flex flex-wrap gap-2">' +
-          '\x3cbutton type="button" onclick="saveThemeSettings()" class="el-btn-primary px-6 py-2.5 rounded-xl font-black text-xs sm:text-sm shadow-sm cursor-pointer w-full sm:w-auto">💾 Simpan Tema ke Google Sheets\x3c/button>' +
+          '\x3cbutton type="button" onclick="saveThemeSettings()" class="el-btn-primary px-6 py-2.5 rounded-xl font-black text-xs sm:text-sm shadow-sm cursor-pointer w-full sm:w-auto">💾 Simpan Tema &amp; Tata Letak ke Google Sheets\x3c/button>' +
         '\x3c/div>' +
       '\x3c/div>';
   } else if (settingsSubTab === 'links') {
