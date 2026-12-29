@@ -6,14 +6,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='38'%3EE%3C/text%3E%3C/svg%3E">
-  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.1.0-20261229-01";</script>
+  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.1.1-20261229-02";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="eligio-build" content="v2.1.0-20261229-01">
-  <title>ELIGIO v2.1.0 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <meta name="eligio-build" content="v2.1.1-20261229-02">
+  <title>ELIGIO v2.1.1 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -190,7 +190,7 @@
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" onclick="handleLockTitleTap(event)" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.1.0</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.1.1</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -236,7 +236,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 onclick="handleSidebarBrandTap(event)" class="font-black text-slate-100 leading-tight text-base tracking-tight select-none cursor-default">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.1.0</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.1.1</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -352,10 +352,18 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v2.1.0';
-var APP_BUILD_TAG = 'v2.1.0-20261229-01';
+var APP_VERSION = 'v2.1.1';
+var APP_BUILD_TAG = 'v2.1.1-20261229-02';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v2.1.1', date: 'Des 2026', title: 'Perbaikan Portal Murid SNBP (?portal=snbp), Sinkronisasi Proteksi Keamanan & Format Cetak Tebal Surat Pernyataan',
+    items: [
+      'Memperbaiki error boot "initSnbpStudentPortalMode is not defined" saat membuka link Portal Murid (?portal=snbp) dengan menjalankan bootEligio() setelah seluruh modul skrip selesai dimuat.',
+      'Memperbaiki sinkronisasi status Keamanan (Anti-Screenshot, Kunci Inspect Element, & Hotkey Buram): kini langsung membaca preferensi dari localStorage sejak awal halaman dibuka serta menyinkronkan konfigurasi server ke Portal Murid (?portal=snbp), sehingga saat dinonaktifkan di Pengaturan Sistem tidak lagi aktif/buram saat uji coba.',
+      'Memperbarui redaksi bawaan Surat Pernyataan SNBP dengan poin tegas kesanggupan menerima segala konsekuensi apa pun dari pihak sekolah apabila mengundurkan diri/melanggar komitmen, serta menambahkan dukungan cetak tebal (**teks**) dan garis bawah (__teks__) dilengkapi tombol cepat "B Tebalkan" & "↺ Redaksi Bawaan" di editor Template Surat.'
+    ]
+  },
   {
     ver: 'v2.1.0', date: 'Des 2026', title: 'Finalisasi SNBP (Tahap 2): Portal Murid ?portal=snbp, Katalog PTN/Prodi DAYANA, Surat Pernyataan Bermaterai & Upload Drive',
     items: [
@@ -512,7 +520,17 @@ var DEFAULT_SK_CONFIG = {
   rankDisplay:"NONE", sortBy:"CLASS_NAME"
 };
 
-var yearsList = [], activeYear = null, customAliases = {}, securityConfig = { allowedEmails: '', antiInspect: true, antiScreenshot: true, blurHotkeyEnabled: true, blurHotkey: 'Alt+B' }, linkConfig = { webAppUrl: '', detectedWebAppUrl: '', githubPagesUrl: '', shortLinkUrl: '' }, currentUserEmail = '', syncStatus = 'synced', lastSavedTime = '', isPrintingSK = false;
+var yearsList = [], activeYear = null, customAliases = {}, securityConfig = (function() {
+  var ai = true, ass = true, bhe = true, bh = 'Alt+B';
+  try {
+    if (localStorage.getItem('ELIGIO_ANTI_INSPECT_PREF') === 'FALSE') ai = false;
+    if (localStorage.getItem('ELIGIO_ANTI_SS_PREF') === 'FALSE') ass = false;
+    if (localStorage.getItem('ELIGIO_BLUR_HK_EN') === 'FALSE') bhe = false;
+    var shk = localStorage.getItem('ELIGIO_BLUR_HK');
+    if (shk) bh = shk;
+  } catch (e) {}
+  return { allowedEmails: '', antiInspect: ai, antiScreenshot: ass, blurHotkeyEnabled: bhe, blurHotkey: bh };
+})(), linkConfig = { webAppUrl: '', detectedWebAppUrl: '', githubPagesUrl: '', shortLinkUrl: '' }, currentUserEmail = '', syncStatus = 'synced', lastSavedTime = '', isPrintingSK = false;
 window._eligioAuthPass = '';
 window._eligioAuthUser = '';
 window._eligioAuthModeUsed = 'shared';
@@ -3216,11 +3234,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.1.0\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.1.1\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.1.0",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.1.1",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv class="grid grid-cols-2 gap-2">' +
           '\x3cbutton type="button" onclick="Swal.close();checkStandaloneForUpdate({manual:true})" class="py-2 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg font-black text-[11px] cursor-pointer">🔍 Cek Pembaruan\x3c/button>' +
           '\x3cbutton type="button" onclick="Swal.close();forceBustCacheNow()" class="py-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg font-black text-[11px] cursor-pointer">🔄 Paksa Segarkan\x3c/button>' +
@@ -3738,6 +3756,9 @@ function hydrateAuthenticatedBoot(boot) {
       blurHotkeyEnabled: localHkEn === 'FALSE' ? false : true,
       blurHotkey: localHk || 'Alt+B'
     }, boot.securityConfig);
+    if (boot.securityConfig.antiInspect !== undefined) {
+      try { localStorage.setItem('ELIGIO_ANTI_INSPECT_PREF', boot.securityConfig.antiInspect ? 'TRUE' : 'FALSE'); } catch (e) {}
+    }
     if (boot.securityConfig.antiScreenshot !== undefined) {
       try { localStorage.setItem('ELIGIO_ANTI_SS_PREF', boot.securityConfig.antiScreenshot ? 'TRUE' : 'FALSE'); } catch (e) {}
     }
@@ -4116,7 +4137,7 @@ function getRequestedPortalMode() {
   return '';
 }
 
-(function bootEligio() {
+function bootEligio() {
   try {
     var bootEl = document.getElementById('eligio-boot');
     var rawB64 = bootEl ? (bootEl.value || bootEl.textContent || '').trim() : '';
@@ -4164,6 +4185,8 @@ function getRequestedPortalMode() {
             checkStandaloneForUpdate({ manual: false, force: true, expectedServerVer: meta.appVersion });
           }
           securityConfig.antiInspect = meta.antiInspect !== false;
+          try { localStorage.setItem('ELIGIO_ANTI_INSPECT_PREF', securityConfig.antiInspect ? 'TRUE' : 'FALSE'); } catch (e) {}
+          if (!securityConfig.antiInspect && typeof showDevToolsShield === 'function') showDevToolsShield(false);
           if (meta.antiScreenshot !== undefined) {
             securityConfig.antiScreenshot = meta.antiScreenshot !== false;
             try { localStorage.setItem('ELIGIO_ANTI_SS_PREF', securityConfig.antiScreenshot ? 'TRUE' : 'FALSE'); } catch (e) {}
@@ -4201,7 +4224,7 @@ function getRequestedPortalMode() {
     if (box) { box.style.display = 'block'; box.textContent = 'INFO BOOT: ' + err.message; }
     showLockScreen('setup');
   }
-})();
+}
   </script>
 
   <script>
@@ -4360,10 +4383,17 @@ window.saveSecurityPanelSettings = async function() {
   var bhEn = bhEnEl ? bhEnEl.checked : true;
   var bh = (bhEl && bhEl.value.trim()) ? bhEl.value.trim() : 'Alt+B';
   try {
+    localStorage.setItem('ELIGIO_ANTI_INSPECT_PREF', ai ? 'TRUE' : 'FALSE');
     localStorage.setItem('ELIGIO_ANTI_SS_PREF', ass ? 'TRUE' : 'FALSE');
     localStorage.setItem('ELIGIO_BLUR_HK_EN', bhEn ? 'TRUE' : 'FALSE');
     localStorage.setItem('ELIGIO_BLUR_HK', bh);
   } catch (e) {}
+  securityConfig.antiInspect = ai;
+  securityConfig.antiScreenshot = ass;
+  securityConfig.blurHotkeyEnabled = bhEn;
+  securityConfig.blurHotkey = bh;
+  applyAntiScreenshotBodyClass();
+  if (!ai && typeof showDevToolsShield === 'function') showDevToolsShield(false);
   setLoader(true, 'Menyimpan pengaturan keamanan...');
   try {
     var res = await gasCall('saveSecuritySettings', [emails, ai, ass, bhEn, bh]);
@@ -11661,8 +11691,9 @@ window.clearAccessLogsConfirm = async function() {
 var DEFAULT_SNBP_SURAT_CFG = {
   useSkKop: true,
   judul: 'SURAT PERNYATAAN KOMITMEN PESERTA SNBP',
-  pembuka: 'Yang bertanda tangan di bawah ini, saya murid kelas XII SMA Negeri 10 Bekasi yang telah ditetapkan sebagai Murid Eligible Seleksi Nasional Berdasarkan Prestasi (SNBP):',
-  poin: 'Data identitas, nomor peserta SNBP, serta pilihan Perguruan Tinggi Negeri (PTN) dan Program Studi yang saya isikan di atas adalah benar, sadar, dan telah didiskusikan serta disetujui bersama Orang Tua/Wali.\nApabila saya dinyatakan LULUS/DITERIMA melalui jalur SNBP pada pilihan program studi tersebut, saya BERKOMITMEN PENUH untuk melakukan daftar ulang dan TIDAK AKAN MENGUNDURKAN DIRI dengan alasan apa pun.\nSaya memahami bahwa mengundurkan diri setelah dinyatakan lulus SNBP dapat mengakibatkan sanksi bagi diri saya (tidak dapat mendaftar jalur SNBT maupun jalur Mandiri di seluruh PTN) serta berdampak buruk pada reputasi dan indeks sekolah SMA Negeri 10 Bekasi.\nDemikian surat pernyataan ini saya buat dengan sebenar-benarnya tanpa ada paksaan dari pihak mana pun, untuk dipergunakan sebagaimana mestinya.',
+  pembuka: 'Yang bertanda tangan di bawah ini, saya murid kelas XII **SMA Negeri 10 Bekasi** yang telah ditetapkan sebagai **Murid Eligible Seleksi Nasional Berdasarkan Prestasi (SNBP)**:',
+  poin: 'Data identitas, nomor peserta SNBP, serta pilihan Perguruan Tinggi Negeri (PTN) dan Program Studi yang saya isikan di atas adalah **benar, sadar, dan telah didiskusikan serta disetujui bersama Orang Tua/Wali**.\nApabila saya dinyatakan **LULUS/DITERIMA** dalam seleksi SNBP pada pilihan program studi tersebut, saya **BERKOMITMEN PENUH** untuk melakukan daftar ulang (registrasi) dan **TIDAK AKAN MENGUNDURKAN DIRI** dengan alasan apa pun.\nApabila saya **mengundurkan diri dari SNBP setelah dinyatakan lulus/diterima dan melanggar komitmen saya ini**, maka saya **SIAP MENERIMA SEGALA KONSEKUENSI APA PUN DARI PIHAK SEKOLAH** maupun ketentuan nasional yang berlaku (termasuk sanksi tidak dapat mendaftar jalur SNBT dan jalur Mandiri di seluruh PTN), serta bertanggung jawab atas dampaknya terhadap nama baik dan indeks sekolah **SMA Negeri 10 Bekasi**.',
+  penutup: 'Demikian surat pernyataan komitmen ini saya buat dengan sebenar-benarnya, penuh kesadaran, tanggung jawab, dan **tanpa ada paksaan dari pihak mana pun**, untuk dipergunakan sebagaimana mestinya.',
   tempat: 'Bekasi',
   labelOrtu: 'Mengetahui / Menyetujui,\nOrang Tua / Wali Murid',
   labelMurid: 'Yang Membuat Pernyataan,\nMurid Peserta SNBP',
@@ -11670,7 +11701,51 @@ var DEFAULT_SNBP_SURAT_CFG = {
   labelBk: 'Mengetahui,\nGuru Bimbingan dan Konseling / Konselor',
   namaBk: '',
   nipBk: '',
-  catatan: 'Catatan: Cetak surat ini pada kertas A4, tempel Materai Rp 10.000 pada kotak materai, tanda tangani mengenai materai bersama Orang Tua/Wali, lalu foto/scan dan unggah kembali ke Portal Finalisasi SNBP untuk menyelesaikan finalisasi.'
+  catatan: '**Catatan:** Cetak surat ini pada kertas A4, tempel **Materai Rp 10.000** pada kotak materai, tanda tangani mengenai materai bersama **Orang Tua/Wali**, lalu foto/scan dan unggah kembali ke **Portal Finalisasi SNBP** untuk menyelesaikan finalisasi.'
+};
+
+function renderSuratRichText(str) {
+  var s = escHtml(str || '');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '\x3cstrong>$1\x3c/strong>');
+  s = s.replace(/__([^_]+)__/g, '\x3cu>$1\x3c/u>');
+  return s;
+}
+
+window.wrapSuratTextareaSelection = function(elId, marker) {
+  var ta = document.getElementById(elId);
+  if (!ta) return;
+  var mk = marker || '**';
+  var start = ta.selectionStart || 0;
+  var end = ta.selectionEnd || 0;
+  var val = ta.value || '';
+  if (end > start) {
+    var sel = val.slice(start, end);
+    var already = sel.indexOf(mk) === 0 && sel.lastIndexOf(mk) === (sel.length - mk.length) && sel.length >= mk.length * 2;
+    var repl = already ? sel.slice(mk.length, sel.length - mk.length) : (mk + sel + mk);
+    ta.value = val.slice(0, start) + repl + val.slice(end);
+    ta.focus();
+    ta.setSelectionRange(start, start + repl.length);
+  } else {
+    var sample = mk + 'teks penekanan' + mk;
+    ta.value = val.slice(0, start) + sample + val.slice(end);
+    ta.focus();
+    ta.setSelectionRange(start + mk.length, start + sample.length - mk.length);
+  }
+};
+
+window.resetSnbpSuratDefaultText = function() {
+  var mapDef = {
+    'snbp-sr-judul': DEFAULT_SNBP_SURAT_CFG.judul,
+    'snbp-sr-pembuka': DEFAULT_SNBP_SURAT_CFG.pembuka,
+    'snbp-sr-poin': DEFAULT_SNBP_SURAT_CFG.poin,
+    'snbp-sr-penutup': DEFAULT_SNBP_SURAT_CFG.penutup,
+    'snbp-sr-catatan': DEFAULT_SNBP_SURAT_CFG.catatan
+  };
+  Object.keys(mapDef).forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.value = mapDef[id];
+  });
+  showAlert('Redaksi Bawaan Dimuat', 'Teks surat terbaru (termasuk poin konsekuensi pihak sekolah & penekanan cetak tebal) telah diisikan. Klik "👁️ Pratinjau A4" untuk melihat hasil, lalu klik "💾 Simpan Template".', 'info');
 };
 
 var snbpAdminSubTab = 'monitor';
@@ -11784,8 +11859,11 @@ function buildSnbpSuratPrintHtml(sub, suratCfg, skCfg, tahunAjaran) {
   var ttl = ((sub.tempatLahir || '-') + (sub.tanggalLahir ? (', ' + formatIndoDate(sub.tanggalLahir)) : '')).trim();
   var poinLines = String(sc.poin || '').split('\n').map(function(x) { return x.trim(); }).filter(Boolean);
   var poinHtml = poinLines.length > 1
-    ? '\x3col style="margin:6px 0 10px;padding-left:20px;line-height:1.48;text-align:justify;">' + poinLines.map(function(ln) { return '\x3cli style="margin-bottom:4px;">' + escHtml(ln) + '\x3c/li>'; }).join('') + '\x3c/ol>'
-    : '\x3cp style="margin:6px 0 10px;line-height:1.5;text-align:justify;">' + escHtml(poinLines[0] || '') + '\x3c/p>';
+    ? '\x3col style="margin:6px 0 8px;padding-left:20px;line-height:1.48;text-align:justify;">' + poinLines.map(function(ln) { return '\x3cli style="margin-bottom:5px;">' + renderSuratRichText(ln) + '\x3c/li>'; }).join('') + '\x3c/ol>'
+    : '\x3cp style="margin:6px 0 8px;line-height:1.5;text-align:justify;">' + renderSuratRichText(poinLines[0] || '') + '\x3c/p>';
+  var penutupHtml = sc.penutup
+    ? '\x3cp style="margin:6px 0 10px;text-align:justify;line-height:1.48;">' + renderSuratRichText(sc.penutup) + '\x3c/p>'
+    : '';
 
   var pilRows =
     '\x3ctr>' +
@@ -11849,7 +11927,7 @@ function buildSnbpSuratPrintHtml(sub, suratCfg, skCfg, tahunAjaran) {
       kopHtml +
       '\x3cdiv class="judul">' + escHtml(sc.judul || 'SURAT PERNYATAAN KOMITMEN PESERTA SNBP') + '\x3c/div>' +
       '\x3cdiv class="subjudul">TAHUN PELAJARAN ' + escHtml(tahunAjaran || '') + '\x3c/div>' +
-      '\x3cp style="margin:6px 0;text-align:justify;line-height:1.45;">' + escHtml(sc.pembuka || '') + '\x3c/p>' +
+      '\x3cp style="margin:6px 0;text-align:justify;line-height:1.45;">' + renderSuratRichText(sc.pembuka || '') + '\x3c/p>' +
       '\x3ctable class="bio">' +
         '\x3ctr>\x3ctd style="width:175px;">Nama Lengkap Murid\x3c/td>\x3ctd style="width:12px;">:\x3c/td>\x3ctd style="font-weight:bold;">' + escHtml(sub.name || '-') + '\x3c/td>\x3c/tr>' +
         '\x3ctr>\x3ctd>NISN / Kelas\x3c/td>\x3ctd>:\x3c/td>\x3ctd>\x3cb>' + escHtml(sub.nisn || '-') + '\x3c/b> / \x3cb>' + escHtml(sub.classId || '-') + '\x3c/b> (' + escHtml(sub.rumpun || '-') + ')\x3c/td>\x3c/tr>' +
@@ -11862,6 +11940,7 @@ function buildSnbpSuratPrintHtml(sub, suratCfg, skCfg, tahunAjaran) {
       '\x3ctable class="pil">\x3cthead>\x3ctr>\x3cth style="width:52px;">Pilihan\x3c/th>\x3cth>Perguruan Tinggi Negeri (PTN)\x3c/th>\x3cth>Program Studi\x3c/th>\x3cth style="width:65px;">Jenjang\x3c/th>\x3c/tr>\x3c/thead>\x3ctbody>' + pilRows + '\x3c/tbody>\x3c/table>' +
       '\x3cdiv style="font-weight:bold;margin-top:8px;">Dengan ini menyatakan bahwa:\x3c/div>' +
       poinHtml +
+      penutupHtml +
       '\x3ctable class="ttd-tbl">\x3ctr>' +
         '\x3ctd>' +
           '\x3cdiv style="height:16px;">\x3c/div>' +
@@ -11878,7 +11957,7 @@ function buildSnbpSuratPrintHtml(sub, suratCfg, skCfg, tahunAjaran) {
         '\x3c/td>' +
       '\x3c/tr>\x3c/table>' +
       bkBlock +
-      (sc.catatan ? '\x3cdiv class="note-box">' + escHtml(sc.catatan) + '\x3c/div>' : '') +
+      (sc.catatan ? '\x3cdiv class="note-box">' + renderSuratRichText(sc.catatan) + '\x3c/div>' : '') +
     '\x3c/div>' +
     '\x3c/body>\x3c/html>';
 }
@@ -12144,6 +12223,20 @@ window.initSnbpStudentPortalMode = async function() {
   try {
     var meta = await gasCall('snbpGetPortalMeta', [], 25000);
     snbpStudentState.portalMeta = meta;
+    if (meta && meta.security) {
+      securityConfig.antiInspect = meta.security.antiInspect !== false;
+      securityConfig.antiScreenshot = meta.security.antiScreenshot !== false;
+      securityConfig.blurHotkeyEnabled = meta.security.blurHotkeyEnabled !== false;
+      if (meta.security.blurHotkey) securityConfig.blurHotkey = String(meta.security.blurHotkey).trim();
+      try {
+        localStorage.setItem('ELIGIO_ANTI_INSPECT_PREF', securityConfig.antiInspect ? 'TRUE' : 'FALSE');
+        localStorage.setItem('ELIGIO_ANTI_SS_PREF', securityConfig.antiScreenshot ? 'TRUE' : 'FALSE');
+        localStorage.setItem('ELIGIO_BLUR_HK_EN', securityConfig.blurHotkeyEnabled ? 'TRUE' : 'FALSE');
+        localStorage.setItem('ELIGIO_BLUR_HK', securityConfig.blurHotkey);
+      } catch (e) {}
+      applyAntiScreenshotBodyClass();
+      if (!securityConfig.antiInspect && typeof showDevToolsShield === 'function') showDevToolsShield(false);
+    }
     renderSnbpStudentPortal();
   } catch (e) {
     portal.innerHTML = '\x3cdiv class="min-h-screen flex items-center justify-center p-4">\x3cdiv class="bg-white rounded-2xl border border-rose-200 shadow-lg p-6 text-center max-w-md w-full space-y-3">\x3cdiv class="text-3xl">⚠️\x3c/div>\x3ch3 class="font-black text-rose-700">Gagal Terhubung ke Server\x3c/h3>\x3cp class="text-xs text-slate-600">' + escHtml(e.message) + '\x3c/p>\x3cbutton type="button" onclick="initSnbpStudentPortalMode()" class="px-4 py-2 bg-emerald-600 text-white rounded-xl font-black text-xs cursor-pointer">🔄 Coba Lagi\x3c/button>\x3c/div>\x3c/div>';
@@ -12775,6 +12868,7 @@ window.saveSnbpTemplateFromAdmin = async function() {
     judul: (document.getElementById('snbp-sr-judul') && document.getElementById('snbp-sr-judul').value.trim()) || DEFAULT_SNBP_SURAT_CFG.judul,
     pembuka: (document.getElementById('snbp-sr-pembuka') && document.getElementById('snbp-sr-pembuka').value.trim()) || DEFAULT_SNBP_SURAT_CFG.pembuka,
     poin: (document.getElementById('snbp-sr-poin') && document.getElementById('snbp-sr-poin').value.trim()) || DEFAULT_SNBP_SURAT_CFG.poin,
+    penutup: (document.getElementById('snbp-sr-penutup') && document.getElementById('snbp-sr-penutup').value.trim()) || '',
     tempat: (document.getElementById('snbp-sr-tempat') && document.getElementById('snbp-sr-tempat').value.trim()) || 'Bekasi',
     labelOrtu: (document.getElementById('snbp-sr-lblortu') && document.getElementById('snbp-sr-lblortu').value.trim()) || DEFAULT_SNBP_SURAT_CFG.labelOrtu,
     labelMurid: (document.getElementById('snbp-sr-lblmurid') && document.getElementById('snbp-sr-lblmurid').value.trim()) || DEFAULT_SNBP_SURAT_CFG.labelMurid,
@@ -12805,6 +12899,7 @@ window.previewSnbpTemplateSample = function() {
     judul: (document.getElementById('snbp-sr-judul') && document.getElementById('snbp-sr-judul').value.trim()) || DEFAULT_SNBP_SURAT_CFG.judul,
     pembuka: (document.getElementById('snbp-sr-pembuka') && document.getElementById('snbp-sr-pembuka').value.trim()) || DEFAULT_SNBP_SURAT_CFG.pembuka,
     poin: (document.getElementById('snbp-sr-poin') && document.getElementById('snbp-sr-poin').value.trim()) || DEFAULT_SNBP_SURAT_CFG.poin,
+    penutup: (document.getElementById('snbp-sr-penutup') && document.getElementById('snbp-sr-penutup').value.trim()) || '',
     tempat: (document.getElementById('snbp-sr-tempat') && document.getElementById('snbp-sr-tempat').value.trim()) || 'Bekasi',
     labelOrtu: (document.getElementById('snbp-sr-lblortu') && document.getElementById('snbp-sr-lblortu').value.trim()) || DEFAULT_SNBP_SURAT_CFG.labelOrtu,
     labelMurid: (document.getElementById('snbp-sr-lblmurid') && document.getElementById('snbp-sr-lblmurid').value.trim()) || DEFAULT_SNBP_SURAT_CFG.labelMurid,
@@ -13030,8 +13125,9 @@ function renderSnbpAdmin(c) {
       '\x3cdiv class="bg-white rounded-2xl border p-4 sm:p-6 space-y-4 text-xs shadow-sm">' +
         '\x3cdiv class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">' +
           '\x3cdiv>\x3ch3 class="font-black text-sm sm:text-base text-slate-800">📄 Konfigurasi Template Surat Pernyataan SNBP (Bermaterai A4)\x3c/h3>\x3cp class="text-[11px] text-slate-500">Surat ini otomatis terisi biodata &amp; pilihan prodi murid saat mereka menyelesaikan Langkah 1 di Portal SNBP.\x3c/p>\x3c/div>' +
-          '\x3cdiv class="flex flex-wrap gap-2">' +
-            '\x3cbutton type="button" onclick="previewSnbpTemplateSample()" class="h-9 px-3.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-black text-xs cursor-pointer">👁️ Pratinjau Contoh A4\x3c/button>' +
+          '\x3cdiv class="flex flex-wrap gap-1.5">' +
+            '\x3cbutton type="button" onclick="resetSnbpSuratDefaultText()" title="Muat ulang redaksi bawaan terbaru (termasuk poin konsekuensi sekolah & format tebal)" class="h-9 px-3 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-xl font-black text-xs cursor-pointer">↺ Redaksi Bawaan\x3c/button>' +
+            '\x3cbutton type="button" onclick="previewSnbpTemplateSample()" class="h-9 px-3.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-black text-xs cursor-pointer">👁️ Pratinjau A4\x3c/button>' +
             '\x3cbutton type="button" onclick="saveSnbpTemplateFromAdmin()" class="el-btn-primary h-9 px-4 rounded-xl font-black text-xs cursor-pointer">💾 Simpan Template\x3c/button>' +
           '\x3c/div>' +
         '\x3c/div>' +
@@ -13040,8 +13136,21 @@ function renderSnbpAdmin(c) {
           '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Judul Surat:\x3c/label>\x3cinput id="snbp-sr-judul" value="' + escHtml(sc.judul) + '" class="w-full p-2.5 border rounded-xl font-bold bg-slate-50">\x3c/div>' +
           '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Kota / Tempat Tanggal TTD:\x3c/label>\x3cinput id="snbp-sr-tempat" value="' + escHtml(sc.tempat) + '" class="w-full p-2.5 border rounded-xl font-bold bg-slate-50">\x3c/div>' +
         '\x3c/div>' +
-        '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Paragraf Pembuka:\x3c/label>\x3ctextarea id="snbp-sr-pembuka" rows="2" class="w-full p-2.5 border rounded-xl bg-slate-50">' + escHtml(sc.pembuka) + '\x3c/textarea>\x3c/div>' +
-        '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Poin-Poin Pernyataan Komitmen (1 baris = 1 nomor poin):\x3c/label>\x3ctextarea id="snbp-sr-poin" rows="6" class="w-full p-2.5 border rounded-xl bg-slate-50 leading-relaxed">' + escHtml(sc.poin) + '\x3c/textarea>\x3c/div>' +
+        '\x3cdiv class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-[11px] text-indigo-900 flex flex-wrap items-center justify-between gap-2">' +
+          '\x3cspan>💡 \x3cb>Tips Cetak Tebal:\x3c/b> Apit kata dengan \x3ccode class="px-1 py-0.5 bg-white border rounded font-mono font-bold">**teks tebal**\x3c/code> atau blok teks lalu klik tombol \x3cb>B Tebalkan\x3c/b> di bawah (bisa juga \x3ccode class="px-1 py-0.5 bg-white border rounded font-mono">__garis bawah__\x3c/code>).\x3c/span>' +
+        '\x3c/div>' +
+        '\x3cdiv>' +
+          '\x3cdiv class="flex items-center justify-between gap-2 mb-1">\x3clabel class="font-bold text-slate-700">Paragraf Pembuka:\x3c/label>\x3cdiv class="flex gap-1">\x3cbutton type="button" onclick="wrapSuratTextareaSelection(\'snbp-sr-pembuka\',\'**\')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-white font-black text-[10.5px] cursor-pointer">B Tebalkan\x3c/button>\x3c/div>\x3c/div>' +
+          '\x3ctextarea id="snbp-sr-pembuka" rows="2" class="w-full p-2.5 border rounded-xl bg-slate-50">' + escHtml(sc.pembuka) + '\x3c/textarea>' +
+        '\x3c/div>' +
+        '\x3cdiv>' +
+          '\x3cdiv class="flex items-center justify-between gap-2 mb-1">\x3clabel class="font-bold text-slate-700">Poin-Poin Pernyataan Komitmen (1 baris = 1 nomor poin):\x3c/label>\x3cdiv class="flex gap-1">\x3cbutton type="button" onclick="wrapSuratTextareaSelection(\'snbp-sr-poin\',\'**\')" class="px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-white font-black text-[10.5px] cursor-pointer">B Tebalkan\x3c/button>\x3cbutton type="button" onclick="wrapSuratTextareaSelection(\'snbp-sr-poin\',\'__\')" class="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-[10.5px] underline cursor-pointer">U Garis Bawah\x3c/button>\x3c/div>\x3c/div>' +
+          '\x3ctextarea id="snbp-sr-poin" rows="7" class="w-full p-2.5 border rounded-xl bg-slate-50 leading-relaxed">' + escHtml(sc.poin) + '\x3c/textarea>' +
+        '\x3c/div>' +
+        '\x3cdiv>' +
+          '\x3cdiv class="flex items-center justify-between gap-2 mb-1">\x3clabel class="font-bold text-slate-700">Paragraf Penutup (Di bawah daftar poin):\x3c/label>\x3cdiv class="flex gap-1">\x3cbutton type="button" onclick="wrapSuratTextareaSelection(\'snbp-sr-penutup\',\'**\')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-white font-black text-[10.5px] cursor-pointer">B Tebalkan\x3c/button>\x3c/div>\x3c/div>' +
+          '\x3ctextarea id="snbp-sr-penutup" rows="2" class="w-full p-2.5 border rounded-xl bg-slate-50">' + escHtml(sc.penutup !== undefined ? sc.penutup : DEFAULT_SNBP_SURAT_CFG.penutup) + '\x3c/textarea>' +
+        '\x3c/div>' +
         '\x3cdiv class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
           '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Label TTD Orang Tua (Kiri):\x3c/label>\x3ctextarea id="snbp-sr-lblortu" rows="2" class="w-full p-2.5 border rounded-xl bg-slate-50">' + escHtml(sc.labelOrtu) + '\x3c/textarea>\x3c/div>' +
           '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Label TTD Murid + Materai Rp 10.000 (Kanan):\x3c/label>\x3ctextarea id="snbp-sr-lblmurid" rows="2" class="w-full p-2.5 border rounded-xl bg-slate-50">' + escHtml(sc.labelMurid) + '\x3c/textarea>\x3c/div>' +
@@ -13133,6 +13242,8 @@ function renderSnbpAdmin(c) {
     '\x3c/div>';
 }
 
+  
+bootEligio();
   </script>
 </body>
 </html>
