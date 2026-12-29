@@ -6,10 +6,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='38'%3EE%3C/text%3E%3C/svg%3E">
-  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec";</script>
+  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v1.1.0-20261229-01";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ELIGIO v1.0.10 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="eligio-build" content="v1.1.0-20261229-01">
+  <title>ELIGIO v1.1.0 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -118,7 +122,7 @@
     }
     body.el-density-compact table.el-hl-table th { padding-top: 6px !important; padding-bottom: 6px !important; font-size: 10.5px !important; }
     body.el-density-compact table.el-hl-table td { padding-top: 5px !important; padding-bottom: 5px !important; font-size: 12px !important; }
-    @media print { #eligio-nav-dock, #eligio-quick-menu-pop, #eligio-toolbar-pop { display: none !important; } }
+    @media print { #eligio-nav-dock, #eligio-quick-menu-pop, #eligio-toolbar-pop, #eligio-update-banner { display: none !important; } }
     #main-content { overscroll-behavior-y: contain; }
     @keyframes elSheetUp { from { transform: translateY(28px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
     .el-mob-sheet-panel { animation: elSheetUp 0.16s ease-out; }
@@ -184,7 +188,7 @@
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" onclick="handleLockTitleTap(event)" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.0.10</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v1.1.0</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -222,7 +226,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 class="font-black text-slate-100 leading-tight text-base tracking-tight">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.0.10</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v1.1.0</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -280,6 +284,7 @@
   <div id="mob-select-sheet" class="fixed inset-0 z-[10000] hidden flex-col justify-end bg-slate-900/60 backdrop-blur-[2px]" onclick="if(event.target===this)closeMobileSelectSheet()"></div>
   <div id="eligio-quick-menu-pop" class="fixed inset-0 z-[96] hidden items-end sm:items-end justify-end p-3 sm:p-4 bg-slate-900/35" onclick="if(event.target===this)toggleQuickMenuPop(false)"></div>
   <div id="eligio-toolbar-pop" class="fixed inset-0 z-[97] hidden items-end md:items-start md:justify-end bg-slate-900/40 md:bg-transparent p-0 md:p-4" onclick="if(event.target===this)closeToolbarMenu()"></div>
+  <div id="eligio-update-banner" class="fixed top-3 left-1/2 -translate-x-1/2 z-[105] hidden max-w-[92vw]"></div>
   <div id="eligio-nav-dock" class="fixed z-[95] hidden select-none"></div>
   <input type="file" id="backupUpload" class="hidden" accept=".json" onchange="handleRestore(event)">
 
@@ -327,9 +332,18 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v1.0.10';
+var APP_VERSION = 'v1.1.0';
+var APP_BUILD_TAG = 'v1.1.0-20261229-01';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v1.1.0', date: 'Des 2026', title: 'Anti-Cache Auto-Update Permanen untuk GitHub Pages (Laptop & HP)',
+    items: [
+      'Menanamkan sistem Anti-Cache Auto-Update otomatis: setiap kali link GitHub Pages / Short Link dibuka, ELIGIO diam-diam memeriksa build terbaru dengan mode no-store dan mencocokkan versi server Apps Script.',
+      'Jika versi terbaru sudah terbit di GitHub Pages, halaman login otomatis menyegarkan diri menggunakan URL cache-buster unik (?_v=...) serta membersihkan CacheStorage/Service Worker lama tanpa perlu menghapus cache browser manual.',
+      'Jika pembaruan terbit saat pengguna sedang bekerja di dalam aplikasi, muncul banner notifikasi "Pembaruan Tersedia" (tanpa mengganggu data yang sedang diedit) ditambah tombol 1-klik "🔄 Cek Update & Segarkan" di dialog Cek Server (ketuk Eligio 2x) dan menu Link, QR & GitHub.'
+    ]
+  },
   {
     ver: 'v1.0.10', date: 'Des 2026', title: 'Tukar Murid Eligible (Swap), Pengaturan Tata Letak & Tombol Lega (Laptop + HP) & Cek Server via Ketuk Eligio 2x',
     items: [
@@ -2561,6 +2575,171 @@ function gasCall(fn, args, timeoutMs) {
   return Promise.reject(new Error('Lingkungan Google Apps Script / API ELIGIO tidak terdeteksi.'));
 }
 
+
+// ==================== ANTI-CACHE AUTO-UPDATE ENGINE (GITHUB PAGES) ====================
+var _lastUpdateCheckAt = 0;
+
+function getCurrentBuildTag() {
+  if (window.ELIGIO_BUILD_TAG) return String(window.ELIGIO_BUILD_TAG).trim();
+  var metaEl = document.querySelector('meta[name="eligio-build"]');
+  if (metaEl && metaEl.getAttribute('content')) return String(metaEl.getAttribute('content')).trim();
+  return typeof APP_BUILD_TAG !== 'undefined' ? APP_BUILD_TAG : APP_VERSION;
+}
+
+function buildCacheBustUrl(tag) {
+  try {
+    var u = new URL(window.location.href);
+    u.searchParams.delete('_chk');
+    u.searchParams.set('_v', String(tag || Date.now()));
+    return u.toString();
+  } catch (e) {
+    var base = String(window.location.href || '').split('#')[0].split('?')[0];
+    return base + '?_v=' + encodeURIComponent(String(tag || Date.now()));
+  }
+}
+
+function clearBrowserAppCaches() {
+  var tasks = [];
+  try {
+    if (window.caches && typeof window.caches.keys === 'function') {
+      tasks.push(window.caches.keys().then(function(keys) {
+        return Promise.all(keys.map(function(k) { return window.caches.delete(k); }));
+      }).catch(function() {}));
+    }
+  } catch (e) {}
+  try {
+    if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
+      tasks.push(navigator.serviceWorker.getRegistrations().then(function(regs) {
+        return Promise.all(regs.map(function(r) { return r.unregister(); }));
+      }).catch(function() {}));
+    }
+  } catch (e) {}
+  return Promise.all(tasks);
+}
+
+window.applyFreshReloadToTag = function(tag, label) {
+  var safeTag = String(tag || ('r' + Date.now()));
+  try { sessionStorage.setItem('ELIGIO_AUTO_UPDATED_TO', safeTag); } catch (e) {}
+  var ld = document.getElementById('lock-desc');
+  if (ld) ld.textContent = label || ('Memuat pembaruan ' + safeTag + '...');
+  if (typeof setLoader === 'function') setLoader(true, label || 'Memuat versi terbaru ELIGIO...');
+  clearBrowserAppCaches().finally(function() {
+    window.location.replace(buildCacheBustUrl(safeTag));
+  });
+};
+
+window.forceBustCacheNow = function() {
+  var tag = 'refresh-' + Date.now();
+  applyFreshReloadToTag(tag, 'Menyegarkan cache & memuat versi terbaru...');
+};
+
+window.hideUpdateBanner = function() {
+  var b = document.getElementById('eligio-update-banner');
+  if (b) { b.classList.add('hidden'); b.innerHTML = ''; }
+};
+
+function showInAppUpdateBanner(remoteVer, remoteTag) {
+  var b = document.getElementById('eligio-update-banner');
+  if (!b) return;
+  b.innerHTML =
+    '\x3cdiv class="bg-slate-900 text-white border border-emerald-400/50 rounded-2xl shadow-2xl px-3.5 py-2.5 flex items-center gap-2.5 text-xs">' +
+      '\x3cspan class="text-base leading-none">✨\x3c/span>' +
+      '\x3cdiv class="min-w-0">\x3cdiv class="font-black text-emerald-300 leading-tight">Pembaruan ' + escHtml(remoteVer || 'Terbaru') + ' Tersedia\x3c/div>\x3cdiv class="text-[10.5px] text-slate-300">Tanpa hapus cache — klik Muat Ulang.\x3c/div>\x3c/div>' +
+      '\x3cbutton type="button" onclick="applyFreshReloadToTag(\'' + escHtml(remoteTag) + '\')" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] whitespace-nowrap cursor-pointer">🔄 Muat Ulang\x3c/button>' +
+      '\x3cbutton type="button" onclick="hideUpdateBanner()" aria-label="Tutup" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs flex items-center justify-center cursor-pointer">✕\x3c/button>' +
+    '\x3c/div>';
+  b.classList.remove('hidden');
+}
+
+function parseRemoteVersionFromHtml(htmlText) {
+  var text = String(htmlText || '');
+  var mBuild = text.match(/name=["']eligio-build["'][^>]*content=["']([^"']+)["']/i) || text.match(/content=["']([^"']+)["'][^>]*name=["']eligio-build["']/i);
+  var mVer = text.match(/ELIGIO\s+(v\d+\.\d+\.\d+)/i) || text.match(/APP_VERSION\s*=\s*['"](v\d+\.\d+\.\d+)['"]/i);
+  var tag = mBuild ? String(mBuild[1]).trim() : (mVer ? String(mVer[1]).trim() : '');
+  var ver = mVer ? String(mVer[1]).trim() : (tag ? tag.split('-')[0] : '');
+  return { tag: tag, ver: ver };
+}
+
+window.checkStandaloneForUpdate = function(opts) {
+  opts = opts || {};
+  var manual = Boolean(opts.manual);
+  if (!isStandaloneApiMode()) {
+    if (manual) showAlert('Mode Google Apps Script', 'Aplikasi sedang berjalan langsung di Apps Script (selalu memuat versi terbaru).', 'info');
+    return Promise.resolve(false);
+  }
+  var proto = String(window.location.protocol || '');
+  if (proto !== 'https:' && proto !== 'http:') return Promise.resolve(false);
+  var now = Date.now();
+  if (!manual && !opts.force && 90000 > (now - _lastUpdateCheckAt)) return Promise.resolve(false);
+  _lastUpdateCheckAt = now;
+
+  var localTag = getCurrentBuildTag();
+  var checkPath = (window.location.pathname || '/');
+  var checkUrl = checkPath + '?_chk=' + now + '_' + Math.floor(Math.random() * 10000);
+
+  return fetch(checkUrl, {
+    method: 'GET',
+    cache: 'no-store',
+    credentials: 'omit',
+    headers: { 'Cache-Control': 'no-cache, no-store', 'Pragma': 'no-cache' }
+  }).then(function(resp) {
+    if (!resp || !resp.ok) throw new Error('HTTP ' + (resp ? resp.status : 'ERR'));
+    return resp.text();
+  }).then(function(text) {
+    var remote = parseRemoteVersionFromHtml(text);
+    if (!remote.tag) {
+      if (manual) showAlert('Info', 'Tidak dapat membaca tag versi dari server GitHub.', 'info');
+      return false;
+    }
+    var isNewer = remote.tag !== localTag;
+    if (!isNewer) {
+      if (manual) {
+        if (typeof Swal !== 'undefined') {
+          Swal.fire({
+            title: 'Sudah Versi Terbaru!',
+            html: '\x3cdiv class="text-xs text-slate-600 space-y-2">\x3cp>Anda sudah memakai \x3cb class="text-emerald-700">ELIGIO ' + escHtml(APP_VERSION) + '\x3c/b> (\x3cspan class="font-mono">' + escHtml(localTag) + '\x3c/span>).\x3c/p>\x3cp class="text-[11px] text-slate-400">Jika baru saja unggah ke GitHub, tunggu 30–60 detik hingga ikon Actions berubah hijau lalu coba lagi.\x3c/p>\x3c/div>',
+            icon: 'success',
+            showCancelButton: true,
+            confirmButtonColor: '#059669',
+            cancelButtonColor: '#64748b',
+            confirmButtonText: 'OK',
+            cancelButtonText: '🔄 Tetap Paksa Segarkan'
+          }).then(function(r) {
+            if (r && r.dismiss === Swal.DismissReason.cancel) forceBustCacheNow();
+          });
+        } else {
+          showAlert('Sudah Versi Terbaru', 'ELIGIO ' + APP_VERSION + ' (' + localTag + ')', 'success');
+        }
+      }
+      return false;
+    }
+
+    var alreadyTried = '';
+    try { alreadyTried = sessionStorage.getItem('ELIGIO_AUTO_UPDATED_TO') || ''; } catch (e) {}
+    var lockEl = document.getElementById('lock-screen');
+    var isOnLockScreen = Boolean(lockEl && lockEl.style.display !== 'none');
+
+    if (manual || (isOnLockScreen && alreadyTried !== remote.tag)) {
+      applyFreshReloadToTag(remote.tag, 'Pembaruan ' + (remote.ver || remote.tag) + ' ditemukan, memuat otomatis...');
+      return true;
+    }
+    if (!isOnLockScreen) {
+      showInAppUpdateBanner(remote.ver || remote.tag, remote.tag);
+      return true;
+    }
+    return false;
+  }).catch(function(err) {
+    if (manual) showAlert('Gagal Cek Pembaruan', (err && err.message) ? err.message : 'Periksa koneksi internet Anda.', 'warning');
+    return false;
+  });
+};
+
+document.addEventListener('visibilitychange', function() {
+  if (!document.hidden && isStandaloneApiMode()) {
+    checkStandaloneForUpdate({ manual: false });
+  }
+});
+
 window.openApiDiagnosticsModal = async function() {
   var curUrl = getActiveApiUrl();
   var defUrl = String(window.ELIGIO_API_URL || '').trim();
@@ -2580,11 +2759,15 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.0.10\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v1.1.0\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.0.10",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v1.1.0",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        '\x3cdiv class="grid grid-cols-2 gap-2">' +
+          '\x3cbutton type="button" onclick="Swal.close();checkStandaloneForUpdate({manual:true})" class="py-2 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg font-black text-[11px] cursor-pointer">🔍 Cek Pembaruan\x3c/button>' +
+          '\x3cbutton type="button" onclick="Swal.close();forceBustCacheNow()" class="py-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg font-black text-[11px] cursor-pointer">🔄 Paksa Segarkan\x3c/button>' +
+        '\x3c/div>' +
         '\x3cdiv>' +
           '\x3clabel class="block font-bold text-slate-700 mb-1">URL Deployment Web App (/exec) Aktif:\x3c/label>' +
           '\x3cinput id="diag-api-url" value="' + escHtml(curUrl) + '" class="w-full p-2 border rounded-lg font-mono text-[11px]" placeholder="https://script.google.com/macros/s/.../exec">' +
@@ -3398,11 +3581,17 @@ window.showForgotPassHelp = function() {
         showLockScreen(boot.hasPassword ? 'login' : 'setup');
       }
     } else if (getActiveApiUrl()) {
+      if (typeof checkStandaloneForUpdate === 'function') {
+        checkStandaloneForUpdate({ manual: false, force: true });
+      }
       document.getElementById('lock-desc').textContent = 'Menghubungkan ke server ELIGIO...';
       document.getElementById('btn-lock-action').disabled = true;
       gasCall('getPublicLockMeta', [], 25000).then(function(meta) {
         document.getElementById('btn-lock-action').disabled = false;
         if (meta) {
+          if (meta.appVersion && meta.appVersion !== APP_VERSION && typeof checkStandaloneForUpdate === 'function') {
+            checkStandaloneForUpdate({ manual: false, force: true, expectedServerVer: meta.appVersion });
+          }
           securityConfig.antiInspect = meta.antiInspect !== false;
           if (meta.antiScreenshot !== undefined) {
             securityConfig.antiScreenshot = meta.antiScreenshot !== false;
@@ -10210,7 +10399,9 @@ function renderSettings(c) {
           '\x3cdiv class="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-1">' +
             '\x3cbutton type="button" onclick="downloadStandaloneAntiMultiAccHtml()" class="el-btn-primary px-4 py-2.5 rounded-xl text-xs font-black shadow-sm cursor-pointer w-full sm:w-auto">⬇️ Generate &amp; Download index.html Anti Multi-Akun\x3c/button>' +
             '\x3cbutton type="button" onclick="saveLinkConfigSettings()" class="el-btn-secondary px-4 py-2.5 rounded-xl text-xs font-black shadow-sm cursor-pointer w-full sm:w-auto">💾 Simpan Alamat Link\x3c/button>' +
+            (isStandaloneApiMode() ? '\x3cbutton type="button" onclick="checkStandaloneForUpdate({manual:true})" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-xl text-xs font-black shadow-xs cursor-pointer w-full sm:w-auto">🔄 Cek Pembaruan &amp; Segarkan Cache\x3c/button>' : '') +
           '\x3c/div>' +
+          '\x3cp class="text-[10.5px] text-emerald-700 font-bold">✨ Anti-Cache Auto-Update aktif otomatis (Build: \x3cspan class="font-mono">' + escHtml(getCurrentBuildTag()) + '\x3c/span>) — setiap kali Anda mengunggah index.html baru ke GitHub, browser di laptop &amp; HP otomatis menyegarkan diri tanpa hapus cache manual.\x3c/p>' +
         '\x3c/div>' +
         '\x3cdiv class="p-4 rounded-xl border bg-slate-50/80 space-y-3 text-xs">' +
           '\x3cdiv class="font-black text-slate-800 uppercase tracking-wide">Langkah 2 — Buat Short Link (is.gd) &amp; QR Code HP\x3c/div>' +
