@@ -6,13 +6,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='38'%3EE%3C/text%3E%3C/svg%3E">
-  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.1.1-20261229-02";</script>
+  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.1.1-20261229-03";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="eligio-build" content="v2.1.1-20261229-02">
+  <meta name="eligio-build" content="v2.1.1-20261229-03">
   <title>ELIGIO v2.1.1 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
@@ -108,8 +108,8 @@
     #mobile-bottom-nav { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
     body.el-anti-capture { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     body.el-anti-capture input, body.el-anti-capture textarea, body.el-anti-capture select, body.el-anti-capture [contenteditable="true"] { user-select: text; -webkit-user-select: text; }
-    body.el-capture-blur #eligio-app-shell, body.el-capture-blur #lock-screen, body.el-capture-blur #modal-container, body.el-capture-blur #eligio-nav-dock, body.el-capture-blur #eligio-quick-menu-pop, body.el-capture-blur #eligio-toolbar-pop,
-    body.el-manual-blur #eligio-app-shell, body.el-manual-blur #lock-screen, body.el-manual-blur #modal-container, body.el-manual-blur #mob-select-sheet, body.el-manual-blur #eligio-nav-dock, body.el-manual-blur #eligio-quick-menu-pop, body.el-manual-blur #eligio-toolbar-pop { filter: blur(26px) !important; -webkit-filter: blur(26px) !important; transition: filter 0.04s linear; pointer-events: none !important; }
+    body.el-capture-blur #eligio-app-shell, body.el-capture-blur #snbp-student-portal, body.el-capture-blur #lock-screen, body.el-capture-blur #modal-container, body.el-capture-blur #eligio-nav-dock, body.el-capture-blur #eligio-quick-menu-pop, body.el-capture-blur #eligio-toolbar-pop,
+    body.el-manual-blur #eligio-app-shell, body.el-manual-blur #snbp-student-portal, body.el-manual-blur #lock-screen, body.el-manual-blur #modal-container, body.el-manual-blur #mob-select-sheet, body.el-manual-blur #eligio-nav-dock, body.el-manual-blur #eligio-quick-menu-pop, body.el-manual-blur #eligio-toolbar-pop { filter: blur(26px) !important; -webkit-filter: blur(26px) !important; transition: filter 0.04s linear; pointer-events: none !important; }
     #eligio-nav-dock { transition: opacity .18s ease, transform .18s ease; }
     #eligio-nav-dock.el-pos-br { right: 14px; bottom: 14px; left: auto; top: auto; transform: none; }
     #eligio-nav-dock.el-pos-bl { left: 14px; bottom: 14px; right: auto; top: auto; transform: none; }
@@ -183,7 +183,7 @@
   <div id="capture-shield" onclick="hideCaptureShield()" style="position:fixed;inset:0;background:rgba(248,250,252,0.22);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);z-index:10002;display:none;pointer-events:auto;"></div>
   <div id="manual-blur-shield" style="position:fixed;inset:0;background:rgba(248,250,252,0.26);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);z-index:10003;display:none;pointer-events:auto;touch-action:none;"></div>
 
-  <div id="snbp-student-portal" class="fixed inset-0 z-[998] hidden bg-slate-100 overflow-y-auto custom-scrollbar"></div>
+  <div id="snbp-student-portal" class="fixed inset-0 z-[90] hidden bg-slate-100 overflow-y-auto custom-scrollbar"></div>
 
   <div id="lock-screen" style="position:fixed;inset:0;background:#0f172a;z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;">
     <div style="background:#fff;padding:30px;border-radius:16px;width:100%;max-width:410px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);">
@@ -300,7 +300,7 @@
   </main>
   </div>
 
-  <div id="modal-container" class="fixed inset-0 modal-overlay z-[100] hidden flex items-center justify-center p-4"></div>
+  <div id="modal-container" class="fixed inset-0 modal-overlay z-[1050] hidden flex items-center justify-center p-4"></div>
   <div id="mob-select-sheet" class="fixed inset-0 z-[10000] hidden flex-col justify-end bg-slate-900/60 backdrop-blur-[2px]" onclick="if(event.target===this)closeMobileSelectSheet()"></div>
   <div id="eligio-quick-menu-pop" class="fixed inset-0 z-[96] hidden items-end sm:items-end justify-end p-3 sm:p-4 bg-slate-900/35" onclick="if(event.target===this)toggleQuickMenuPop(false)"></div>
   <div id="eligio-toolbar-pop" class="fixed inset-0 z-[97] hidden items-end md:items-start md:justify-end bg-slate-900/40 md:bg-transparent p-0 md:p-4" onclick="if(event.target===this)closeToolbarMenu()"></div>
@@ -353,7 +353,7 @@ var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADI
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
 var APP_VERSION = 'v2.1.1';
-var APP_BUILD_TAG = 'v2.1.1-20261229-02';
+var APP_BUILD_TAG = 'v2.1.1-20261229-03';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
   {
@@ -11987,27 +11987,35 @@ window.openSnbpSuratPrintWindow = function(subObj, suratCfg, skCfg, taLabel) {
 };
 
 // ==================== PTN & PRODI CATALOG LOADER + SEARCHABLE PICKER MODAL ====================
+var _snbpPtnCatalogPromise = null;
 window.ensureSnbpPtnCatalogLoaded = async function(forceRefresh) {
-  if (snbpPtnCatalog.loaded && !forceRefresh) return snbpPtnCatalog;
-  if (snbpPtnCatalog.loading) return snbpPtnCatalog;
+  if (snbpPtnCatalog.loaded && !forceRefresh && snbpPtnCatalog.ptns.length > 0) return snbpPtnCatalog;
+  if (_snbpPtnCatalogPromise && !forceRefresh) return _snbpPtnCatalogPromise;
   snbpPtnCatalog.loading = true;
-  try {
-    var res = await gasCall('snbpGetPtnCatalog', [Boolean(forceRefresh)], 45000);
-    snbpPtnCatalog = {
-      loaded: true,
-      loading: false,
-      ptnSheetName: (res && res.ptnSheetName) || 'SNBP_2026',
-      spreadsheetTitle: (res && res.spreadsheetTitle) || 'DAYANA',
-      ptns: (res && Array.isArray(res.ptns)) ? res.ptns : [],
-      prodis: (res && Array.isArray(res.prodis)) ? res.prodis : [],
-      totalPtn: (res && res.totalPtn) || 0,
-      totalProdi: (res && res.totalProdi) || 0
-    };
-  } catch (e) {
-    snbpPtnCatalog.loading = false;
-    throw e;
-  }
-  return snbpPtnCatalog;
+  _snbpPtnCatalogPromise = (async function() {
+    try {
+      var res = await gasCall('snbpGetPtnCatalog', [Boolean(forceRefresh)], 45000);
+      var ptnsArr = (res && Array.isArray(res.ptns)) ? res.ptns : [];
+      var prodisArr = (res && Array.isArray(res.prodis)) ? res.prodis : [];
+      snbpPtnCatalog = {
+        loaded: ptnsArr.length > 0,
+        loading: false,
+        ptnSheetName: (res && res.ptnSheetName) || 'SNBP_2026',
+        spreadsheetTitle: (res && res.spreadsheetTitle) || 'DAYANA',
+        ptns: ptnsArr,
+        prodis: prodisArr,
+        totalPtn: (res && res.totalPtn) || ptnsArr.length,
+        totalProdi: (res && res.totalProdi) || prodisArr.length
+      };
+      return snbpPtnCatalog;
+    } catch (e) {
+      snbpPtnCatalog.loading = false;
+      throw e;
+    } finally {
+      _snbpPtnCatalogPromise = null;
+    }
+  })();
+  return _snbpPtnCatalogPromise;
 };
 
 window.openPtnProdiPickerModal = async function(slotNum) {
@@ -12016,7 +12024,7 @@ window.openPtnProdiPickerModal = async function(slotNum) {
   _ptnPickerKatFilter = 'ALL';
   _ptnPickerSelectedPtnIdx = -1;
   _ptnPickerProdiQuery = '';
-  if (!snbpPtnCatalog.loaded) {
+  if (!snbpPtnCatalog.loaded || !snbpPtnCatalog.ptns.length) {
     setLoader(true, 'Memuat Katalog PTN & Program Studi SNPMB...');
     try {
       await ensureSnbpPtnCatalogLoaded(false);
@@ -12026,12 +12034,15 @@ window.openPtnProdiPickerModal = async function(slotNum) {
     }
     setLoader(false);
   }
+  if (!snbpPtnCatalog.ptns.length) {
+    return showAlert('Database PTN Kosong', 'Data PTN/Prodi dari Spreadsheet DAYANA belum terbaca (0 baris). Pastikan tab "' + (snbpPtnCatalog.ptnSheetName || 'SNBP_2026') + '" terisi dan bisa diakses.', 'warning');
+  }
   renderPtnProdiPickerModalInner();
 };
 
 window.setPtnPickerKat = function(kat) {
   _ptnPickerKatFilter = kat || 'ALL';
-  renderPtnPickerList();
+  renderPtnProdiPickerModalInner();
 };
 
 window.onPtnPickerSearchPtn = function(v) {
