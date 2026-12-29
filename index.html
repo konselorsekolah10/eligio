@@ -6,14 +6,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='38'%3EE%3C/text%3E%3C/svg%3E">
-  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.1.5-20261229-01";</script>
+  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.1.6-20261230-01";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="eligio-build" content="v2.1.5-20261229-01">
-  <title>ELIGIO v2.1.5 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <meta name="eligio-build" content="v2.1.6-20261230-01">
+  <title>ELIGIO v2.1.6 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -190,7 +190,7 @@
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" onclick="handleLockTitleTap(event)" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.1.5</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.1.6</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -236,7 +236,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 onclick="handleSidebarBrandTap(event)" class="font-black text-slate-100 leading-tight text-base tracking-tight select-none cursor-default">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.1.5</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.1.6</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -351,10 +351,19 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v2.1.5';
-var APP_BUILD_TAG = 'v2.1.5-20261229-01';
+var APP_VERSION = 'v2.1.6';
+var APP_BUILD_TAG = 'v2.1.6-20261230-01';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v2.1.6', date: 'Des 2026', title: 'Kelulusan & Pemisahan Murid Diterima SNBP + Generator Laporan Chat WA & Laporan PDF (A4)',
+    items: [
+      'Menambahkan sub-tab baru "🏆 Kelulusan & Diterima" di menu Finalisasi SNBP: Guru BK/Admin dapat menandai hasil SNBP setiap murid dengan 1 klik (Diterima Pilihan 1, Diterima Pilihan 2, atau Tidak Diterima) langsung mengacu pada kampus & prodi yang telah difinalisasi murid.',
+      'Memisahkan daftar murid yang diterima SNBP secara otomatis baik di tampilan aplikasi (dapat dikelompokkan per PTN, per Kelas, atau tabel urut) maupun ke tab Google Sheets terpisah "Diterima_SNBP" dan Export Excel khusus.',
+      'Menambahkan Generator Laporan Chat WhatsApp siap salin & kirim (pilih pengelompokan per PTN / per Kelas / daftar bernomor, opsi ringkasan statistik, jenjang, dan salam formal).',
+      'Menambahkan Generator Laporan Kelulusan SNBP format PDF A4 bersih (tanpa header/footer browser) lengkap dengan Kop Surat Sekolah, ringkasan statistik & sebaran PTN, tabel murid diterima, serta blok tanda tangan Kepala Sekolah & Guru BK/Konselor.'
+    ]
+  },
   {
     ver: 'v2.1.5', date: 'Des 2026', title: 'Label Jabatan Dinamis di Sidebar (BK/Konselor, Wakasek, Kepala Sekolah), Alignment Rapi Kartu Bukti Finalisasi & Upload Surat Wajib PDF',
     items: [
@@ -3299,11 +3308,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.1.5\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.1.6\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.1.5",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.1.6",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv class="grid grid-cols-2 gap-2">' +
           '\x3cbutton type="button" onclick="Swal.close();checkStandaloneForUpdate({manual:true})" class="py-2 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg font-black text-[11px] cursor-pointer">🔍 Cek Pembaruan\x3c/button>' +
           '\x3cbutton type="button" onclick="Swal.close();forceBustCacheNow()" class="py-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg font-black text-[11px] cursor-pointer">🔄 Paksa Segarkan\x3c/button>' +
@@ -11858,7 +11867,14 @@ var snbpAdminState = {
   loaded: false, loading: false, yearId: '',
   snbpConfig: null, eligibleSnapshot: null, submissions: [],
   search: '', statusFilter: 'ALL', classFilter: '',
-  ptnTabsInfo: null
+  ptnTabsInfo: null,
+  hasilView: 'diterima',
+  hasilGroupBy: 'ptn',
+  hasilSearch: '',
+  hasilPtnFilter: '',
+  hasilClassFilter: '',
+  hasilPilFilter: 'ALL',
+  hasilMarkFilter: 'ALL'
 };
 var snbpPtnCatalog = { loaded: false, loading: false, ptnSheetName: '', spreadsheetTitle: '', ptns: [], prodis: [], totalPtn: 0, totalProdi: 0 };
 
@@ -13326,7 +13342,13 @@ function renderSnbpMonitorListOnly() {
   var sf = snbpAdminState.statusFilter || 'ALL';
   var cf = snbpAdminState.classFilter || '';
   var filtered = rows.filter(function(r) {
-    if (sf !== 'ALL' && r.status !== sf) return false;
+    if (sf === 'DITERIMA') {
+      if (!r.sub || (r.sub.hasilStatus !== 'DITERIMA_P1' && r.sub.hasilStatus !== 'DITERIMA_P2')) return false;
+    } else if (sf === 'TIDAK_DITERIMA') {
+      if (!r.sub || r.sub.hasilStatus !== 'TIDAK_DITERIMA') return false;
+    } else if (sf !== 'ALL' && r.status !== sf) {
+      return false;
+    }
     if (cf && r.student.classId !== cf) return false;
     if (!q) return true;
     var sb = r.sub || {};
@@ -13353,17 +13375,20 @@ function renderSnbpMonitorListOnly() {
       var p2 = sb.prodi2Nama ? ('\x3cdiv class="font-bold text-slate-700">' + escHtml(sb.ptn2Nama) + '\x3c/div>\x3cdiv class="text-[11px] text-blue-700 font-semibold">' + escHtml(sb.prodi2Nama) + ' (' + escHtml(sb.prodi2Jenjang || 'S1') + ')\x3c/div>') : '\x3cspan class="text-slate-300">-\x3c/span>';
       var acts = '';
       if (sb.suratUrl) acts += '\x3ca href="' + escHtml(sb.suratUrl) + '" target="_blank" title="Lihat Surat Pernyataan Bermaterai di Drive" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-black text-[11px]">📄 Surat\x3c/a>';
+      if (sb.prodi1Nama) acts += '\x3cbutton type="button" onclick="openSnbpOutcomeModal(\'' + escHtml(st.id) + '\')" title="Tandai Hasil Kelulusan SNBP (Diterima Pil 1 / Pil 2 / Tidak Diterima)" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-black text-[11px] cursor-pointer">🏆 Hasil\x3c/button>';
       if (r.status === 'FINAL') acts += '\x3cbutton type="button" onclick="adminDownloadStudentProofCard(\'' + escHtml(st.id) + '\')" title="Download Kartu Bukti Finalisasi (PNG)" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-black text-[11px] cursor-pointer">🖼️\x3c/button>';
       if (sb.prodi1Nama) acts += '\x3cbutton type="button" onclick="adminPrintStudentSnbpSurat(\'' + escHtml(st.id) + '\')" title="Cetak Ulang Surat Pernyataan A4" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-[11px] cursor-pointer">🖨️\x3c/button>';
       if (r.status === 'FINAL') acts += '\x3cbutton type="button" onclick="adminResetSnbpStudent(\'' + escHtml(st.id) + '\',\'reupload\')" title="Buka kembali untuk revisi/upload ulang" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-black text-[11px] cursor-pointer">↺ Revisi\x3c/button>';
       if (r.status !== 'BELUM') acts += '\x3cbutton type="button" onclick="adminResetSnbpStudent(\'' + escHtml(st.id) + '\',\'clear\')" title="Hapus isian murid" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-black text-[11px] cursor-pointer">🗑️\x3c/button>';
-      return '\x3ctr class="hover:bg-slate-50">' +
+      var outBadge = renderSnbpOutcomeBadgeHtml(sb);
+      var rowTone = (sb.hasilStatus === 'DITERIMA_P1' || sb.hasilStatus === 'DITERIMA_P2') ? 'bg-emerald-50/40 hover:bg-emerald-50/80' : 'hover:bg-slate-50';
+      return '\x3ctr class="' + rowTone + '">' +
         '\x3ctd class="px-3 py-2.5 text-center text-slate-400 font-bold">' + r.no + '\x3c/td>' +
         '\x3ctd class="px-3 py-2.5">\x3cdiv class="font-bold text-slate-800">' + escHtml(st.name) + '\x3c/div>\x3cdiv class="text-[10.5px] font-mono text-slate-400">' + escHtml(st.nisn || '-') + (sb.noPesertaSnbp ? (' • No.SNBP: ' + escHtml(sb.noPesertaSnbp)) : '') + '\x3c/div>\x3c/td>' +
         '\x3ctd class="px-3 py-2.5 text-center font-bold">' + escHtml(st.classId) + '\x3c/td>' +
-        '\x3ctd class="px-3 py-2.5">' + p1 + '\x3c/td>' +
-        '\x3ctd class="px-3 py-2.5">' + p2 + '\x3c/td>' +
-        '\x3ctd class="px-3 py-2.5 text-center">' + badgeOf(r.status) + (sb.finalizedAt ? '\x3cdiv class="text-[9.5px] text-slate-400 mt-0.5">' + escHtml(sb.finalizedAt) + '\x3c/div>' : '') + '\x3c/td>' +
+        '\x3ctd class="px-3 py-2.5' + (sb.hasilStatus === 'DITERIMA_P1' ? ' bg-emerald-50/70' : '') + '">' + p1 + (sb.hasilStatus === 'DITERIMA_P1' ? '\x3cdiv class="mt-0.5 text-[9.5px] font-black text-emerald-700">🏆 DITERIMA DI SINI\x3c/div>' : '') + '\x3c/td>' +
+        '\x3ctd class="px-3 py-2.5' + (sb.hasilStatus === 'DITERIMA_P2' ? ' bg-emerald-50/70' : '') + '">' + p2 + (sb.hasilStatus === 'DITERIMA_P2' ? '\x3cdiv class="mt-0.5 text-[9.5px] font-black text-emerald-700">🏆 DITERIMA DI SINI\x3c/div>' : '') + '\x3c/td>' +
+        '\x3ctd class="px-3 py-2.5 text-center">' + badgeOf(r.status) + (outBadge ? ('\x3cdiv class="mt-1">' + outBadge + '\x3c/div>') : '') + (sb.finalizedAt ? '\x3cdiv class="text-[9.5px] text-slate-400 mt-0.5">' + escHtml(sb.finalizedAt) + '\x3c/div>' : '') + '\x3c/td>' +
         '\x3ctd class="px-3 py-2.5 text-center">\x3cdiv class="inline-flex items-center gap-1">' + (acts || '\x3cspan class="text-slate-300 text-xs">-\x3c/span>') + '\x3c/div>\x3c/td>' +
       '\x3c/tr>';
     }).join('') || '\x3ctr>\x3ctd colspan="7" class="p-8 text-center text-slate-400 text-xs">' + (snbpAdminState.loading ? '⏳ Memuat data Finalisasi SNBP...' : 'Belum ada data murid yang cocok.') + '\x3c/td>\x3c/tr>';
@@ -13379,7 +13404,9 @@ function renderSnbpMonitorListOnly() {
           badgeOf(r.status) +
         '\x3c/div>' +
         (sb.prodi1Nama ? '\x3cdiv class="p-2 rounded-lg bg-slate-50 text-[11px] space-y-1">\x3cdiv>\x3cb class="text-emerald-700">1.\x3c/b> ' + escHtml(sb.ptn1Nama) + ' — \x3cb>' + escHtml(sb.prodi1Nama) + '\x3c/b>\x3c/div>' + (sb.prodi2Nama ? '\x3cdiv>\x3cb class="text-blue-700">2.\x3c/b> ' + escHtml(sb.ptn2Nama) + ' — \x3cb>' + escHtml(sb.prodi2Nama) + '\x3c/b>\x3c/div>' : '') + '\x3c/div>' : '') +
+        (renderSnbpOutcomeBadgeHtml(sb) ? '\x3cdiv>' + renderSnbpOutcomeBadgeHtml(sb) + '\x3c/div>' : '') +
         (r.status !== 'BELUM' ? '\x3cdiv class="flex flex-wrap gap-1.5 pt-1">' +
+          (sb.prodi1Nama ? '\x3cbutton type="button" onclick="openSnbpOutcomeModal(\'' + escHtml(st.id) + '\')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-black text-[11px] cursor-pointer">🏆 Tandai Hasil\x3c/button>' : '') +
           (sb.suratUrl ? '\x3ca href="' + escHtml(sb.suratUrl) + '" target="_blank" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-black text-[11px]">📄 Lihat Surat\x3c/a>' : '') +
           '\x3cbutton type="button" onclick="adminPrintStudentSnbpSurat(\'' + escHtml(st.id) + '\')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-black text-[11px] cursor-pointer">🖨️ Cetak\x3c/button>' +
           (r.status === 'FINAL' ? '\x3cbutton type="button" onclick="adminResetSnbpStudent(\'' + escHtml(st.id) + '\',\'reupload\')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-black text-[11px] cursor-pointer">↺ Revisi\x3c/button>' : '') +
@@ -13433,10 +13460,11 @@ window.exportSnbpRekapExcel = async function() {
   await ensureXlsxLoaded();
   var rows = buildSnbpMergedStudentRows();
   var wb = XLSX.utils.book_new();
-  var data = [['No','NISN','Nama Murid','Kelas','Rumpun','Tempat Lahir','Tanggal Lahir','No. Peserta SNBP','WA Murid','Nama Orang Tua','WA Orang Tua','Alamat','PTN Pilihan 1','Prodi Pilihan 1','Jenjang 1','PTN Pilihan 2','Prodi Pilihan 2','Jenjang 2','Status','Waktu Finalisasi','Link Surat Pernyataan']].concat(
+  var data = [['No','NISN','Nama Murid','Kelas','Rumpun','Tempat Lahir','Tanggal Lahir','No. Peserta SNBP','WA Murid','Nama Orang Tua','WA Orang Tua','Alamat','PTN Pilihan 1','Prodi Pilihan 1','Jenjang 1','PTN Pilihan 2','Prodi Pilihan 2','Jenjang 2','Status Finalisasi','Waktu Finalisasi','Hasil SNBP','PTN Diterima','Prodi Diterima','Jenjang Diterima','Link Surat Pernyataan']].concat(
     rows.map(function(r) {
       var st = r.student, sb = r.sub || {};
-      return [r.no, st.nisn, st.name, st.classId, st.rumpun, sb.tempatLahir||'', sb.tanggalLahir||'', sb.noPesertaSnbp||'', sb.waSiswa||'', sb.namaOrtu||'', sb.waOrtu||'', sb.alamat||'', sb.ptn1Nama||'', sb.prodi1Nama||'', sb.prodi1Jenjang||'', sb.ptn2Nama||'', sb.prodi2Nama||'', sb.prodi2Jenjang||'', r.status, sb.finalizedAt||'', sb.suratUrl||''];
+      var oi = getSnbpOutcomeInfo(sb);
+      return [r.no, st.nisn, st.name, st.classId, st.rumpun, sb.tempatLahir||'', sb.tanggalLahir||'', sb.noPesertaSnbp||'', sb.waSiswa||'', sb.namaOrtu||'', sb.waOrtu||'', sb.alamat||'', sb.ptn1Nama||'', sb.prodi1Nama||'', sb.prodi1Jenjang||'', sb.ptn2Nama||'', sb.prodi2Nama||'', sb.prodi2Jenjang||'', r.status, sb.finalizedAt||'', oi.label, oi.ptn||'', oi.prodi||'', oi.jenjang||'', sb.suratUrl||''];
     })
   );
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(data), 'Finalisasi SNBP');
@@ -13847,6 +13875,730 @@ window.generateSnbpShortLinkNow = async function() {
   }
 };
 
+
+// ==================== KELULUSAN & DITERIMA SNBP (PENANDAAN, PEMISAHAN, LAPORAN WA & PDF) ====================
+function getSnbpOutcomeInfo(sb) {
+  var s = sb || {};
+  var code = String(s.hasilStatus || '').trim().toUpperCase();
+  if (code === 'DITERIMA_P1') {
+    return {
+      code: 'DITERIMA_P1', isAccepted: true, pilNum: 1,
+      ptn: s.diterimaPtnNama || s.ptn1Nama || '',
+      prodi: s.diterimaProdiNama || s.prodi1Nama || '',
+      jenjang: s.diterimaProdiJenjang || s.prodi1Jenjang || 'S1',
+      label: 'DITERIMA (Pilihan 1)', shortLabel: 'DITERIMA PIL 1'
+    };
+  }
+  if (code === 'DITERIMA_P2') {
+    return {
+      code: 'DITERIMA_P2', isAccepted: true, pilNum: 2,
+      ptn: s.diterimaPtnNama || s.ptn2Nama || '',
+      prodi: s.diterimaProdiNama || s.prodi2Nama || '',
+      jenjang: s.diterimaProdiJenjang || s.prodi2Jenjang || 'S1',
+      label: 'DITERIMA (Pilihan 2)', shortLabel: 'DITERIMA PIL 2'
+    };
+  }
+  if (code === 'TIDAK_DITERIMA') {
+    return {
+      code: 'TIDAK_DITERIMA', isAccepted: false, pilNum: 0,
+      ptn: '', prodi: '', jenjang: '',
+      label: 'BELUM DITERIMA', shortLabel: 'TIDAK LOLOS'
+    };
+  }
+  return {
+    code: '', isAccepted: false, pilNum: 0,
+    ptn: '', prodi: '', jenjang: '',
+    label: 'Belum Ditandai', shortLabel: ''
+  };
+}
+
+function renderSnbpOutcomeBadgeHtml(sb) {
+  var oi = getSnbpOutcomeInfo(sb);
+  if (oi.code === 'DITERIMA_P1') return '\x3cspan class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[9.5px] font-black shadow-xs">🏆 DITERIMA PIL 1\x3c/span>';
+  if (oi.code === 'DITERIMA_P2') return '\x3cspan class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-700 text-white text-[9.5px] font-black shadow-xs">🏆 DITERIMA PIL 2\x3c/span>';
+  if (oi.code === 'TIDAK_DITERIMA') return '\x3cspan class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200 text-[9.5px] font-black">✖ BELUM LOLOS\x3c/span>';
+  return '';
+}
+
+function getSnbpAcceptedRows() {
+  var rows = buildSnbpMergedStudentRows();
+  return rows.filter(function(r) {
+    return r.sub && (r.sub.hasilStatus === 'DITERIMA_P1' || r.sub.hasilStatus === 'DITERIMA_P2');
+  }).map(function(r) {
+    var oi = getSnbpOutcomeInfo(r.sub);
+    return {
+      student: r.student,
+      sub: r.sub,
+      status: r.status,
+      outcome: oi
+    };
+  });
+}
+
+function getSnbpYearTitleNumber() {
+  var ta = activeYear ? String(activeYear.tahunAjaran || '') : '';
+  var m = ta.match(/(\d{4})\s*[\/\-]\s*(\d{4})/);
+  if (m) return m[2];
+  var m2 = ta.match(/(\d{4})/);
+  return m2 ? m2[1] : String(new Date().getFullYear());
+}
+
+window.setSnbpHasilView = function(v) {
+  snbpAdminState.hasilView = v === 'tandai' ? 'tandai' : 'diterima';
+  renderSnbpAdmin(document.getElementById('main-content'));
+};
+
+window.setSnbpHasilGroupBy = function(g) {
+  snbpAdminState.hasilGroupBy = (g === 'kelas' || g === 'nama') ? g : 'ptn';
+  renderSnbpAdmin(document.getElementById('main-content'));
+};
+
+window.onSnbpHasilFilterChange = function(q, ptn, cls, pil, mk) {
+  if (q !== null && q !== undefined) snbpAdminState.hasilSearch = String(q);
+  if (ptn !== null && ptn !== undefined) snbpAdminState.hasilPtnFilter = String(ptn);
+  if (cls !== null && cls !== undefined) snbpAdminState.hasilClassFilter = String(cls);
+  if (pil !== null && pil !== undefined) snbpAdminState.hasilPilFilter = String(pil);
+  if (mk !== null && mk !== undefined) snbpAdminState.hasilMarkFilter = String(mk);
+  renderSnbpHasilBodyOnly();
+};
+
+window.setSnbpStudentOutcome = async function(stuId, outcomeCode) {
+  if (!activeYear) return;
+  setLoader(true, 'Menyimpan status kelulusan SNBP ke Google Sheets...');
+  try {
+    var res = await gasCall('saveSnbpStudentOutcome', [activeYear.spreadsheetId, stuId, outcomeCode, getActorPayload()], 30000);
+    setLoader(false);
+    if (!res || !res.ok) {
+      return showAlert('Gagal Menyimpan', (res && res.error) || 'Tidak dapat menyimpan status kelulusan.', 'warning');
+    }
+    snbpAdminState.submissions = Array.isArray(res.submissions) ? res.submissions : [];
+    renderSnbpAdmin(document.getElementById('main-content'));
+  } catch (e) {
+    setLoader(false);
+    showAlert('Gagal', e.message, 'error');
+  }
+};
+
+window.openSnbpOutcomeModal = function(stuId) {
+  var rows = buildSnbpMergedStudentRows();
+  var hit = rows.find(function(r) { return r.student.id === stuId; });
+  if (!hit || !hit.sub || !hit.sub.prodi1Nama) {
+    return showAlert('Belum Ada Pilihan', 'Murid ini belum mengisi pilihan PTN/Program Studi SNBP.', 'info');
+  }
+  var st = hit.student, sb = hit.sub, oi = getSnbpOutcomeInfo(sb);
+  var hasP2 = Boolean(sb.ptn2Nama && sb.prodi2Nama);
+  document.getElementById('modal-container').innerHTML =
+    '\x3cdiv class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">' +
+      '\x3cdiv class="bg-slate-900 px-4 py-3.5 text-white flex items-center justify-between gap-2">' +
+        '\x3cdiv class="min-w-0">\x3ch3 class="font-black text-sm">🏆 Tandai Hasil Kelulusan SNBP\x3c/h3>\x3cp class="text-[11px] text-emerald-300 truncate">' + escHtml(st.name) + ' • ' + escHtml(st.classId) + '\x3c/p>\x3c/div>' +
+        '\x3cbutton type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold cursor-pointer">✕\x3c/button>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-4 space-y-2.5 bg-slate-50 text-xs">' +
+        '\x3cbutton type="button" onclick="closeModal();setSnbpStudentOutcome(\'' + escHtml(st.id) + '\',\'DITERIMA_P1\')" class="w-full p-3.5 rounded-xl border-2 text-left transition-all cursor-pointer ' + (oi.code === 'DITERIMA_P1' ? 'border-emerald-600 bg-emerald-50 ring-2 ring-emerald-200' : 'border-emerald-200 bg-white hover:bg-emerald-50/70') + '">' +
+          '\x3cdiv class="flex items-center justify-between gap-2">\x3cspan class="text-[10.5px] font-black text-emerald-700 uppercase">🏆 DITERIMA DI PILIHAN 1\x3c/span>' + (oi.code === 'DITERIMA_P1' ? '\x3cspan class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-black">TERPILIH\x3c/span>' : '') + '\x3c/div>' +
+          '\x3cdiv class="font-black text-slate-900 text-sm mt-1">' + escHtml(sb.ptn1Nama) + '\x3c/div>' +
+          '\x3cdiv class="font-bold text-emerald-800">' + escHtml(sb.prodi1Nama) + ' (' + escHtml(sb.prodi1Jenjang || 'S1') + ')\x3c/div>' +
+        '\x3c/button>' +
+        (hasP2
+          ? '\x3cbutton type="button" onclick="closeModal();setSnbpStudentOutcome(\'' + escHtml(st.id) + '\',\'DITERIMA_P2\')" class="w-full p-3.5 rounded-xl border-2 text-left transition-all cursor-pointer ' + (oi.code === 'DITERIMA_P2' ? 'border-blue-600 bg-blue-50 ring-2 ring-blue-200' : 'border-blue-200 bg-white hover:bg-blue-50/70') + '">' +
+              '\x3cdiv class="flex items-center justify-between gap-2">\x3cspan class="text-[10.5px] font-black text-blue-700 uppercase">🏆 DITERIMA DI PILIHAN 2\x3c/span>' + (oi.code === 'DITERIMA_P2' ? '\x3cspan class="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[9.5px] font-black">TERPILIH\x3c/span>' : '') + '\x3c/div>' +
+              '\x3cdiv class="font-black text-slate-900 text-sm mt-1">' + escHtml(sb.ptn2Nama) + '\x3c/div>' +
+              '\x3cdiv class="font-bold text-blue-800">' + escHtml(sb.prodi2Nama) + ' (' + escHtml(sb.prodi2Jenjang || 'S1') + ')\x3c/div>' +
+            '\x3c/button>'
+          : '\x3cdiv class="p-3 rounded-xl border border-dashed border-slate-300 bg-slate-100/70 text-slate-400 text-[11px] font-semibold text-center">Murid ini hanya memilih 1 PTN/Program Studi (Pilihan 2 kosong).\x3c/div>') +
+        '\x3cdiv class="grid grid-cols-2 gap-2 pt-1">' +
+          '\x3cbutton type="button" onclick="closeModal();setSnbpStudentOutcome(\'' + escHtml(st.id) + '\',\'TIDAK_DITERIMA\')" class="py-2.5 px-3 rounded-xl border-2 font-black text-xs cursor-pointer ' + (oi.code === 'TIDAK_DITERIMA' ? 'border-rose-600 bg-rose-600 text-white' : 'border-rose-200 bg-white hover:bg-rose-50 text-rose-700') + '">✖ Belum Diterima\x3c/button>' +
+          '\x3cbutton type="button" onclick="closeModal();setSnbpStudentOutcome(\'' + escHtml(st.id) + '\',\'\')" class="py-2.5 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-600 font-bold text-xs cursor-pointer">↺ Reset (Belum Ditandai)\x3c/button>' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+  document.getElementById('modal-container').classList.remove('hidden');
+};
+
+function renderSnbpHasilBodyOnly() {
+  var wrap = document.getElementById('snbpHasilBodyWrap');
+  if (!wrap) return;
+  var allRows = buildSnbpMergedStudentRows();
+  var q = String(snbpAdminState.hasilSearch || '').toLowerCase().trim();
+  var cf = snbpAdminState.hasilClassFilter || '';
+
+  if (snbpAdminState.hasilView === 'diterima') {
+    var pf = snbpAdminState.hasilPtnFilter || '';
+    var pilF = snbpAdminState.hasilPilFilter || 'ALL';
+    var acc = getSnbpAcceptedRows().filter(function(r) {
+      if (pf && r.outcome.ptn !== pf) return false;
+      if (cf && r.student.classId !== cf) return false;
+      if (pilF === 'P1' && r.outcome.pilNum !== 1) return false;
+      if (pilF === 'P2' && r.outcome.pilNum !== 2) return false;
+      if (!q) return true;
+      return (r.student.name || '').toLowerCase().indexOf(q) !== -1 ||
+        String(r.student.nisn || '').indexOf(q) !== -1 ||
+        (r.student.classId || '').toLowerCase().indexOf(q) !== -1 ||
+        (r.outcome.ptn || '').toLowerCase().indexOf(q) !== -1 ||
+        (r.outcome.prodi || '').toLowerCase().indexOf(q) !== -1;
+    });
+
+    if (!acc.length) {
+      var totAccAll = getSnbpAcceptedRows().length;
+      wrap.innerHTML =
+        '\x3cdiv class="p-10 text-center space-y-3">' +
+          '\x3cdiv class="text-4xl">🎓\x3c/div>' +
+          '\x3cdiv class="font-black text-slate-700 text-sm">' + (totAccAll === 0 ? 'Belum Ada Murid yang Ditandai Diterima SNBP' : 'Tidak ada murid diterima yang cocok dengan filter pencarian.') + '\x3c/div>' +
+          (totAccAll === 0
+            ? '\x3cp class="text-xs text-slate-500 max-w-md mx-auto">Buka tab \x3cb>✏️ Tandai Hasil SNBP\x3c/b> untuk memberi tanda murid yang diterima di Pilihan 1 atau Pilihan 2 yang telah mereka finalisasi.\x3c/p>' +
+              '\x3cbutton type="button" onclick="setSnbpHasilView(\'tandai\')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs shadow-sm cursor-pointer">✏️ Mulai Tandai Murid Diterima →\x3c/button>'
+            : '') +
+        '\x3c/div>';
+      return;
+    }
+
+    var gb = snbpAdminState.hasilGroupBy || 'ptn';
+    if (gb === 'ptn' || gb === 'kelas') {
+      var grpMap = {};
+      acc.forEach(function(r) {
+        var key = gb === 'ptn' ? (r.outcome.ptn || 'LAINNYA') : (r.student.classId || 'TANPA KELAS');
+        if (!grpMap[key]) grpMap[key] = [];
+        grpMap[key].push(r);
+      });
+      var grpKeys = Object.keys(grpMap).sort(function(a, b) {
+        if (gb === 'ptn') return (grpMap[b].length - grpMap[a].length) || a.localeCompare(b, 'id');
+        return a.localeCompare(b, 'id', { numeric: true });
+      });
+      wrap.innerHTML = '\x3cdiv class="p-3 sm:p-4 space-y-3">' + grpKeys.map(function(k) {
+        var list = grpMap[k].slice().sort(function(a, b) {
+          if (gb === 'ptn') return (a.outcome.prodi || '').localeCompare(b.outcome.prodi || '', 'id') || (a.student.name || '').localeCompare(b.student.name || '', 'id');
+          return (a.student.name || '').localeCompare(b.student.name || '', 'id');
+        });
+        return '\x3cdiv class="rounded-2xl border border-emerald-200 overflow-hidden bg-white shadow-xs">' +
+          '\x3cdiv class="px-3.5 py-2.5 bg-emerald-50/90 border-b border-emerald-200 flex items-center justify-between gap-2">' +
+            '\x3cdiv class="font-black text-xs sm:text-sm text-emerald-950">' + (gb === 'ptn' ? '🏫 ' : '🏛️ Kelas ') + escHtml(k) + '\x3c/div>' +
+            '\x3cspan class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[10.5px] font-black shrink-0">' + list.length + ' Murid\x3c/span>' +
+          '\x3c/div>' +
+          '\x3cdiv class="divide-y divide-slate-100">' + list.map(function(r, idx) {
+            return '\x3cdiv class="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50/80">' +
+              '\x3cdiv class="flex items-start gap-2.5 min-w-0 flex-1">' +
+                '\x3cspan class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">' + (idx + 1) + '\x3c/span>' +
+                '\x3cdiv class="min-w-0 flex-1">' +
+                  '\x3cdiv class="flex flex-wrap items-center gap-1.5">' +
+                    '\x3cspan class="font-black text-xs text-slate-900">' + escHtml(r.student.name) + '\x3c/span>' +
+                    '\x3cspan class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-black text-[10px]">' + escHtml(r.student.classId) + '\x3c/span>' +
+                    '\x3cspan class="px-1.5 py-0.5 rounded text-[9.5px] font-black ' + (r.outcome.pilNum === 2 ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800') + '">Pilihan ' + r.outcome.pilNum + '\x3c/span>' +
+                  '\x3c/div>' +
+                  '\x3cdiv class="text-[11.5px] mt-0.5 text-slate-700">' +
+                    (gb === 'kelas' ? ('\x3cb class="text-slate-900">' + escHtml(r.outcome.ptn) + '\x3c/b> — ') : '') +
+                    '\x3cspan class="font-bold text-emerald-800">' + escHtml(r.outcome.prodi) + ' (' + escHtml(r.outcome.jenjang) + ')\x3c/span>' +
+                  '\x3c/div>' +
+                '\x3c/div>' +
+              '\x3c/div>' +
+              '\x3cdiv class="flex items-center gap-1.5 shrink-0 pl-8 sm:pl-0">' +
+                '\x3cbutton type="button" onclick="openSnbpOutcomeModal(\'' + escHtml(r.student.id) + '\')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] cursor-pointer">✏️ Ubah\x3c/button>' +
+                '\x3cbutton type="button" onclick="setSnbpStudentOutcome(\'' + escHtml(r.student.id) + '\',\'\')" title="Batalkan tanda diterima" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-black text-[11px] cursor-pointer">✕\x3c/button>' +
+              '\x3c/div>' +
+            '\x3c/div>';
+          }).join('') + '\x3c/div>' +
+        '\x3c/div>';
+      }).join('') + '\x3c/div>';
+    } else {
+      var sortedFlat = acc.slice().sort(function(a, b) {
+        return (a.student.name || '').localeCompare(b.student.name || '', 'id');
+      });
+      wrap.innerHTML =
+        '\x3ctable class="el-hl-table w-full text-left text-xs whitespace-nowrap">' +
+          '\x3cthead class="bg-emerald-900 text-emerald-50 sticky top-0 text-[10.5px] uppercase">\x3ctr>\x3cth class="px-3 py-2.5 text-center !pr-3">No\x3c/th>\x3cth class="px-3 py-2.5 !pr-3">Nama Murid\x3c/th>\x3cth class="px-3 py-2.5 text-center !pr-3">Kelas\x3c/th>\x3cth class="px-3 py-2.5 text-center !pr-3">Pilihan\x3c/th>\x3cth class="px-3 py-2.5 !pr-3">PTN Diterima\x3c/th>\x3cth class="px-3 py-2.5 !pr-3">Program Studi\x3c/th>\x3cth class="px-3 py-2.5 text-center !pr-3">Aksi\x3c/th>\x3c/tr>\x3c/thead>' +
+          '\x3ctbody class="divide-y bg-white">' + sortedFlat.map(function(r, idx) {
+            return '\x3ctr class="hover:bg-emerald-50/40">' +
+              '\x3ctd class="px-3 py-2.5 text-center font-bold text-slate-400">' + (idx + 1) + '\x3c/td>' +
+              '\x3ctd class="px-3 py-2.5 font-black text-slate-900">' + escHtml(r.student.name) + '\x3cdiv class="text-[10px] font-mono text-slate-400 font-normal">' + escHtml(r.student.nisn || '-') + '\x3c/div>\x3c/td>' +
+              '\x3ctd class="px-3 py-2.5 text-center font-bold">' + escHtml(r.student.classId) + '\x3c/td>' +
+              '\x3ctd class="px-3 py-2.5 text-center">\x3cspan class="px-2 py-0.5 rounded-full text-[10px] font-black ' + (r.outcome.pilNum === 2 ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800') + '">Pilihan ' + r.outcome.pilNum + '\x3c/span>\x3c/td>' +
+              '\x3ctd class="px-3 py-2.5 font-bold text-slate-800">' + escHtml(r.outcome.ptn) + '\x3c/td>' +
+              '\x3ctd class="px-3 py-2.5 font-bold text-emerald-800">' + escHtml(r.outcome.prodi) + ' (' + escHtml(r.outcome.jenjang) + ')\x3c/td>' +
+              '\x3ctd class="px-3 py-2.5 text-center">\x3cdiv class="inline-flex gap-1">\x3cbutton type="button" onclick="openSnbpOutcomeModal(\'' + escHtml(r.student.id) + '\')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] cursor-pointer">✏️\x3c/button>\x3cbutton type="button" onclick="setSnbpStudentOutcome(\'' + escHtml(r.student.id) + '\',\'\')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-black text-[11px] cursor-pointer">✕\x3c/button>\x3c/div>\x3c/td>' +
+            '\x3c/tr>';
+          }).join('') + '\x3c/tbody>' +
+        '\x3c/table>';
+    }
+  } else {
+    var mkF = snbpAdminState.hasilMarkFilter || 'ALL';
+    var eligibleWithChoices = allRows.filter(function(r) { return r.sub && r.sub.ptn1Nama && r.sub.prodi1Nama; });
+    eligibleWithChoices.sort(function(a, b) {
+      var fa = a.status === 'FINAL' ? 0 : 1, fb = b.status === 'FINAL' ? 0 : 1;
+      if (fa !== fb) return fa - fb;
+      return (a.student.classId || '').localeCompare(b.student.classId || '', 'id', { numeric: true }) || (a.student.name || '').localeCompare(b.student.name || '', 'id');
+    });
+    var filteredMark = eligibleWithChoices.filter(function(r) {
+      var hs = (r.sub && r.sub.hasilStatus) || '';
+      if (mkF === 'UNMARKED' && hs !== '') return false;
+      if (mkF === 'DITERIMA' && hs !== 'DITERIMA_P1' && hs !== 'DITERIMA_P2') return false;
+      if (mkF === 'TIDAK_DITERIMA' && hs !== 'TIDAK_DITERIMA') return false;
+      if (cf && r.student.classId !== cf) return false;
+      if (!q) return true;
+      var sb = r.sub || {};
+      return (r.student.name || '').toLowerCase().indexOf(q) !== -1 ||
+        String(r.student.nisn || '').indexOf(q) !== -1 ||
+        (r.student.classId || '').toLowerCase().indexOf(q) !== -1 ||
+        (sb.ptn1Nama || '').toLowerCase().indexOf(q) !== -1 ||
+        (sb.prodi1Nama || '').toLowerCase().indexOf(q) !== -1 ||
+        (sb.ptn2Nama || '').toLowerCase().indexOf(q) !== -1 ||
+        (sb.prodi2Nama || '').toLowerCase().indexOf(q) !== -1;
+    });
+
+    if (!filteredMark.length) {
+      wrap.innerHTML = '\x3cdiv class="p-10 text-center text-xs text-slate-400">Belum ada murid yang mengisi pilihan finalisasi SNBP pada filter ini.\x3c/div>';
+      return;
+    }
+
+    wrap.innerHTML = '\x3cdiv class="p-3 sm:p-4 space-y-2">' + filteredMark.map(function(r, idx) {
+      var st = r.student, sb = r.sub, oi = getSnbpOutcomeInfo(sb);
+      var hasP2 = Boolean(sb.ptn2Nama && sb.prodi2Nama);
+      var cardTone = oi.isAccepted
+        ? 'border-emerald-400 bg-emerald-50/40'
+        : (oi.code === 'TIDAK_DITERIMA' ? 'border-rose-200 bg-rose-50/25' : 'border-slate-200 bg-white');
+      return '\x3cdiv class="p-3 rounded-2xl border ' + cardTone + ' flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 shadow-xs">' +
+        '\x3cdiv class="min-w-0 flex-1 space-y-1">' +
+          '\x3cdiv class="flex flex-wrap items-center gap-1.5">' +
+            '\x3cspan class="text-[11px] font-black text-slate-400">#' + (idx + 1) + '\x3c/span>' +
+            '\x3cspan class="font-black text-xs sm:text-sm text-slate-900">' + escHtml(st.name) + '\x3c/span>' +
+            '\x3cspan class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-black text-[10px]">' + escHtml(st.classId) + '\x3c/span>' +
+            (r.status !== 'FINAL' ? '\x3cspan class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9.5px] font-black">DRAFT\x3c/span>' : '') +
+            renderSnbpOutcomeBadgeHtml(sb) +
+          '\x3c/div>' +
+          '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">' +
+            '\x3cdiv class="px-2.5 py-1.5 rounded-xl border ' + (oi.code === 'DITERIMA_P1' ? 'bg-emerald-100/80 border-emerald-400' : 'bg-slate-50 border-slate-200') + '">' +
+              '\x3cspan class="text-[9.5px] font-black text-emerald-700">PILIHAN 1:\x3c/span> \x3cb class="text-slate-900">' + escHtml(sb.ptn1Nama) + '\x3c/b> — \x3cspan class="text-emerald-800 font-bold">' + escHtml(sb.prodi1Nama) + ' (' + escHtml(sb.prodi1Jenjang || 'S1') + ')\x3c/span>' +
+            '\x3c/div>' +
+            (hasP2
+              ? '\x3cdiv class="px-2.5 py-1.5 rounded-xl border ' + (oi.code === 'DITERIMA_P2' ? 'bg-blue-100/80 border-blue-400' : 'bg-slate-50 border-slate-200') + '">' +
+                  '\x3cspan class="text-[9.5px] font-black text-blue-700">PILIHAN 2:\x3c/span> \x3cb class="text-slate-900">' + escHtml(sb.ptn2Nama) + '\x3c/b> — \x3cspan class="text-blue-800 font-bold">' + escHtml(sb.prodi2Nama) + ' (' + escHtml(sb.prodi2Jenjang || 'S1') + ')\x3c/span>' +
+                '\x3c/div>'
+              : '\x3cdiv class="px-2.5 py-1.5 rounded-xl border border-dashed border-slate-200 text-slate-400 italic">Pilihan 2: Tidak memilih\x3c/div>') +
+          '\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+          '\x3cbutton type="button" onclick="setSnbpStudentOutcome(\'' + escHtml(st.id) + '\',\'DITERIMA_P1\')" class="h-8 px-2.5 rounded-xl font-black text-[11px] cursor-pointer transition-all ' + (oi.code === 'DITERIMA_P1' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300') + '">🏆 Diterima Pil 1\x3c/button>' +
+          (hasP2 ? '\x3cbutton type="button" onclick="setSnbpStudentOutcome(\'' + escHtml(st.id) + '\',\'DITERIMA_P2\')" class="h-8 px-2.5 rounded-xl font-black text-[11px] cursor-pointer transition-all ' + (oi.code === 'DITERIMA_P2' ? 'bg-blue-600 text-white shadow-sm' : 'bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-300') + '">🏆 Diterima Pil 2\x3c/button>' : '') +
+          '\x3cbutton type="button" onclick="setSnbpStudentOutcome(\'' + escHtml(st.id) + '\',\'TIDAK_DITERIMA\')" class="h-8 px-2.5 rounded-xl font-black text-[11px] cursor-pointer transition-all ' + (oi.code === 'TIDAK_DITERIMA' ? 'bg-rose-600 text-white shadow-sm' : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200') + '">✖ Tidak Lolos\x3c/button>' +
+          (oi.code ? '\x3cbutton type="button" onclick="setSnbpStudentOutcome(\'' + escHtml(st.id) + '\',\'\')" title="Reset status" class="h-8 px-2 rounded-xl bg-white hover:bg-slate-100 text-slate-500 border border-slate-300 font-black text-[11px] cursor-pointer">↺\x3c/button>' : '') +
+        '\x3c/div>' +
+      '\x3c/div>';
+    }).join('') + '\x3c/div>';
+  }
+}
+
+window.exportSnbpAcceptedExcel = async function() {
+  var acc = getSnbpAcceptedRows();
+  if (!acc.length) return showAlert('Belum Ada Murid Diterima', 'Tandai terlebih dahulu murid yang diterima SNBP sebelum mengekspor.', 'info');
+  await ensureXlsxLoaded();
+  var yrNum = getSnbpYearTitleNumber();
+  var sorted = acc.slice().sort(function(a, b) {
+    return (a.outcome.ptn || '').localeCompare(b.outcome.ptn || '', 'id') ||
+      (a.outcome.prodi || '').localeCompare(b.outcome.prodi || '', 'id') ||
+      (a.student.name || '').localeCompare(b.student.name || '', 'id');
+  });
+  var wb = XLSX.utils.book_new();
+  var rows1 = [['No','Nama Murid','Kelas','NISN','No. Peserta SNBP','Rumpun','Diterima Di','Perguruan Tinggi Negeri (PTN)','Program Studi','Jenjang','WA Murid','Nama Orang Tua','WA Orang Tua']].concat(
+    sorted.map(function(r, idx) {
+      return [idx + 1, r.student.name, r.student.classId, r.student.nisn || '', r.sub.noPesertaSnbp || '', r.student.rumpun || '', 'Pilihan ' + r.outcome.pilNum, r.outcome.ptn, r.outcome.prodi, r.outcome.jenjang, r.sub.waSiswa || '', r.sub.namaOrtu || '', r.sub.waOrtu || ''];
+    })
+  );
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows1), 'Murid Diterima SNBP');
+
+  var ptnMap = {};
+  sorted.forEach(function(r) {
+    var k = r.outcome.ptn || 'LAINNYA';
+    if (!ptnMap[k]) ptnMap[k] = { ptn: k, total: 0, p1: 0, p2: 0 };
+    ptnMap[k].total++;
+    if (r.outcome.pilNum === 2) ptnMap[k].p2++; else ptnMap[k].p1++;
+  });
+  var ptnArr = Object.values(ptnMap).sort(function(a, b) { return (b.total - a.total) || a.ptn.localeCompare(b.ptn, 'id'); });
+  var rows2 = [['No','Perguruan Tinggi Negeri (PTN)','Pilihan 1','Pilihan 2','Total Diterima']].concat(
+    ptnArr.map(function(p, i) { return [i + 1, p.ptn, p.p1, p.p2, p.total]; })
+  );
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows2), 'Rekap per PTN');
+  XLSX.writeFile(wb, 'Laporan_Diterima_SNBP_' + yrNum + '_SMAN10_Bekasi.xlsx');
+};
+
+function generateSnbpAcceptedWaText(opts) {
+  opts = opts || {};
+  var acc = getSnbpAcceptedRows();
+  var allRows = buildSnbpMergedStudentRows();
+  var cntFinal = allRows.filter(function(r) { return r.status === 'FINAL'; }).length;
+  var yrNum = getSnbpYearTitleNumber();
+  var ta = activeYear ? String(activeYear.tahunAjaran || '') : '';
+  var groupBy = opts.groupBy || 'ptn';
+  var incStats = opts.includeStats !== false;
+  var incJenjang = opts.includeJenjang !== false;
+  var incPil = Boolean(opts.includePil);
+  var incGreeting = opts.includeGreeting !== false;
+
+  var cntP1 = acc.filter(function(r) { return r.outcome.pilNum === 1; }).length;
+  var cntP2 = acc.filter(function(r) { return r.outcome.pilNum === 2; }).length;
+  var ptnCounts = {};
+  acc.forEach(function(r) {
+    var k = r.outcome.ptn || 'LAINNYA';
+    ptnCounts[k] = (ptnCounts[k] || 0) + 1;
+  });
+  var uniquePtnCount = Object.keys(ptnCounts).length;
+
+  var lines = [];
+  if (incGreeting) {
+    lines.push("Assalamu'alaikum Wr. Wb. / Selamat Pagi/Siang,");
+    lines.push('');
+  }
+  lines.push('🎓 *LAPORAN KELULUSAN SNBP ' + yrNum + '*');
+  lines.push('*SMA NEGERI 10 BEKASI*' + (ta ? (' (TA ' + ta + ')') : ''));
+  lines.push('Tanggal: ' + getTodayIndoDate());
+  lines.push('');
+
+  if (incStats) {
+    lines.push('📊 *RINGKASAN HASIL:*');
+    lines.push('• Total Murid Diterima: *' + acc.length + ' Murid*' + (cntFinal > 0 ? (' (dari ' + cntFinal + ' finalisasi)') : ''));
+    lines.push('• Diterima Pilihan 1: *' + cntP1 + '* | Pilihan 2: *' + cntP2 + '*');
+    lines.push('• Sebaran Perguruan Tinggi: *' + uniquePtnCount + ' PTN*');
+    lines.push('');
+  }
+
+  lines.push('🏆 *DAFTAR MURID DITERIMA SNBP ' + yrNum + ':*');
+  if (groupBy === 'ptn') {
+    var gMap = {};
+    acc.forEach(function(r) {
+      var k = r.outcome.ptn || 'LAINNYA';
+      if (!gMap[k]) gMap[k] = [];
+      gMap[k].push(r);
+    });
+    var keys = Object.keys(gMap).sort(function(a, b) { return (gMap[b].length - gMap[a].length) || a.localeCompare(b, 'id'); });
+    keys.forEach(function(k, gi) {
+      var list = gMap[k].slice().sort(function(a, b) { return (a.outcome.prodi || '').localeCompare(b.outcome.prodi || '', 'id') || (a.student.name || '').localeCompare(b.student.name || '', 'id'); });
+      lines.push('');
+      lines.push('*' + (gi + 1) + '. ' + k + ' (' + list.length + ' Murid)*');
+      list.forEach(function(r, idx) {
+        var jnj = incJenjang ? (' (' + (r.outcome.jenjang || 'S1') + ')') : '';
+        var pilTag = incPil ? (' [Pil ' + r.outcome.pilNum + ']') : '';
+        lines.push('   ' + (idx + 1) + '. ' + r.student.name + ' (' + r.student.classId + ') — ' + r.outcome.prodi + jnj + pilTag);
+      });
+    });
+  } else if (groupBy === 'kelas') {
+    var kMap = {};
+    acc.forEach(function(r) {
+      var k = r.student.classId || 'TANPA KELAS';
+      if (!kMap[k]) kMap[k] = [];
+      kMap[k].push(r);
+    });
+    var kKeys = Object.keys(kMap).sort(function(a, b) { return a.localeCompare(b, 'id', { numeric: true }); });
+    kKeys.forEach(function(k) {
+      var list = kMap[k].slice().sort(function(a, b) { return (a.student.name || '').localeCompare(b.student.name || '', 'id'); });
+      lines.push('');
+      lines.push('*Kelas ' + k + ' (' + list.length + ' Murid)*');
+      list.forEach(function(r, idx) {
+        var jnj = incJenjang ? (' (' + (r.outcome.jenjang || 'S1') + ')') : '';
+        var pilTag = incPil ? (' [Pil ' + r.outcome.pilNum + ']') : '';
+        lines.push('   ' + (idx + 1) + '. ' + r.student.name + ' — ' + r.outcome.ptn + ' | ' + r.outcome.prodi + jnj + pilTag);
+      });
+    });
+  } else {
+    var flat = acc.slice().sort(function(a, b) { return (a.student.name || '').localeCompare(b.student.name || '', 'id'); });
+    lines.push('');
+    flat.forEach(function(r, idx) {
+      var jnj = incJenjang ? (' (' + (r.outcome.jenjang || 'S1') + ')') : '';
+      var pilTag = incPil ? (' [Pil ' + r.outcome.pilNum + ']') : '';
+      lines.push((idx + 1) + '. *' + r.student.name + '* (' + r.student.classId + ') — ' + r.outcome.ptn + ' | ' + r.outcome.prodi + jnj + pilTag);
+    });
+  }
+
+  if (incGreeting) {
+    lines.push('');
+    lines.push('Selamat dan sukses kepada seluruh murid yang telah diterima di PTN impian melalui jalur SNBP ' + yrNum + '! Mohon segera memantau jadwal registrasi / daftar ulang di laman resmi PTN masing-masing.');
+    lines.push('');
+    lines.push("_Wassalamu'alaikum Wr. Wb._");
+    lines.push('_Guru Bimbingan dan Konseling / Konselor SMA Negeri 10 Bekasi_');
+  }
+  return lines.join('\n');
+}
+
+window.refreshSnbpWaPreview = function() {
+  var ta = document.getElementById('snbp-wa-preview');
+  if (!ta) return;
+  var gbEl = document.getElementById('snbp-wa-group');
+  ta.value = generateSnbpAcceptedWaText({
+    groupBy: gbEl ? gbEl.value : 'ptn',
+    includeStats: Boolean(document.getElementById('snbp-wa-stats') && document.getElementById('snbp-wa-stats').checked),
+    includeJenjang: Boolean(document.getElementById('snbp-wa-jenjang') && document.getElementById('snbp-wa-jenjang').checked),
+    includePil: Boolean(document.getElementById('snbp-wa-pil') && document.getElementById('snbp-wa-pil').checked),
+    includeGreeting: Boolean(document.getElementById('snbp-wa-greet') && document.getElementById('snbp-wa-greet').checked)
+  });
+};
+
+window.copySnbpWaReportText = function() {
+  var ta = document.getElementById('snbp-wa-preview');
+  if (!ta || !ta.value.trim()) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(function() {
+      showAlert('Tersalin!', 'Teks laporan WhatsApp berhasil disalin. Silakan tempel (Paste) langsung ke grup/chat WA.', 'success');
+    }).catch(function() {
+      ta.select(); document.execCommand('copy');
+      showAlert('Tersalin!', 'Teks laporan WhatsApp berhasil disalin.', 'success');
+    });
+  } else {
+    ta.select(); document.execCommand('copy');
+    showAlert('Tersalin!', 'Teks laporan WhatsApp berhasil disalin.', 'success');
+  }
+};
+
+window.sendSnbpWaReportDirect = function() {
+  var ta = document.getElementById('snbp-wa-preview');
+  if (!ta || !ta.value.trim()) return;
+  window.open('https://wa.me/?text=' + encodeURIComponent(ta.value), '_blank');
+};
+
+window.openSnbpAcceptedWaModal = function() {
+  var acc = getSnbpAcceptedRows();
+  if (!acc.length) {
+    return showAlert('Belum Ada Murid Diterima', 'Tandai terlebih dahulu minimal 1 murid yang diterima SNBP di tab "✏️ Tandai Hasil SNBP".', 'info');
+  }
+  document.getElementById('modal-container').innerHTML =
+    '\x3cdiv class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl flex flex-col overflow-hidden" style="max-height:92dvh;">' +
+      '\x3cdiv class="bg-emerald-800 px-4 py-3.5 text-white flex items-center justify-between gap-2 shrink-0">' +
+        '\x3cdiv>\x3ch3 class="font-black text-sm sm:text-base">💬 Laporan Kelulusan SNBP (Format Chat WhatsApp)\x3c/h3>\x3cp class="text-[11px] text-emerald-100 mt-0.5">' + acc.length + ' murid diterima siap disalin atau dikirim langsung ke WhatsApp.\x3c/p>\x3c/div>' +
+        '\x3cbutton type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-lg bg-emerald-900 hover:bg-emerald-950 font-bold cursor-pointer">✕\x3c/button>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-4 space-y-3 bg-slate-50 text-xs overflow-y-auto flex-1">' +
+        '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+          '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Pengelompokan Daftar:\x3c/label>\x3cselect id="snbp-wa-group" onchange="refreshSnbpWaPreview()" class="w-full h-9 px-2.5 border rounded-xl bg-white font-bold">\x3coption value="ptn" selected>🏫 Dikelompokkan per Kampus (PTN)\x3c/option>\x3coption value="kelas">🏛️ Dikelompokkan per Kelas\x3c/option>\x3coption value="nama">📋 Daftar Urut Bernomor (Abjad)\x3c/option>\x3c/select>\x3c/div>' +
+          '\x3cdiv class="grid grid-cols-2 gap-1.5 items-center pt-1 sm:pt-4">' +
+            '\x3clabel class="flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">\x3cinput type="checkbox" id="snbp-wa-stats" checked onchange="refreshSnbpWaPreview()" class="accent-emerald-600"> Ringkasan\x3c/label>' +
+            '\x3clabel class="flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">\x3cinput type="checkbox" id="snbp-wa-jenjang" checked onchange="refreshSnbpWaPreview()" class="accent-emerald-600"> Jenjang\x3c/label>' +
+            '\x3clabel class="flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">\x3cinput type="checkbox" id="snbp-wa-pil" onchange="refreshSnbpWaPreview()" class="accent-emerald-600"> Label Pil 1/2\x3c/label>' +
+            '\x3clabel class="flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">\x3cinput type="checkbox" id="snbp-wa-greet" checked onchange="refreshSnbpWaPreview()" class="accent-emerald-600"> Salam Formal\x3c/label>' +
+          '\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv>' +
+          '\x3clabel class="block font-bold text-slate-700 mb-1">Pratinjau Teks WhatsApp (bisa diedit langsung sebelum disalin):\x3c/label>' +
+          '\x3ctextarea id="snbp-wa-preview" rows="13" class="w-full p-3 border border-slate-300 rounded-xl bg-white font-mono text-[11.5px] leading-relaxed focus:outline-none focus:border-emerald-600">\x3c/textarea>' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-3 bg-white border-t flex flex-wrap items-center justify-between gap-2 shrink-0">' +
+        '\x3cbutton type="button" onclick="closeModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-xs cursor-pointer">Tutup\x3c/button>' +
+        '\x3cdiv class="flex flex-wrap gap-2">' +
+          '\x3cbutton type="button" onclick="copySnbpWaReportText()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-black text-xs cursor-pointer">📋 Salin Teks WA\x3c/button>' +
+          '\x3cbutton type="button" onclick="sendSnbpWaReportDirect()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs shadow-sm cursor-pointer">💬 Kirim ke WhatsApp\x3c/button>' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+  document.getElementById('modal-container').classList.remove('hidden');
+  refreshSnbpWaPreview();
+};
+
+window.openSnbpAcceptedPdfModal = function() {
+  var acc = getSnbpAcceptedRows();
+  if (!acc.length) {
+    return showAlert('Belum Ada Murid Diterima', 'Tandai terlebih dahulu minimal 1 murid yang diterima SNBP di tab "✏️ Tandai Hasil SNBP".', 'info');
+  }
+  var yrNum = getSnbpYearTitleNumber();
+  document.getElementById('modal-container').innerHTML =
+    '\x3cdiv class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">' +
+      '\x3cdiv class="bg-slate-900 px-4 py-3.5 text-white flex items-center justify-between gap-2">' +
+        '\x3cdiv>\x3ch3 class="font-black text-sm">📄 Cetak / Simpan Laporan Kelulusan SNBP (PDF A4)\x3c/h3>\x3cp class="text-[11px] text-slate-300 mt-0.5">' + acc.length + ' murid diterima • format A4 bersih tanpa header/footer browser.\x3c/p>\x3c/div>' +
+        '\x3cbutton type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold cursor-pointer">✕\x3c/button>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-4 space-y-3 bg-slate-50 text-xs">' +
+        '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Judul Laporan:\x3c/label>\x3cinput id="snbp-pdf-judul" value="LAPORAN HASIL KELULUSAN SNBP TAHUN ' + escHtml(yrNum) + '" class="w-full p-2.5 border rounded-xl font-bold bg-white">\x3c/div>' +
+        '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+          '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Urutan / Pengelompokan Tabel:\x3c/label>\x3cselect id="snbp-pdf-sort" class="w-full h-10 px-2.5 border rounded-xl font-bold bg-white">\x3coption value="ptn" selected>Urut per PTN (Kampus)\x3c/option>\x3coption value="kelas">Urut per Kelas\x3c/option>\x3coption value="nama">Urut Abjad Nama\x3c/option>\x3c/select>\x3c/div>' +
+          '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Tanggal Laporan:\x3c/label>\x3cinput id="snbp-pdf-tgl" value="' + escHtml(getTodayIndoDate()) + '" class="w-full h-10 px-2.5 border rounded-xl font-bold bg-white">\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="space-y-1.5 bg-white p-3 rounded-xl border">' +
+          '\x3clabel class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">\x3cinput type="checkbox" id="snbp-pdf-kop" checked class="accent-emerald-600"> Tampilkan Kop Surat &amp; Logo Sekolah (dari Pengaturan SK)\x3c/label>' +
+          '\x3clabel class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">\x3cinput type="checkbox" id="snbp-pdf-rekap" checked class="accent-emerald-600"> Sertakan Ringkasan Statistik &amp; Rekap Sebaran per PTN\x3c/label>' +
+          '\x3clabel class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">\x3cinput type="checkbox" id="snbp-pdf-nisn" class="accent-emerald-600"> Tampilkan Kolom NISN &amp; No. Peserta SNBP\x3c/label>' +
+          '\x3clabel class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">\x3cinput type="checkbox" id="snbp-pdf-ttd" checked class="accent-emerald-600"> Sertakan Blok Tanda Tangan (Kepala Sekolah &amp; Guru BK/Konselor)\x3c/label>' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-3 bg-white border-t flex items-center justify-between gap-2">' +
+        '\x3cbutton type="button" onclick="closeModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-xs cursor-pointer">Batal\x3c/button>' +
+        '\x3cbutton type="button" onclick="launchSnbpAcceptedPdfPrint()" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-black text-xs shadow-sm cursor-pointer">📄 Buka Pratinjau &amp; Simpan PDF (A4)\x3c/button>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+  document.getElementById('modal-container').classList.remove('hidden');
+};
+
+window.launchSnbpAcceptedPdfPrint = function() {
+  var opts = {
+    judul: (document.getElementById('snbp-pdf-judul') && document.getElementById('snbp-pdf-judul').value.trim()) || ('LAPORAN HASIL KELULUSAN SNBP TAHUN ' + getSnbpYearTitleNumber()),
+    sortBy: (document.getElementById('snbp-pdf-sort') && document.getElementById('snbp-pdf-sort').value) || 'ptn',
+    tanggal: (document.getElementById('snbp-pdf-tgl') && document.getElementById('snbp-pdf-tgl').value.trim()) || getTodayIndoDate(),
+    useKop: Boolean(document.getElementById('snbp-pdf-kop') && document.getElementById('snbp-pdf-kop').checked),
+    includeRekap: Boolean(document.getElementById('snbp-pdf-rekap') && document.getElementById('snbp-pdf-rekap').checked),
+    includeNisn: Boolean(document.getElementById('snbp-pdf-nisn') && document.getElementById('snbp-pdf-nisn').checked),
+    includeTtd: Boolean(document.getElementById('snbp-pdf-ttd') && document.getElementById('snbp-pdf-ttd').checked)
+  };
+  closeModal();
+  openSnbpAcceptedPdfPrintWindow(opts);
+};
+
+function openSnbpAcceptedPdfPrintWindow(opts) {
+  var acc = getSnbpAcceptedRows();
+  if (!acc.length) return showAlert('Kosong', 'Belum ada murid diterima SNBP.', 'info');
+  var allRows = buildSnbpMergedStudentRows();
+  var cntTotal = allRows.length;
+  var cntFinal = allRows.filter(function(r) { return r.status === 'FINAL'; }).length;
+  var cntP1 = acc.filter(function(r) { return r.outcome.pilNum === 1; }).length;
+  var cntP2 = acc.filter(function(r) { return r.outcome.pilNum === 2; }).length;
+  var pctElig = cntTotal > 0 ? ((acc.length / cntTotal) * 100).toFixed(1) : '0.0';
+
+  var sorted = acc.slice().sort(function(a, b) {
+    if (opts.sortBy === 'kelas') {
+      return (a.student.classId || '').localeCompare(b.student.classId || '', 'id', { numeric: true }) || (a.student.name || '').localeCompare(b.student.name || '', 'id');
+    }
+    if (opts.sortBy === 'nama') {
+      return (a.student.name || '').localeCompare(b.student.name || '', 'id');
+    }
+    return (a.outcome.ptn || '').localeCompare(b.outcome.ptn || '', 'id') || (a.outcome.prodi || '').localeCompare(b.outcome.prodi || '', 'id') || (a.student.name || '').localeCompare(b.student.name || '', 'id');
+  });
+
+  var ptnMap = {};
+  sorted.forEach(function(r) {
+    var k = r.outcome.ptn || 'LAINNYA';
+    ptnMap[k] = (ptnMap[k] || 0) + 1;
+  });
+  var ptnEntries = Object.keys(ptnMap).map(function(k) { return { ptn: k, cnt: ptnMap[k] }; })
+    .sort(function(a, b) { return (b.cnt - a.cnt) || a.ptn.localeCompare(b.ptn, 'id'); });
+
+  var sk = Object.assign({}, DEFAULT_SK_CONFIG, appState.skConfig || {});
+  var cfg = snbpAdminState.snbpConfig || (appState.settings && appState.settings.snbpConfig) || {};
+  var sr = normalizeSnbpSuratConfig(cfg.surat);
+  var taLabel = activeYear ? String(activeYear.tahunAjaran || '') : '';
+  var yrNum = getSnbpYearTitleNumber();
+
+  var kopHtml = opts.useKop
+    ? ('\x3ctable class="kop">\x3ctr>' +
+        (sk.logo ? '\x3ctd style="width:66px;text-align:center;vertical-align:middle;">\x3cimg src="' + sk.logo + '" style="max-height:60px;max-width:60px;">\x3c/td>' : '') +
+        '\x3ctd class="kop-txt">' +
+          '\x3cdiv style="font-size:10.5pt;font-weight:bold;">' + escHtml(sk.kop1) + '\x3c/div>' +
+          '\x3cdiv style="font-size:10.5pt;font-weight:bold;">' + escHtml(sk.kop2) + '\x3c/div>' +
+          '\x3cdiv style="font-size:13pt;font-weight:bold;letter-spacing:.3px;">' + escHtml(sk.kop3) + '\x3c/div>' +
+          '\x3cdiv style="font-size:8pt;">' + escHtml(sk.kop4) + '\x3c/div>' +
+        '\x3c/td>' +
+        (sk.logo ? '\x3ctd style="width:66px;">\x3c/td>' : '') +
+      '\x3c/tr>\x3c/table>')
+    : '';
+
+  var rekapHtml = opts.includeRekap
+    ? ('\x3cdiv class="kpi-grid">' +
+        '\x3cdiv class="kpi">\x3cdiv class="kpi-l">MURID ELIGIBLE\x3c/div>\x3cdiv class="kpi-v">' + cntTotal + '\x3c/div>\x3c/div>' +
+        '\x3cdiv class="kpi">\x3cdiv class="kpi-l">FINALISASI SNBP\x3c/div>\x3cdiv class="kpi-v">' + cntFinal + '\x3c/div>\x3c/div>' +
+        '\x3cdiv class="kpi kpi-hi">\x3cdiv class="kpi-l">DITERIMA SNBP\x3c/div>\x3cdiv class="kpi-v">' + acc.length + ' \x3cspan style="font-size:8.5pt;font-weight:700;">(' + pctElig + '%)\x3c/span>\x3c/div>\x3c/div>' +
+        '\x3cdiv class="kpi">\x3cdiv class="kpi-l">PIL 1 / PIL 2\x3c/div>\x3cdiv class="kpi-v">' + cntP1 + ' / ' + cntP2 + '\x3c/div>\x3c/div>' +
+        '\x3cdiv class="kpi">\x3cdiv class="kpi-l">JUMLAH PTN\x3c/div>\x3cdiv class="kpi-v">' + ptnEntries.length + '\x3c/div>\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="ptn-strip">' +
+        '\x3cdiv class="ptn-strip-ttl">Rekap Sebaran Perguruan Tinggi Negeri (PTN):\x3c/div>' +
+        '\x3cdiv class="ptn-pills">' + ptnEntries.map(function(p) {
+          return '\x3cspan class="ptn-pill">' + escHtml(p.ptn) + ': \x3cb>' + p.cnt + '\x3c/b>\x3c/span>';
+        }).join('') + '\x3c/div>' +
+      '\x3c/div>')
+    : '';
+
+  var theadCols = '\x3cth style="width:28px;">No\x3c/th>\x3cth>Nama Murid\x3c/th>\x3cth style="width:46px;">Kelas\x3c/th>' +
+    (opts.includeNisn ? '\x3cth style="width:82px;">NISN / No.SNBP\x3c/th>' : '') +
+    '\x3cth>Perguruan Tinggi Negeri (PTN)\x3c/th>\x3cth>Program Studi\x3c/th>\x3cth style="width:44px;">Jenjang\x3c/th>\x3cth style="width:42px;">Pil.\x3c/th>';
+
+  var tbodyRows = sorted.map(function(r, idx) {
+    return '\x3ctr>' +
+      '\x3ctd style="text-align:center;">' + (idx + 1) + '\x3c/td>' +
+      '\x3ctd style="font-weight:bold;">' + escHtml(r.student.name) + '\x3c/td>' +
+      '\x3ctd style="text-align:center;font-weight:bold;">' + escHtml(r.student.classId) + '\x3c/td>' +
+      (opts.includeNisn ? '\x3ctd style="font-family:monospace;font-size:8pt;text-align:center;">' + escHtml(r.student.nisn || '-') + (r.sub.noPesertaSnbp ? ('\x3cbr>' + escHtml(r.sub.noPesertaSnbp)) : '') + '\x3c/td>' : '') +
+      '\x3ctd>' + escHtml(r.outcome.ptn) + '\x3c/td>' +
+      '\x3ctd style="font-weight:600;">' + escHtml(r.outcome.prodi) + '\x3c/td>' +
+      '\x3ctd style="text-align:center;">' + escHtml(r.outcome.jenjang || 'S1') + '\x3c/td>' +
+      '\x3ctd style="text-align:center;font-weight:bold;">P' + r.outcome.pilNum + '\x3c/td>' +
+    '\x3c/tr>';
+  }).join('');
+
+  var ttdHtml = opts.includeTtd
+    ? ('\x3ctable class="ttd-tbl">\x3ctr>' +
+        '\x3ctd>' +
+          '\x3cdiv>Mengetahui,\x3c/div>' +
+          '\x3cdiv>Kepala ' + escHtml(sk.kop3 || 'SMA Negeri 10 Bekasi') + '\x3c/div>' +
+          '\x3cdiv style="height:56px;">\x3c/div>' +
+          '\x3cdiv style="font-weight:bold;text-decoration:underline;">' + escHtml(sk.kepalaSekolah || '(............................................)') + '\x3c/div>' +
+          (sk.nip ? '\x3cdiv style="font-size:8.5pt;">NIP. ' + escHtml(sk.nip) + '\x3c/div>' : '') +
+        '\x3c/td>' +
+        '\x3ctd>' +
+          '\x3cdiv>' + escHtml(sk.tempat || sr.tempat || 'Bekasi') + ', ' + escHtml(opts.tanggal || getTodayIndoDate()) + '\x3c/div>' +
+          '\x3cdiv>Guru Bimbingan dan Konseling / Konselor,\x3c/div>' +
+          '\x3cdiv style="height:56px;">\x3c/div>' +
+          '\x3cdiv style="font-weight:bold;text-decoration:underline;">' + escHtml(sr.namaBk || '(............................................)') + '\x3c/div>' +
+          (sr.nipBk ? '\x3cdiv style="font-size:8.5pt;">NIP. ' + escHtml(sr.nipBk) + '\x3c/div>' : '') +
+        '\x3c/td>' +
+      '\x3c/tr>\x3c/table>')
+    : '';
+
+  var docHtml =
+    '\x3c!DOCTYPE html>\x3chtml lang="id">\x3chead>\x3cmeta charset="UTF-8">' +
+    '\x3ctitle>Laporan_Diterima_SNBP_' + escHtml(yrNum) + '_SMAN10_Bekasi\x3c/title>' +
+    '\x3cstyle>' +
+      '@page{size:A4 portrait;margin:11mm 13mm;}' +
+      '*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}' +
+      'body{font-family:"Segoe UI",Arial,sans-serif;font-size:9pt;color:#0f172a;margin:0;padding:0;line-height:1.35;}' +
+      '.kop{width:100%;border-bottom:3px double #0f172a;padding-bottom:6px;margin-bottom:10px;border-collapse:collapse;font-family:"Times New Roman",Times,serif;}' +
+      '.kop-txt{text-align:center;line-height:1.2;}' +
+      '.judul{text-align:center;font-weight:900;font-size:12pt;margin:4px 0 2px;letter-spacing:.3px;text-transform:uppercase;}' +
+      '.subjudul{text-align:center;font-size:9pt;font-weight:700;color:#475569;margin:0 0 10px;}' +
+      '.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px;}' +
+      '.kpi{border:1px solid #cbd5e1;border-radius:8px;padding:6px 8px;text-align:center;background:#f8fafc;}' +
+      '.kpi-hi{border-color:#10b981;background:#ecfdf5;color:#065f46;}' +
+      '.kpi-l{font-size:7pt;font-weight:800;color:#64748b;letter-spacing:.3px;}' +
+      '.kpi-hi .kpi-l{color:#047857;}' +
+      '.kpi-v{font-size:12pt;font-weight:900;margin-top:2px;}' +
+      '.ptn-strip{border:1px solid #cbd5e1;border-radius:8px;padding:7px 10px;margin-bottom:10px;background:#f8fafc;break-inside:avoid;}' +
+      '.ptn-strip-ttl{font-size:8pt;font-weight:800;color:#334155;margin-bottom:4px;}' +
+      '.ptn-pills{display:flex;flex-wrap:wrap;gap:4px;}' +
+      '.ptn-pill{display:inline-block;padding:2px 7px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;font-size:7.8pt;color:#1e293b;}' +
+      '.data-tbl{width:100%;border-collapse:collapse;font-size:8.4pt;}' +
+      '.data-tbl thead{display:table-header-group;}' +
+      '.data-tbl tr{break-inside:avoid;page-break-inside:avoid;}' +
+      '.data-tbl th,.data-tbl td{border:1px solid #94a3b8;padding:4.5px 6px;vertical-align:top;}' +
+      '.data-tbl th{background:#0f172a;color:#fff;font-weight:800;text-align:center;font-size:8pt;}' +
+      '.data-tbl tbody tr:nth-child(even){background:#f8fafc;}' +
+      '.ttd-tbl{width:100%;border-collapse:collapse;margin-top:18px;break-inside:avoid;page-break-inside:avoid;font-family:"Times New Roman",Times,serif;font-size:9.5pt;}' +
+      '.ttd-tbl td{width:50%;text-align:center;vertical-align:top;padding:0 12px;}' +
+      '.foot{margin-top:12px;padding-top:6px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:7.5pt;color:#64748b;}' +
+      '@media screen{body{background:#cbd5e1;padding:18px;}.page-sheet{background:#fff;width:210mm;min-height:297mm;margin:0 auto;padding:12mm 14mm;box-shadow:0 12px 32px rgba(0,0,0,.22);border-radius:6px;}.no-print-bar{width:210mm;margin:0 auto 12px;background:#0f172a;color:#fff;padding:10px 14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;}}' +
+      '@media print{html,body{background:#fff;margin:0;padding:0;}.no-print-bar{display:none!important;}.page-sheet{width:auto;min-height:auto;margin:0;padding:0;box-shadow:none;border-radius:0;}}' +
+    '\x3c/style>\x3c/head>\x3cbody>' +
+    '\x3cdiv class="no-print-bar">' +
+      '\x3cdiv>\x3cdiv style="font-weight:900;font-size:12.5px;">📄 Pratinjau Laporan Kelulusan SNBP (Siap Simpan PDF A4)\x3c/div>\x3cdiv style="font-size:10.5px;color:#cbd5e1;">Pilih Tujuan: \x3cb>Simpan sebagai PDF\x3c/b> • Ukuran Kertas: \x3cb>A4\x3c/b> • Centang \x3cb>Grafis Latar Belakang\x3c/b>.\x3c/div>\x3c/div>' +
+      '\x3cdiv style="display:flex;gap:8px;flex-shrink:0;">' +
+        '\x3cbutton type="button" onclick="window.print()" style="padding:8px 14px;background:#10b981;color:#fff;border:none;border-radius:8px;font-weight:900;font-size:12px;cursor:pointer;">📥 Simpan PDF / Cetak (A4)\x3c/button>' +
+        '\x3cbutton type="button" onclick="window.close()" style="padding:8px 12px;background:#334155;color:#fff;border:none;border-radius:8px;font-weight:800;font-size:12px;cursor:pointer;">Tutup\x3c/button>' +
+      '\x3c/div>' +
+    '\x3c/div>' +
+    '\x3cdiv class="page-sheet">' +
+      kopHtml +
+      '\x3cdiv class="judul">' + escHtml(opts.judul) + '\x3c/div>' +
+      '\x3cdiv class="subjudul">TAHUN PELAJARAN ' + escHtml(taLabel || '-') + ' • TOTAL DITERIMA: ' + acc.length + ' MURID\x3c/div>' +
+      rekapHtml +
+      '\x3ctable class="data-tbl">\x3cthead>\x3ctr>' + theadCols + '\x3c/tr>\x3c/thead>\x3ctbody>' + tbodyRows + '\x3c/tbody>\x3c/table>' +
+      ttdHtml +
+      '\x3cdiv class="foot">\x3cspan>Dicetak pada ' + escHtml(opts.tanggal || getTodayIndoDate()) + ' • SMA Negeri 10 Bekasi\x3c/span>\x3cspan>ELIGIO ' + escHtml(APP_VERSION) + ' • by onnino © 2026\x3c/span>\x3c/div>' +
+    '\x3c/div>' +
+    '\x3c/body>\x3c/html>';
+
+  isPrintingSK = true;
+  if (typeof hideCaptureShield === 'function') hideCaptureShield();
+  var w = window.open('', '_blank');
+  if (w && w.document) {
+    w.document.open();
+    w.document.write(docHtml);
+    w.document.close();
+    setTimeout(function() { try { w.focus(); } catch (e) {} isPrintingSK = false; }, 450);
+  } else {
+    isPrintingSK = false;
+    showAlert('Pop-up Diblokir', 'Izinkan pop-up browser agar pratinjau & unduhan Laporan PDF dapat dibuka.', 'warning');
+  }
+}
+
 function renderSnbpAdmin(c) {
   if (!activeYear) return;
   if ((!snbpAdminState.loaded || snbpAdminState.yearId !== activeYear.spreadsheetId) && !snbpAdminState.loading) {
@@ -13860,6 +14612,8 @@ function renderSnbpAdmin(c) {
   var cntFinal = rows.filter(function(r) { return r.status === 'FINAL'; }).length;
   var cntDraft = rows.filter(function(r) { return r.status === 'DRAFT'; }).length;
   var cntBelum = Math.max(0, cntTotal - cntFinal - cntDraft);
+  var acceptedRows = getSnbpAcceptedRows();
+  var cntDiterima = acceptedRows.length;
 
   var tabBtn = function(k, icon, lbl) {
     var act = snbpAdminSubTab === k;
@@ -13895,6 +14649,8 @@ function renderSnbpAdmin(c) {
               '\x3coption value="FINAL"' + (snbpAdminState.statusFilter==='FINAL'?' selected':'') + '>✅ Final\x3c/option>' +
               '\x3coption value="DRAFT"' + (snbpAdminState.statusFilter==='DRAFT'?' selected':'') + '>⏳ Menunggu Upload\x3c/option>' +
               '\x3coption value="BELUM"' + (snbpAdminState.statusFilter==='BELUM'?' selected':'') + '>⭕ Belum Isi\x3c/option>' +
+              '\x3coption value="DITERIMA"' + (snbpAdminState.statusFilter==='DITERIMA'?' selected':'') + '>🏆 Diterima SNBP (' + cntDiterima + ')\x3c/option>' +
+              '\x3coption value="TIDAK_DITERIMA"' + (snbpAdminState.statusFilter==='TIDAK_DITERIMA'?' selected':'') + '>✖ Belum Diterima\x3c/option>' +
             '\x3c/select>' +
             '\x3cselect onchange="onSnbpAdminFilterChange(null,null,this.value)" class="h-9 px-2.5 bg-white border border-slate-300 rounded-xl text-xs font-bold cursor-pointer">\x3coption value="">Semua Kelas\x3c/option>' + clsOpts + '\x3c/select>' +
           '\x3c/div>' +
@@ -13915,6 +14671,54 @@ function renderSnbpAdmin(c) {
         '\x3c/div>' +
       '\x3c/div>';
     setTimeout(renderSnbpMonitorListOnly, 0);
+  } else if (snbpAdminSubTab === 'hasil') {
+    var cntP1Acc = acceptedRows.filter(function(r) { return r.outcome.pilNum === 1; }).length;
+    var cntP2Acc = acceptedRows.filter(function(r) { return r.outcome.pilNum === 2; }).length;
+    var ptnListAcc = Array.from(new Set(acceptedRows.map(function(r) { return r.outcome.ptn; }).filter(Boolean))).sort(function(a, b) { return a.localeCompare(b, 'id'); });
+    var cntTidakAcc = rows.filter(function(r) { return r.sub && r.sub.hasilStatus === 'TIDAK_DITERIMA'; }).length;
+    var cntHasChoice = rows.filter(function(r) { return r.sub && r.sub.ptn1Nama && r.sub.prodi1Nama; }).length;
+    var cntUnmarked = Math.max(0, cntHasChoice - cntDiterima - cntTidakAcc);
+    var pctFinalAcc = cntFinal > 0 ? ((cntDiterima / cntFinal) * 100).toFixed(1) : '0.0';
+    var clsOptsH = Array.from(new Set(rows.map(function(r) { return r.student.classId; }).filter(Boolean)))
+      .sort(function(a, b) { return a.localeCompare(b, 'id', { numeric: true }); })
+      .map(function(cid) { return '\x3coption value="' + escHtml(cid) + '"' + (snbpAdminState.hasilClassFilter === cid ? ' selected' : '') + '>' + escHtml(cid) + '\x3c/option>'; }).join('');
+    var ptnOptsH = ptnListAcc.map(function(p) {
+      return '\x3coption value="' + escHtml(p) + '"' + (snbpAdminState.hasilPtnFilter === p ? ' selected' : '') + '>' + escHtml(p) + '\x3c/option>';
+    }).join('');
+    var isDitView = snbpAdminState.hasilView !== 'tandai';
+
+    bodyHtml =
+      '\x3cdiv class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 shrink-0">' +
+        '\x3cdiv class="bg-emerald-50 rounded-2xl border border-emerald-300 p-3.5">\x3cp class="text-[10px] font-black text-emerald-700">🏆 DITERIMA SNBP\x3c/p>\x3ch3 class="text-2xl font-black text-emerald-800">' + cntDiterima + ' \x3cspan class="text-xs font-bold text-emerald-600">(' + pctFinalAcc + '%)\x3c/span>\x3c/h3>\x3cp class="text-[10px] font-bold text-emerald-700 mt-0.5">Pil 1: ' + cntP1Acc + ' • Pil 2: ' + cntP2Acc + '\x3c/p>\x3c/div>' +
+        '\x3cdiv class="bg-indigo-50 rounded-2xl border border-indigo-200 p-3.5">\x3cp class="text-[10px] font-black text-indigo-700">🏫 SEBARAN PTN\x3c/p>\x3ch3 class="text-2xl font-black text-indigo-800">' + ptnListAcc.length + '\x3c/h3>\x3cp class="text-[10px] font-bold text-indigo-600 mt-0.5">Kampus tujuan diterima\x3c/p>\x3c/div>' +
+        '\x3cdiv class="bg-rose-50 rounded-2xl border border-rose-200 p-3.5">\x3cp class="text-[10px] font-black text-rose-700">✖ BELUM DITERIMA\x3c/p>\x3ch3 class="text-2xl font-black text-rose-700">' + cntTidakAcc + '\x3c/h3>\x3cp class="text-[10px] font-bold text-rose-500 mt-0.5">Ditandai tidak lolos\x3c/p>\x3c/div>' +
+        '\x3cdiv class="bg-white rounded-2xl border p-3.5">\x3cp class="text-[10px] font-black text-slate-500">⏳ BELUM DITANDAI\x3c/p>\x3ch3 class="text-2xl font-black text-slate-700">' + cntUnmarked + '\x3c/h3>\x3cp class="text-[10px] font-bold text-slate-400 mt-0.5">Dari ' + cntHasChoice + ' peserta pilihan\x3c/p>\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="bg-white rounded-2xl border flex flex-col flex-1 min-h-[360px] overflow-hidden shadow-sm">' +
+        '\x3cdiv class="p-3 border-b bg-slate-50 flex flex-col lg:flex-row gap-2.5 lg:items-center justify-between">' +
+          '\x3cdiv class="inline-flex bg-slate-200/80 p-1 rounded-xl gap-1 self-start">' +
+            '\x3cbutton type="button" onclick="setSnbpHasilView(\'diterima\')" class="px-3 py-1.5 rounded-lg text-xs font-black cursor-pointer transition-all ' + (isDitView ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900') + '">🏆 Murid Diterima (' + cntDiterima + ')\x3c/button>' +
+            '\x3cbutton type="button" onclick="setSnbpHasilView(\'tandai\')" class="px-3 py-1.5 rounded-lg text-xs font-black cursor-pointer transition-all ' + (!isDitView ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900') + '">✏️ Tandai Hasil (' + cntHasChoice + ')\x3c/button>' +
+          '\x3c/div>' +
+          '\x3cdiv class="flex flex-wrap items-center gap-1.5">' +
+            '\x3cbutton type="button" onclick="openSnbpAcceptedWaModal()" class="h-9 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black shadow-xs cursor-pointer">💬 Laporan Chat WA\x3c/button>' +
+            '\x3cbutton type="button" onclick="openSnbpAcceptedPdfModal()" class="h-9 px-3 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-black shadow-xs cursor-pointer">📄 Laporan PDF (A4)\x3c/button>' +
+            '\x3cbutton type="button" onclick="exportSnbpAcceptedExcel()" class="h-9 px-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black shadow-xs cursor-pointer">📥 Excel Diterima\x3c/button>' +
+          '\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="px-3 py-2.5 border-b bg-white flex flex-wrap items-center gap-1.5">' +
+          '\x3cinput type="text" value="' + escHtml(snbpAdminState.hasilSearch) + '" oninput="onSnbpHasilFilterChange(this.value,null,null,null,null)" placeholder="🔍 Cari nama, kelas, PTN, prodi..." class="h-9 px-3 bg-slate-50 border border-slate-300 rounded-xl text-xs flex-1 min-w-[160px] focus:bg-white">' +
+          (isDitView
+            ? ('\x3cselect onchange="onSnbpHasilFilterChange(null,this.value,null,null,null)" class="h-9 px-2.5 bg-white border border-slate-300 rounded-xl text-xs font-bold max-w-[200px] cursor-pointer">\x3coption value="">Semua PTN (' + ptnListAcc.length + ')\x3c/option>' + ptnOptsH + '\x3c/select>' +
+               '\x3cselect onchange="onSnbpHasilFilterChange(null,null,this.value,null,null)" class="h-9 px-2.5 bg-white border border-slate-300 rounded-xl text-xs font-bold cursor-pointer">\x3coption value="">Semua Kelas\x3c/option>' + clsOptsH + '\x3c/select>' +
+               '\x3cselect onchange="onSnbpHasilFilterChange(null,null,null,this.value,null)" class="h-9 px-2.5 bg-white border border-slate-300 rounded-xl text-xs font-bold cursor-pointer">\x3coption value="ALL"' + (snbpAdminState.hasilPilFilter==='ALL'?' selected':'') + '>Pil 1 &amp; 2\x3c/option>\x3coption value="P1"' + (snbpAdminState.hasilPilFilter==='P1'?' selected':'') + '>Pilihan 1\x3c/option>\x3coption value="P2"' + (snbpAdminState.hasilPilFilter==='P2'?' selected':'') + '>Pilihan 2\x3c/option>\x3c/select>' +
+               '\x3cselect onchange="setSnbpHasilGroupBy(this.value)" class="h-9 px-2.5 bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-xl text-xs font-black cursor-pointer">\x3coption value="ptn"' + (snbpAdminState.hasilGroupBy==='ptn'?' selected':'') + '>🏫 Kelompok per PTN\x3c/option>\x3coption value="kelas"' + (snbpAdminState.hasilGroupBy==='kelas'?' selected':'') + '>🏛️ Kelompok per Kelas\x3c/option>\x3coption value="nama"' + (snbpAdminState.hasilGroupBy==='nama'?' selected':'') + '>📋 Tabel Urut Abjad\x3c/option>\x3c/select>')
+            : ('\x3cselect onchange="onSnbpHasilFilterChange(null,null,this.value,null,null)" class="h-9 px-2.5 bg-white border border-slate-300 rounded-xl text-xs font-bold cursor-pointer">\x3coption value="">Semua Kelas\x3c/option>' + clsOptsH + '\x3c/select>' +
+               '\x3cselect onchange="onSnbpHasilFilterChange(null,null,null,null,this.value)" class="h-9 px-2.5 bg-white border border-slate-300 rounded-xl text-xs font-bold cursor-pointer">\x3coption value="ALL"' + (snbpAdminState.hasilMarkFilter==='ALL'?' selected':'') + '>Semua Peserta\x3c/option>\x3coption value="UNMARKED"' + (snbpAdminState.hasilMarkFilter==='UNMARKED'?' selected':'') + '>⏳ Belum Ditandai (' + cntUnmarked + ')\x3c/option>\x3coption value="DITERIMA"' + (snbpAdminState.hasilMarkFilter==='DITERIMA'?' selected':'') + '>🏆 Sudah Diterima (' + cntDiterima + ')\x3c/option>\x3coption value="TIDAK_DITERIMA"' + (snbpAdminState.hasilMarkFilter==='TIDAK_DITERIMA'?' selected':'') + '>✖ Belum Diterima (' + cntTidakAcc + ')\x3c/option>\x3c/select>')) +
+        '\x3c/div>' +
+        '\x3cdiv id="snbpHasilBodyWrap" class="flex-1 overflow-auto custom-scrollbar mob-touch-scroll bg-slate-50/40">\x3c/div>' +
+      '\x3c/div>';
+    setTimeout(renderSnbpHasilBodyOnly, 0);
   } else if (snbpAdminSubTab === 'peta') {
     var mapProdi = {};
     rows.forEach(function(r) {
@@ -14100,6 +14904,7 @@ function renderSnbpAdmin(c) {
       lockWarn +
       '\x3cdiv class="bg-white rounded-2xl border px-2.5 pt-1.5 mob-scroll-strip items-center gap-1 shrink-0">' +
         tabBtn('monitor', '📋', 'Monitoring & Rekap (' + cntFinal + '/' + cntTotal + ')') +
+        tabBtn('hasil', '🏆', 'Kelulusan & Diterima (' + cntDiterima + ')') +
         tabBtn('peta', '📊', 'Peta Pilihan PTN/Prodi') +
         tabBtn('surat', '📄', 'Template Surat Pernyataan') +
         tabBtn('config', '⚙️', 'Portal, Link & Database PTN') +
