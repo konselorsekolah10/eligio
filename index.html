@@ -6,14 +6,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='38'%3EE%3C/text%3E%3C/svg%3E">
-  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.4.1-20261230-01";</script>
+  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.4.3-20261230-01";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="eligio-build" content="v2.4.1-20261230-01">
-  <title>ELIGIO v2.4.1 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <meta name="eligio-build" content="v2.4.3-20261230-01">
+  <title>ELIGIO v2.4.3 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -202,7 +202,7 @@
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" onclick="handleLockTitleTap(event)" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.4.1</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.4.3</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -248,7 +248,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 onclick="handleSidebarBrandTap(event)" class="font-black text-slate-100 leading-tight text-base tracking-tight select-none cursor-default">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.4.1</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.4.3</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -371,10 +371,25 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v2.4.1';
-var APP_BUILD_TAG = 'v2.4.1-20261230-01';
+var APP_VERSION = 'v2.4.3';
+var APP_BUILD_TAG = 'v2.4.3-20261230-01';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v2.4.3', date: 'Des 2026', title: 'Penggabungan Cerdas Lintas Tingkat (Kelas X → XI → XII) untuk Leger Per Kelas e-Rapor',
+    items: [
+      'Menambahkan deteksi tingkat kelas otomatis (Kelas XII > Kelas XI > Kelas X) pada Smart Leger Reader, Audit Leger, dan Download Leger Bersih: ketika menggabungkan file e-Rapor per kelas lintas tingkat (mis. f_leger_X.1–X.11, f_leger_XI.1–XI.11, dan f_leger_XII.1–XII.11) meskipun rombel murid berubah saat naik kelas, ELIGIO otomatis menyatukan nilai per murid (berdasarkan NISN/NIS/Nama) dan menempatkannya pada Kelas XII terbaru.',
+      'Menghilangkan peringatan palsu "Kelas Tertukar" saat murid berpindah rombel antar tingkat (mis. X.1 → XI.3 → XII.5), sementara tetap mendeteksi tegas bila kelas tertukar di tingkat yang sama (mis. XII.1 vs XII.8).',
+      'Menambahkan kolom opsional "KELAS LAMA" (otomatis muncul bila ada perbedaan kelas X/XI dengan Kelas XII) pada sheet hasil Download Leger Bersih serta kolom "RIWAYAT KELAS" di tab Rekap_Semester agar jejak kelas asal tetap transparan.'
+    ]
+  },
+  {
+    ver: 'v2.4.2', date: 'Des 2026', title: 'Perbaikan Multi-Kolom Agama (PAIDBP/PAKDBP/PABDBP) pada Audit & Gabung Leger Sem 5 + Penamaan Rapi File Per Kelas',
+    items: [
+      'Memperbaiki bug pada Audit & Gabung Leger saat membaca file e-Rapor yang memiliki 3–4 kolom Pendidikan Agama terpisah (PAIDBP, PAKDBP Kristen, PAKDBP Katholik, PABDBP): kini kolom agama yang kosong tidak lagi menimpa nilai agama yang terisi maupun memicu peringatan palsu nilai kosong.',
+      'Menyempurnakan penggabungan file leger per kelas (mis. f_leger_XII.1.xlsx s.d. f_leger_XII.11.xlsx): label sheet pada tampilan Audit & mode Pertahankan Tata Letak kini otomatis memakai nama file/kelas (bukan "Worksheet" berulang), sedangkan mode Leger Standar Rapi langsung menyatukan seluruh kelas menjadi 1 sheet bersih per semester (SEM 1–5).'
+    ]
+  },
   {
     ver: 'v2.4.1', date: 'Des 2026', title: 'Label Sidebar "Input Nilai", Download Leger Bersih Gabung Sem 1–5 (Termasuk Sem 5 Susulan) & Kolom Tempat/Tanggal Ujian SNBT',
     items: [
@@ -3398,11 +3413,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.4.1\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.4.3\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.4.1",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.4.3",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv class="grid grid-cols-2 gap-2">' +
           '\x3cbutton type="button" onclick="Swal.close();checkStandaloneForUpdate({manual:true})" class="py-2 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg font-black text-[11px] cursor-pointer">🔍 Cek Pembaruan\x3c/button>' +
           '\x3cbutton type="button" onclick="Swal.close();forceBustCacheNow()" class="py-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg font-black text-[11px] cursor-pointer">🔄 Paksa Segarkan\x3c/button>' +
@@ -5770,6 +5785,35 @@ function normalizeClassId(raw) {
   return s;
 }
 
+function getClassGradePrefix(clsId) {
+  var nc = normalizeClassId(clsId);
+  if (nc.indexOf('XII.') === 0 || nc === 'XII') return 'XII';
+  if (nc.indexOf('XI.') === 0 || nc === 'XI') return 'XI';
+  if (nc.indexOf('X.') === 0 || nc === 'X') return 'X';
+  return '';
+}
+
+function getClassGradeTier(clsId) {
+  var gp = getClassGradePrefix(clsId);
+  if (gp === 'XII') return 3;
+  if (gp === 'XI') return 2;
+  if (gp === 'X') return 1;
+  return 0;
+}
+
+function lookupDbKelasXIIForRecord(nisn, nis, name) {
+  var cn = cleanNisn(nisn), cnis = cleanNisn(nis), cnm = cleanName(auditStripMutasiTag(name || ''));
+  var stus = appState.students || [];
+  var hit = null;
+  if (cn) hit = stus.find(function(s) { return cleanNisn(s.nisn) === cn && getClassGradeTier(s.classId) === 3; });
+  if (!hit && cnis && cnis.length >= 5) hit = stus.find(function(s) { return cleanNisn(s.nis) === cnis && getClassGradeTier(s.classId) === 3; });
+  if (!hit && cnm) {
+    var byNm = stus.filter(function(s) { return cleanName(s.name) === cnm && getClassGradeTier(s.classId) === 3; });
+    if (byNm.length === 1) hit = byNm[0];
+  }
+  return hit ? normalizeClassId(hit.classId) : '';
+}
+
 function sortClassesNatural(arr) {
   return (arr || []).sort(function(a, b) {
     var ka = typeof a === 'string' ? a : (a.id || a.name || '');
@@ -6854,12 +6898,17 @@ window.applyLegerToDatabase = function() {
     }
   });
 
-  legerParseState.records.forEach(function(r, idx) {
+  var orderedRecs = legerParseState.records.slice().sort(function(a, b) {
+    return (getClassGradeTier(b.classId) - getClassGradeTier(a.classId)) || ((b.sem || 0) - (a.sem || 0));
+  });
+  orderedRecs.forEach(function(r, idx) {
     var stu = findMatchingStudent(r);
     if (!stu && autoAdd && r.name) {
-      var mc = resolveClassId(r.classId);
+      var dbXII = lookupDbKelasXIIForRecord(r.nisn, r.nis, r.name);
+      var initCls = dbXII || normalizeClassId(r.classId) || 'XII.1';
+      var mc = resolveClassId(initCls);
       var mut = detectMutasiFromText(r.name, '');
-      stu = { id:'STU_'+Date.now()+'_'+idx+'_'+Math.floor(Math.random()*999), nisn:r.nisn||'', nis:r.nis||'', name:r.name, gender:r.gender||'-', classId:mc?mc.id:(normalizeClassId(r.classId)||'XII.1'), rumpun:mc?mc.rumpun:getDefaultRumpunId(), fase:'F', excluded:(mut.mutasiType==='KELUAR'), excludeReason:(mut.mutasiType==='KELUAR'?(mut.mutasiNote||'Mutasi Keluar'):''), mutasiType:mut.mutasiType, mutasiNote:mut.mutasiNote, grades:{}, calc:{} };
+      stu = { id:'STU_'+Date.now()+'_'+idx+'_'+Math.floor(Math.random()*999), nisn:r.nisn||'', nis:r.nis||'', name:r.name, gender:r.gender||'-', classId:mc?mc.id:initCls, rumpun:mc?mc.rumpun:getDefaultRumpunId(), fase:'F', excluded:(mut.mutasiType==='KELUAR'), excludeReason:(mut.mutasiType==='KELUAR'?(mut.mutasiNote||'Mutasi Keluar'):''), mutasiType:mut.mutasiType, mutasiNote:mut.mutasiNote, grades:{}, calc:{} };
       appState.students.push(stu); add++;
     }
     if (!stu) return;
@@ -6868,9 +6917,10 @@ window.applyLegerToDatabase = function() {
     }
     if (r.nis && !stu.nis) stu.nis = r.nis;
     if (r.nisn && !stu.nisn) stu.nisn = r.nisn;
-    if (r.classId && normalizeClassId(r.classId).indexOf('XII.') === 0 && (!stu.classId || normalizeClassId(stu.classId).indexOf('XII.') !== 0)) {
-      var mcUpd = resolveClassId(r.classId);
-      stu.classId = mcUpd ? mcUpd.id : normalizeClassId(r.classId);
+    var normNewCls = normalizeClassId(r.classId);
+    if (normNewCls && getClassGradeTier(normNewCls) > getClassGradeTier(stu.classId)) {
+      var mcUpd = resolveClassId(normNewCls);
+      stu.classId = mcUpd ? mcUpd.id : normNewCls;
       if (mcUpd) stu.rumpun = mcUpd.rumpun;
     }
 
@@ -7279,39 +7329,43 @@ function runLegerWorkbookAudit(rawWorkbooks) {
             var grades = {};
             var blankSubjs = [];
             var numVals = [];
-            var subjEntries = Object.entries(curHdr.subjects);
-
-            subjEntries.forEach(function(pair) {
+            var colsByMp = {};
+            var mpOrder = [];
+            Object.entries(curHdr.subjects).forEach(function(pair) {
               var cIdx = Number(pair[0]);
               var mp = pair[1];
-              var cellVal = rw[cIdx];
-              var cellAddr = auditEncodeCell(i, cIdx);
-              if (cellVal === '' || cellVal === null || cellVal === undefined) {
-                blankSubjs.push({ mp: mp, col: cIdx, addr: cellAddr });
-                grades[mp] = null;
-              } else {
+              if (!colsByMp[mp]) { colsByMp[mp] = []; mpOrder.push(mp); }
+              colsByMp[mp].push(cIdx);
+            });
+
+            mpOrder.forEach(function(mp) {
+              var cols = colsByMp[mp];
+              var filledHits = [];
+              cols.forEach(function(cIdx) {
+                var cellVal = rw[cIdx];
+                var cellAddr = auditEncodeCell(i, cIdx);
+                if (cellVal === '' || cellVal === null || cellVal === undefined) return;
                 var vStr = String(cellVal).replace(',', '.').trim();
+                if (!vStr) return;
                 var vNum = parseFloat(vStr);
                 if (isNaN(vNum)) {
-                  addFinding('KRITIS', 'NILAI', { sheet: sName, row: i + 1, cell: cellAddr, classId: chosenCls },
+                  addFinding('KRITIS', 'NILAI', { sheet: sheetLabel, row: i + 1, cell: cellAddr, classId: chosenCls },
                     rawName,
                     'Teks Non-Angka di Kolom Nilai (' + mp + ')',
                     'Sel ' + cellAddr + ' berisi "' + String(cellVal).trim() + '" (bukan angka) pada mapel ' + mp + '.',
                     'Periksa & ganti dengan nilai angka rapor asli (0–100).',
                     'PERLU_CEK');
-                  grades[mp] = null;
                 } else {
-                  grades[mp] = vNum;
-                  numVals.push(vNum);
+                  filledHits.push({ val: vNum, col: cIdx, addr: cellAddr });
                   if (0 >= vNum || vNum > 100) {
-                    addFinding('KRITIS', 'NILAI', { sheet: sName, row: i + 1, cell: cellAddr, classId: chosenCls },
+                    addFinding('KRITIS', 'NILAI', { sheet: sheetLabel, row: i + 1, cell: cellAddr, classId: chosenCls },
                       rawName,
                       'Nilai Di Luar Batas 1–100 (' + mp + ' = ' + vNum + ')',
                       'Nilai mapel ' + mp + ' pada sel ' + cellAddr + ' bernilai ' + vNum + ' (tidak valid).',
                       'Koreksi angka nilai sesuai rapor asli.',
                       'PERLU_CEK');
                   } else if (60 > vNum) {
-                    addFinding('PERINGATAN', 'NILAI', { sheet: sName, row: i + 1, cell: cellAddr, classId: chosenCls },
+                    addFinding('PERINGATAN', 'NILAI', { sheet: sheetLabel, row: i + 1, cell: cellAddr, classId: chosenCls },
                       rawName,
                       'Nilai Sangat Rendah (' + mp + ' = ' + vNum + ')',
                       'Nilai ' + mp + ' = ' + vNum + ' di sel ' + cellAddr + ' di bawah 60 — patut dicek apakah salah ketik.',
@@ -7319,13 +7373,29 @@ function runLegerWorkbookAudit(rawWorkbooks) {
                       'PERLU_CEK');
                   }
                   if (Math.abs(vNum - Math.round(vNum)) > 0.001) {
-                    addFinding('PERINGATAN', 'NILAI', { sheet: sName, row: i + 1, cell: cellAddr, classId: chosenCls },
+                    addFinding('PERINGATAN', 'NILAI', { sheet: sheetLabel, row: i + 1, cell: cellAddr, classId: chosenCls },
                       rawName,
                       'Nilai Desimal Tidak Lazim (' + mp + ' = ' + vNum + ')',
                       'Nilai rapor mapel ' + mp + ' di sel ' + cellAddr + ' berbentuk desimal (' + vNum + ').',
                       'Pastikan apakah nilai memang desimal atau hasil rumus/salah ketik.',
                       'PERLU_CEK');
                   }
+                }
+              });
+
+              if (!filledHits.length) {
+                blankSubjs.push({ mp: mp, col: cols[0], addr: auditEncodeCell(i, cols[0]) });
+                grades[mp] = null;
+              } else {
+                grades[mp] = filledHits[0].val;
+                numVals.push(filledHits[0].val);
+                if (filledHits.length > 1) {
+                  addFinding('PERINGATAN', 'NILAI', { sheet: sheetLabel, row: i + 1, cell: filledHits.map(function(h) { return h.addr; }).join(', '), classId: chosenCls },
+                    rawName,
+                    'Nilai Ganda di ' + filledHits.length + ' Kolom ' + mp,
+                    'Murid memiliki lebih dari 1 nilai pada kelompok mapel ' + mp + ': ' + filledHits.map(function(h) { return h.addr + '=' + h.val; }).join(', ') + '.',
+                    'Pastikan hanya 1 kolom yang terisi (misalnya 1 kolom agama sesuai agama murid).',
+                    'PERLU_CEK');
                 }
               }
             });
@@ -7347,13 +7417,13 @@ function runLegerWorkbookAudit(rawWorkbooks) {
               }
               var missListTxt = blankSubjs.map(function(b) { return b.mp + ' (' + b.addr + ')'; }).join(', ');
               autoFixPlan.manualCheckItems.push({
-                sheet: sName, row: i + 1, classId: chosenCls, name: rawName, nisn: nisnStr,
+                sheet: sheetLabel, row: i + 1, classId: chosenCls, name: rawName, nisn: nisnStr,
                 issue: 'Nilai kosong: ' + missListTxt + deltaTxt
               });
-              addFinding('KRITIS', 'NILAI', { sheet: sName, row: i + 1, cell: blankSubjs[0].addr, classId: chosenCls },
+              addFinding('KRITIS', 'NILAI', { sheet: sheetLabel, row: i + 1, cell: blankSubjs[0].addr, classId: chosenCls },
                 rawName,
                 'Nilai Kosong Parsial: ' + blankSubjs.map(function(b) { return b.mp; }).join(', '),
-                'Terdapat ' + blankSubjs.length + ' mapel kosong (' + missListTxt + ') dari ' + subjEntries.length + ' mapel' + deltaTxt,
+                'Terdapat ' + blankSubjs.length + ' mapel kosong (' + missListTxt + ') dari ' + mpOrder.length + ' mapel' + deltaTxt,
                 'Cek rapor asli murid ini lalu lengkapi nilai pada sel ' + blankSubjs.map(function(b) { return b.addr; }).join(', ') + '.',
                 'PERLU_CEK');
             } else if (numVals.length > 0 && !isNaN(sheetJml) && Math.abs(sheetJml - calcSum) > 0.05) {
@@ -7392,16 +7462,16 @@ function runLegerWorkbookAudit(rawWorkbooks) {
 
             if (chosenCls && numVals.length > 0) {
               var scmKey = chosenCls + '|S' + semNum;
-              if (!semClassMapels[scmKey]) semClassMapels[scmKey] = Object.values(curHdr.subjects).slice().sort();
+              if (!semClassMapels[scmKey]) semClassMapels[scmKey] = mpOrder.slice().sort();
             }
 
             allRecords.push({
-              wbIdx: wbIdx, sheet: sName, sem: semNum, rowIdx: i, rowNum: i + 1,
+              wbIdx: wbIdx, sheet: sName, sheetLabel: sheetLabel, sem: semNum, rowIdx: i, rowNum: i + 1,
               nameCol: curHdr.nameI, nisnCol: curHdr.nisnI, nisCol: curHdr.nisI,
               clsCol: curHdr.clsCols.length ? curHdr.clsCols[0] : -1,
               rawNo: rawNo, name: rawName, cleanName: cleanName(rawName), strippedName: auditStripMutasiTag(rawName),
               classId: chosenCls, nisn: nisnStr, cleanNisn: cleanNisn(nisnStr), nis: nisStr, cleanNis: cleanNisn(nisStr),
-              grades: grades, filledCount: numVals.length, expectedCount: subjEntries.length,
+              grades: grades, filledCount: numVals.length, expectedCount: mpOrder.length,
               calcSum: calcSum, calcAvg: calcAvg, sheetJml: sheetJml, sheetAvg: sheetAvg,
               hasMutasiTag: /MUTASI|PINDAHAN/i.test(rawName),
               maxCol: range.e.c
@@ -7430,7 +7500,7 @@ function runLegerWorkbookAudit(rawWorkbooks) {
           'PERLU_CEK');
       }
 
-      sheetSummaries.push({ fileName: fileName, sheet: sName, sem: semNum, students: sheetStudentCount, mergesTotal: merges.length, dataMerges: dataRowMerges.length });
+      sheetSummaries.push({ fileName: fileName, sheet: sName, displayLabel: sheetLabel, classLabel: curBlkCls || '', sem: semNum, students: sheetStudentCount, mergesTotal: merges.length, dataMerges: dataRowMerges.length });
     });
   });
 
@@ -7568,12 +7638,29 @@ function runLegerWorkbookAudit(rawWorkbooks) {
         canonicalName = r.strippedName;
       }
     });
-    var clsCnt = {};
-    recs.forEach(function(r) { if (r.classId) clsCnt[r.classId] = (clsCnt[r.classId] || 0) + 1; });
-    var majorityCls = latestRec.classId, majClsN = 0;
-    Object.keys(clsCnt).forEach(function(cl) {
-      if (clsCnt[cl] > majClsN) { majClsN = clsCnt[cl]; majorityCls = cl; }
+    var clsCnt = {}, tierMap = {};
+    recs.forEach(function(r) {
+      if (!r.classId) return;
+      clsCnt[r.classId] = (clsCnt[r.classId] || 0) + 1;
+      var t = getClassGradeTier(r.classId);
+      if (!tierMap[t]) tierMap[t] = {};
+      tierMap[t][r.classId] = (tierMap[t][r.classId] || 0) + 1;
     });
+    var bestTier = Math.max.apply(null, Object.keys(tierMap).map(Number).concat([0]));
+    var majorityCls = latestRec.classId, majClsN = 0;
+    if (bestTier > 0 && tierMap[bestTier]) {
+      Object.keys(tierMap[bestTier]).forEach(function(cl) {
+        if (tierMap[bestTier][cl] > majClsN) { majClsN = tierMap[bestTier][cl]; majorityCls = cl; }
+      });
+    } else {
+      Object.keys(clsCnt).forEach(function(cl) {
+        if (clsCnt[cl] > majClsN) { majClsN = clsCnt[cl]; majorityCls = cl; }
+      });
+    }
+    if (3 > getClassGradeTier(majorityCls)) {
+      var dbXIIHit = lookupDbKelasXIIForRecord(latestRec.nisn, latestRec.nis, canonicalName);
+      if (dbXIIHit) majorityCls = dbXIIHit;
+    }
     var validNis = '';
     for (var ri = recs.length - 1; ri >= 0; ri--) {
       if (recs[ri].nis && cleanNisn(recs[ri].nis) !== cleanNisn(recs[ri].nisn)) {
@@ -7604,23 +7691,31 @@ function runLegerWorkbookAudit(rawWorkbooks) {
       }
     }
 
-    var uniqueClasses = Array.from(new Set(recs.map(function(r) { return r.classId; }).filter(Boolean)));
-    if (uniqueClasses.length > 1) {
-      var badClsRecs = recs.filter(function(r) { return r.classId !== majorityCls; });
-      badClsRecs.forEach(function(br) {
-        autoFixPlan.classSwaps.push({
-          wbIdx: br.wbIdx, sheet: br.sheet, sem: br.sem, r: br.rowIdx,
-          wrongCls: br.classId, rightCls: majorityCls, name: canonicalName, nisn: latestRec.nisn,
-          clsCol: br.clsCol, maxCol: br.maxCol
+    // Cek Kelas Tertukar hanya pada TINGKAT YANG SAMA (mis. XII.1 vs XII.8 atau X.1 vs X.4).
+    // Perubahan kelas karena naik tingkat (mis. X.1 → XI.3 → XII.5) adalah normal & otomatis disatukan ke Kelas XII!
+    Object.keys(tierMap).forEach(function(tKey) {
+      var clsInTier = Object.keys(tierMap[tKey]);
+      if (clsInTier.length > 1) {
+        var tierMajCls = clsInTier[0], tierMajN = 0;
+        clsInTier.forEach(function(cl) {
+          if (tierMap[tKey][cl] > tierMajN) { tierMajN = tierMap[tKey][cl]; tierMajCls = cl; }
         });
-        addFinding('KRITIS', 'IDENTITAS', { sheet: br.sheet, row: br.rowNum, classId: br.classId },
-          canonicalName,
-          'Kelas Tertukar di ' + br.sheet + ' (' + br.classId + ' ≠ ' + majorityCls + ')',
-          'Pada ' + br.sheet + ' baris ' + br.rowNum + ', murid ini tertulis di kelas ' + br.classId + ', padahal di semester lain berada di kelas ' + majorityCls + ' (' + recs.map(function(x) { return 'S' + x.sem + ':' + x.classId; }).join(', ') + ').',
-          'Kembalikan posisi & label kelas murid ini ke ' + majorityCls + ' (bisa Auto-Fix Excel).',
-          'AUTO_FIX');
-      });
-    }
+        var badInTier = recs.filter(function(r) { return String(getClassGradeTier(r.classId)) === String(tKey) && r.classId !== tierMajCls; });
+        badInTier.forEach(function(br) {
+          autoFixPlan.classSwaps.push({
+            wbIdx: br.wbIdx, sheet: br.sheet, sem: br.sem, r: br.rowIdx,
+            wrongCls: br.classId, rightCls: tierMajCls, name: canonicalName, nisn: latestRec.nisn,
+            clsCol: br.clsCol, maxCol: br.maxCol
+          });
+          addFinding('KRITIS', 'IDENTITAS', { sheet: br.sheetLabel || br.sheet, row: br.rowNum, classId: br.classId },
+            canonicalName,
+            'Kelas Tertukar di ' + (br.sheetLabel || br.sheet) + ' (' + br.classId + ' ≠ ' + tierMajCls + ')',
+            'Pada ' + (br.sheetLabel || br.sheet) + ' baris ' + br.rowNum + ', murid ini tertulis di kelas ' + br.classId + ', padahal di semester lain pada tingkat yang sama berada di kelas ' + tierMajCls + ' (' + recs.map(function(x) { return 'S' + x.sem + ':' + x.classId; }).join(', ') + ').',
+            'Kembalikan posisi & label kelas murid ini ke ' + tierMajCls + ' (bisa Auto-Fix Excel).',
+            'AUTO_FIX');
+        });
+      }
+    });
 
     var validNisSet = Array.from(new Set(recs.map(function(r) { return r.nis; }).filter(Boolean)));
     if (validNisSet.length > 1 && validNis) {
@@ -7986,7 +8081,7 @@ function renderLegerAuditView() {
         '\x3c/div>' +
         '\x3cdiv class="flex flex-wrap gap-1.5 mt-1">' +
           st.sheetSummaries.map(function(ss) {
-            return '\x3cspan class="px-2 py-0.5 rounded bg-white border text-[10px] font-bold text-slate-600">' + escHtml(ss.sheet) + ' (Sem ' + ss.sem + ' • ' + ss.students + ' murid' + (ss.dataMerges > 0 ? ' • ⚠️ ' + ss.dataMerges + ' merge data' : '') + ')\x3c/span>';
+            return '\x3cspan class="px-2 py-0.5 rounded bg-white border text-[10px] font-bold text-slate-600">' + escHtml(ss.displayLabel || ss.sheet) + ' (Sem ' + ss.sem + ' • ' + ss.students + ' murid' + (ss.dataMerges > 0 ? ' • ⚠️ ' + ss.dataMerges + ' merge data' : '') + ')\x3c/span>';
           }).join('') +
         '\x3c/div>' +
       '\x3c/div>' +
@@ -8231,44 +8326,67 @@ function getDatabaseFilledSemesters() {
 function buildUnifiedCleanStudentMap(includeAuditFiles, includeDbEligio, preferAuditOverDb) {
   var rosterByKey = {};
   var keyByNisn = {};
+  var keyByNis = {};
   var keyByClsName = {};
+  var keyByNameOnly = {};
 
   var resolveOrCreate = function(nisn, nis, name, classId, gender) {
     var cn = cleanNisn(nisn);
+    var cnis = cleanNisn(nis);
     var nmUp = auditStripMutasiTag(name || '');
     var clsNorm = normalizeClassId(classId || '');
     var cnm = cleanName(nmUp);
     var k = '';
     if (cn && keyByNisn[cn]) k = keyByNisn[cn];
+    else if (cnis && cnis.length >= 5 && keyByNis[cnis]) k = keyByNis[cnis];
     else if (clsNorm && cnm && keyByClsName[clsNorm + '|' + cnm]) k = keyByClsName[clsNorm + '|' + cnm];
-    else if (!cn && cnm) {
+    else if (cnm && keyByNameOnly[cnm] && keyByNameOnly[cnm].length === 1) {
+      var candKey = keyByNameOnly[cnm][0];
+      var candEx = rosterByKey[candKey];
+      var candCn = cleanNisn(candEx && candEx.nisn);
+      if (!cn || !candCn || cn === candCn) k = candKey;
+    } else if (!cn && cnm) {
       var prefHit = Object.keys(rosterByKey).find(function(rk) {
         var ex = rosterByKey[rk];
-        if (clsNorm && ex.classId && ex.classId !== clsNorm) return false;
+        var sameTier = getClassGradeTier(clsNorm) === getClassGradeTier(ex.classId);
+        if (sameTier && clsNorm && ex.classId && ex.classId !== clsNorm) return false;
         var exCn = cleanName(ex.name);
         if (cnm.length >= 12 && exCn.length >= 12) {
           var sh = cnm.length > exCn.length ? exCn : cnm;
           var lg = cnm.length > exCn.length ? cnm : exCn;
           if (lg.indexOf(sh.slice(0, sh.length - 1)) === 0) return true;
         }
-        return nameSimilarity(nmUp, ex.name) >= 0.85;
+        return nameSimilarity(nmUp, ex.name) >= (sameTier ? 0.85 : 0.92);
       });
       if (prefHit) k = prefHit;
     }
     if (!k) {
-      k = cn ? ('N:' + cn) : ('U:' + clsNorm + ':' + cnm);
+      var dbXIIFallback = (3 > getClassGradeTier(clsNorm)) ? lookupDbKelasXIIForRecord(nisn, nis, nmUp) : '';
+      var initCls = dbXIIFallback || clsNorm;
+      k = cn ? ('N:' + cn) : ('U:' + initCls + ':' + cnm);
       rosterByKey[k] = {
         nisn: nisn || '', nis: nis || '', name: nmUp || name || '',
-        classId: clsNorm, gender: gender || '', sems: {}
+        classId: initCls, gender: gender || '', sems: {}, semClass: {}
       };
     }
     var rec = rosterByKey[k];
     if (cn) keyByNisn[cn] = k;
+    if (cnis && cnis.length >= 5) keyByNis[cnis] = k;
     if (clsNorm && cnm) keyByClsName[clsNorm + '|' + cnm] = k;
+    if (cnm) {
+      if (!keyByNameOnly[cnm]) keyByNameOnly[cnm] = [];
+      if (keyByNameOnly[cnm].indexOf(k) === -1) keyByNameOnly[cnm].push(k);
+    }
     if (!rec.nisn && nisn) rec.nisn = nisn;
     if (!rec.nis && nis && cleanNisn(nis) !== cleanNisn(rec.nisn)) rec.nis = nis;
     if (nmUp && nmUp.length > rec.name.length && nmUp.indexOf('.') === -1) rec.name = nmUp;
-    if (clsNorm && (!rec.classId || clsNorm.indexOf('XII.') === 0)) rec.classId = clsNorm;
+    // Prioritaskan selalu Kelas XII > Kelas XI > Kelas X
+    if (clsNorm && (!rec.classId || getClassGradeTier(clsNorm) > getClassGradeTier(rec.classId))) {
+      rec.classId = clsNorm;
+    } else if (3 > getClassGradeTier(rec.classId)) {
+      var dbXIIUpd = lookupDbKelasXIIForRecord(rec.nisn || nisn, rec.nis || nis, rec.name || nmUp);
+      if (dbXIIUpd) rec.classId = dbXIIUpd;
+    }
     if (!rec.gender && gender && gender !== '-') rec.gender = gender;
     return rec;
   };
@@ -8315,7 +8433,9 @@ function buildUnifiedCleanStudentMap(includeAuditFiles, includeDbEligio, preferA
       mutLookup[mf.wbIdx + '|' + mf.sheet + '|' + mf.r] = mf;
     });
 
-    var sortedRecs = legerAuditState.allRecords.slice().sort(function(a, b) { return b.sem - a.sem; });
+    var sortedRecs = legerAuditState.allRecords.slice().sort(function(a, b) {
+      return (getClassGradeTier(b.classId) - getClassGradeTier(a.classId)) || (b.sem - a.sem);
+    });
     sortedRecs.forEach(function(r) {
       var rk = r.wbIdx + '|' + r.sheet + '|' + r.rowIdx;
       var nm = nameLookup[rk] || r.strippedName || r.name;
@@ -8334,6 +8454,7 @@ function buildUnifiedCleanStudentMap(includeAuditFiles, includeDbEligio, preferA
       }
       if (nis && nisn && cleanNisn(nis) === cleanNisn(nisn)) nis = '';
       var rec = resolveOrCreate(nisn, nis, nm, cls, '');
+      if (cls && !rec.semClass[r.sem]) rec.semClass[r.sem] = normalizeClassId(cls);
       var cleaned = {};
       Object.keys(r.grades || {}).forEach(function(mp) {
         var v = r.grades[mp];
@@ -8392,17 +8513,25 @@ function buildCleanStandardSemesterSheet(students, semNum) {
     clsBuckets[cid].forEach(function(idx, rPos) { statsByIdx[idx].rank = rPos + 1; });
   });
 
+  var hasOrigClsDiff = students.some(function(s) {
+    var oc = s.semClass && s.semClass[semNum];
+    return Boolean(oc && s.classId && oc !== s.classId);
+  });
   var taLbl = (activeYear && activeYear.tahunAjaran) ? ('TAHUN PELAJARAN ' + activeYear.tahunAjaran) : '';
+  var idHead = hasOrigClsDiff ? ['NO', 'NAMA SISWA', 'KELAS', 'KELAS LAMA', 'NISN', 'NIS'] : ['NO', 'NAMA SISWA', 'KELAS', 'NISN', 'NIS'];
   var rows = [
     ['LEGER NILAI RAPOR BERSIH — SEMESTER ' + semNum + (taLbl ? (' (' + taLbl + ')') : '')],
     ['Diekspor & Dirapikan Otomatis oleh ELIGIO ' + APP_VERSION + ' — ' + formatLocalDateTimeWib()],
     [],
-    ['NO', 'NAMA SISWA', 'KELAS', 'NISN', 'NIS'].concat(mapelCols).concat(['JUMLAH', 'RATA-RATA', 'PERINGKAT'])
+    idHead.concat(mapelCols).concat(['JUMLAH', 'RATA-RATA', 'PERINGKAT'])
   ];
   students.forEach(function(s, idx) {
     var g = (s.sems && s.sems[semNum]) || {};
     var st = statsByIdx[idx];
-    var row = [idx + 1, s.name, s.classId || '-', s.nisn || '', s.nis || ''];
+    var origC = (s.semClass && s.semClass[semNum]) || '';
+    var row = hasOrigClsDiff
+      ? [idx + 1, s.name, s.classId || '-', origC || (s.classId || '-'), s.nisn || '', s.nis || '']
+      : [idx + 1, s.name, s.classId || '-', s.nisn || '', s.nis || ''];
     mapelCols.forEach(function(mp) {
       row.push(typeof g[mp] === 'number' ? g[mp] : '');
     });
@@ -8413,13 +8542,17 @@ function buildCleanStandardSemesterSheet(students, semNum) {
   });
 
   var ws = XLSX.utils.aoa_to_sheet(rows);
+  var textCols = hasOrigClsDiff ? ['E', 'F'] : ['D', 'E'];
   for (var r = 4; rows.length > r; r++) {
-    ['D', 'E'].forEach(function(colL) {
+    textCols.forEach(function(colL) {
       var addr = colL + (r + 1);
       if (ws[addr] && ws[addr].v !== '') { ws[addr].t = 's'; ws[addr].z = '@'; }
     });
   }
-  ws['!cols'] = [{ wch: 5 }, { wch: 34 }, { wch: 9 }, { wch: 14 }, { wch: 13 }]
+  var idWidths = hasOrigClsDiff
+    ? [{ wch: 5 }, { wch: 34 }, { wch: 9 }, { wch: 11 }, { wch: 14 }, { wch: 13 }]
+    : [{ wch: 5 }, { wch: 34 }, { wch: 9 }, { wch: 14 }, { wch: 13 }];
+  ws['!cols'] = idWidths
     .concat(mapelCols.map(function(m) { return { wch: Math.max(8, m.length + 2) }; }))
     .concat([{ wch: 10 }, { wch: 11 }, { wch: 10 }]);
   return ws;
@@ -8517,10 +8650,28 @@ window.downloadStandardUnifiedLegerExcel = async function(includeAuditFiles, inc
     XLSX.utils.book_append_sheet(wb, ws, 'SEM ' + semNum);
   });
 
-  var rekapHead = ['NO', 'NAMA SISWA', 'KELAS', 'NISN', 'NIS'].concat(semsPresent.map(function(s) { return 'RATA SEM ' + s; })).concat(['RATA-RATA AKHIR']);
+  var hasCrossGradeHist = students.some(function(s) {
+    var scObj = s.semClass || {};
+    var vals = Object.values(scObj).filter(Boolean);
+    return vals.some(function(vc) { return s.classId && vc !== s.classId; });
+  });
+  var rekapHead = (hasCrossGradeHist ? ['NO', 'NAMA SISWA', 'KELAS', 'RIWAYAT KELAS', 'NISN', 'NIS'] : ['NO', 'NAMA SISWA', 'KELAS', 'NISN', 'NIS'])
+    .concat(semsPresent.map(function(s) { return 'RATA SEM ' + s; })).concat(['RATA-RATA AKHIR']);
   var rekapRows = [rekapHead];
   students.forEach(function(s, idx) {
-    var row = [idx + 1, s.name, s.classId || '-', s.nisn || '', s.nis || ''];
+    var histChain = '';
+    if (hasCrossGradeHist) {
+      var seenH = [];
+      for (var hs = 1; 5 >= hs; hs++) {
+        var hc = s.semClass && s.semClass[hs];
+        if (hc && seenH.indexOf(hc) === -1) seenH.push(hc);
+      }
+      if (s.classId && seenH.indexOf(s.classId) === -1) seenH.push(s.classId);
+      histChain = seenH.join(' → ');
+    }
+    var row = hasCrossGradeHist
+      ? [idx + 1, s.name, s.classId || '-', histChain || (s.classId || '-'), s.nisn || '', s.nis || '']
+      : [idx + 1, s.name, s.classId || '-', s.nisn || '', s.nis || ''];
     var sumA = 0, cntA = 0;
     semsPresent.forEach(function(sm) {
       var g = (s.sems && s.sems[sm]) || {};
@@ -8537,13 +8688,17 @@ window.downloadStandardUnifiedLegerExcel = async function(includeAuditFiles, inc
     rekapRows.push(row);
   });
   var wsRek = XLSX.utils.aoa_to_sheet(rekapRows);
+  var rekTextCols = hasCrossGradeHist ? ['E', 'F'] : ['D', 'E'];
   for (var rr = 1; rekapRows.length > rr; rr++) {
-    ['D', 'E'].forEach(function(colL) {
+    rekTextCols.forEach(function(colL) {
       var addr = colL + (rr + 1);
       if (wsRek[addr] && wsRek[addr].v !== '') { wsRek[addr].t = 's'; wsRek[addr].z = '@'; }
     });
   }
-  wsRek['!cols'] = [{ wch: 5 }, { wch: 34 }, { wch: 9 }, { wch: 14 }, { wch: 13 }].concat(semsPresent.map(function() { return { wch: 12 }; })).concat([{ wch: 16 }]);
+  var rekBaseW = hasCrossGradeHist
+    ? [{ wch: 5 }, { wch: 34 }, { wch: 9 }, { wch: 22 }, { wch: 14 }, { wch: 13 }]
+    : [{ wch: 5 }, { wch: 34 }, { wch: 9 }, { wch: 14 }, { wch: 13 }];
+  wsRek['!cols'] = rekBaseW.concat(semsPresent.map(function() { return { wch: 12 }; })).concat([{ wch: 16 }]);
   XLSX.utils.book_append_sheet(wb, wsRek, 'Rekap_Semester');
 
   var plan = (legerAuditState && legerAuditState.autoFixPlan) || {};
@@ -8688,7 +8843,12 @@ window.downloadAutoCleanedLegerExcel = async function(mergeMissingFromDb) {
       var ssInfo = (st.sheetSummaries || []).find(function(x) { return x.fileName === cw.fileName && x.sheet === sn; });
       var semN = ssInfo ? ssInfo.sem : 99;
       if (semN >= 1 && 5 >= semN) fileSemSet[semN] = true;
-      sheetPool.push({ sem: semN, name: sn, ws: ws });
+      var outTabName = sn;
+      if (/^(worksheet|sheet\d*)$/i.test(String(sn || '').trim())) {
+        var clsTag = (ssInfo && ssInfo.classLabel) ? ssInfo.classLabel : cw.fileName.replace(/\.[^.]+$/, '');
+        outTabName = (semN >= 1 && 5 >= semN ? ('SEM ' + semN + ' ') : '') + clsTag;
+      }
+      sheetPool.push({ sem: semN, name: outTabName, ws: ws });
     });
   });
 
