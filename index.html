@@ -6,14 +6,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='38'%3EE%3C/text%3E%3C/svg%3E">
-  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.3.0-20261230-02";</script>
+  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.3.1-20261230-01";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="eligio-build" content="v2.3.0-20261230-02">
-  <title>ELIGIO v2.3.0 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <meta name="eligio-build" content="v2.3.1-20261230-01">
+  <title>ELIGIO v2.3.1 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -148,6 +148,18 @@
       table.gs-table thead th.gs-st1 { white-space: nowrap !important; }
       table.gs-table td { font-size: 11px; }
     }
+    .el-p-input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid #cbd5e1; border-radius: 12px; background-color: #f8fafc; font-size: 13.5px; font-weight: 600; color: #0f172a; outline: none; transition: border-color .15s, background-color .15s, box-shadow .15s; box-sizing: border-box; }
+    .el-p-input:focus { background-color: #ffffff; border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,0.14); }
+    .el-p-input:disabled { opacity: 0.65; cursor: not-allowed; background-color: #f1f5f9; }
+    .el-p-textarea { width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 12px; background-color: #f8fafc; font-size: 13.5px; font-weight: 500; color: #0f172a; outline: none; transition: border-color .15s, background-color .15s, box-shadow .15s; box-sizing: border-box; line-height: 1.5; }
+    .el-p-textarea:focus { background-color: #ffffff; border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,0.14); }
+    .el-p-select-wrap { position: relative; width: 100%; }
+    .el-p-select { width: 100%; height: 44px; padding: 0 38px 0 14px; border: 1px solid #cbd5e1; border-radius: 12px; background-color: #ffffff; font-size: 13px; font-weight: 700; color: #0f172a; outline: none; appearance: none; -webkit-appearance: none; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; cursor: pointer; transition: border-color .15s, box-shadow .15s; box-sizing: border-box; }
+    .el-p-select:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,0.14); }
+    .el-p-select:disabled { opacity: 0.65; cursor: not-allowed; background-color: #f1f5f9; }
+    .el-p-select-chevron { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #64748b; width: 16px; height: 16px; }
+    .el-portal-safe-bottom { padding-bottom: max(6.5rem, calc(env(safe-area-inset-bottom) + 5rem)); }
+    @media (min-width: 768px) { .el-portal-safe-bottom { padding-bottom: 3rem; } }
   </style>
   <style id="el-grid-crosshair-style"></style>
   <script>
@@ -190,7 +202,7 @@
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" onclick="handleLockTitleTap(event)" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.3.0</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.3.1</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -236,7 +248,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 onclick="handleSidebarBrandTap(event)" class="font-black text-slate-100 leading-tight text-base tracking-tight select-none cursor-default">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.3.0</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.3.1</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -353,10 +365,18 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v2.3.0';
-var APP_BUILD_TAG = 'v2.3.0-20261230-02';
+var APP_VERSION = 'v2.3.1';
+var APP_BUILD_TAG = 'v2.3.1-20261230-01';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v2.3.1', date: 'Des 2026', title: 'Pusat Link & Kontrol Portal Murid Terpadu + Perapian UI Presisi Semua Portal (Desktop & HP)',
+    items: [
+      'Memusatkan seluruh pengaturan Link Aplikasi (Laptop/HP), Link Portal Murid Terpadu (?portal=snpmb), QR Code, & Short Link is.gd ke satu tempat di Pengaturan Sistem → 🔗 Link, QR & Portal Murid.',
+      'Menambahkan kontrol terintegrasi per layanan (Akun SNPMB, Finalisasi SNBP, Finalisasi SNBT: Aktif / Nonaktif / Sembunyikan) serta pengaturan perilaku portal lain saat murid mengisi 1 portal (Sembunyikan Portal Lain / Nonaktifkan Portal Lain / Terintegrasi Penuh).',
+      'Merapikan tampilan seluruh Portal Murid (Akun SNPMB, Finalisasi SNBP, & Finalisasi SNBT) agar presisi di HP maupun laptop: header dua-lapis anti-terpotong, dropdown custom berpanah rapi, dropzone upload PDF berbahasa Indonesia tanpa tombol Choose File mentah, kotak kerahasiaan & persetujuan yang lega, serta jarak aman bawah layar HP.'
+    ]
+  },
   {
     ver: 'v2.3.0', date: 'Des 2026', title: 'Finalisasi SNBT (Upload Sertifikat UTBK PDF + Jaminan Kerahasiaan) & Isolasi Fokus 1 Portal',
     items: [
@@ -2154,7 +2174,12 @@ function inferSelectSheetTitle(sel) {
     'sk_rankDisplay': 'Tampilan Ranking di SK',
     'sk_sortBy': 'Urutan Daftar SK',
     'hl-color': 'Warna Highlight',
-    'mut-tipe': 'Status Murid'
+    'mut-tipe': 'Status Murid',
+    'akun-f-status': 'Status Pembuatan Akun SNPMB',
+    'snbt-f-ikut': 'Keikutsertaan UTBK-SNBT',
+    'snbt-f-kip': 'Status KIP-Kuliah',
+    'snbt-c-hasil': 'Status Hasil Pengumuman SNBT',
+    'hub-default-portal': 'Portal Pembuka Utama'
   };
   if (sel.id && idMap[sel.id]) return idMap[sel.id];
   var lbl = sel.getAttribute('aria-label') || sel.getAttribute('title');
@@ -3331,11 +3356,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.3.0\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.3.1\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.3.0",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.3.1",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv class="grid grid-cols-2 gap-2">' +
           '\x3cbutton type="button" onclick="Swal.close();checkStandaloneForUpdate({manual:true})" class="py-2 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg font-black text-[11px] cursor-pointer">🔍 Cek Pembaruan\x3c/button>' +
           '\x3cbutton type="button" onclick="Swal.close();forceBustCacheNow()" class="py-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg font-black text-[11px] cursor-pointer">🔄 Paksa Segarkan\x3c/button>' +
@@ -11109,72 +11134,163 @@ function renderSettings(c) {
     var gUrl = (linkConfig && linkConfig.githubPagesUrl) || '';
     var sUrl = (linkConfig && linkConfig.shortLinkUrl) || '';
     var activeShareUrl = sUrl || gUrl || '';
-    var qrHtml = activeShareUrl
+    var hub = getPortalHubCfg();
+    var unifiedLongUrl = getUnifiedStudentPortalShareUrl();
+    var unifiedShareUrl = hub.shortLinkUnified || unifiedLongUrl;
+    var unifiedDemoUrl = unifiedLongUrl ? (unifiedLongUrl + (unifiedLongUrl.indexOf('?') === -1 ? '?' : '&') + 'demo=1') : '';
+    var directAkunUrl = getSnpmbAkunPortalShareUrl();
+    var directSnbpUrl = getSnbpPortalShareUrl();
+    var directSnbtUrl = getSnbtPortalShareUrl();
+
+    var qrAdminHtml = activeShareUrl
       ? '\x3cdiv class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">' +
-          '\x3cimg src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=' + encodeURIComponent(activeShareUrl) + '" alt="QR Code ELIGIO" class="w-36 h-36 rounded-xl border bg-white p-1.5 shadow-sm shrink-0">' +
-          '\x3cdiv class="space-y-2 text-xs min-w-0 flex-1 text-center sm:text-left">' +
-            '\x3cdiv class="font-black text-emerald-900 text-sm">📱 Link Aktif Siap Buka di HP (Anti Multi-Akun)\x3c/div>' +
+          '\x3cimg src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=' + encodeURIComponent(activeShareUrl) + '" alt="QR Code ELIGIO" class="w-32 h-32 rounded-xl border bg-white p-1.5 shadow-sm shrink-0">' +
+          '\x3cdiv class="space-y-2 text-xs min-w-0 flex-1 text-center sm:text-left w-full">' +
+            '\x3cdiv class="font-black text-emerald-900 text-sm">📱 Link Aplikasi Admin / Guru BK (Laptop &amp; HP)\x3c/div>' +
             '\x3cdiv class="p-2.5 bg-white border border-emerald-200 rounded-lg font-mono text-xs font-bold text-slate-800 break-all">' + escHtml(activeShareUrl) + '\x3c/div>' +
             '\x3cdiv class="flex flex-wrap justify-center sm:justify-start gap-2">' +
               '\x3cbutton type="button" onclick="copyTextQuick(\'' + escHtml(activeShareUrl) + '\')" class="el-btn-primary px-3.5 py-1.5 rounded-lg text-xs font-black cursor-pointer">📋 Salin Link\x3c/button>' +
               '\x3ca href="' + escHtml(activeShareUrl) + '" target="_blank" class="el-btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-black">🔗 Uji Buka Link\x3c/a>' +
             '\x3c/div>' +
-            '\x3cp class="text-[11px] text-emerald-800">Scan QR di atas dengan kamera HP, lalu pilih \x3cb>Tambahkan ke Layar Utama (Add to Home Screen)\x3c/b> di Chrome.\x3c/p>' +
           '\x3c/div>' +
         '\x3c/div>'
       : '';
 
+    var visRowHtml = function(key, icon, title, desc, curVal) {
+      var pillBtn = function(val, lbl, actCls) {
+        var act = curVal === val;
+        return '\x3clabel onclick="previewHubRadioCard(this)" class="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg text-[11px] font-black border text-center cursor-pointer transition-all ' +
+          (act ? actCls : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50') + '" data-act-cls="' + actCls + '">' +
+          '\x3cinput type="radio" name="hubVis_' + key + '" value="' + val + '"' + (act ? ' checked' : '') + ' class="hidden">' + lbl +
+        '\x3c/label>';
+      };
+      return '\x3cdiv class="p-3 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
+        '\x3cdiv class="min-w-0">' +
+          '\x3cdiv class="font-black text-slate-800 text-xs">' + icon + ' ' + title + '\x3c/div>' +
+          '\x3cdiv class="text-[10.5px] text-slate-500 mt-0.5">' + desc + '\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="flex items-center gap-1.5 shrink-0">' +
+          pillBtn('active', '✅ Aktif', 'bg-emerald-600 text-white border-emerald-600 shadow-xs') +
+          pillBtn('disabled', '🔒 Nonaktif', 'bg-amber-500 text-white border-amber-500 shadow-xs') +
+          pillBtn('hidden', '🙈 Sembunyi', 'bg-slate-700 text-white border-slate-700 shadow-xs') +
+        '\x3c/div>' +
+      '\x3c/div>';
+    };
+
+    var behCard = function(val, icon, title, desc) {
+      var act = (hub.otherPortalBehavior || 'hide') === val;
+      return '\x3clabel class="p-3 rounded-xl border-2 cursor-pointer flex items-start gap-2.5 transition-all ' + (act ? 'border-indigo-600 bg-indigo-50/70 shadow-xs' : 'border-slate-200 bg-white hover:bg-slate-50') + '">' +
+        '\x3cinput type="radio" name="hubOtherBeh" value="' + val + '"' + (act ? ' checked' : '') + ' class="mt-0.5 accent-indigo-600">' +
+        '\x3cdiv>\x3cdiv class="font-black text-slate-800 text-xs">' + icon + ' ' + title + '\x3c/div>\x3cdiv class="text-[10.5px] text-slate-500 mt-0.5 leading-snug">' + desc + '\x3c/div>\x3c/div>' +
+      '\x3c/label>';
+    };
+
     bodyHtml =
-      '\x3cdiv class="bg-white rounded-2xl border p-3.5 sm:p-5 md:p-6 space-y-4 md:space-y-5">' +
-        '\x3cdiv class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">' +
-          '\x3cdiv class="min-w-0">' +
-            '\x3ch3 class="font-black text-base sm:text-lg text-slate-800">🔗 Generator Link Anti-Gagal Multi-Akun &amp; Akses HP\x3c/h3>' +
-            '\x3cp class="text-xs text-slate-500">Menghasilkan file \x3cb>index.html Standalone (Mode API Tanpa Iframe &amp; Tanpa Cookie Google)\x3c/b> untuk GitHub Pages sehingga 100% kebal dari error \x3ci>"Sorry, unable to open the file at this time"\x3c/i> di HP multi-akun Gmail.\x3c/p>' +
-          '\x3c/div>' +
-          '\x3cspan class="px-2.5 py-1 rounded-full text-[11px] font-black border ' + (isStandaloneApiMode() ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-blue-50 text-blue-700 border-blue-200') + '">' +
-            (isStandaloneApiMode() ? '🛡️ Sedang Berjalan di Mode Anti Multi-Akun' : '🌐 Mode Google Apps Script') +
-          '\x3c/span>' +
-        '\x3c/div>' +
-        '\x3cdiv class="p-4 rounded-xl border bg-slate-50/80 space-y-3 text-xs">' +
-          '\x3cdiv class="font-black text-slate-800 uppercase tracking-wide">Langkah 1 — Generate File index.html Anti Multi-Akun untuk GitHub\x3c/div>' +
-          '\x3cdiv class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
-            '\x3cdiv>' +
-              '\x3clabel class="block font-bold text-slate-700 mb-1">URL Web App Deployment Apps Script (/exec):\x3c/label>' +
-              '\x3cinput id="lnk-webapp" value="' + escHtml(wUrl) + '" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 border rounded-xl font-mono text-[11px] bg-white">' +
+      '\x3cdiv class="space-y-4">' +
+        '\x3cdiv class="bg-white rounded-2xl border p-3.5 sm:p-5 md:p-6 space-y-4 shadow-sm">' +
+          '\x3cdiv class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">' +
+            '\x3cdiv class="min-w-0">' +
+              '\x3ch3 class="font-black text-base sm:text-lg text-slate-800">🎓 Pusat Link &amp; Kontrol Portal Murid SNPMB (Terintegrasi)\x3c/h3>' +
+              '\x3cp class="text-xs text-slate-500 mt-0.5">Kelola \x3cb>1 Link Portal Murid Terpadu\x3c/b>, QR Code, Short Link, serta status tampil/nonaktif/sembunyi untuk \x3cb>Akun SNPMB, SNBP, &amp; SNBT\x3c/b> dari satu tempat.\x3c/p>' +
             '\x3c/div>' +
-            '\x3cdiv>' +
-              '\x3clabel class="block font-bold text-slate-700 mb-1">URL GitHub Pages Anda:\x3c/label>' +
-              '\x3cinput id="lnk-github" value="' + escHtml(gUrl) + '" placeholder="https://username.github.io/eligio/" class="w-full p-2.5 border rounded-xl font-mono text-[11px] bg-white">' +
+            '\x3cspan class="px-2.5 py-1 rounded-full text-[11px] font-black bg-indigo-50 text-indigo-800 border border-indigo-200">✨ 1 Pintu Terpusat\x3c/span>' +
+          '\x3c/div>' +
+
+          (unifiedShareUrl
+            ? '\x3cdiv class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">' +
+                '\x3cimg src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=' + encodeURIComponent(unifiedShareUrl) + '" alt="QR Portal Murid SNPMB" class="w-32 h-32 rounded-xl border bg-white p-1.5 shadow-sm shrink-0">' +
+                '\x3cdiv class="space-y-2.5 text-xs min-w-0 flex-1 text-center sm:text-left w-full">' +
+                  '\x3cdiv class="font-black text-indigo-950 text-sm">Link Portal Murid Terpadu (Bagikan ke Murid Kelas XII):\x3c/div>' +
+                  '\x3cdiv class="p-2.5 bg-white border border-indigo-200 rounded-xl font-mono text-[11.5px] font-bold text-slate-800 break-all">' + escHtml(unifiedShareUrl) + '\x3c/div>' +
+                  '\x3cdiv class="flex flex-wrap justify-center sm:justify-start gap-2">' +
+                    '\x3cbutton type="button" onclick="copyTextQuick(\'' + escHtml(unifiedShareUrl) + '\')" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black cursor-pointer">📋 Salin Link Portal\x3c/button>' +
+                    '\x3ca href="' + escHtml(unifiedShareUrl) + '" target="_blank" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-black inline-flex items-center">🔗 Buka Portal Asli\x3c/a>' +
+                    (unifiedDemoUrl ? '\x3ca href="' + escHtml(unifiedDemoUrl) + '" target="_blank" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-black inline-flex items-center">🧪 Uji Simulasi\x3c/a>' : '') +
+                  '\x3c/div>' +
+                '\x3c/div>' +
+              '\x3c/div>'
+            : '\x3cdiv class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-bold">Simpan URL GitHub Pages terlebih dahulu pada bagian Aplikasi ELIGIO di bawah agar Link &amp; QR Portal Murid terbentuk otomatis.\x3c/div>') +
+
+          '\x3cdiv class="p-3.5 rounded-xl border bg-slate-50/80 space-y-2.5 text-xs">' +
+            '\x3cdiv class="font-black text-slate-700">⚡ Short Link Portal Murid Terpadu (is.gd)\x3c/div>' +
+            '\x3cdiv class="grid grid-cols-1 md:grid-cols-3 gap-2 items-center">' +
+              '\x3cdiv class="md:col-span-2 flex items-center gap-1.5">\x3cspan class="px-2.5 py-2 bg-slate-200 rounded-xl font-mono font-bold text-slate-600 shrink-0">is.gd/\x3c/span>\x3cinput id="hub-short-slug" placeholder="contoh: snpmb-sman10bekasi" class="flex-1 min-w-0 h-9 px-3 border rounded-xl font-mono text-xs bg-white">\x3c/div>' +
+              '\x3cbutton type="button" onclick="generateUnifiedPortalShortLinkNow()" class="h-9 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-black text-xs cursor-pointer">⚡ Buat Short Link Portal\x3c/button>' +
             '\x3c/div>' +
+            '\x3cdiv>\x3clabel class="block font-bold text-slate-600 mb-1">Short Link Portal Murid Aktif (Opsional):\x3c/label>\x3cinput id="hub-short-url" value="' + escHtml(hub.shortLinkUnified || '') + '" placeholder="https://is.gd/..." class="w-full h-9 px-3 border rounded-xl font-mono text-xs bg-white">\x3c/div>' +
           '\x3c/div>' +
-          '\x3cdiv class="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-1">' +
-            '\x3cbutton type="button" onclick="downloadStandaloneAntiMultiAccHtml()" class="el-btn-primary px-4 py-2.5 rounded-xl text-xs font-black shadow-sm cursor-pointer w-full sm:w-auto">⬇️ Generate &amp; Download index.html Anti Multi-Akun\x3c/button>' +
-            '\x3cbutton type="button" onclick="saveLinkConfigSettings()" class="el-btn-secondary px-4 py-2.5 rounded-xl text-xs font-black shadow-sm cursor-pointer w-full sm:w-auto">💾 Simpan Alamat Link\x3c/button>' +
-            (isStandaloneApiMode() ? '\x3cbutton type="button" onclick="checkStandaloneForUpdate({manual:true})" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-xl text-xs font-black shadow-xs cursor-pointer w-full sm:w-auto">🔄 Cek Pembaruan &amp; Segarkan Cache\x3c/button>' : '') +
-          '\x3c/div>' +
-          '\x3cp class="text-[10.5px] text-emerald-700 font-bold">✨ Anti-Cache Auto-Update aktif otomatis (Build: \x3cspan class="font-mono">' + escHtml(getCurrentBuildTag()) + '\x3c/span>) — setiap kali Anda mengunggah index.html baru ke GitHub, browser di laptop &amp; HP otomatis menyegarkan diri tanpa hapus cache manual.\x3c/p>' +
-        '\x3c/div>' +
-        '\x3cdiv class="p-4 rounded-xl border bg-slate-50/80 space-y-3 text-xs">' +
-          '\x3cdiv class="font-black text-slate-800 uppercase tracking-wide">Langkah 2 — Buat Short Link (is.gd) &amp; QR Code HP\x3c/div>' +
-          '\x3cdiv class="grid grid-cols-1 md:grid-cols-3 gap-2.5 items-end">' +
-            '\x3cdiv class="md:col-span-2">' +
-              '\x3clabel class="block font-bold text-slate-700 mb-1">Nama Custom Short Link (Opsional, misal: eligio-sman10):\x3c/label>' +
-              '\x3cdiv class="flex items-center gap-1.5">' +
-                '\x3cspan class="px-2.5 py-2.5 bg-slate-200 rounded-xl font-mono font-bold text-slate-600 shrink-0">is.gd/\x3c/span>' +
-                '\x3cinput id="lnk-slug" placeholder="kosongkan untuk acak" class="flex-1 min-w-0 p-2.5 border rounded-xl font-mono text-xs bg-white">' +
+
+          '\x3cdiv class="p-4 rounded-xl border bg-slate-50/80 space-y-3 text-xs">' +
+            '\x3cdiv class="font-black text-slate-800">🎛️ 1. Status Tampil &amp; Akses Masing-Masing Portal Murid\x3c/div>' +
+            '\x3cdiv class="space-y-2">' +
+              visRowHtml('akun', '🔑', 'Portal Akun SNPMB', 'Pendataan email, TTL, No. HP, status permanen, & cadangan password terenkripsi.', hub.visAkun) +
+              visRowHtml('snbp', '🎓', 'Portal Finalisasi SNBP', 'Khusus Murid Eligible Final (Pilihan PTN/Prodi & Surat Pernyataan Bermaterai).', hub.visSnbp) +
+              visRowHtml('snbt', '📘', 'Portal Finalisasi SNBT', 'Pilihan PTN/Prodi UTBK-SNBT & Upload Sertifikat UTBK (PDF).', hub.visSnbt) +
+            '\x3c/div>' +
+            '\x3cdiv class="pt-2 space-y-2">' +
+              '\x3cdiv class="font-black text-slate-800">🛡️ 2. Perilaku Portal Lain Saat Murid Mengisi 1 Portal\x3c/div>' +
+              '\x3cdiv class="grid grid-cols-1 md:grid-cols-3 gap-2">' +
+                behCard('hide', '🙈', 'Sembunyikan Portal Lain', 'Saat murid mengisi 1 portal, tab portal lain disembunyikan total agar fokus & tidak bisa dilihat.') +
+                behCard('disable', '🔒', 'Nonaktifkan Portal Lain', 'Tab portal lain tetap terlihat sebagai alur terintegrasi, tetapi dikunci / tidak dapat diklik atau diisi.') +
+                behCard('allow', '🌐', 'Terintegrasi Penuh', 'Murid bebas berpindah antar tab portal yang berstatus Aktif dalam 1 kali login.') +
               '\x3c/div>' +
             '\x3c/div>' +
-            '\x3cbutton type="button" onclick="generateShortLinkNow()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black shadow-sm cursor-pointer">⚡ Buat Short Link\x3c/button>' +
+            '\x3cdiv class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 items-end">' +
+              '\x3cdiv>' +
+                '\x3clabel class="block font-bold text-slate-700 mb-1">Portal Pembuka Utama (Saat Murid Buka Link Terpadu):\x3c/label>' +
+                '\x3cselect id="hub-default-portal" class="w-full h-10 px-3 border border-slate-300 rounded-xl font-bold bg-white">' +
+                  '\x3coption value="auto"' + (hub.defaultPortal === 'auto' ? ' selected' : '') + '>✨ Otomatis (Buka Portal Aktif Pertama)\x3c/option>' +
+                  '\x3coption value="akun"' + (hub.defaultPortal === 'akun' ? ' selected' : '') + '>🔑 Akun SNPMB\x3c/option>' +
+                  '\x3coption value="snbp"' + (hub.defaultPortal === 'snbp' ? ' selected' : '') + '>🎓 Finalisasi SNBP\x3c/option>' +
+                  '\x3coption value="snbt"' + (hub.defaultPortal === 'snbt' ? ' selected' : '') + '>📘 Finalisasi SNBT\x3c/option>' +
+                '\x3c/select>' +
+              '\x3c/div>' +
+              '\x3cbutton type="button" onclick="savePortalHubConfigFromSettings()" class="el-btn-primary h-10 px-5 rounded-xl font-black text-xs shadow-sm cursor-pointer">💾 Simpan Kontrol Portal Murid\x3c/button>' +
+            '\x3c/div>' +
           '\x3c/div>' +
+
+          (unifiedLongUrl ? (
+            '\x3cdetails class="p-3 rounded-xl border border-slate-200 bg-white text-xs">' +
+              '\x3csummary class="font-bold text-slate-600 cursor-pointer select-none">🔗 Link Langsung per Portal (Opsional — jika ingin membuka langsung ke 1 portal spesifik)\x3c/summary>' +
+              '\x3cdiv class="mt-3 space-y-2 pt-2 border-t">' +
+                '\x3cdiv class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border">\x3cspan class="font-bold text-slate-700">🔑 Akun SNPMB: \x3cspan class="font-mono text-[10.5px] text-slate-500 break-all">' + escHtml(directAkunUrl) + '\x3c/span>\x3c/span>\x3cdiv class="flex gap-1.5 shrink-0">\x3cbutton type="button" onclick="copyTextQuick(\'' + escHtml(directAkunUrl) + '\')" class="px-2.5 py-1 bg-slate-800 text-white rounded-lg font-bold text-[10.5px] cursor-pointer">Salin\x3c/button>\x3ca href="' + escHtml(directAkunUrl + '&demo=1') + '" target="_blank" class="px-2.5 py-1 bg-amber-500 text-white rounded-lg font-bold text-[10.5px]">🧪 Demo\x3c/a>\x3c/div>\x3c/div>' +
+                '\x3cdiv class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border">\x3cspan class="font-bold text-slate-700">🎓 Finalisasi SNBP: \x3cspan class="font-mono text-[10.5px] text-slate-500 break-all">' + escHtml(directSnbpUrl) + '\x3c/span>\x3c/span>\x3cdiv class="flex gap-1.5 shrink-0">\x3cbutton type="button" onclick="copyTextQuick(\'' + escHtml(directSnbpUrl) + '\')" class="px-2.5 py-1 bg-emerald-700 text-white rounded-lg font-bold text-[10.5px] cursor-pointer">Salin\x3c/button>\x3ca href="' + escHtml(directSnbpUrl + '&demo=1') + '" target="_blank" class="px-2.5 py-1 bg-amber-500 text-white rounded-lg font-bold text-[10.5px]">🧪 Demo\x3c/a>\x3c/div>\x3c/div>' +
+                '\x3cdiv class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border">\x3cspan class="font-bold text-slate-700">📘 Finalisasi SNBT: \x3cspan class="font-mono text-[10.5px] text-slate-500 break-all">' + escHtml(directSnbtUrl) + '\x3c/span>\x3c/span>\x3cdiv class="flex gap-1.5 shrink-0">\x3cbutton type="button" onclick="copyTextQuick(\'' + escHtml(directSnbtUrl) + '\')" class="px-2.5 py-1 bg-blue-700 text-white rounded-lg font-bold text-[10.5px] cursor-pointer">Salin\x3c/button>\x3ca href="' + escHtml(directSnbtUrl + '&demo=1') + '" target="_blank" class="px-2.5 py-1 bg-amber-500 text-white rounded-lg font-bold text-[10.5px]">🧪 Demo\x3c/a>\x3c/div>\x3c/div>' +
+              '\x3c/div>' +
+            '\x3c/details>'
+          ) : '') +
         '\x3c/div>' +
-        qrHtml +
-        '\x3cdiv class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 text-[11px] text-amber-950 space-y-1.5">' +
-          '\x3cdiv class="font-black text-amber-900">✅ Checklist Wajib Agar 100% Anti-Error Multi-Akun Google:\x3c/div>' +
-          '\x3col class="list-decimal pl-4 space-y-1">' +
-            '\x3cli>Di Apps Script → \x3cb>Terapkan → Kelola deployment → Edit\x3c/b>, pastikan \x3cb>Jalankan sebagai: Saya (Me)\x3c/b> dan \x3cb>Yang memiliki akses: Siapa saja (Anyone)\x3c/b>.\x3c/li>' +
-            '\x3cli>Di ELIGIO → \x3cb>Keamanan &amp; Password\x3c/b>, \x3cb>aktifkan Password Login\x3c/b> (data tetap 100% aman / Zero-Data-Leak) dan \x3cb>kosongkan Whitelist Email\x3c/b>.\x3c/li>' +
-            '\x3cli>Upload file \x3cb>index.html\x3c/b> hasil generate di atas ke repositori GitHub Anda (timpa file \x3cb>index.html\x3c/b> lama yang masih memakai iframe). Tunggu 1 menit lalu buka link GitHub Pages / Short Link di HP!\x3c/li>' +
-          '\x3c/ol>' +
+
+        '\x3cdiv class="bg-white rounded-2xl border p-3.5 sm:p-5 md:p-6 space-y-4 shadow-sm">' +
+          '\x3cdiv class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">' +
+            '\x3cdiv class="min-w-0">' +
+              '\x3ch3 class="font-black text-base sm:text-lg text-slate-800">📱 Link Aplikasi ELIGIO (Admin &amp; Guru BK — Laptop / HP)\x3c/h3>' +
+              '\x3cp class="text-xs text-slate-500">Mode Standalone GitHub Pages anti error multi-akun Google + Auto-Update tanpa hapus cache.\x3c/p>' +
+            '\x3c/div>' +
+            '\x3cspan class="px-2.5 py-1 rounded-full text-[11px] font-black border ' + (isStandaloneApiMode() ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-blue-50 text-blue-700 border-blue-200') + '">' +
+              (isStandaloneApiMode() ? '🛡️ Anti Multi-Akun Aktif' : '🌐 Mode Apps Script') +
+            '\x3c/span>' +
+          '\x3c/div>' +
+          '\x3cdiv class="p-4 rounded-xl border bg-slate-50/80 space-y-3 text-xs">' +
+            '\x3cdiv class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+              '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">URL Web App Deployment Apps Script (/exec):\x3c/label>\x3cinput id="lnk-webapp" value="' + escHtml(wUrl) + '" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 border rounded-xl font-mono text-[11px] bg-white">\x3c/div>' +
+              '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">URL GitHub Pages Anda:\x3c/label>\x3cinput id="lnk-github" value="' + escHtml(gUrl) + '" placeholder="https://username.github.io/eligio/" class="w-full p-2.5 border rounded-xl font-mono text-[11px] bg-white">\x3c/div>' +
+            '\x3c/div>' +
+            '\x3cdiv class="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-1">' +
+              '\x3cbutton type="button" onclick="downloadStandaloneAntiMultiAccHtml()" class="el-btn-primary px-4 py-2.5 rounded-xl text-xs font-black shadow-sm cursor-pointer w-full sm:w-auto">⬇️ Download index.html GitHub\x3c/button>' +
+              '\x3cbutton type="button" onclick="saveLinkConfigSettings()" class="el-btn-secondary px-4 py-2.5 rounded-xl text-xs font-black shadow-sm cursor-pointer w-full sm:w-auto">💾 Simpan Alamat Link\x3c/button>' +
+              (isStandaloneApiMode() ? '\x3cbutton type="button" onclick="checkStandaloneForUpdate({manual:true})" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-xl text-xs font-black shadow-xs cursor-pointer w-full sm:w-auto">🔄 Cek Pembaruan\x3c/button>' : '') +
+            '\x3c/div>' +
+            '\x3cp class="text-[10.5px] text-emerald-700 font-bold">✨ Build aktif: \x3cspan class="font-mono">' + escHtml(getCurrentBuildTag()) + '\x3c/span>\x3c/p>' +
+          '\x3c/div>' +
+          '\x3cdiv class="p-4 rounded-xl border bg-slate-50/80 space-y-2.5 text-xs">' +
+            '\x3cdiv class="font-black text-slate-700">⚡ Short Link Aplikasi ELIGIO Admin (is.gd)\x3c/div>' +
+            '\x3cdiv class="grid grid-cols-1 md:grid-cols-3 gap-2 items-center">' +
+              '\x3cdiv class="md:col-span-2 flex items-center gap-1.5">\x3cspan class="px-2.5 py-2 bg-slate-200 rounded-xl font-mono font-bold text-slate-600 shrink-0">is.gd/\x3c/span>\x3cinput id="lnk-slug" placeholder="contoh: eligio-sman10" class="flex-1 min-w-0 h-9 px-3 border rounded-xl font-mono text-xs bg-white">\x3c/div>' +
+              '\x3cbutton type="button" onclick="generateShortLinkNow()" class="h-9 px-4 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-black cursor-pointer">⚡ Buat Short Link Admin\x3c/button>' +
+            '\x3c/div>' +
+          '\x3c/div>' +
+          qrAdminHtml +
         '\x3c/div>' +
       '\x3c/div>';
   } else if (settingsSubTab === 'security') {
@@ -11326,7 +11442,7 @@ function renderSettings(c) {
         '\x3cdiv class="mob-scroll-strip items-center gap-0.5 md:gap-1 flex-1 min-w-0">' +
           sTab('calc', '⚙️', 'Kuota & Rumus') +
           sTab('theme', '🎨', 'Tema & Tata Letak') +
-          sTab('links', '🔗', 'Link & Mobile') +
+          sTab('links', '🔗', 'Link, QR &amp; Portal Murid') +
           sTab('security', '🛡️', 'Keamanan & Akun') +
           sTab('logs', '📜', 'Log Akses') +
           sTab('years', '📁', 'Tahun Ajaran') +
@@ -11961,6 +12077,186 @@ var _ptnPickerPtnQuery = '';
 var _ptnPickerKatFilter = 'ALL';
 var _ptnPickerSelectedPtnIdx = -1;
 var _ptnPickerProdiQuery = '';
+
+
+var DEFAULT_PORTAL_HUB_CFG = {
+  shortLinkUnified: '',
+  defaultPortal: 'auto',
+  otherPortalBehavior: 'hide',
+  visAkun: 'active',
+  visSnbp: 'active',
+  visSnbt: 'active'
+};
+
+function normalizePortalHubCfg(raw, legacyIsolate) {
+  var r = (raw && typeof raw === 'object') ? raw : {};
+  var normVis = function(v) {
+    var s = String(v || 'active').trim().toLowerCase();
+    return (s === 'disabled' || s === 'hidden') ? s : 'active';
+  };
+  var beh = String(r.otherPortalBehavior || '').trim().toLowerCase();
+  if (beh !== 'hide' && beh !== 'disable' && beh !== 'allow') {
+    beh = (legacyIsolate === false) ? 'allow' : 'hide';
+  }
+  var defP = String(r.defaultPortal || 'auto').trim().toLowerCase();
+  if (defP !== 'akun' && defP !== 'snbp' && defP !== 'snbt') defP = 'auto';
+  return {
+    shortLinkUnified: String(r.shortLinkUnified || '').trim(),
+    defaultPortal: defP,
+    otherPortalBehavior: beh,
+    visAkun: normVis(r.visAkun),
+    visSnbp: normVis(r.visSnbp),
+    visSnbt: normVis(r.visSnbt)
+  };
+}
+
+function getPortalHubCfg() {
+  var raw = (appState && appState.settings && appState.settings.portalHubConfig) || null;
+  var legIso = (appState && appState.settings && appState.settings.portalIsolateOtherTabs !== undefined)
+    ? appState.settings.portalIsolateOtherTabs
+    : true;
+  return normalizePortalHubCfg(raw, legIso);
+}
+
+function getUnifiedStudentPortalShareUrl() {
+  var baseUrl = getSnbpPortalShareUrl();
+  return baseUrl ? baseUrl.replace(/\?portal=snbp$/, '?portal=snpmb') : '';
+}
+
+function resolveEntryServiceByHub(entry, hub, isEligible) {
+  var h = hub || DEFAULT_PORTAL_HUB_CFG;
+  var e = String(entry || 'snpmb').trim().toLowerCase();
+  if (e === 'akun' || e === 'snbp' || e === 'snbt') return e;
+  if (h.defaultPortal === 'akun' && h.visAkun === 'active') return 'akun';
+  if (h.defaultPortal === 'snbp' && h.visSnbp === 'active' && isEligible) return 'snbp';
+  if (h.defaultPortal === 'snbt' && h.visSnbt === 'active') return 'snbt';
+  if (h.visAkun === 'active') return 'akun';
+  if (h.visSnbp === 'active' && isEligible) return 'snbp';
+  if (h.visSnbt === 'active') return 'snbt';
+  return h.visAkun !== 'hidden' ? 'akun' : (h.visSnbt !== 'hidden' ? 'snbt' : 'snbp');
+}
+
+window.previewHubRadioCard = function(lblEl) {
+  if (!lblEl || !lblEl.parentElement) return;
+  var siblings = lblEl.parentElement.querySelectorAll('label[data-act-cls]');
+  siblings.forEach(function(sib) {
+    var actCls = sib.getAttribute('data-act-cls') || '';
+    sib.className = 'flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg text-[11px] font-black border text-center cursor-pointer transition-all ' +
+      (sib === lblEl ? actCls : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50');
+  });
+};
+
+window.openCentralPortalLinksSettings = function() {
+  settingsSubTab = 'links';
+  switchTab('settings');
+};
+
+function buildCentralPortalLinkBannerHtml(portalKey, extraNote) {
+  var hub = getPortalHubCfg();
+  var unifiedUrl = hub.shortLinkUnified || getUnifiedStudentPortalShareUrl();
+  var directUrl = portalKey === 'akun' ? getSnpmbAkunPortalShareUrl() : (portalKey === 'snbt' ? getSnbtPortalShareUrl() : getSnbpPortalShareUrl());
+  var demoUrl = directUrl ? (directUrl + (directUrl.indexOf('?') === -1 ? '?' : '&') + 'demo=1') : '';
+  var visVal = portalKey === 'akun' ? hub.visAkun : (portalKey === 'snbt' ? hub.visSnbt : hub.visSnbp);
+  var visBadge = visVal === 'active'
+    ? '\x3cspan class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px]">✅ AKTIF\x3c/span>'
+    : (visVal === 'disabled'
+        ? '\x3cspan class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-black text-[10px]">🔒 NONAKTIF\x3c/span>'
+        : '\x3cspan class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-black text-[10px]">🙈 TERSEMBUNYI\x3c/span>');
+  var behTxt = hub.otherPortalBehavior === 'hide' ? 'Fokus 1 Portal (Sembunyikan Lain)' : (hub.otherPortalBehavior === 'disable' ? 'Fokus 1 Portal (Nonaktifkan Lain)' : 'Terintegrasi Penuh');
+  return '\x3cdiv class="bg-indigo-50/75 rounded-2xl border border-indigo-200 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">' +
+    '\x3cdiv class="space-y-1 min-w-0">' +
+      '\x3cdiv class="flex flex-wrap items-center gap-1.5">' +
+        '\x3cspan class="font-black text-indigo-950 text-xs sm:text-sm">🔗 Pengaturan Link, QR &amp; Visibilitas Portal Kini Terpusat\x3c/span>' +
+        visBadge +
+        '\x3cspan class="px-2 py-0.5 rounded-full bg-white text-indigo-800 border border-indigo-200 font-bold text-[10px]">' + behTxt + '\x3c/span>' +
+      '\x3c/div>' +
+      (unifiedUrl ? '\x3cdiv class="font-mono text-[11px] font-bold text-slate-700 break-all">Link Terpadu: ' + escHtml(unifiedUrl) + '\x3c/div>' : '') +
+      (extraNote ? '\x3cdiv class="text-[10.5px] text-slate-600">' + escHtml(extraNote) + '\x3c/div>' : '') +
+    '\x3c/div>' +
+    '\x3cdiv class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+      (unifiedUrl ? '\x3cbutton type="button" onclick="copyTextQuick(\'' + escHtml(unifiedUrl) + '\')" class="h-9 px-3 bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-xl font-black text-xs cursor-pointer">📋 Salin Link\x3c/button>' : '') +
+      (demoUrl ? '\x3ca href="' + escHtml(demoUrl) + '" target="_blank" class="h-9 px-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-black text-xs inline-flex items-center">🧪 Uji Simulasi\x3c/a>' : '') +
+      '\x3cbutton type="button" onclick="openCentralPortalLinksSettings()" class="h-9 px-3.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl font-black text-xs cursor-pointer">⚙️ Kelola di Pengaturan Sistem →\x3c/button>' +
+    '\x3c/div>' +
+  '\x3c/div>';
+}
+
+window.savePortalHubConfigFromSettings = async function() {
+  if (!activeYear) return;
+  var pickR = function(nm, defV) {
+    var el = document.querySelector('input[name="' + nm + '"]:checked');
+    return el ? el.value : defV;
+  };
+  var curHub = getPortalHubCfg();
+  var payload = {
+    shortLinkUnified: (document.getElementById('hub-short-url') && document.getElementById('hub-short-url').value.trim()) || '',
+    defaultPortal: (document.getElementById('hub-default-portal') && document.getElementById('hub-default-portal').value) || curHub.defaultPortal || 'auto',
+    otherPortalBehavior: pickR('hubOtherBeh', curHub.otherPortalBehavior || 'hide'),
+    visAkun: pickR('hubVis_akun', curHub.visAkun || 'active'),
+    visSnbp: pickR('hubVis_snbp', curHub.visSnbp || 'active'),
+    visSnbt: pickR('hubVis_snbt', curHub.visSnbt || 'active')
+  };
+  setLoader(true, 'Menyimpan Kontrol Pusat Portal Murid...');
+  try {
+    var res = await gasCall('savePortalHubConfig', [activeYear.spreadsheetId, payload, getActorPayload()], 30000);
+    setLoader(false);
+    if (res && res.portalHubConfig) {
+      if (!appState.settings) appState.settings = {};
+      appState.settings.portalHubConfig = res.portalHubConfig;
+      appState.settings.portalIsolateOtherTabs = Boolean(res.portalIsolateOtherTabs);
+      if (res.accountConfig) {
+        appState.settings.snpmbAccountConfig = res.accountConfig;
+        if (snpmbAkunAdminState) snpmbAkunAdminState.accountConfig = res.accountConfig;
+      }
+      if (res.snbpConfig) {
+        appState.settings.snbpConfig = res.snbpConfig;
+        if (snbpAdminState) snbpAdminState.snbpConfig = res.snbpConfig;
+      }
+      if (res.snbtConfig) {
+        appState.settings.snbtConfig = res.snbtConfig;
+        if (snbtAdminState) {
+          snbtAdminState.snbtConfig = res.snbtConfig;
+          snbtAdminState.portalIsolateOtherTabs = Boolean(res.portalIsolateOtherTabs);
+        }
+      }
+    }
+    renderSettings(document.getElementById('main-content'));
+    showAlert('Tersimpan!', 'Pengaturan Pusat Link & Kontrol Portal Murid SNPMB berhasil disimpan.', 'success');
+  } catch (e) {
+    setLoader(false);
+    showAlert('Gagal', e.message, 'error');
+  }
+};
+
+window.generateUnifiedPortalShortLinkNow = async function() {
+  var longUrl = getUnifiedStudentPortalShareUrl();
+  if (!longUrl) return showAlert('Link Belum Siap', 'Simpan URL GitHub Pages pada bagian Aplikasi ELIGIO di bawah terlebih dahulu.', 'warning');
+  var slugEl = document.getElementById('hub-short-slug');
+  var slug = slugEl ? slugEl.value.trim() : '';
+  setLoader(true, 'Membuat Short Link Portal Murid Terpadu (is.gd)...');
+  try {
+    var res = await gasCall('createShortUrlForTarget', [longUrl, slug], 25000);
+    setLoader(false);
+    if (!res || !res.ok || !res.shorturl) {
+      return showAlert('Gagal', (res && res.error) || 'Nama short link mungkin sudah dipakai. Coba nama lain.', 'warning');
+    }
+    var inp = document.getElementById('hub-short-url');
+    if (inp) inp.value = res.shorturl;
+    await savePortalHubConfigFromSettings();
+  } catch (e) {
+    setLoader(false);
+    showAlert('Gagal', e.message, 'error');
+  }
+};
+
+function renderSelectWithChevronHtml(id, onchangeAttr, disabledAttr, optionsHtml) {
+  return '\x3cdiv class="el-p-select-wrap">' +
+    '\x3cselect id="' + id + '"' + (onchangeAttr ? (' onchange="' + onchangeAttr + '"') : '') + (disabledAttr || '') + ' class="el-p-select">' +
+      optionsHtml +
+    '\x3c/select>' +
+    '\x3csvg class="el-p-select-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">\x3cpath d="m6 9 6 6 6-6"/>\x3c/svg>' +
+  '\x3c/div>';
+}
 
 function getSnbpPortalShareUrl() {
   var gUrl = (linkConfig && linkConfig.githubPagesUrl) ? String(linkConfig.githubPagesUrl).trim() : '';
@@ -12731,15 +13027,16 @@ window.initSnbpStudentPortalMode = async function(requestedMode) {
   var portal = document.getElementById('snbp-student-portal');
   if (!portal) return;
   portal.classList.remove('hidden');
-  var entry = (requestedMode === 'akun' || requestedMode === 'snpmb') ? 'akun' : (requestedMode === 'snbt' ? 'snbt' : 'snbp');
+  var entry = (requestedMode === 'akun' || requestedMode === 'snbp' || requestedMode === 'snbt') ? requestedMode : 'snpmb';
   snbpStudentState.entryPortal = entry;
-  snbpStudentState.activeService = entry;
-  document.title = (entry === 'akun' ? 'Portal Akun SNPMB' : (entry === 'snbt' ? 'Portal Finalisasi SNBT' : 'Portal Finalisasi SNBP')) + ' — ELIGIO | SMAN 10 Bekasi';
+  snbpStudentState.activeService = (entry === 'snpmb') ? 'akun' : entry;
+  document.title = (entry === 'akun' ? 'Portal Akun SNPMB' : (entry === 'snbt' ? 'Portal Finalisasi SNBT' : (entry === 'snbp' ? 'Portal Finalisasi SNBP' : 'Portal Murid SNPMB'))) + ' — ELIGIO | SMAN 10 Bekasi';
   portal.innerHTML = '\x3cdiv class="min-h-screen flex items-center justify-center p-4">\x3cdiv class="bg-white rounded-2xl border shadow-lg p-8 text-center max-w-sm w-full space-y-3">\x3cdiv class="eligio-spin mx-auto">\x3c/div>\x3ch3 class="font-black text-slate-800">Menghubungkan Portal Murid SNPMB...\x3c/h3>\x3cp class="text-xs text-slate-500">Memeriksa status layanan sekolah...\x3c/p>\x3c/div>\x3c/div>';
   try {
     var meta = await gasCall('snbpGetPortalMeta', [], 25000);
     snbpStudentState.portalMeta = meta;
-    snbpStudentState.portalIsolateOtherTabs = !(meta && meta.portalIsolateOtherTabs === false);
+    snbpStudentState.portalHubConfig = normalizePortalHubCfg((meta && meta.portalHubConfig) || null, meta && meta.portalIsolateOtherTabs);
+    snbpStudentState.portalIsolateOtherTabs = snbpStudentState.portalHubConfig.otherPortalBehavior === 'hide';
     if (meta && meta.displayConfig) snbpStudentState.displayConfig = meta.displayConfig;
     if (meta && meta.security) {
       securityConfig.antiInspect = meta.security.antiInspect !== false;
@@ -12774,13 +13071,14 @@ window.enterSnbpDemoMode = function(startSvc) {
   var meta = snbpStudentState.portalMeta || {};
   var am = meta.akunMeta || {};
   var stm = meta.snbtMeta || {};
-  var iso = !(meta.portalIsolateOtherTabs === false);
-  snbpStudentState.portalIsolateOtherTabs = iso;
+  var hub = normalizePortalHubCfg((meta && meta.portalHubConfig) || snbpStudentState.portalHubConfig, meta && meta.portalIsolateOtherTabs);
+  snbpStudentState.portalHubConfig = hub;
+  snbpStudentState.portalIsolateOtherTabs = hub.otherPortalBehavior === 'hide';
   snbpStudentState.loggedIn = true;
   snbpStudentState.isDemo = true;
   snbpStudentState.isEligible = true;
-  var reqSvc = startSvc || snbpStudentState.entryPortal || 'snbp';
-  snbpStudentState.activeService = (reqSvc === 'akun' || reqSvc === 'snbt') ? reqSvc : 'snbp';
+  var resolvedDemoSvc = resolveEntryServiceByHub(startSvc || snbpStudentState.entryPortal || 'snpmb', hub, true);
+  snbpStudentState.activeService = resolvedDemoSvc;
   snbpStudentState.nisn = '0000000000';
   snbpStudentState.secret = '';
   snbpStudentState.tahunAjaran = meta.tahunAjaran || '2026/2027';
@@ -12799,14 +13097,24 @@ window.enterSnbpDemoMode = function(startSvc) {
     passwordPolicy: am.passwordPolicy || 'optional',
     privacyStatement: am.privacyStatement || DEFAULT_SNPMB_AKUN_CFG.privacyStatement
   };
-  snbpStudentState.accountAccess.visible = !iso || snbpStudentState.entryPortal === 'akun';
+  var behD = hub.otherPortalBehavior || 'hide';
+  snbpStudentState.accountAccess.visible = hub.visAkun !== 'hidden' && (behD !== 'hide' || resolvedDemoSvc === 'akun');
+  snbpStudentState.accountAccess.lockedByFocus = (behD === 'disable' && resolvedDemoSvc !== 'akun') || hub.visAkun === 'disabled';
+  snbpStudentState.accountAccess.canEdit = snbpStudentState.accountAccess.visible && !snbpStudentState.accountAccess.lockedByFocus;
   snbpStudentState.snbpAccess = {
-    visible: !iso || snbpStudentState.entryPortal === 'snbp',
-    canAccess: true, reason: '', portalOpen: true, deadline: meta.deadline || '', eligibleLocked: true
+    visible: hub.visSnbp !== 'hidden' && (behD !== 'hide' || resolvedDemoSvc === 'snbp'),
+    lockedByFocus: (behD === 'disable' && resolvedDemoSvc !== 'snbp') || hub.visSnbp === 'disabled',
+    canAccess: hub.visSnbp === 'active' && (behD === 'allow' || resolvedDemoSvc === 'snbp'),
+    reason: hub.visSnbp === 'disabled' ? 'Portal Finalisasi SNBP sedang dinonaktifkan sementara.' : '',
+    portalOpen: true, deadline: meta.deadline || '', eligibleLocked: true
   };
   snbpStudentState.snbtAccess = {
-    visible: !iso || snbpStudentState.entryPortal === 'snbt',
-    canAccess: true, canEditChoices: true, reason: '', isSnbpAccepted: false, snbpAcceptedInfo: null,
+    visible: hub.visSnbt !== 'hidden' && (behD !== 'hide' || resolvedDemoSvc === 'snbt'),
+    lockedByFocus: (behD === 'disable' && resolvedDemoSvc !== 'snbt') || hub.visSnbt === 'disabled',
+    canAccess: hub.visSnbt === 'active' && (behD === 'allow' || resolvedDemoSvc === 'snbt'),
+    canEditChoices: hub.visSnbt === 'active' && (behD === 'allow' || resolvedDemoSvc === 'snbt'),
+    reason: hub.visSnbt === 'disabled' ? 'Portal Finalisasi SNBT sedang dinonaktifkan sementara.' : '',
+    isSnbpAccepted: false, snbpAcceptedInfo: null,
     portalOpen: true, deadline: stm.deadline || '', requireNoPeserta: false,
     sertifikatUploadOpen: true, sertifikatPolicy: stm.sertifikatPolicy || 'required_all',
     sertifikatPrivacyStatement: stm.sertifikatPrivacyStatement || DEFAULT_SNBT_CFG.sertifikatPrivacyStatement,
@@ -12889,7 +13197,8 @@ window.handleSnbpStudentLogin = async function() {
     snbpStudentState.tahunAjaran = res.tahunAjaran || '';
     snbpStudentState.student = res.student;
     snbpStudentState.account = res.account || null;
-    snbpStudentState.portalIsolateOtherTabs = !(res.portalIsolateOtherTabs === false);
+    snbpStudentState.portalHubConfig = normalizePortalHubCfg(res.portalHubConfig || (snbpStudentState.portalMeta && snbpStudentState.portalMeta.portalHubConfig), res.portalIsolateOtherTabs);
+    snbpStudentState.portalIsolateOtherTabs = snbpStudentState.portalHubConfig.otherPortalBehavior === 'hide';
     snbpStudentState.accountAccess = res.accountAccess || { visible: true, canEdit: true, reason: '', passwordPolicy: 'optional', privacyStatement: DEFAULT_SNPMB_AKUN_CFG.privacyStatement };
     snbpStudentState.snbpAccess = res.snbpAccess || { visible: true, canAccess: Boolean(res.isEligible), reason: '' };
     snbpStudentState.snbtAccess = res.snbtAccess || { visible: true, canAccess: true, canEditChoices: true, reason: '', sertifikatUploadOpen: true, sertifikatPolicy: 'required_all', sertifikatPrivacyStatement: DEFAULT_SNBT_CFG.sertifikatPrivacyStatement };
@@ -12966,17 +13275,7 @@ window.handleSnbpStudentLogin = async function() {
     else if (sub && sub.status === 'DRAFT' && sub.ptn1Nama) snbpStudentState.step = 2;
     else snbpStudentState.step = 1;
 
-    if (snbpStudentState.portalIsolateOtherTabs) {
-      snbpStudentState.activeService = snbpStudentState.entryPortal || 'akun';
-    } else if (snbpStudentState.entryPortal === 'snbt' && snbpStudentState.snbtAccess.canAccess) {
-      snbpStudentState.activeService = 'snbt';
-    } else if (snbpStudentState.entryPortal === 'snbp' && snbpStudentState.snbpAccess.canAccess) {
-      snbpStudentState.activeService = 'snbp';
-    } else if (snbpStudentState.accountAccess.canEdit || !snbpStudentState.snbpAccess.canAccess) {
-      snbpStudentState.activeService = 'akun';
-    } else {
-      snbpStudentState.activeService = 'snbp';
-    }
+    snbpStudentState.activeService = res.resolvedPortal || resolveEntryServiceByHub(snbpStudentState.entryPortal || 'snpmb', snbpStudentState.portalHubConfig, snbpStudentState.isEligible);
 
     renderSnbpStudentPortal();
     if (snbpStudentState.isEligible) ensureSnbpPtnCatalogLoaded(false).catch(function() {});
@@ -13215,22 +13514,26 @@ function renderSnbpStudentPortal() {
   var meta = snbpStudentState.portalMeta || {};
   var am = meta.akunMeta || { portalOpen: true, canEnter: true, loginMode: meta.loginMode || 'nisn_pin', deadline: '', isExpired: false };
   var stm = meta.snbtMeta || { portalOpen: true, canEnter: true, loginMode: meta.loginMode || 'nisn_pin', deadline: '', isExpired: false };
-  var iso = !(meta.portalIsolateOtherTabs === false);
-  var entry = snbpStudentState.entryPortal || 'snbp';
+  var hub = normalizePortalHubCfg((meta && meta.portalHubConfig) || snbpStudentState.portalHubConfig, meta && meta.portalIsolateOtherTabs);
+  var beh = hub.otherPortalBehavior || 'hide';
+  var iso = beh === 'hide';
+  var rawEntry = snbpStudentState.entryPortal || 'snpmb';
+  var entry = resolveEntryServiceByHub(rawEntry, hub, true);
 
   if (!snbpStudentState.loggedIn) {
-    var akunOpen = Boolean(am.canEnter);
-    var snbpOpen = Boolean(meta.canEnter);
-    var snbtOpen = Boolean(stm.canEnter);
+    var akunOpen = hub.visAkun === 'active' && Boolean(am.canEnter);
+    var snbpOpen = hub.visSnbp === 'active' && Boolean(meta.canEnter);
+    var snbtOpen = hub.visSnbt === 'active' && Boolean(stm.canEnter);
     var closedReason = '';
-    if (iso) {
-      if (entry === 'akun' && !akunOpen) closedReason = !am.portalOpen ? (am.closedMessage || 'Pendataan Akun SNPMB sedang ditutup.') : ('Batas waktu pendataan Akun SNPMB (' + am.deadline + ') telah berakhir.');
+    if (iso && rawEntry !== 'snpmb') {
+      if (entry === 'akun' && !akunOpen) closedReason = hub.visAkun !== 'active' ? 'Portal Akun SNPMB sedang dinonaktifkan.' : (!am.portalOpen ? (am.closedMessage || 'Pendataan Akun SNPMB sedang ditutup.') : ('Batas waktu pendataan Akun SNPMB (' + am.deadline + ') telah berakhir.'));
       else if (entry === 'snbp' && !snbpOpen) {
-        if (!meta.eligibleLocked) closedReason = 'Daftar Murid Eligible belum difinalisasi oleh sekolah.';
+        if (hub.visSnbp !== 'active') closedReason = 'Portal Finalisasi SNBP sedang dinonaktifkan.';
+        else if (!meta.eligibleLocked) closedReason = 'Daftar Murid Eligible belum difinalisasi oleh sekolah.';
         else if (!meta.portalOpen) closedReason = meta.closedMessage || 'Portal Finalisasi SNBP saat ini sedang ditutup.';
         else closedReason = 'Batas waktu pengisian Finalisasi SNBP (' + meta.deadline + ') telah berakhir.';
       } else if (entry === 'snbt' && !snbtOpen) {
-        closedReason = !stm.portalOpen ? (stm.closedMessage || 'Portal Finalisasi SNBT sedang ditutup.') : ('Batas waktu pengisian Finalisasi SNBT (' + stm.deadline + ') telah berakhir.');
+        closedReason = hub.visSnbt !== 'active' ? 'Portal Finalisasi SNBT sedang dinonaktifkan.' : (!stm.portalOpen ? (stm.closedMessage || 'Portal Finalisasi SNBT sedang ditutup.') : ('Batas waktu pengisian Finalisasi SNBT (' + stm.deadline + ') telah berakhir.'));
       }
     } else if (!akunOpen && !snbpOpen && !snbtOpen) {
       closedReason = 'Seluruh layanan Portal Murid SNPMB saat ini sedang ditutup oleh sekolah.';
@@ -13240,14 +13543,17 @@ function renderSnbpStudentPortal() {
     var needSecret = activeLoginMode !== 'nisn_only';
     var secLabel = activeLoginMode === 'nisn_nis' ? 'Nomor Induk Siswa (NIS)' : 'Kode / PIN Portal (dari Guru BK)';
     var secPh = activeLoginMode === 'nisn_nis' ? 'Masukkan NIS Anda' : 'Masukkan PIN Portal';
-    var hdrTitle = entry === 'akun' ? 'Portal Akun SNPMB' : (entry === 'snbt' ? 'Portal Finalisasi SNBT' : (iso ? 'Portal Finalisasi SNBP' : 'Portal Murid SNPMB'));
+    var hdrTitle = (iso || rawEntry !== 'snpmb')
+      ? (entry === 'akun' ? 'Portal Akun SNPMB' : (entry === 'snbt' ? 'Portal Finalisasi SNBT' : 'Portal Finalisasi SNBP'))
+      : 'Portal Murid SNPMB';
     var hdrIcon = entry === 'akun' ? '🔑' : (entry === 'snbt' ? '📘' : '🎓');
+    var hdrBg = entry === 'snbt' ? 'bg-blue-700' : (entry === 'akun' ? 'bg-slate-900' : 'bg-emerald-700');
 
     var activePills = iso ? '' : (
-      '\x3cdiv class="flex flex-wrap justify-center gap-1.5 pt-2">' +
-        '\x3cspan class="px-2 py-0.5 rounded-full text-[9.5px] font-black ' + (akunOpen ? 'bg-white/20 text-white' : 'bg-black/25 text-white/60') + '">🔑 Akun: ' + (akunOpen ? 'BUKA' : 'TUTUP') + '\x3c/span>' +
-        '\x3cspan class="px-2 py-0.5 rounded-full text-[9.5px] font-black ' + (snbpOpen ? 'bg-white/20 text-white' : 'bg-black/25 text-white/60') + '">🎓 SNBP: ' + (snbpOpen ? 'BUKA' : 'TUTUP') + '\x3c/span>' +
-        '\x3cspan class="px-2 py-0.5 rounded-full text-[9.5px] font-black ' + (snbtOpen ? 'bg-white/20 text-white' : 'bg-black/25 text-white/60') + '">📘 SNBT: ' + (snbtOpen ? 'BUKA' : 'TUTUP') + '\x3c/span>' +
+      '\x3cdiv class="flex flex-wrap justify-center gap-1.5 pt-2.5">' +
+        (hub.visAkun !== 'hidden' ? '\x3cspan class="px-2.5 py-0.5 rounded-full text-[10px] font-black ' + (akunOpen ? 'bg-white/20 text-white' : 'bg-black/25 text-white/60') + '">🔑 Akun: ' + (akunOpen ? 'BUKA' : 'TUTUP') + '\x3c/span>' : '') +
+        (hub.visSnbp !== 'hidden' ? '\x3cspan class="px-2.5 py-0.5 rounded-full text-[10px] font-black ' + (snbpOpen ? 'bg-white/20 text-white' : 'bg-black/25 text-white/60') + '">🎓 SNBP: ' + (snbpOpen ? 'BUKA' : 'TUTUP') + '\x3c/span>' : '') +
+        (hub.visSnbt !== 'hidden' ? '\x3cspan class="px-2.5 py-0.5 rounded-full text-[10px] font-black ' + (snbtOpen ? 'bg-white/20 text-white' : 'bg-black/25 text-white/60') + '">📘 SNBT: ' + (snbtOpen ? 'BUKA' : 'TUTUP') + '\x3c/span>' : '') +
       '\x3c/div>'
     );
 
@@ -13264,29 +13570,29 @@ function renderSnbpStudentPortal() {
           : (meta.deadline ? ('⏰ Batas Waktu Finalisasi SNBP: ' + formatSnbpDeadlineIndo(meta.deadline)) : ''));
 
     portal.innerHTML =
-      '\x3cdiv class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950">' +
-        '\x3cdiv class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">' +
-          '\x3cdiv class="bg-emerald-700 px-6 py-5 text-white text-center">' +
-            '\x3cdiv class="w-14 h-14 mx-auto rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-3xl mb-2 shadow">' + hdrIcon + '\x3c/div>' +
-            '\x3ch1 class="font-black text-xl tracking-tight">' + hdrTitle + '\x3c/h1>' +
-            '\x3cp class="text-xs text-emerald-100 font-bold mt-0.5">SMA Negeri 10 Bekasi • TA ' + escHtml(meta.tahunAjaran || '-') + '\x3c/p>' +
+      '\x3cdiv class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950">' +
+        '\x3cdiv class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-white/10">' +
+          '\x3cdiv class="' + hdrBg + ' px-6 py-6 text-white text-center">' +
+            '\x3cdiv class="w-14 h-14 mx-auto rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-3xl mb-2.5 shadow">' + hdrIcon + '\x3c/div>' +
+            '\x3ch1 class="font-black text-xl tracking-tight leading-tight">' + hdrTitle + '\x3c/h1>' +
+            '\x3cp class="text-xs text-white/80 font-bold mt-1">SMA Negeri 10 Bekasi • TA ' + escHtml(meta.tahunAjaran || '-') + '\x3c/p>' +
             activePills +
           '\x3c/div>' +
-          '\x3cdiv class="p-6 space-y-4">' +
+          '\x3cdiv class="p-5 sm:p-6 space-y-4">' +
             (closedReason
               ? ('\x3cdiv class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs space-y-1.5 text-center">' +
                   '\x3cdiv class="text-2xl">🔒\x3c/div>' +
                   '\x3cdiv class="font-black text-sm">Portal Tidak Dapat Diakses\x3c/div>' +
                   '\x3cp class="leading-relaxed">' + escHtml(closedReason) + '\x3c/p>' +
                 '\x3c/div>')
-              : ('\x3cdiv class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 text-[11.5px] text-emerald-900 leading-relaxed">' +
+              : ('\x3cdiv class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">' +
                   infoBoxText +
-                  (dlHint ? '\x3cdiv class="mt-1 font-black text-amber-800">' + escHtml(dlHint) + '\x3c/div>' : '') +
+                  (dlHint ? '\x3cdiv class="mt-1.5 font-black text-amber-800">' + escHtml(dlHint) + '\x3c/div>' : '') +
                 '\x3c/div>' +
                 '\x3cdiv class="space-y-3">' +
-                  '\x3cdiv>\x3clabel class="block text-xs font-black text-slate-700 mb-1">NISN (10 Digit)\x3c/label>\x3cinput type="text" inputmode="numeric" id="snbp-login-nisn" onkeydown="if(event.key===\'Enter\')handleSnbpStudentLogin()" placeholder="Contoh: 0083859522" class="w-full h-11 px-3.5 border border-slate-300 rounded-xl font-mono font-black text-sm text-center bg-slate-50 focus:bg-white focus:outline-none focus:border-emerald-600">\x3c/div>' +
-                  (needSecret ? '\x3cdiv>\x3clabel class="block text-xs font-black text-slate-700 mb-1">' + escHtml(secLabel) + '\x3c/label>\x3cinput type="password" id="snbp-login-secret" onkeydown="if(event.key===\'Enter\')handleSnbpStudentLogin()" placeholder="' + escHtml(secPh) + '" class="w-full h-11 px-3.5 border border-slate-300 rounded-xl font-black text-sm text-center bg-slate-50 focus:bg-white focus:outline-none focus:border-emerald-600">\x3c/div>' : '') +
-                  '\x3cbutton type="button" onclick="handleSnbpStudentLogin()" class="w-full h-11 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-sm shadow-md cursor-pointer">Masuk Portal Murid →\x3c/button>' +
+                  '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">NISN (10 Digit)\x3c/label>\x3cinput type="text" inputmode="numeric" id="snbp-login-nisn" onkeydown="if(event.key===\'Enter\')handleSnbpStudentLogin()" placeholder="Contoh: 0083859522" class="el-p-input font-mono text-center">\x3c/div>' +
+                  (needSecret ? '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">' + escHtml(secLabel) + '\x3c/label>\x3cinput type="password" id="snbp-login-secret" onkeydown="if(event.key===\'Enter\')handleSnbpStudentLogin()" placeholder="' + escHtml(secPh) + '" class="el-p-input text-center">\x3c/div>' : '') +
+                  '\x3cbutton type="button" onclick="handleSnbpStudentLogin()" class="w-full h-12 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-sm shadow-md cursor-pointer transition-colors">Masuk Portal Murid →\x3c/button>' +
                 '\x3c/div>')) +
             '\x3cdiv class="pt-3 border-t text-center text-[11px] font-bold text-slate-400">ELIGIO ' + escHtml(APP_VERSION) + ' • by \x3cspan class="text-emerald-600 font-black">onnino\x3c/span> &copy; 2026\x3c/div>' +
           '\x3c/div>' +
@@ -13307,9 +13613,9 @@ function renderSnbpStudentPortal() {
   var stepBtn = function(num, icon, lbl, enabled) {
     var act = curStep === num;
     var done = (num === 1 && hasDraft) || (num === 2 && isFinal) || (num === 3 && isFinal);
-    return '\x3cbutton type="button"' + (enabled ? (' onclick="setSnbpStudentStep(' + num + ')"') : ' disabled') + ' class="flex-1 py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black transition-all flex items-center justify-center gap-1 ' +
-      (act ? 'bg-emerald-600 text-white shadow-sm' : (done ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-pointer' : (enabled ? 'bg-white text-slate-600 border border-slate-200 cursor-pointer' : 'bg-slate-100 text-slate-400 cursor-not-allowed'))) + '">' +
-      '\x3cspan>' + (done && !act ? '✅' : icon) + '\x3c/span>\x3cspan class="truncate">' + lbl + '\x3c/span>\x3c/button>';
+    return '\x3cbutton type="button"' + (enabled ? (' onclick="setSnbpStudentStep(' + num + ')"') : ' disabled') + ' class="flex-1 min-h-[42px] py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black transition-all flex items-center justify-center gap-1 leading-tight ' +
+      (act ? 'bg-emerald-600 text-white shadow-sm' : (done ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-pointer' : (enabled ? 'bg-slate-50 text-slate-600 border border-slate-200 cursor-pointer hover:bg-slate-100' : 'bg-slate-100 text-slate-400 cursor-not-allowed'))) + '">' +
+      '\x3cspan class="shrink-0">' + (done && !act ? '✅' : icon) + '\x3c/span>\x3cspan class="truncate">' + lbl + '\x3c/span>\x3c/button>';
   };
 
   var bodyContent = '';
@@ -13324,7 +13630,7 @@ function renderSnbpStudentPortal() {
           '\x3cp class="text-[11px] text-emerald-100 pt-1">Tahun Pelajaran ' + escHtml(snbpStudentState.tahunAjaran || '-') + ' • ' + escHtml(sub.finalizedAt || sub.updatedAt) + ' WIB\x3c/p>' +
         '\x3c/div>' +
         '\x3cdiv class="p-4 sm:p-6 space-y-4">' +
-          '\x3cdiv class="p-3.5 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs">' +
+          '\x3cdiv class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs">' +
             '\x3cdiv class="text-[10.5px] font-black text-slate-500 uppercase tracking-wider border-b border-slate-200 pb-1.5">Identitas Peserta Eligible\x3c/div>' +
             '\x3ctable class="w-full text-left border-collapse">' +
               '\x3ctbody class="divide-y divide-slate-200/70">' +
@@ -13336,129 +13642,135 @@ function renderSnbpStudentPortal() {
             '\x3c/table>' +
             '\x3cdiv class="pt-2.5 border-t border-slate-200 space-y-2">' +
               '\x3cdiv class="text-[10.5px] font-black text-slate-500 uppercase tracking-wider">Pilihan PTN &amp; Program Studi\x3c/div>' +
-              '\x3cdiv class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">\x3cdiv class="text-[10px] font-black text-emerald-700">PILIHAN 1\x3c/div>\x3cdiv class="font-black text-slate-800">' + escHtml(sub.ptn1Nama) + '\x3c/div>\x3cdiv class="text-emerald-800 font-bold">' + escHtml(sub.prodi1Nama) + (disp.showJenjang ? (' (' + escHtml(sub.prodi1Jenjang || 'S1') + ')') : '') + '\x3c/div>\x3c/div>' +
-              (sub.prodi2Nama ? '\x3cdiv class="p-2.5 rounded-xl bg-blue-50 border border-blue-200">\x3cdiv class="text-[10px] font-black text-blue-700">PILIHAN 2\x3c/div>\x3cdiv class="font-black text-slate-800">' + escHtml(sub.ptn2Nama) + '\x3c/div>\x3cdiv class="text-blue-800 font-bold">' + escHtml(sub.prodi2Nama) + (disp.showJenjang ? (' (' + escHtml(sub.prodi2Jenjang || 'S1') + ')') : '') + '\x3c/div>\x3c/div>' : '') +
+              '\x3cdiv class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">\x3cdiv class="text-[10px] font-black text-emerald-700">PILIHAN 1\x3c/div>\x3cdiv class="font-black text-slate-800 mt-0.5">' + escHtml(sub.ptn1Nama) + '\x3c/div>\x3cdiv class="text-emerald-800 font-bold">' + escHtml(sub.prodi1Nama) + (disp.showJenjang ? (' (' + escHtml(sub.prodi1Jenjang || 'S1') + ')') : '') + '\x3c/div>\x3c/div>' +
+              (sub.prodi2Nama ? '\x3cdiv class="p-3 rounded-xl bg-blue-50 border border-blue-200">\x3cdiv class="text-[10px] font-black text-blue-700">PILIHAN 2\x3c/div>\x3cdiv class="font-black text-slate-800 mt-0.5">' + escHtml(sub.ptn2Nama) + '\x3c/div>\x3cdiv class="text-blue-800 font-bold">' + escHtml(sub.prodi2Nama) + (disp.showJenjang ? (' (' + escHtml(sub.prodi2Jenjang || 'S1') + ')') : '') + '\x3c/div>\x3c/div>' : '') +
             '\x3c/div>' +
           '\x3c/div>' +
-          '\x3cdiv class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-400 text-xs space-y-1">' +
+          '\x3cdiv class="p-4 rounded-2xl bg-amber-50 border-l-4 border-amber-500 border border-amber-200 text-xs space-y-1">' +
             '\x3cdiv class="font-black text-amber-900">⚠️ WAJIB KUMPULKAN HARD COPY SURAT PERNYATAAN ASLI\x3c/div>' +
             '\x3cp class="text-amber-950 leading-relaxed">Serahkan \x3cb>surat pernyataan hard copy (berkas asli)\x3c/b> yang telah ditempel \x3cb>Materai Rp 10.000 asli\x3c/b> dan ditandatangani \x3cb>Murid + Orang Tua/Wali\x3c/b> kepada \x3cb>Guru Bimbingan dan Konseling / Konselor\x3c/b> paling lambat \x3cb class="text-rose-700">' + escHtml(dlCardTxt) + '\x3c/b>.\x3c/p>' +
           '\x3c/div>' +
           '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
-            '\x3cbutton type="button" onclick="downloadSnbpProofCardImage()" class="w-full h-11 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs shadow-md flex items-center justify-center gap-1.5 cursor-pointer">🖼️ Download Kartu Bukti (Gambar PNG)\x3c/button>' +
-            '\x3cbutton type="button" onclick="printMySnbpSurat()" class="w-full h-11 px-4 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer">🖨️ Cetak Ulang Surat Pernyataan\x3c/button>' +
+            '\x3cbutton type="button" onclick="downloadSnbpProofCardImage()" class="w-full h-12 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs shadow-md flex items-center justify-center gap-1.5 cursor-pointer">🖼️ Download Kartu Bukti (PNG)\x3c/button>' +
+            '\x3cbutton type="button" onclick="printMySnbpSurat()" class="w-full h-12 px-4 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer">🖨️ Cetak Ulang Surat\x3c/button>' +
           '\x3c/div>' +
           '\x3cdiv class="flex flex-wrap gap-2 justify-center">' +
             (sub.suratUrl ? '\x3ca href="' + escHtml(sub.suratUrl) + '" target="_blank" class="px-4 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-xl font-black text-xs inline-flex items-center gap-1.5">📄 Lihat Berkas Surat Terunggah\x3c/a>' : '') +
-            (isDemo ? '\x3cbutton type="button" onclick="enterSnbpDemoMode()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-black text-xs cursor-pointer">↺ Reset Simulasi\x3c/button>' : '') +
+            (isDemo ? '\x3cbutton type="button" onclick="enterSnbpDemoMode(\'snbp\')" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-black text-xs cursor-pointer">↺ Reset Simulasi\x3c/button>' : '') +
           '\x3c/div>' +
-          '\x3cp class="text-center text-[11px] text-slate-400">Simpan gambar Kartu Bukti Finalisasi ini. Jika perlu revisi data, hubungi Guru BK/Konselor.\x3c/p>' +
         '\x3c/div>' +
       '\x3c/div>';
   } else if (curStep === 1) {
     var provCheck = checkSnbpTwoChoiceProvinceRule(df.ptn1Kode, df.ptn1Nama, df.ptn2Kode, df.ptn2Nama, snbpStudentState.schoolProvince);
     var provBanner = provCheck.applies
-      ? '\x3cdiv class="p-3 rounded-xl border text-[11.5px] font-bold ' + (provCheck.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-amber-50 border-amber-300 text-amber-900') + '">' + escHtml(provCheck.msg) + '\x3c/div>'
+      ? '\x3cdiv class="p-3.5 rounded-xl border text-xs font-bold leading-relaxed ' + (provCheck.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-amber-50 border-amber-300 text-amber-900') + '">' + escHtml(provCheck.msg) + '\x3c/div>'
       : '';
     bodyContent =
-      '\x3cdiv class="bg-white rounded-2xl border shadow-sm p-4 sm:p-6 space-y-5 text-xs">' +
-        '\x3cdiv class="space-y-3">' +
-          '\x3ch3 class="font-black text-sm sm:text-base text-slate-800 border-b pb-2">A. Identitas Peserta &amp; Orang Tua\x3c/h3>' +
-          '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
-            '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Tempat Lahir *\x3c/label>\x3cinput type="text" id="snbp-f-tlahir" value="' + escHtml(df.tempatLahir || '') + '" placeholder="Contoh: BEKASI" class="w-full h-10 px-3 border border-slate-300 rounded-xl font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
-            '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Tanggal Lahir *\x3c/label>\x3cinput type="date" id="snbp-f-tgllahir" value="' + escHtml(df.tanggalLahir || '') + '" class="w-full h-10 px-3 border border-slate-300 rounded-xl font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
-            '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Nomor Peserta SNBP ' + (snbpStudentState.requireNoPeserta ? '*' : '(Opsional jika belum terbit)') + '\x3c/label>\x3cinput type="text" id="snbp-f-nopeserta" value="' + escHtml(df.noPesertaSnbp || '') + '" placeholder="Contoh: 4270123456" class="w-full h-10 px-3 border border-slate-300 rounded-xl font-mono font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
-            '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Nomor WhatsApp Murid\x3c/label>\x3cinput type="tel" id="snbp-f-wasiswa" value="' + escHtml(df.waSiswa || '') + '" placeholder="08xxxxxxxxxx" class="w-full h-10 px-3 border border-slate-300 rounded-xl font-mono font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
-            '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Nama Lengkap Orang Tua / Wali *\x3c/label>\x3cinput type="text" id="snbp-f-ortu" value="' + escHtml(df.namaOrtu || '') + '" placeholder="Nama Ayah / Ibu / Wali" class="w-full h-10 px-3 border border-slate-300 rounded-xl font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
-            '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Nomor WhatsApp Orang Tua / Wali *\x3c/label>\x3cinput type="tel" id="snbp-f-waortu" value="' + escHtml(df.waOrtu || '') + '" placeholder="08xxxxxxxxxx" class="w-full h-10 px-3 border border-slate-300 rounded-xl font-mono font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
-            '\x3cdiv class="sm:col-span-2">\x3clabel class="block font-bold text-slate-700 mb-1">Alamat Rumah Lengkap\x3c/label>\x3ctextarea id="snbp-f-alamat" rows="2" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota" class="w-full p-3 border border-slate-300 rounded-xl font-semibold bg-slate-50 focus:bg-white">' + escHtml(df.alamat || '') + '\x3c/textarea>\x3c/div>' +
+      '\x3cdiv class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-5">' +
+        '\x3cdiv class="space-y-3.5">' +
+          '\x3cdiv class="border-b border-slate-100 pb-2.5">\x3ch3 class="font-black text-sm sm:text-base text-slate-900">A. Identitas Peserta &amp; Orang Tua\x3c/h3>\x3c/div>' +
+          '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">' +
+            '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Tempat Lahir \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>\x3cinput type="text" id="snbp-f-tlahir" value="' + escHtml(df.tempatLahir || '') + '" placeholder="Contoh: BEKASI" class="el-p-input">\x3c/div>' +
+            '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Lahir \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>\x3cinput type="date" id="snbp-f-tgllahir" value="' + escHtml(df.tanggalLahir || '') + '" class="el-p-input">\x3c/div>' +
+            '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Nomor Peserta SNBP ' + (snbpStudentState.requireNoPeserta ? '\x3cspan class="text-rose-600">*\x3c/span>' : '\x3cspan class="text-slate-400 font-semibold">(Opsional)\x3c/span>') + '\x3c/label>\x3cinput type="text" id="snbp-f-nopeserta" value="' + escHtml(df.noPesertaSnbp || '') + '" placeholder="Contoh: 4270123456" class="el-p-input font-mono">\x3c/div>' +
+            '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp Murid\x3c/label>\x3cinput type="tel" id="snbp-f-wasiswa" value="' + escHtml(df.waSiswa || '') + '" placeholder="08xxxxxxxxxx" class="el-p-input font-mono">\x3c/div>' +
+            '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap Orang Tua / Wali \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>\x3cinput type="text" id="snbp-f-ortu" value="' + escHtml(df.namaOrtu || '') + '" placeholder="Nama Ayah / Ibu / Wali" class="el-p-input">\x3c/div>' +
+            '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp Orang Tua / Wali \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>\x3cinput type="tel" id="snbp-f-waortu" value="' + escHtml(df.waOrtu || '') + '" placeholder="08xxxxxxxxxx" class="el-p-input font-mono">\x3c/div>' +
+            '\x3cdiv class="sm:col-span-2">\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Alamat Rumah Lengkap\x3c/label>\x3ctextarea id="snbp-f-alamat" rows="2" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota" class="el-p-textarea">' + escHtml(df.alamat || '') + '\x3c/textarea>\x3c/div>' +
           '\x3c/div>' +
         '\x3c/div>' +
-        '\x3cdiv class="space-y-3">' +
-          '\x3ch3 class="font-black text-sm sm:text-base text-slate-800 border-b pb-2">B. Pilihan PTN &amp; Program Studi SNBP\x3c/h3>' +
-          '\x3cdiv class="p-3.5 rounded-2xl border-2 ' + (df.prodi1Nama ? 'border-emerald-400 bg-emerald-50/50' : 'border-dashed border-slate-300 bg-slate-50') + ' flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-            '\x3cdiv class="min-w-0 flex-1">' +
-              '\x3cdiv class="text-[10.5px] font-black text-emerald-700 uppercase">Pilihan 1 (Wajib)\x3c/div>' +
+        '\x3cdiv class="space-y-3.5">' +
+          '\x3cdiv class="border-b border-slate-100 pb-2.5">\x3ch3 class="font-black text-sm sm:text-base text-slate-900">B. Pilihan PTN &amp; Program Studi SNBP\x3c/h3>\x3c/div>' +
+          '\x3cdiv class="p-4 rounded-2xl border-2 ' + (df.prodi1Nama ? 'border-emerald-400 bg-emerald-50/40' : 'border-dashed border-slate-300 bg-slate-50/70') + ' flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+            '\x3cdiv class="min-w-0 flex-1 space-y-1">' +
+              '\x3cspan class="inline-block px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase">Pilihan 1 • Wajib\x3c/span>' +
               (df.prodi1Nama
-                ? '\x3cdiv class="font-black text-sm text-slate-900 mt-0.5 break-words">' + escHtml(df.ptn1Nama) + '\x3c/div>\x3cdiv class="font-bold text-emerald-800 text-xs break-words">' + escHtml(df.prodi1Nama) + (disp.showJenjang ? (' • ' + escHtml(df.prodi1Jenjang || 'S1')) : '') + (disp.showDayaTampung && df.prodi1Dt ? (' • Daya Tampung ' + df.prodi1Dt) : '') + '\x3c/div>' + (df.prodi1Porto ? '\x3cdiv class="mt-1 inline-block px-2 py-0.5 bg-amber-100 text-amber-900 rounded font-black text-[10px]">🎨 Wajib Portofolio: ' + escHtml(df.prodi1Porto) + '\x3c/div>' : '')
-                : '\x3cdiv class="text-slate-500 font-semibold mt-0.5 leading-snug">Belum dipilih — ketuk tombol di bawah untuk mencari PTN &amp; Prodi.\x3c/div>') +
+                ? '\x3cdiv class="font-black text-sm text-slate-900 break-words">' + escHtml(df.ptn1Nama) + '\x3c/div>\x3cdiv class="font-bold text-emerald-800 text-xs break-words">' + escHtml(df.prodi1Nama) + (disp.showJenjang ? (' • ' + escHtml(df.prodi1Jenjang || 'S1')) : '') + (disp.showDayaTampung && df.prodi1Dt ? (' • Daya Tampung ' + df.prodi1Dt) : '') + '\x3c/div>' + (df.prodi1Porto ? '\x3cdiv class="inline-block px-2 py-0.5 bg-amber-100 text-amber-900 rounded font-black text-[10px]">🎨 Wajib Portofolio: ' + escHtml(df.prodi1Porto) + '\x3c/div>' : '')
+                : '\x3cdiv class="text-xs text-slate-500 font-medium leading-relaxed">Belum dipilih — ketuk tombol di bawah untuk mencari PTN &amp; Prodi.\x3c/div>') +
             '\x3c/div>' +
-            '\x3cdiv class="flex items-center gap-2 w-full sm:w-auto shrink-0">' +
-              '\x3cbutton type="button" onclick="syncSnbpDraftInputsFromDom();openPtnProdiPickerModal(1)" class="w-full sm:w-auto sm:min-w-[185px] h-11 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">' + (df.prodi1Nama ? '🔄 Ganti Pilihan 1' : '🔍 Pilih PTN & Prodi 1') + '\x3c/button>' +
-            '\x3c/div>' +
+            '\x3cbutton type="button" onclick="syncSnbpDraftInputsFromDom();openPtnProdiPickerModal(1)" class="w-full sm:w-auto sm:min-w-[180px] h-11 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shadow-xs cursor-pointer shrink-0">' + (df.prodi1Nama ? '🔄 Ganti Pilihan 1' : '🔍 Pilih PTN & Prodi 1') + '\x3c/button>' +
           '\x3c/div>' +
-          '\x3cdiv class="p-3.5 rounded-2xl border-2 ' + (df.prodi2Nama ? 'border-blue-400 bg-blue-50/40' : 'border-dashed border-slate-300 bg-slate-50') + ' flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-            '\x3cdiv class="min-w-0 flex-1">' +
-              '\x3cdiv class="text-[10.5px] font-black text-blue-700 uppercase">Pilihan 2 (Opsional)\x3c/div>' +
+          '\x3cdiv class="p-4 rounded-2xl border-2 ' + (df.prodi2Nama ? 'border-blue-400 bg-blue-50/40' : 'border-dashed border-slate-300 bg-slate-50/70') + ' flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+            '\x3cdiv class="min-w-0 flex-1 space-y-1">' +
+              '\x3cspan class="inline-block px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 text-[10px] font-black uppercase">Pilihan 2 • Opsional\x3c/span>' +
               (df.prodi2Nama
-                ? '\x3cdiv class="font-black text-sm text-slate-900 mt-0.5 break-words">' + escHtml(df.ptn2Nama) + '\x3c/div>\x3cdiv class="font-bold text-blue-800 text-xs break-words">' + escHtml(df.prodi2Nama) + (disp.showJenjang ? (' • ' + escHtml(df.prodi2Jenjang || 'S1')) : '') + (disp.showDayaTampung && df.prodi2Dt ? (' • Daya Tampung ' + df.prodi2Dt) : '') + '\x3c/div>' + (df.prodi2Porto ? '\x3cdiv class="mt-1 inline-block px-2 py-0.5 bg-amber-100 text-amber-900 rounded font-black text-[10px]">🎨 Wajib Portofolio: ' + escHtml(df.prodi2Porto) + '\x3c/div>' : '')
-                : '\x3cdiv class="text-slate-500 font-semibold mt-0.5 leading-snug">Opsional — kosongkan jika hanya memilih 1 Program Studi.\x3c/div>') +
+                ? '\x3cdiv class="font-black text-sm text-slate-900 break-words">' + escHtml(df.ptn2Nama) + '\x3c/div>\x3cdiv class="font-bold text-blue-800 text-xs break-words">' + escHtml(df.prodi2Nama) + (disp.showJenjang ? (' • ' + escHtml(df.prodi2Jenjang || 'S1')) : '') + (disp.showDayaTampung && df.prodi2Dt ? (' • Daya Tampung ' + df.prodi2Dt) : '') + '\x3c/div>' + (df.prodi2Porto ? '\x3cdiv class="inline-block px-2 py-0.5 bg-amber-100 text-amber-900 rounded font-black text-[10px]">🎨 Wajib Portofolio: ' + escHtml(df.prodi2Porto) + '\x3c/div>' : '')
+                : '\x3cdiv class="text-xs text-slate-500 font-medium leading-relaxed">Kosongkan jika hanya memilih 1 Program Studi.\x3c/div>') +
             '\x3c/div>' +
             '\x3cdiv class="flex items-center gap-2 w-full sm:w-auto shrink-0">' +
               (df.prodi2Nama ? '\x3cbutton type="button" onclick="clearSnbpChoice2()" title="Hapus Pilihan 2" class="w-11 h-11 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl font-black text-xs flex items-center justify-center shrink-0 cursor-pointer">✕\x3c/button>' : '') +
-              '\x3cbutton type="button" onclick="syncSnbpDraftInputsFromDom();openPtnProdiPickerModal(2)" class="flex-1 sm:flex-none sm:min-w-[185px] h-11 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">' + (df.prodi2Nama ? '🔄 Ganti Pilihan 2' : '🔍 Pilih PTN & Prodi 2') + '\x3c/button>' +
+              '\x3cbutton type="button" onclick="syncSnbpDraftInputsFromDom();openPtnProdiPickerModal(2)" class="flex-1 sm:flex-none sm:min-w-[180px] h-11 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">' + (df.prodi2Nama ? '🔄 Ganti Pilihan 2' : '🔍 Pilih PTN & Prodi 2') + '\x3c/button>' +
             '\x3c/div>' +
           '\x3c/div>' +
           provBanner +
         '\x3c/div>' +
-        '\x3cbutton type="button" onclick="saveSnbpStudentFormStep1()" class="w-full min-h-[48px] py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 leading-tight cursor-pointer">💾 Simpan &amp; Lanjut Cetak Surat →\x3c/button>' +
+        '\x3cbutton type="button" onclick="saveSnbpStudentFormStep1()" class="w-full h-12 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-sm shadow-md flex items-center justify-center gap-1.5 cursor-pointer">💾 Simpan &amp; Lanjut Cetak Surat →\x3c/button>' +
       '\x3c/div>';
   } else if (curStep === 2) {
     bodyContent =
-      '\x3cdiv class="bg-white rounded-2xl border shadow-sm p-4 sm:p-6 space-y-4 text-xs">' +
-        '\x3cdiv class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-2">' +
+      '\x3cdiv class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">' +
+        '\x3cdiv class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 border-l-4 border-l-indigo-600 space-y-2">' +
           '\x3ch3 class="font-black text-sm sm:text-base text-indigo-950">🖨️ Langkah 2: Cetak Surat Pernyataan Bermaterai\x3c/h3>' +
-          '\x3col class="list-decimal pl-4 space-y-1 text-indigo-900">' +
-            '\x3cli>Klik tombol \x3cb>Cetak / Simpan PDF Surat Pernyataan (A4)\x3c/b> di bawah — seluruh identitas &amp; pilihan PTN/Prodi Anda sudah terisi otomatis.\x3c/li>' +
-            '\x3cli>Cetak di kertas A4, tempel \x3cb>Materai Rp 10.000\x3c/b> di kotak materai, lalu tanda tangani oleh \x3cb>Murid\x3c/b> (mengenai materai) dan \x3cb>Orang Tua/Wali\x3c/b>.\x3c/li>' +
-            '\x3cli>\x3cb class="text-rose-700">WAJIB scan surat yang sudah ditandatangani ke dalam format PDF (.pdf)\x3c/b> dengan jelas dan rapi, lalu lanjut ke \x3cb>Langkah 3: Upload &amp; Finalisasi\x3c/b>.\x3c/li>' +
+          '\x3col class="list-decimal pl-4 space-y-1.5 text-xs text-slate-700 leading-relaxed">' +
+            '\x3cli>Ketuk tombol \x3cb>Cetak / Simpan PDF Surat (A4)\x3c/b> — seluruh identitas &amp; pilihan PTN/Prodi sudah terisi otomatis.\x3c/li>' +
+            '\x3cli>Cetak di kertas A4, tempel \x3cb>Materai Rp 10.000 asli\x3c/b>, lalu tanda tangani oleh \x3cb>Murid\x3c/b> dan \x3cb>Orang Tua/Wali\x3c/b>.\x3c/li>' +
+            '\x3cli>\x3cb class="text-rose-700">Scan surat menjadi file PDF (.pdf)\x3c/b>, lalu lanjut ke \x3cb>Langkah 3: Upload &amp; Finalisasi\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        '\x3cdiv class="p-3.5 rounded-xl bg-slate-50 border space-y-1.5">' +
+        '\x3cdiv class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">' +
           '\x3cdiv class="font-black text-slate-700">Ringkasan Pilihan Tersimpan:\x3c/div>' +
-          '\x3cdiv>\x3cb>Pilihan 1:\x3c/b> ' + escHtml(sub.ptn1Nama) + ' — \x3cb class="text-emerald-700">' + escHtml(sub.prodi1Nama) + ' (' + escHtml(sub.prodi1Jenjang) + ')\x3c/b>\x3c/div>' +
-          (sub.prodi2Nama ? '\x3cdiv>\x3cb>Pilihan 2:\x3c/b> ' + escHtml(sub.ptn2Nama) + ' — \x3cb class="text-blue-700">' + escHtml(sub.prodi2Nama) + ' (' + escHtml(sub.prodi2Jenjang) + ')\x3c/b>\x3c/div>' : '\x3cdiv class="text-slate-500">Pilihan 2: Tidak memilih\x3c/div>') +
+          '\x3cdiv class="leading-relaxed">\x3cb>Pilihan 1:\x3c/b> ' + escHtml(sub.ptn1Nama) + ' — \x3cb class="text-emerald-700">' + escHtml(sub.prodi1Nama) + ' (' + escHtml(sub.prodi1Jenjang) + ')\x3c/b>\x3c/div>' +
+          (sub.prodi2Nama ? '\x3cdiv class="leading-relaxed">\x3cb>Pilihan 2:\x3c/b> ' + escHtml(sub.ptn2Nama) + ' — \x3cb class="text-blue-700">' + escHtml(sub.prodi2Nama) + ' (' + escHtml(sub.prodi2Jenjang) + ')\x3c/b>\x3c/div>' : '\x3cdiv class="text-slate-500">Pilihan 2: Tidak memilih\x3c/div>') +
         '\x3c/div>' +
         '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
-          '\x3cbutton type="button" onclick="printMySnbpSurat()" class="h-12 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl font-black text-sm shadow-md cursor-pointer">🖨️ Cetak / Simpan PDF Surat (A4)\x3c/button>' +
-          '\x3cbutton type="button" onclick="setSnbpStudentStep(3)" class="h-12 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-sm shadow-md cursor-pointer">📤 Lanjut ke Upload &amp; Finalisasi →\x3c/button>' +
+          '\x3cbutton type="button" onclick="printMySnbpSurat()" class="h-12 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-black text-xs sm:text-sm shadow-md cursor-pointer">🖨️ Cetak / Simpan PDF (A4)\x3c/button>' +
+          '\x3cbutton type="button" onclick="setSnbpStudentStep(3)" class="h-12 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs sm:text-sm shadow-md cursor-pointer">📤 Lanjut Upload &amp; Final →\x3c/button>' +
         '\x3c/div>' +
-        '\x3cdiv class="text-center">\x3cbutton type="button" onclick="setSnbpStudentStep(1)" class="text-xs font-bold text-blue-600 hover:underline cursor-pointer">← Kembali Edit Biodata / Pilihan Prodi\x3c/button>\x3c/div>' +
+        '\x3cdiv class="text-center pt-1">\x3cbutton type="button" onclick="setSnbpStudentStep(1)" class="text-xs font-bold text-blue-600 hover:underline cursor-pointer">← Kembali Edit Biodata / Pilihan Prodi\x3c/button>\x3c/div>' +
       '\x3c/div>';
   } else {
     var uf = snbpStudentState.uploadFile;
     bodyContent =
-      '\x3cdiv class="bg-white rounded-2xl border shadow-sm p-4 sm:p-6 space-y-4 text-xs">' +
-        '\x3cdiv class="space-y-1">' +
-          '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">📤 Langkah 3: Upload Scan PDF Surat Pernyataan &amp; Finalisasi\x3c/h3>' +
-          '\x3cp class="text-slate-500">Unggah hasil scan dalam format \x3cb class="text-slate-800">PDF (.pdf)\x3c/b> dari surat pernyataan yang sudah ditempel Materai Rp 10.000 asli dan ditandatangani Murid + Orang Tua/Wali.\x3c/p>' +
+      '\x3cdiv class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">' +
+        '\x3cdiv class="space-y-1 border-b border-slate-100 pb-3">' +
+          '\x3ch3 class="font-black text-sm sm:text-base text-slate-900">📤 Langkah 3: Upload Scan PDF Surat Pernyataan\x3c/h3>' +
+          '\x3cp class="text-xs text-slate-500 leading-relaxed">Unggah hasil scan \x3cb class="text-slate-700">PDF (.pdf)\x3c/b> dari surat pernyataan bermaterai Rp 10.000 yang sudah ditandatangani Murid &amp; Orang Tua/Wali.\x3c/p>' +
         '\x3c/div>' +
-        '\x3cdiv class="p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-950 space-y-1">' +
-          '\x3cdiv class="font-black text-rose-800">⚠️ PERINGATAN: WAJIB SCAN &amp; UPLOAD FORMAT PDF (.pdf)\x3c/div>' +
-          '\x3cp class="text-[11.5px] leading-relaxed">Berkas yang diunggah \x3cb>HARUS berupa file PDF hasil scan\x3c/b> (tegak, terang, rapi, seluruh halaman terbaca jelas, dan tidak terpotong). Foto langsung (JPG/PNG) tidak dapat diunggah — gunakan aplikasi scanner HP seperti \x3cb>CamScanner, Adobe Scan, Google Drive Scan, atau Catatan/Notes (iPhone)\x3c/b> lalu simpan sebagai \x3cb>.pdf\x3c/b>.\x3c/p>' +
+        '\x3cdiv class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 border-l-4 border-l-rose-500 text-rose-950 space-y-1">' +
+          '\x3cdiv class="font-black text-xs text-rose-800">⚠️ WAJIB FORMAT PDF (.pdf) HASIL SCAN\x3c/div>' +
+          '\x3cp class="text-xs leading-relaxed text-rose-900">Scan surat secara tegak, terang, dan tidak terpotong memakai \x3cb>CamScanner / Adobe Scan / Google Drive Scan / Notes\x3c/b>, lalu simpan sebagai \x3cb>.pdf\x3c/b>.\x3c/p>' +
         '\x3c/div>' +
-        '\x3cdiv onclick="document.getElementById(\'snbp-surat-file\').click()" class="border-2 border-dashed ' + (uf ? 'border-emerald-400 bg-emerald-50/50' : 'border-slate-300 hover:bg-slate-50') + ' rounded-2xl p-6 text-center cursor-pointer transition-colors space-y-2">' +
+        '\x3cdiv class="rounded-2xl border-2 border-dashed ' + (uf ? 'border-emerald-400 bg-emerald-50/50' : 'border-slate-300 bg-slate-50/70') + ' p-4 sm:p-5 text-center space-y-3">' +
           '\x3cinput type="file" id="snbp-surat-file" class="hidden" accept="application/pdf,.pdf" onchange="handleSnbpSuratFilePick(event)">' +
           (uf
-            ? '\x3cdiv class="text-3xl">📑\x3c/div>\x3cdiv class="font-black text-emerald-800">' + escHtml(uf.name) + ' (' + uf.sizeKb + ' KB)\x3c/div>\x3cdiv class="text-[11px] text-slate-500">Klik untuk mengganti file PDF\x3c/div>'
-            : '\x3cdiv class="text-3xl">📑\x3c/div>\x3cdiv class="font-black text-slate-700 text-sm">Ketuk untuk Pilih File PDF Surat Pernyataan\x3c/div>\x3cdiv class="text-[11px] text-slate-500">Khusus format \x3cb class="text-rose-700">PDF (.pdf)\x3c/b> hasil scan • Maksimal 4,5 MB\x3c/div>') +
+            ? ('\x3cdiv class="flex items-center justify-between gap-2.5 p-3 rounded-xl bg-white border border-emerald-300 text-left">' +
+                '\x3cdiv class="min-w-0 flex-1">\x3cdiv class="text-xs font-black text-emerald-900 truncate">📑 ' + escHtml(uf.name) + '\x3c/div>\x3cdiv class="text-[11px] text-slate-500 font-semibold mt-0.5">' + uf.sizeKb + ' KB • PDF Siap Diunggah\x3c/div>\x3c/div>' +
+                '\x3cbutton type="button" onclick="document.getElementById(\'snbp-surat-file\').click()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-[11px] shrink-0 cursor-pointer">🔄 Ganti\x3c/button>' +
+              '\x3c/div>')
+            : ('\x3cdiv class="space-y-2">' +
+                '\x3cdiv class="text-2xl">📑\x3c/div>' +
+                '\x3cdiv class="text-xs font-black text-slate-800">Pilih File PDF Surat Pernyataan\x3c/div>' +
+                '\x3cdiv class="text-[11px] text-slate-500">Khusus format PDF (.pdf) • Maksimal 4,5 MB\x3c/div>' +
+                '\x3cbutton type="button" onclick="document.getElementById(\'snbp-surat-file\').click()" class="w-full sm:w-auto px-5 h-10 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs shadow-xs cursor-pointer">📂 Pilih File PDF...\x3c/button>' +
+              '\x3c/div>')) +
         '\x3c/div>' +
-        '\x3clabel class="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 cursor-pointer">' +
-          '\x3cinput type="checkbox" id="snbp-upload-confirm" class="mt-0.5 w-4 h-4 accent-emerald-600">' +
-          '\x3cspan class="font-bold text-amber-950 leading-relaxed">Saya menyatakan bahwa berkas PDF hasil scan surat pernyataan yang saya unggah adalah benar, telah ditempel Materai Rp 10.000 asli, serta ditandatangani oleh saya dan Orang Tua/Wali. Setelah difinalisasi, data akan terkunci.\x3c/span>' +
+        '\x3clabel class="flex items-start gap-3 p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 cursor-pointer">' +
+          '\x3cinput type="checkbox" id="snbp-upload-confirm" class="mt-0.5 w-5 h-5 shrink-0 accent-emerald-600">' +
+          '\x3cspan class="text-xs font-semibold text-amber-950 leading-relaxed">Saya menyatakan bahwa berkas PDF hasil scan surat pernyataan ini asli, telah ditempel Materai Rp 10.000, dan ditandatangani oleh saya serta Orang Tua/Wali.\x3c/span>' +
         '\x3c/label>' +
-        '\x3cbutton type="button" onclick="submitSnbpUploadFinalize()" class="w-full h-12 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-sm shadow-md cursor-pointer">✅ Upload Berkas &amp; Selesaikan Finalisasi SNBP\x3c/button>' +
+        '\x3cbutton type="button" onclick="submitSnbpUploadFinalize()" class="w-full h-12 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-sm shadow-md cursor-pointer">✅ Upload &amp; Selesaikan Finalisasi SNBP\x3c/button>' +
         '\x3cdiv class="flex justify-between text-xs pt-1">' +
-          '\x3cbutton type="button" onclick="setSnbpStudentStep(2)" class="font-bold text-slate-600 hover:underline cursor-pointer">← Kembali ke Cetak Surat\x3c/button>' +
-          '\x3cbutton type="button" onclick="setSnbpStudentStep(1)" class="font-bold text-blue-600 hover:underline cursor-pointer">✏️ Edit Pilihan Prodi\x3c/button>' +
+          '\x3cbutton type="button" onclick="setSnbpStudentStep(2)" class="font-bold text-slate-600 hover:underline cursor-pointer">← Kembali Cetak Surat\x3c/button>' +
+          '\x3cbutton type="button" onclick="setSnbpStudentStep(1)" class="font-bold text-blue-600 hover:underline cursor-pointer">✏️ Edit Pilihan\x3c/button>' +
         '\x3c/div>' +
       '\x3c/div>';
   }
 
-  var isIsolated = Boolean(snbpStudentState.portalIsolateOtherTabs);
-  var actSvc = isIsolated ? (snbpStudentState.entryPortal || 'akun') : (snbpStudentState.activeService || 'akun');
+  var actSvc = snbpStudentState.activeService || 'akun';
   var snbpAccInfo = snbpStudentState.snbpAccess || { visible: true, canAccess: Boolean(snbpStudentState.isEligible), reason: '' };
   var snbtAccInfo = snbpStudentState.snbtAccess || { visible: true, canAccess: true, reason: '' };
+  var akunAccInfo = snbpStudentState.accountAccess || { visible: true, canEdit: true, reason: '' };
+
   var mainServiceContent = '';
   if (actSvc === 'akun') {
     mainServiceContent = renderSnpmbStudentAccountTabHtml();
@@ -13470,67 +13782,66 @@ function renderSnbpStudentPortal() {
         '\x3cdiv class="text-3xl">🔒\x3c/div>' +
         '\x3ch3 class="font-black text-slate-800 text-base">Finalisasi SNBP Tidak Tersedia\x3c/h3>' +
         '\x3cp class="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">' + escHtml(snbpAccInfo.reason || 'Fitur Finalisasi SNBP khusus untuk Murid Eligible Final saat periode finalisasi dibuka.') + '\x3c/p>' +
-        (!isIsolated ? '\x3cbutton type="button" onclick="switchStudentPortalService(\'akun\')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs cursor-pointer">← Kembali ke Akun SNPMB\x3c/button>' : '') +
+        (beh === 'allow' && akunAccInfo.visible ? '\x3cbutton type="button" onclick="switchStudentPortalService(\'akun\')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs cursor-pointer">← Kembali ke Akun SNPMB\x3c/button>' : '') +
       '\x3c/div>';
   } else {
     mainServiceContent =
-      '\x3cdiv class="bg-white rounded-2xl border p-2 flex items-center gap-1.5 shadow-xs">' +
+      '\x3cdiv class="bg-white rounded-2xl border border-slate-200 p-1.5 flex items-center gap-1.5 shadow-xs">' +
         stepBtn(1, '📝', '1. Form & Prodi', !isFinal) +
         stepBtn(2, '🖨️', '2. Cetak Surat', !isFinal && hasDraft) +
-        stepBtn(3, '📤', isFinal ? '✅ Final' : '3. Upload & Final', hasDraft) +
+        stepBtn(3, '📤', isFinal ? '✅ Final' : '3. Upload PDF', hasDraft) +
       '\x3c/div>' +
       bodyContent;
   }
 
   var accObj = snbpStudentState.account || null;
-  var accPill = accObj
-    ? (accObj.statusAkun === 'PERMANEN' ? '✅ Permanen' : (accObj.statusAkun === 'KENDALA' ? '⚠️ Kendala' : '📝 Terisi'))
-    : '⭕ Belum';
-  var snbpPill = snbpStudentState.isEligible
-    ? (isFinal ? '✅ Final' : (hasDraft ? '⏳ Draft' : (snbpAccInfo.canAccess ? '🎓 Eligible' : '🔒 Tutup')))
-    : '🔒 Eligible';
+  var accPill = akunAccInfo.lockedByFocus ? '🔒 Terkunci' : (accObj ? (accObj.statusAkun === 'PERMANEN' ? '✅ Permanen' : (accObj.statusAkun === 'KENDALA' ? '⚠️ Kendala' : '📝 Terisi')) : '⭕ Belum');
+  var snbpPill = snbpAccInfo.lockedByFocus ? '🔒 Terkunci' : (snbpStudentState.isEligible ? (isFinal ? '✅ Final' : (hasDraft ? '⏳ Draft' : (snbpAccInfo.canAccess ? '🎓 Eligible' : '🔒 Tutup'))) : '🔒 Eligible');
   var snbtObj = snbpStudentState.snbtSubmission || null;
-  var snbtPill = snbtAccInfo.isSnbpAccepted
-    ? '🏆 Lulus SNBP'
-    : (snbtObj ? (snbtObj.sertifikatUrl ? '✅ UTBK' : (snbtObj.status === 'FINAL' ? '✅ Final' : (snbtObj.status === 'TIDAK_IKUT' ? '⏭️ Skip' : '⏳ Draft'))) : '⭕ Belum');
+  var snbtPill = snbtAccInfo.lockedByFocus ? '🔒 Terkunci' : (snbtAccInfo.isSnbpAccepted ? '🏆 Lulus SNBP' : (snbtObj ? (snbtObj.sertifikatUrl ? '✅ UTBK' : (snbtObj.status === 'FINAL' ? '✅ Final' : (snbtObj.status === 'TIDAK_IKUT' ? '⏭️ Skip' : '⏳ Draft'))) : '⭕ Belum'));
 
-  var topTitleTxt = isIsolated
-    ? (actSvc === 'akun' ? '🔑 Portal Akun SNPMB' : (actSvc === 'snbt' ? '📘 Portal Finalisasi SNBT' : '🎓 Portal Finalisasi SNBP'))
-    : '🎓 Portal Murid SNPMB';
+  var topTitleTxt = actSvc === 'akun' ? '🔑 Portal Akun SNPMB' : (actSvc === 'snbt' ? '📘 Portal Finalisasi SNBT' : '🎓 Portal Finalisasi SNBP');
 
-  var switcherHtml = isIsolated ? '' : (
-    '\x3cdiv class="bg-white rounded-2xl border border-slate-200 p-2 grid grid-cols-1 sm:grid-cols-3 gap-1.5 shadow-xs">' +
-      '\x3cbutton type="button" onclick="switchStudentPortalService(\'akun\')" class="px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer border ' + (actSvc === 'akun' ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200') + '">' +
-        '\x3cdiv class="flex items-center justify-between gap-1">\x3cspan class="font-black text-xs">🔑 Akun SNPMB\x3c/span>\x3cspan class="px-1.5 py-0.5 rounded-full text-[9.5px] font-black ' + (actSvc === 'akun' ? 'bg-emerald-500/25 text-emerald-200' : 'bg-white text-slate-600 border') + '">' + accPill + '\x3c/span>\x3c/div>' +
-        '\x3cdiv class="text-[10px] mt-0.5 ' + (actSvc === 'akun' ? 'text-slate-300' : 'text-slate-400') + '">Data akun &amp; simpan permanen\x3c/div>' +
-      '\x3c/button>' +
-      '\x3cbutton type="button" onclick="switchStudentPortalService(\'snbp\')" class="px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer border ' + (actSvc === 'snbp' ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm' : (snbpAccInfo.canAccess ? 'bg-emerald-50/70 hover:bg-emerald-100/70 text-emerald-900 border-emerald-200' : 'bg-slate-50 text-slate-400 border-slate-200')) + '">' +
-        '\x3cdiv class="flex items-center justify-between gap-1">\x3cspan class="font-black text-xs">🎓 Finalisasi SNBP\x3c/span>\x3cspan class="px-1.5 py-0.5 rounded-full text-[9.5px] font-black ' + (actSvc === 'snbp' ? 'bg-white/20 text-white' : 'bg-white text-slate-600 border') + '">' + snbpPill + '\x3c/span>\x3c/div>' +
-        '\x3cdiv class="text-[10px] mt-0.5 ' + (actSvc === 'snbp' ? 'text-emerald-100' : 'text-slate-400') + '">Khusus Murid Eligible Final\x3c/div>' +
-      '\x3c/button>' +
-      '\x3cbutton type="button" onclick="switchStudentPortalService(\'snbt\')" class="px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer border ' + (actSvc === 'snbt' ? 'bg-blue-700 text-white border-blue-700 shadow-sm' : (snbtAccInfo.canAccess ? 'bg-blue-50/70 hover:bg-blue-100/70 text-blue-900 border-blue-200' : 'bg-slate-50 text-slate-400 border-slate-200')) + '">' +
-        '\x3cdiv class="flex items-center justify-between gap-1">\x3cspan class="font-black text-xs">📘 Finalisasi SNBT\x3c/span>\x3cspan class="px-1.5 py-0.5 rounded-full text-[9.5px] font-black ' + (actSvc === 'snbt' ? 'bg-white/20 text-white' : 'bg-white text-slate-600 border') + '">' + snbtPill + '\x3c/span>\x3c/div>' +
-        '\x3cdiv class="text-[10px] mt-0.5 ' + (actSvc === 'snbt' ? 'text-blue-100' : 'text-slate-400') + '">Pilihan &amp; Sertifikat UTBK\x3c/div>' +
-      '\x3c/button>' +
+  var visibleTabDefs = [];
+  if (akunAccInfo.visible !== false) visibleTabDefs.push({ key: 'akun', icon: '🔑', title: 'Akun SNPMB', sub: 'Email & simpan permanen', pill: accPill, locked: Boolean(akunAccInfo.lockedByFocus || hub.visAkun !== 'active'), actBg: 'bg-slate-900 text-white border-slate-900' });
+  if (snbpAccInfo.visible !== false) visibleTabDefs.push({ key: 'snbp', icon: '🎓', title: 'Finalisasi SNBP', sub: 'Khusus Murid Eligible', pill: snbpPill, locked: Boolean(snbpAccInfo.lockedByFocus || hub.visSnbp !== 'active'), actBg: 'bg-emerald-700 text-white border-emerald-700' });
+  if (snbtAccInfo.visible !== false) visibleTabDefs.push({ key: 'snbt', icon: '📘', title: 'Finalisasi SNBT', sub: 'Pilihan & Sertifikat UTBK', pill: snbtPill, locked: Boolean(snbtAccInfo.lockedByFocus || hub.visSnbt !== 'active'), actBg: 'bg-blue-700 text-white border-blue-700' });
+
+  var switcherHtml = (iso || 1 >= visibleTabDefs.length) ? '' : (
+    '\x3cdiv class="bg-white rounded-2xl border border-slate-200 p-2 grid grid-cols-1 sm:grid-cols-' + visibleTabDefs.length + ' gap-1.5 shadow-xs">' +
+      visibleTabDefs.map(function(tb) {
+        var isAct = actSvc === tb.key;
+        var isDis = !isAct && tb.locked;
+        return '\x3cbutton type="button" onclick="switchStudentPortalService(\'' + tb.key + '\')" class="px-3 py-2.5 rounded-xl text-left transition-all border ' +
+          (isAct ? (tb.actBg + ' shadow-sm cursor-default') : (isDis ? 'bg-slate-100 text-slate-400 border-slate-200 opacity-70 cursor-not-allowed' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 cursor-pointer')) + '">' +
+          '\x3cdiv class="flex items-center justify-between gap-1.5">\x3cspan class="font-black text-xs">' + tb.icon + ' ' + tb.title + '\x3c/span>\x3cspan class="px-2 py-0.5 rounded-full text-[9.5px] font-black shrink-0 ' + (isAct ? 'bg-white/20 text-white' : 'bg-white text-slate-600 border border-slate-200') + '">' + tb.pill + '\x3c/span>\x3c/div>' +
+          '\x3cdiv class="text-[10.5px] mt-0.5 ' + (isAct ? 'text-white/80' : 'text-slate-400') + '">' + tb.sub + '\x3c/div>' +
+        '\x3c/button>';
+      }).join('') +
     '\x3c/div>'
   );
 
   portal.innerHTML =
-    '\x3cdiv class="min-h-screen bg-slate-100 pb-10">' +
-      '\x3cdiv class="bg-slate-900 text-white px-4 py-3.5 sticky top-0 z-20 shadow">' +
-        '\x3cdiv class="max-w-3xl mx-auto flex items-center justify-between gap-2">' +
-          '\x3cdiv class="min-w-0">' +
-            '\x3cdiv class="font-black text-sm sm:text-base truncate">' + topTitleTxt + ' — SMAN 10 Bekasi\x3c/div>' +
-            '\x3cdiv class="text-[11px] text-emerald-300 font-bold truncate">' + escHtml(stu.name) + ' • ' + escHtml(stu.classId) + ' • NISN ' + escHtml(stu.nisn) + (!isIsolated && snbpStudentState.isEligible ? ' • ⭐ Eligible' : '') + '\x3c/div>' +
+    '\x3cdiv class="min-h-screen bg-slate-100 el-portal-safe-bottom">' +
+      '\x3cdiv class="bg-slate-900 text-white sticky top-0 z-20 shadow-md">' +
+        '\x3cdiv class="max-w-3xl mx-auto px-3.5 sm:px-5 py-3 space-y-1.5">' +
+          '\x3cdiv class="flex items-center justify-between gap-2">' +
+            '\x3cdiv class="font-black text-sm sm:text-base tracking-tight leading-snug">' + topTitleTxt + '\x3c/div>' +
+            '\x3cbutton type="button" onclick="snbpStudentLogout()" class="h-8 px-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-black text-[11.5px] shrink-0 cursor-pointer flex items-center gap-1 shadow-xs">🚪 Keluar\x3c/button>' +
           '\x3c/div>' +
-          '\x3cbutton type="button" onclick="snbpStudentLogout()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shrink-0 cursor-pointer">🚪 Keluar\x3c/button>' +
+          '\x3cdiv class="flex flex-wrap items-center gap-1.5 text-[11px]">' +
+            '\x3cspan class="font-bold text-emerald-300 leading-snug break-words">' + escHtml(stu.name) + '\x3c/span>' +
+            '\x3cspan class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-bold text-[10px] shrink-0">' + escHtml(stu.classId) + '\x3c/span>' +
+            '\x3cspan class="px-1.5 py-0.5 rounded bg-white/10 text-slate-300 font-mono text-[10px] shrink-0">NISN ' + escHtml(stu.nisn) + '\x3c/span>' +
+            (!iso && snbpStudentState.isEligible ? '\x3cspan class="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-black text-[10px] shrink-0">⭐ Eligible\x3c/span>' : '') +
+          '\x3c/div>' +
         '\x3c/div>' +
       '\x3c/div>' +
-      '\x3cdiv class="max-w-3xl mx-auto p-3 sm:p-5 space-y-4">' +
-        (isDemo ? '\x3cdiv class="p-3 rounded-2xl bg-amber-100 border-2 border-amber-400 text-amber-950 text-xs font-bold flex flex-wrap items-center justify-between gap-2 shadow-xs">\x3cspan>🧪 \x3cb class="font-black">MODE UJI COBA (SIMULASI):\x3c/b> Isian, cetak surat, dan unggah berkas di sini TIDAK masuk ke Google Sheets, Google Drive, maupun Log Akses.\x3c/span>\x3cbutton type="button" onclick="enterSnbpDemoMode(snbpStudentState.activeService)" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px] cursor-pointer">↺ Reset\x3c/button>\x3c/div>' : '') +
+      '\x3cdiv class="max-w-3xl mx-auto px-3 sm:px-5 pt-3.5 sm:pt-5 space-y-3.5 sm:space-y-4">' +
+        (isDemo ? '\x3cdiv class="p-3 rounded-xl bg-amber-50 border border-amber-300 border-l-4 border-l-amber-500 text-amber-950 text-xs flex flex-wrap items-center justify-between gap-2 shadow-xs">\x3cspan class="leading-relaxed">🧪 \x3cb class="font-black">MODE SIMULASI (UJI COBA):\x3c/b> Data &amp; unggahan tidak masuk ke database sekolah.\x3c/span>\x3cbutton type="button" onclick="enterSnbpDemoMode(snbpStudentState.activeService)" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px] shrink-0 cursor-pointer">↺ Reset\x3c/button>\x3c/div>' : '') +
         switcherHtml +
         mainServiceContent +
-        '\x3cdiv class="text-center text-[11px] font-bold text-slate-400 pt-2">ELIGIO ' + escHtml(APP_VERSION) + ' • Portal Murid SNPMB Terpadu • by \x3cspan class="text-emerald-600 font-black">onnino\x3c/span> &copy; 2026\x3c/div>' +
+        '\x3cdiv class="text-center text-[11px] font-bold text-slate-400 pt-2">ELIGIO ' + escHtml(APP_VERSION) + ' • SMA Negeri 10 Bekasi • by \x3cspan class="text-emerald-600 font-black">onnino\x3c/span> &copy; 2026\x3c/div>' +
       '\x3c/div>' +
     '\x3c/div>';
 }
@@ -13881,7 +14192,8 @@ window.openSnbpPanduanPdfWindow = async function() {
 
   var portalLong = getSnbpPortalShareUrl();
   var slEl = document.getElementById('snbp-cfg-shortlink');
-  var shortLinkVal = ((slEl && slEl.value.trim()) || cfg.shortLinkSnbp || '').trim();
+  var hubPnd = getPortalHubCfg();
+  var shortLinkVal = ((slEl && slEl.value.trim()) || cfg.shortLinkSnbp || hubPnd.shortLinkUnified || '').trim();
   if (!shortLinkVal && typeof Swal !== 'undefined') {
     var askSl = await Swal.fire({
       title: '🔗 Short Link SNBP Belum Dibuat',
@@ -15068,32 +15380,7 @@ function renderSnbpAdmin(c) {
       : '\x3cinput id="snbp-cfg-ptntab" value="' + escHtml(cfg.ptnSheetName || 'SNBP_2026') + '" placeholder="SNBP_2026 atau SNBP_2027" class="w-full h-10 px-3 border rounded-xl font-mono font-bold bg-white">';
     bodyHtml =
       '\x3cdiv class="space-y-4 text-xs">' +
-        '\x3cdiv class="bg-white rounded-2xl border p-4 sm:p-5 space-y-3 shadow-sm">' +
-          '\x3ch3 class="font-black text-sm sm:text-base text-slate-800 border-b pb-2.5">🔗 Link Portal Murid Finalisasi SNBP &amp; QR Code\x3c/h3>' +
-          (shareUrl
-            ? '\x3cdiv class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">' +
-                '\x3cimg src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=' + encodeURIComponent(shareUrl) + '" alt="QR Portal SNBP" class="w-32 h-32 rounded-xl border bg-white p-1.5 shadow-sm shrink-0">' +
-                '\x3cdiv class="space-y-2 flex-1 min-w-0 text-center sm:text-left">' +
-                  '\x3cdiv class="font-black text-emerald-900">Link Aktif Portal Murid SNBP (Bagikan ke Murid Eligible):\x3c/div>' +
-                  '\x3cdiv class="p-2 bg-white border border-emerald-200 rounded-lg font-mono text-[11px] font-bold text-slate-800 break-all">' + escHtml(shareUrl) + '\x3c/div>' +
-                  '\x3cdiv class="flex flex-wrap justify-center sm:justify-start gap-1.5">' +
-                    '\x3cbutton type="button" onclick="copyTextQuick(\'' + escHtml(shareUrl) + '\')" class="el-btn-primary px-3 py-1.5 rounded-lg font-black text-xs cursor-pointer">📋 Salin Link\x3c/button>' +
-                    '\x3ca href="' + escHtml(shareUrl) + '" target="_blank" class="el-btn-secondary px-3 py-1.5 rounded-lg font-black text-xs">🔗 Buka Portal Asli\x3c/a>' +
-                    (demoUrl ? '\x3ca href="' + escHtml(demoUrl) + '" target="_blank" title="Uji coba alur pengisian, cetak surat, &amp; upload tanpa masuk Google Sheets/Drive" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-black text-xs">🧪 Uji Coba Simulasi (Aman)\x3c/a>' : '') +
-                  '\x3c/div>' +
-                  '\x3cdiv class="text-[10.5px] text-slate-600">💡 \x3cb>Mode Uji Coba Aman:\x3c/b> Klik tombol \x3cb>🧪 Uji Coba Simulasi\x3c/b> atau ketik NISN \x3ccode class="px-1 py-0.5 bg-white border rounded font-mono font-bold">0000000000\x3c/code> di halaman login portal — data &amp; upload tidak akan masuk ke database.\x3c/div>' +
-                '\x3c/div>' +
-              '\x3c/div>'
-            : '\x3cp class="text-amber-700 font-bold">Simpan URL GitHub Pages terlebih dahulu di Pengaturan Sistem → Link &amp; Mobile agar Link Portal SNBP terbentuk otomatis.\x3c/p>') +
-          '\x3cdiv class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">' +
-            '\x3cdiv class="flex items-center gap-1.5 flex-1">\x3cspan class="px-2.5 py-2 bg-slate-200 rounded-xl font-mono font-bold text-slate-600">is.gd/\x3c/span>\x3cinput id="snbp-short-slug" placeholder="contoh: snbp-sman10bekasi" class="flex-1 h-9 px-3 border rounded-xl font-mono text-xs bg-slate-50">\x3c/div>' +
-            '\x3cbutton type="button" onclick="generateSnbpShortLinkNow()" class="h-9 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-black text-xs cursor-pointer whitespace-nowrap">⚡ Buat Short Link SNBP\x3c/button>' +
-          '\x3c/div>' +
-          '\x3cdiv class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">' +
-            '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Short Link SNBP Aktif (Digunakan di QR &amp; Panduan PDF):\x3c/label>\x3cinput id="snbp-cfg-shortlink" value="' + escHtml(cfg.shortLinkSnbp || '') + '" placeholder="https://is.gd/..." class="w-full h-9 px-3 border rounded-xl font-mono text-xs bg-slate-50">\x3c/div>' +
-            '\x3cdiv class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">\x3cdiv class="text-[10px] font-black text-slate-500 uppercase">📂 Folder Penyimpanan Surat di Google Drive:\x3c/div>\x3cdiv class="font-mono text-[11px] font-bold text-emerald-800 mt-0.5">ELIGIO / Surat Pernyataan SNBP / ' + escHtml(getSnbpYearFolderLabelLocal(activeYear ? activeYear.tahunAjaran : '')) + '\x3c/div>\x3cdiv class="text-[10px] text-slate-500">Format file: Nama Murid_Kelas_Surat Pernyataan.pdf\x3c/div>\x3c/div>' +
-          '\x3c/div>' +
-        '\x3c/div>' +
+        buildCentralPortalLinkBannerHtml('snbp', '📂 Folder Drive Surat: ELIGIO / Surat Pernyataan SNBP / ' + getSnbpYearFolderLabelLocal(activeYear ? activeYear.tahunAjaran : '')) +
         '\x3cdiv class="bg-white rounded-2xl border p-4 sm:p-5 space-y-4 shadow-sm">' +
           '\x3ch3 class="font-black text-sm sm:text-base text-slate-800 border-b pb-2.5">⚙️ Kontrol Portal &amp; Database PTN (DAYANA)\x3c/h3>' +
           '\x3cdiv class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
@@ -15162,7 +15449,7 @@ function renderSnbpAdmin(c) {
         tabBtn('hasil', '🏆', 'Kelulusan & Diterima (' + cntDiterima + ')') +
         tabBtn('peta', '📊', 'Peta Pilihan PTN/Prodi') +
         tabBtn('surat', '📄', 'Template Surat Pernyataan') +
-        tabBtn('config', '⚙️', 'Portal, Link & Database PTN') +
+        tabBtn('config', '⚙️', 'Pengaturan & Database PTN') +
       '\x3c/div>' +
       bodyHtml +
     '\x3c/div>';
@@ -15245,7 +15532,14 @@ window.toggleStudentAkunPassVisibility = function() {
 };
 
 window.switchStudentPortalService = function(svc) {
-  if (snbpStudentState.portalIsolateOtherTabs && svc !== snbpStudentState.entryPortal) return;
+  var hubSw = snbpStudentState.portalHubConfig || DEFAULT_PORTAL_HUB_CFG;
+  if (hubSw.otherPortalBehavior === 'hide' && svc !== snbpStudentState.activeService) return;
+  if (hubSw.otherPortalBehavior === 'disable' && svc !== snbpStudentState.activeService) {
+    return showAlert('Portal Lain Dinonaktifkan', 'Selesaikan pengisian pada portal aktif saat ini. Portal lain sedang dinonaktifkan sementara sesuai pengaturan sekolah.', 'info');
+  }
+  if ((svc === 'akun' && hubSw.visAkun !== 'active') || (svc === 'snbp' && hubSw.visSnbp !== 'active') || (svc === 'snbt' && hubSw.visSnbt !== 'active')) {
+    return showAlert('Portal Nonaktif', 'Layanan portal ini sedang dinonaktifkan sementara oleh sekolah.', 'info');
+  }
   if (snbpStudentState.activeService === 'akun') syncStudentAccountInputsFromDom();
   if (snbpStudentState.activeService === 'snbp') syncSnbpDraftInputsFromDom();
   if (snbpStudentState.activeService === 'snbt') syncSnbtInputsFromDom();
@@ -15281,77 +15575,78 @@ function renderSnpmbStudentAccountTabHtml() {
   var disAttr = isDisabled ? ' disabled' : '';
 
   var statusBanner = acc
-    ? ('\x3cdiv class="p-3.5 rounded-2xl border-2 flex flex-wrap items-center justify-between gap-2 ' +
-        (acc.statusAkun === 'PERMANEN' ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : (acc.statusAkun === 'KENDALA' ? 'bg-amber-50 border-amber-400 text-amber-950' : 'bg-blue-50 border-blue-300 text-blue-950')) + '">' +
-        '\x3cdiv>' +
-          '\x3cdiv class="font-black text-xs sm:text-sm">' + (acc.statusAkun === 'PERMANEN' ? '✅ Data Akun SNPMB Tercatat (Sudah Simpan Permanen)' : (acc.statusAkun === 'KENDALA' ? '⚠️ Data Akun SNPMB Tercatat (Menunggu Bantuan Guru BK)' : '📝 Data Akun SNPMB Tercatat (Belum Simpan Permanen)')) + '\x3c/div>' +
-          '\x3cdiv class="text-[11px] opacity-80 mt-0.5">Terakhir diperbarui: ' + escHtml(acc.updatedAt || '-') + (hasSavedPw ? ' • 🔒 Password tersimpan terenkripsi' : '') + '\x3c/div>' +
+    ? ('\x3cdiv class="p-3.5 rounded-xl border border-l-4 flex flex-wrap items-center justify-between gap-2 ' +
+        (acc.statusAkun === 'PERMANEN' ? 'bg-emerald-50 border-emerald-200 border-l-emerald-500 text-emerald-950' : (acc.statusAkun === 'KENDALA' ? 'bg-amber-50 border-amber-200 border-l-amber-500 text-amber-950' : 'bg-blue-50 border-blue-200 border-l-blue-500 text-blue-950')) + '">' +
+        '\x3cdiv class="min-w-0">' +
+          '\x3cdiv class="font-black text-xs sm:text-sm">' + (acc.statusAkun === 'PERMANEN' ? '✅ Akun SNPMB Tercatat (Sudah Simpan Permanen)' : (acc.statusAkun === 'KENDALA' ? '⚠️ Akun SNPMB Tercatat (Menunggu Bantuan Guru BK)' : '📝 Akun SNPMB Tercatat (Belum Simpan Permanen)')) + '\x3c/div>' +
+          '\x3cdiv class="text-[11px] opacity-80 mt-0.5">Diperbarui: ' + escHtml(acc.updatedAt || '-') + (hasSavedPw ? ' • 🔒 Password terenkripsi' : '') + '\x3c/div>' +
         '\x3c/div>' +
-        (!snbpStudentState.portalIsolateOtherTabs && snbpStudentState.isEligible && snbpStudentState.snbpAccess && snbpStudentState.snbpAccess.canAccess
-          ? '\x3cbutton type="button" onclick="switchStudentPortalService(\'snbp\')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs shadow-xs cursor-pointer">Lanjut Finalisasi SNBP →\x3c/button>'
+        ((snbpStudentState.portalHubConfig && snbpStudentState.portalHubConfig.otherPortalBehavior === 'allow') && snbpStudentState.isEligible && snbpStudentState.snbpAccess && snbpStudentState.snbpAccess.canAccess
+          ? '\x3cbutton type="button" onclick="switchStudentPortalService(\'snbp\')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs shadow-xs cursor-pointer">Lanjut SNBP →\x3c/button>'
           : '') +
       '\x3c/div>')
     : '';
 
   var closedNotice = isDisabled
-    ? '\x3cdiv class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-bold">🔒 ' + escHtml(aa.reason || 'Pendataan Akun SNPMB saat ini sedang ditutup (mode baca saja).') + '\x3c/div>'
+    ? '\x3cdiv class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 border-l-4 border-l-amber-500 text-amber-950 text-xs font-bold leading-relaxed">🔒 ' + escHtml(aa.reason || 'Pendataan Akun SNPMB saat ini sedang ditutup.') + '\x3c/div>'
     : '';
 
   var pwFieldHtml = '';
   if (pol !== 'hidden') {
     var isReq = pol === 'required';
-    var pwPh = hasSavedPw ? '•••••••• (kosongkan jika tidak mengubah)' : (isReq ? 'Masukkan password akun SNPMB' : 'Opsional — isi untuk cadangan lupa password');
+    var pwPh = hasSavedPw ? '•••••••• (kosongkan jika tidak diubah)' : (isReq ? 'Masukkan password akun SNPMB' : 'Opsional — untuk cadangan lupa password');
     pwFieldHtml =
       '\x3cdiv class="sm:col-span-2">' +
-        '\x3cdiv class="flex flex-wrap items-center justify-between gap-1 mb-1">' +
-          '\x3clabel class="font-bold text-slate-700">Password Akun SNPMB ' + (isReq ? '\x3cspan class="text-rose-600">*\x3c/span>' : '\x3cspan class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px] font-bold">Opsional\x3c/span>') + '\x3c/label>' +
+        '\x3cdiv class="flex flex-wrap items-center justify-between gap-1 mb-1.5">' +
+          '\x3clabel class="text-xs font-bold text-slate-700">Password Akun SNPMB ' + (isReq ? '\x3cspan class="text-rose-600">*\x3c/span>' : '\x3cspan class="text-slate-400 font-semibold">(Opsional)\x3c/span>') + '\x3c/label>' +
           (hasSavedPw ? '\x3cspan class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">🔒 Tersimpan Terenkripsi\x3c/span>' : '') +
         '\x3c/div>' +
         '\x3cdiv class="relative">' +
-          '\x3cinput type="password" id="akun-f-pass" value="' + escHtml(af.passwordSnpmb || '') + '" placeholder="' + escHtml(pwPh) + '"' + disAttr + ' autocomplete="new-password" class="w-full h-10 pl-3 pr-11 border border-slate-300 rounded-xl font-bold bg-slate-50 focus:bg-white">' +
-          '\x3cbutton type="button" id="akun-f-pass-eye" onclick="toggleStudentAkunPassVisibility()" title="Lihat / Sembunyikan Password" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg hover:bg-slate-200/70 flex items-center justify-center text-sm cursor-pointer">👁️\x3c/button>' +
+          '\x3cinput type="password" id="akun-f-pass" value="' + escHtml(af.passwordSnpmb || '') + '" placeholder="' + escHtml(pwPh) + '"' + disAttr + ' autocomplete="new-password" class="el-p-input" style="padding-right:46px;">' +
+          '\x3cbutton type="button" id="akun-f-pass-eye" onclick="toggleStudentAkunPassVisibility()" title="Lihat / Sembunyikan Password" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg hover:bg-slate-200/70 flex items-center justify-center text-sm cursor-pointer">👁️\x3c/button>' +
         '\x3c/div>' +
-        '\x3cp class="text-[10.5px] text-slate-500 mt-1">💡 \x3cb>Tips Aman:\x3c/b> Gunakan password khusus untuk Akun SNPMB (sebaiknya berbeda dari password Gmail/media sosial pribadi). Password otomatis dienkripsi di server sekolah.\x3c/p>' +
+        '\x3cp class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">💡 Gunakan password khusus untuk Akun SNPMB (berbeda dari email/medsos pribadi). Password otomatis dienkripsi di server sekolah.\x3c/p>' +
       '\x3c/div>';
   }
 
-  return '\x3cdiv class="bg-white rounded-2xl border shadow-sm p-4 sm:p-6 space-y-4 text-xs">' +
-    '\x3cdiv class="space-y-1 border-b pb-3">' +
-      '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">🔑 Pendataan Akun SNPMB Murid Kelas XII\x3c/h3>' +
-      '\x3cp class="text-slate-500">Biodata (TTL &amp; No. HP) yang Anda isi di sini otomatis terhubung ke form Finalisasi SNBP (bagi murid eligible) maupun persiapan SNBT.\x3c/p>' +
+  var statusOpts =
+    '\x3coption value="REGISTRASI"' + ((af.statusAkun || 'REGISTRASI') === 'REGISTRASI' ? ' selected' : '') + '>📝 Sudah Registrasi (Belum Permanen)\x3c/option>' +
+    '\x3coption value="PERMANEN"' + (af.statusAkun === 'PERMANEN' ? ' selected' : '') + '>✅ Sudah Simpan Permanen Akun\x3c/option>' +
+    '\x3coption value="KENDALA"' + (af.statusAkun === 'KENDALA' ? ' selected' : '') + '>⚠️ Ada Kendala (Butuh Bantuan BK)\x3c/option>';
+
+  return '\x3cdiv class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">' +
+    '\x3cdiv class="space-y-1 border-b border-slate-100 pb-3">' +
+      '\x3ch3 class="font-black text-sm sm:text-base text-slate-900">🔑 Pendataan Akun SNPMB Murid Kelas XII\x3c/h3>' +
+      '\x3cp class="text-xs text-slate-500 leading-relaxed">Biodata yang Anda isikan otomatis tersinkron ke layanan Finalisasi SNBP &amp; SNBT sekolah.\x3c/p>' +
       (aa.deadline ? '\x3cdiv class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-black text-[10.5px]">⏰ Batas Waktu: ' + escHtml(formatSnbpDeadlineIndo(aa.deadline)) + '\x3c/div>' : '') +
     '\x3c/div>' +
     statusBanner +
     closedNotice +
-    '\x3cdiv class="p-3.5 sm:p-4 rounded-2xl bg-indigo-50/80 border-2 border-indigo-200 text-indigo-950 space-y-1.5">' +
-      '\x3cdiv class="font-black text-indigo-900 flex items-center gap-1.5">🛡️ JAMINAN KERAHASIAAN &amp; PRIVASI DATA MURID\x3c/div>' +
-      '\x3cp class="text-[11.5px] leading-relaxed">' + escHtml(aa.privacyStatement || DEFAULT_SNPMB_AKUN_CFG.privacyStatement) + '\x3c/p>' +
+    '\x3cdiv class="p-3.5 sm:p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 border-l-4 border-l-indigo-500 space-y-1.5">' +
+      '\x3cdiv class="font-black text-xs text-indigo-950 flex items-center gap-1.5">🛡️ JAMINAN KERAHASIAAN DATA MURID\x3c/div>' +
+      '\x3cp class="text-xs text-slate-700 leading-relaxed">' + escHtml(aa.privacyStatement || DEFAULT_SNPMB_AKUN_CFG.privacyStatement) + '\x3c/p>' +
     '\x3c/div>' +
-    '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
-      '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Tempat Lahir\x3c/label>\x3cinput type="text" id="akun-f-tlahir" value="' + escHtml(af.tempatLahir || '') + '" placeholder="Contoh: BEKASI"' + disAttr + ' class="w-full h-10 px-3 border border-slate-300 rounded-xl font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
-      '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Tanggal Lahir \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>\x3cinput type="date" id="akun-f-tgllahir" value="' + escHtml(af.tanggalLahir || '') + '"' + disAttr + ' class="w-full h-10 px-3 border border-slate-300 rounded-xl font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
-      '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Nomor HP / WhatsApp Aktif \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>\x3cinput type="tel" id="akun-f-hp" value="' + escHtml(af.noHp || '') + '" placeholder="08xxxxxxxxxx"' + disAttr + ' class="w-full h-10 px-3 border border-slate-300 rounded-xl font-mono font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
-      '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Email Akun SNPMB \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>\x3cinput type="email" id="akun-f-email" value="' + escHtml(af.emailSnpmb || '') + '" placeholder="nama@gmail.com"' + disAttr + ' class="w-full h-10 px-3 border border-slate-300 rounded-xl font-mono font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
+    '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">' +
+      '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Tempat Lahir\x3c/label>\x3cinput type="text" id="akun-f-tlahir" value="' + escHtml(af.tempatLahir || '') + '" placeholder="Contoh: BEKASI"' + disAttr + ' class="el-p-input">\x3c/div>' +
+      '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Lahir \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>\x3cinput type="date" id="akun-f-tgllahir" value="' + escHtml(af.tanggalLahir || '') + '"' + disAttr + ' class="el-p-input">\x3c/div>' +
+      '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Nomor HP / WhatsApp Aktif \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>\x3cinput type="tel" id="akun-f-hp" value="' + escHtml(af.noHp || '') + '" placeholder="08xxxxxxxxxx"' + disAttr + ' class="el-p-input font-mono">\x3c/div>' +
+      '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Email Akun SNPMB \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>\x3cinput type="email" id="akun-f-email" value="' + escHtml(af.emailSnpmb || '') + '" placeholder="nama@gmail.com"' + disAttr + ' class="el-p-input font-mono">\x3c/div>' +
       pwFieldHtml +
       '\x3cdiv class="sm:col-span-2">' +
-        '\x3clabel class="block font-bold text-slate-700 mb-1">Status Pembuatan Akun SNPMB Saat Ini \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>' +
-        '\x3cselect id="akun-f-status" onchange="onStudentAccountStatusChange(this.value)"' + disAttr + ' class="w-full h-10 px-3 border border-slate-300 rounded-xl font-bold bg-white">' +
-          '\x3coption value="REGISTRASI"' + ((af.statusAkun || 'REGISTRASI') === 'REGISTRASI' ? ' selected' : '') + '>📝 Sudah Registrasi &amp; Aktivasi Email (Belum Simpan Permanen)\x3c/option>' +
-          '\x3coption value="PERMANEN"' + (af.statusAkun === 'PERMANEN' ? ' selected' : '') + '>✅ Sudah Simpan Permanen Akun SNPMB\x3c/option>' +
-          '\x3coption value="KENDALA"' + (af.statusAkun === 'KENDALA' ? ' selected' : '') + '>⚠️ Ada Kendala (NISN / Data Salah / Email / Lainnya)\x3c/option>' +
-        '\x3c/select>' +
+        '\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Status Akun SNPMB Saat Ini \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>' +
+        renderSelectWithChevronHtml('akun-f-status', 'onStudentAccountStatusChange(this.value)', disAttr, statusOpts) +
       '\x3c/div>' +
       '\x3cdiv id="akun-f-kendala-wrap" class="sm:col-span-2 ' + (af.statusAkun === 'KENDALA' ? '' : 'hidden') + '">' +
-        '\x3clabel class="block font-bold text-amber-800 mb-1">Jelaskan Kendala yang Dialami (agar dibantu Guru BK/Konselor):\x3c/label>' +
-        '\x3ctextarea id="akun-f-kendala" rows="2"' + disAttr + ' placeholder="Contoh: Email aktivasi belum masuk / Nama di VervalPD berbeda dengan ijazah..." class="w-full p-3 border border-amber-300 rounded-xl bg-amber-50/50 focus:bg-white font-semibold">' + escHtml(af.kendala || '') + '\x3c/textarea>' +
+        '\x3clabel class="block text-xs font-bold text-amber-800 mb-1.5">Jelaskan Kendala yang Dialami:\x3c/label>' +
+        '\x3ctextarea id="akun-f-kendala" rows="2"' + disAttr + ' placeholder="Contoh: Email aktivasi belum masuk / Data VervalPD berbeda dengan ijazah..." class="el-p-textarea border-amber-300 bg-amber-50/40">' + escHtml(af.kendala || '') + '\x3c/textarea>' +
       '\x3c/div>' +
     '\x3c/div>' +
-    '\x3clabel class="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">' +
-      '\x3cinput type="checkbox" id="akun-f-consent"' + (af.consentAccepted ? ' checked' : '') + disAttr + ' class="mt-0.5 w-4 h-4 accent-emerald-600">' +
-      '\x3cspan class="font-bold text-slate-700 leading-relaxed">Saya memastikan data di atas benar dan menyetujui penyimpanan data Akun SNPMB ini secara rahasia oleh Guru Bimbingan dan Konseling / Konselor SMA Negeri 10 Bekasi khusus untuk keperluan pendampingan pendidikan.\x3c/span>' +
+    '\x3clabel class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">' +
+      '\x3cinput type="checkbox" id="akun-f-consent"' + (af.consentAccepted ? ' checked' : '') + disAttr + ' class="mt-0.5 w-5 h-5 shrink-0 accent-emerald-600">' +
+      '\x3cspan class="text-xs font-semibold text-slate-700 leading-relaxed">Saya memastikan data di atas benar dan menyetujui penyimpanan data Akun SNPMB ini secara rahasia oleh Guru Bimbingan dan Konseling / Konselor SMA Negeri 10 Bekasi khusus untuk pendampingan pendidikan.\x3c/span>' +
     '\x3c/label>' +
     (!isDisabled
-      ? '\x3cbutton type="button" onclick="saveStudentSnpmbAccount()" class="w-full min-h-[48px] py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-xs sm:text-sm shadow-md cursor-pointer">💾 Simpan Data Akun SNPMB\x3c/button>'
+      ? '\x3cbutton type="button" onclick="saveStudentSnpmbAccount()" class="w-full h-12 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-sm shadow-md cursor-pointer">💾 Simpan Data Akun SNPMB\x3c/button>'
       : '') +
   '\x3c/div>';
 }
@@ -15721,7 +16016,8 @@ window.copySnpmbAkunIncompleteWa = function() {
   });
   var keys = Object.keys(byCls).sort(function(a, b) { return a.localeCompare(b, 'id', { numeric: true }); });
   var cfg = snpmbAkunAdminState.accountConfig || DEFAULT_SNPMB_AKUN_CFG;
-  var shareUrl = cfg.shortLinkAkun || getSnpmbAkunPortalShareUrl();
+  var hubWa = getPortalHubCfg();
+  var shareUrl = hubWa.shortLinkUnified || cfg.shortLinkAkun || getSnpmbAkunPortalShareUrl();
   var lines = [
     '⚠️ *PENGINGAT PENDATAAN AKUN SNPMB*',
     '*SMA NEGERI 10 BEKASI*' + (cf ? (' — Kelas ' + cf) : ''),
@@ -15764,7 +16060,7 @@ window.saveSnpmbAkunConfigFromAdmin = async function() {
   cur.loginMode = (document.getElementById('ak-cfg-loginmode') && document.getElementById('ak-cfg-loginmode').value) || 'nisn_pin';
   cur.portalPin = (document.getElementById('ak-cfg-pin') && document.getElementById('ak-cfg-pin').value.trim()) || '2027';
   cur.passwordPolicy = polRadio ? polRadio.value : (cur.passwordPolicy || 'optional');
-  cur.shortLinkAkun = (document.getElementById('ak-cfg-shortlink') && document.getElementById('ak-cfg-shortlink').value.trim()) || '';
+  if (document.getElementById('ak-cfg-shortlink')) cur.shortLinkAkun = document.getElementById('ak-cfg-shortlink').value.trim();
   cur.closedMessage = (document.getElementById('ak-cfg-closedmsg') && document.getElementById('ak-cfg-closedmsg').value.trim()) || DEFAULT_SNPMB_AKUN_CFG.closedMessage;
   cur.privacyStatement = (document.getElementById('ak-cfg-privacy') && document.getElementById('ak-cfg-privacy').value.trim()) || DEFAULT_SNPMB_AKUN_CFG.privacyStatement;
 
@@ -15903,26 +16199,7 @@ function renderSnpmbAccountsAdmin(c) {
 
     bodyHtml =
       '\x3cdiv class="space-y-4 text-xs">' +
-        '\x3cdiv class="bg-white rounded-2xl border p-4 sm:p-5 space-y-4 shadow-sm">' +
-          '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">🔗 Link Portal Terpadu Murid (Akun SNPMB + SNBP) &amp; QR Code\x3c/h3>' +
-          '\x3cdiv class="flex flex-col md:flex-row gap-4 items-center">' +
-            (shareUrl ? '\x3cdiv class="p-3 bg-white border-2 border-slate-200 rounded-2xl shrink-0">\x3cimg src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=' + encodeURIComponent(shareUrl) + '" alt="QR Portal Akun SNPMB" class="w-36 h-36">\x3c/div>' : '') +
-            '\x3cdiv class="flex-1 min-w-0 space-y-2.5 w-full">' +
-              '\x3cdiv>\x3clabel class="block font-bold text-slate-600 mb-1">Link Aktif Portal Terpadu Murid (Bagikan ke Seluruh Kelas XII):\x3c/label>\x3cdiv class="p-2.5 rounded-xl bg-slate-100 border font-mono font-bold text-slate-800 break-all text-[11.5px]">' + escHtml(shareUrl || 'Atur GitHub Pages URL di Pengaturan Sistem → Link & QR terlebih dahulu.') + '\x3c/div>\x3c/div>' +
-              '\x3cdiv class="flex flex-wrap gap-2">' +
-                (shareUrl ? '\x3cbutton type="button" onclick="copySimpleTextToast(\'' + escHtml(shareUrl) + '\',\'Link Portal\')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs cursor-pointer">📋 Salin Link\x3c/button>\x3ca href="' + escHtml(shareUrl) + '" target="_blank" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-black text-xs inline-flex items-center">🔗 Buka Portal Asli\x3c/a>' : '') +
-                (demoUrl ? '\x3ca href="' + escHtml(demoUrl) + '" target="_blank" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-black text-xs inline-flex items-center">🧪 Uji Coba Simulasi (Aman)\x3c/a>' : '') +
-              '\x3c/div>' +
-              '\x3cp class="text-[11px] text-slate-500 leading-relaxed">💡 Satu pintu untuk seluruh murid Kelas XII: semua murid mengisi \x3cb>Akun SNPMB\x3c/b>, sedangkan murid Eligible Final otomatis bisa langsung lanjut ke tab \x3cb>Finalisasi SNBP\x3c/b> tanpa login ulang.\x3c/p>' +
-            '\x3c/div>' +
-          '\x3c/div>' +
-          '\x3cdiv class="pt-3 border-t grid grid-cols-1 md:grid-cols-3 gap-2">' +
-            '\x3cdiv class="md:col-span-2 flex items-center gap-1.5">\x3cspan class="px-2.5 py-2 bg-slate-100 border rounded-xl font-mono font-bold text-slate-600">is.gd/\x3c/span>\x3cinput id="ak-cfg-slug" placeholder="contoh: akunsnpmb-sman10bekasi" class="flex-1 h-9 px-3 border rounded-xl font-mono text-xs bg-slate-50">\x3c/div>' +
-            '\x3cbutton type="button" onclick="createSnpmbAkunShortLink()" class="h-9 px-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-black text-xs cursor-pointer">⚡ Buat Short Link Akun\x3c/button>' +
-          '\x3c/div>' +
-          '\x3cdiv>\x3clabel class="block font-bold text-slate-600 mb-1">Short Link Aktif (Opsional):\x3c/label>\x3cinput id="ak-cfg-shortlink" value="' + escHtml(cfg.shortLinkAkun || '') + '" placeholder="https://is.gd/..." class="w-full h-9 px-3 border rounded-xl font-mono text-xs bg-slate-50">\x3c/div>' +
-        '\x3c/div>' +
-
+        buildCentralPortalLinkBannerHtml('akun', '🔐 Password murid terenkripsi SHA-256 salted & tercatat di Log Akses saat diintip.') +
         '\x3cdiv class="bg-white rounded-2xl border p-4 sm:p-5 space-y-4 shadow-sm">' +
           '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">🔐 Kebijakan Password &amp; Kontrol Portal Akun SNPMB\x3c/h3>' +
           '\x3cdiv class="space-y-1.5">' +
@@ -15950,7 +16227,7 @@ function renderSnpmbAccountsAdmin(c) {
     '\x3cdiv class="flex flex-col gap-3.5 md:h-full md:min-h-0 pb-6">' +
       '\x3cdiv class="bg-white rounded-2xl border px-2.5 pt-1.5 mob-scroll-strip items-center gap-1 shrink-0">' +
         tabBtn('monitor', '📋', 'Monitoring Akun (' + cntFilled + '/' + cntTotal + ')') +
-        tabBtn('config', '⚙️', 'Pengaturan, Password & Link Portal') +
+        tabBtn('config', '⚙️', 'Pengaturan & Kebijakan Password') +
       '\x3c/div>' +
       bodyHtml +
     '\x3c/div>';
@@ -16157,6 +16434,12 @@ window.onSnbtOutcomeSelectChange = function(val) {
   if (wrap) wrap.classList.toggle('hidden', val !== 'DITERIMA_CUSTOM');
 };
 
+window.clearSnbtCertFile = function() {
+  syncSnbtInputsFromDom();
+  snbpStudentState.snbtCertFile = null;
+  renderSnbpStudentPortal();
+};
+
 window.handleSnbtCertFileChange = function(e) {
   var f = e && e.target && e.target.files ? e.target.files[0] : null;
   if (!f) return;
@@ -16171,9 +16454,9 @@ window.handleSnbtCertFileChange = function(e) {
   }
   var r = new FileReader();
   r.onload = function(ev) {
-    snbpStudentState.snbtCertFile = { name: f.name, mimeType: 'application/pdf', ext: 'pdf', size: f.size, base64: String(ev.target.result || '') };
-    var lbl = document.getElementById('snbt-c-file-label');
-    if (lbl) lbl.textContent = '✅ Terpilih: ' + f.name + ' (' + Math.round(f.size / 1024) + ' KB)';
+    syncSnbtInputsFromDom();
+    snbpStudentState.snbtCertFile = { name: f.name, mimeType: 'application/pdf', ext: 'pdf', size: f.size, sizeKb: Math.max(1, Math.round(f.size / 1024)), base64: String(ev.target.result || '') };
+    renderSnbpStudentPortal();
   };
   r.readAsDataURL(f);
 };
@@ -16202,53 +16485,80 @@ function renderSnbtStudentPortalTabHtml() {
   var curStep = snbpStudentState.snbtStep === 'cert' ? 'cert' : 'form';
   var disChoice = (!sa.canEditChoices || isFinal) ? ' disabled' : '';
 
-  var stepSwitch = '\x3cdiv class="bg-white rounded-2xl border p-1.5 flex items-center gap-1.5 shadow-xs">' +
-    '\x3cbutton type="button" onclick="setSnbtStudentStep(\'form\')" class="flex-1 py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black cursor-pointer ' + (curStep === 'form' ? 'bg-blue-700 text-white shadow-sm' : 'bg-slate-50 text-slate-600 hover:bg-slate-100') + '">📝 1. Pilihan &amp; Biodata SNBT\x3c/button>' +
-    '\x3cbutton type="button" onclick="setSnbtStudentStep(\'cert\')" class="flex-1 py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black cursor-pointer ' + (curStep === 'cert' ? 'bg-indigo-700 text-white shadow-sm' : (sub && sub.sertifikatUrl ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-50 text-slate-600 hover:bg-slate-100')) + '">📄 2. Upload Sertifikat UTBK &amp; Hasil\x3c/button>' +
+  var stepSwitch = '\x3cdiv class="bg-white rounded-2xl border border-slate-200 p-1.5 grid grid-cols-2 gap-1.5 shadow-xs">' +
+    '\x3cbutton type="button" onclick="setSnbtStudentStep(\'form\')" class="min-h-[42px] py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-black leading-tight cursor-pointer transition-all ' + (curStep === 'form' ? 'bg-blue-700 text-white shadow-sm' : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200') + '">📝 1. Pilihan SNBT\x3c/button>' +
+    '\x3cbutton type="button" onclick="setSnbtStudentStep(\'cert\')" class="min-h-[42px] py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-black leading-tight cursor-pointer transition-all ' + (curStep === 'cert' ? 'bg-indigo-700 text-white shadow-sm' : (sub && sub.sertifikatUrl ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200')) + '">📄 2. Sertifikat UTBK\x3c/button>' +
   '\x3c/div>';
 
   if (curStep === 'cert') {
     var pol = sa.sertifikatPolicy || 'required_all';
     var hasCert = Boolean(sub && sub.sertifikatUrl);
-    var certOpts = '\x3coption value="SERTIFIKAT_SAJA"' + ((of.hasilStatus || 'SERTIFIKAT_SAJA') === 'SERTIFIKAT_SAJA' ? ' selected' : '') + '>📄 Baru Upload Sertifikat UTBK (Hasil Belum Diumumkan)\x3c/option>';
+    var cf = snbpStudentState.snbtCertFile || null;
+    var certOpts = '\x3coption value="SERTIFIKAT_SAJA"' + ((of.hasilStatus || 'SERTIFIKAT_SAJA') === 'SERTIFIKAT_SAJA' ? ' selected' : '') + '>📄 Upload Sertifikat Saja (Belum Pengumuman)\x3c/option>';
     for (var i = 1; 4 >= i; i++) {
       if (sub && sub['ptn' + i + 'Nama'] && sub['prodi' + i + 'Nama']) {
-        certOpts += '\x3coption value="DITERIMA_P' + i + '"' + (of.hasilStatus === 'DITERIMA_P' + i ? ' selected' : '') + '>🏆 DITERIMA Pilihan ' + i + ': ' + escHtml(sub['ptn' + i + 'Nama'] + ' — ' + sub['prodi' + i + 'Nama']) + '\x3c/option>';
+        certOpts += '\x3coption value="DITERIMA_P' + i + '"' + (of.hasilStatus === 'DITERIMA_P' + i ? ' selected' : '') + '>🏆 Diterima Pil ' + i + ': ' + escHtml(sub['ptn' + i + 'Nama'] + ' — ' + sub['prodi' + i + 'Nama']) + '\x3c/option>';
       }
     }
-    certOpts += '\x3coption value="DITERIMA_CUSTOM"' + (of.hasilStatus === 'DITERIMA_CUSTOM' ? ' selected' : '') + '>🏆 DITERIMA di PTN Lain (Pilih Manual)\x3c/option>';
+    certOpts += '\x3coption value="DITERIMA_CUSTOM"' + (of.hasilStatus === 'DITERIMA_CUSTOM' ? ' selected' : '') + '>🏆 Diterima di PTN Lain (Pilih Manual)\x3c/option>';
     certOpts += '\x3coption value="TIDAK_DITERIMA"' + (of.hasilStatus === 'TIDAK_DITERIMA' ? ' selected' : '') + '>✖ Belum Diterima Jalur SNBT\x3c/option>';
 
-    return stepSwitch + '\x3cdiv class="bg-white rounded-2xl border shadow-sm p-4 sm:p-6 space-y-4 text-xs">' +
-      '\x3cdiv class="border-b pb-3 space-y-1">' +
-        '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">📄 Upload Sertifikat UTBK &amp; Lapor Hasil SNBT\x3c/h3>' +
-        '\x3cp class="text-slate-500">Tanpa surat pernyataan — cukup unggah file PDF Sertifikat UTBK resmi dari portal SNPMB setelah Anda mengunduhnya.\x3c/p>' +
+    var polTag = pol === 'required_all'
+      ? '\x3cspan class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black">Wajib PDF\x3c/span>'
+      : (pol === 'required_accepted'
+          ? '\x3cspan class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-black">Wajib Jika Lulus\x3c/span>'
+          : '\x3cspan class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10px] font-black">Opsional\x3c/span>');
+
+    return stepSwitch + '\x3cdiv class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">' +
+      '\x3cdiv class="border-b border-slate-100 pb-3 space-y-1">' +
+        '\x3ch3 class="font-black text-sm sm:text-base text-slate-900">📄 Upload Sertifikat UTBK &amp; Hasil SNBT\x3c/h3>' +
+        '\x3cp class="text-xs text-slate-500 leading-relaxed">Tanpa surat pernyataan — unggah file PDF Sertifikat UTBK resmi dari portal SNPMB setelah tersedia.\x3c/p>' +
       '\x3c/div>' +
-      (hasCert ? '\x3cdiv class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-emerald-950 font-bold">\x3cspan>✅ Sertifikat UTBK sudah terunggah: \x3cb>' + escHtml(sub.sertifikatFileName || 'Sertifikat UTBK.pdf') + '\x3c/b>\x3c/span>\x3ca href="' + escHtml(sub.sertifikatUrl) + '" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10.5px] font-black">👁️ Lihat PDF\x3c/a>\x3c/div>' : '') +
-      '\x3cdiv class="p-3.5 sm:p-4 rounded-2xl bg-indigo-50/80 border-2 border-indigo-200 text-indigo-950 space-y-1.5">' +
-        '\x3cdiv class="font-black text-indigo-900">🛡️ JAMINAN KERAHASIAAN SERTIFIKAT UTBK\x3c/div>' +
-        '\x3cp class="text-[11.5px] leading-relaxed">' + escHtml(sa.sertifikatPrivacyStatement || DEFAULT_SNBT_CFG.sertifikatPrivacyStatement) + '\x3c/p>' +
+      (hasCert ? '\x3cdiv class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 border-l-4 border-l-emerald-500 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-950">\x3cspan class="font-bold min-w-0 truncate">✅ Terunggah: \x3cb>' + escHtml(sub.sertifikatFileName || 'Sertifikat UTBK.pdf') + '\x3c/b>\x3c/span>\x3ca href="' + escHtml(sub.sertifikatUrl) + '" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-black shrink-0">👁️ Lihat PDF\x3c/a>\x3c/div>' : '') +
+      '\x3cdiv class="p-3.5 sm:p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 border-l-4 border-l-indigo-500 space-y-1.5">' +
+        '\x3cdiv class="font-black text-xs text-indigo-950 flex items-center gap-1.5">🛡️ JAMINAN KERAHASIAAN SERTIFIKAT UTBK\x3c/div>' +
+        '\x3cp class="text-xs text-slate-700 leading-relaxed">' + escHtml(sa.sertifikatPrivacyStatement || DEFAULT_SNBT_CFG.sertifikatPrivacyStatement) + '\x3c/p>' +
       '\x3c/div>' +
-      (!sa.sertifikatUploadOpen ? '\x3cdiv class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-bold">🔒 Upload Sertifikat UTBK saat ini sedang ditutup oleh sekolah.\x3c/div>' : (
-        '\x3cdiv class="space-y-3">' +
-          '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Status Hasil Pengumuman SNBT:\x3c/label>\x3cselect id="snbt-c-hasil" onchange="onSnbtOutcomeSelectChange(this.value)" class="w-full h-10 px-3 border border-slate-300 rounded-xl font-bold bg-white">' + certOpts + '\x3c/select>\x3c/div>' +
-          '\x3cdiv id="snbt-c-custom-wrap" class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2 ' + (of.hasilStatus === 'DITERIMA_CUSTOM' ? '' : 'hidden') + '">' +
-            '\x3cdiv class="font-bold text-blue-900">' + (of.diterimaPtnNama ? (escHtml(of.diterimaPtnNama) + ' — ' + escHtml(of.diterimaProdiNama) + ' (' + escHtml(of.diterimaProdiJenjang || 'S1') + ')') : 'Belum memilih PTN/Prodi diterima') + '\x3c/div>' +
-            '\x3cbutton type="button" onclick="openSnbtPtnPickerModal(15)" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-xs cursor-pointer">🔍 Pilih PTN &amp; Prodi Diterima\x3c/button>' +
+      (!sa.sertifikatUploadOpen ? '\x3cdiv class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900 font-bold">🔒 Layanan upload Sertifikat UTBK saat ini sedang ditutup oleh sekolah.\x3c/div>' : (
+        '\x3cdiv class="space-y-4">' +
+          '\x3cdiv>' +
+            '\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Status Hasil Pengumuman SNBT\x3c/label>' +
+            renderSelectWithChevronHtml('snbt-c-hasil', 'onSnbtOutcomeSelectChange(this.value)', '', certOpts) +
           '\x3c/div>' +
-          '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Rata-rata / Skor UTBK (Opsional):\x3c/label>\x3cinput type="text" id="snbt-c-skor" value="' + escHtml(of.skorUtbk || '') + '" placeholder="Contoh: 645.50" class="w-full h-10 px-3 border border-slate-300 rounded-xl font-mono font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
+          '\x3cdiv id="snbt-c-custom-wrap" class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5 ' + (of.hasilStatus === 'DITERIMA_CUSTOM' ? '' : 'hidden') + '">' +
+            '\x3cdiv class="text-xs font-bold text-blue-950 leading-relaxed">' + (of.diterimaPtnNama ? (escHtml(of.diterimaPtnNama) + ' — ' + escHtml(of.diterimaProdiNama) + ' (' + escHtml(of.diterimaProdiJenjang || 'S1') + ')') : 'Belum memilih PTN & Program Studi tempat Anda diterima.') + '\x3c/div>' +
+            '\x3cbutton type="button" onclick="openSnbtPtnPickerModal(15)" class="w-full sm:w-auto h-10 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-xs cursor-pointer">🔍 Pilih PTN &amp; Prodi Diterima\x3c/button>' +
+          '\x3c/div>' +
+          '\x3cdiv>' +
+            '\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Rata-rata / Skor UTBK \x3cspan class="text-slate-400 font-semibold">(Opsional)\x3c/span>\x3c/label>' +
+            '\x3cinput type="text" inputmode="decimal" id="snbt-c-skor" value="' + escHtml(of.skorUtbk || '') + '" placeholder="Contoh: 645.50" class="el-p-input font-mono">' +
+          '\x3c/div>' +
           (pol !== 'hidden' ? (
-            '\x3cdiv class="p-4 rounded-2xl border-2 border-dashed border-indigo-300 bg-slate-50 space-y-2 text-center">' +
-              '\x3cdiv class="font-black text-slate-800">Upload File PDF Sertifikat UTBK ' + (pol === 'required_all' ? '\x3cspan class="text-rose-600">(Wajib)\x3c/span>' : (pol === 'required_accepted' ? '\x3cspan class="text-rose-600">(Wajib jika Lulus)\x3c/span>' : '\x3cspan class="text-slate-500">(Opsional)\x3c/span>')) + '\x3c/div>' +
-              '\x3cinput type="file" id="snbt-c-file" accept=".pdf,application/pdf" onchange="handleSnbtCertFileChange(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer">' +
-              '\x3cdiv id="snbt-c-file-label" class="text-[11px] font-bold text-indigo-700">' + (snbpStudentState.snbtCertFile ? ('✅ Terpilih: ' + escHtml(snbpStudentState.snbtCertFile.name)) : 'Format wajib PDF (.pdf), maksimal 6 MB.') + '\x3c/div>' +
+            '\x3cdiv class="rounded-2xl border-2 border-dashed ' + (cf ? 'border-emerald-400 bg-emerald-50/50' : 'border-indigo-300 bg-slate-50/70') + ' p-4 sm:p-5 text-center space-y-3">' +
+              '\x3cinput type="file" id="snbt-c-file" accept=".pdf,application/pdf" onchange="handleSnbtCertFileChange(event)" class="hidden">' +
+              '\x3cdiv class="flex flex-wrap items-center justify-center gap-1.5">' +
+                '\x3cspan class="text-xs font-black text-slate-800">Upload File PDF Sertifikat UTBK\x3c/span>' +
+                polTag +
+              '\x3c/div>' +
+              (cf
+                ? ('\x3cdiv class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-emerald-300 text-left">' +
+                    '\x3cdiv class="min-w-0 flex-1">\x3cdiv class="text-xs font-black text-emerald-900 truncate">📑 ' + escHtml(cf.name) + '\x3c/div>\x3cdiv class="text-[11px] text-slate-500 font-semibold mt-0.5">' + (cf.sizeKb || Math.max(1, Math.round((cf.size || 0) / 1024))) + ' KB • PDF Siap Diunggah\x3c/div>\x3c/div>' +
+                    '\x3cdiv class="flex items-center gap-1.5 shrink-0">' +
+                      '\x3cbutton type="button" onclick="document.getElementById(\'snbt-c-file\').click()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-[11px] cursor-pointer">🔄 Ganti\x3c/button>' +
+                      '\x3cbutton type="button" onclick="clearSnbtCertFile()" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-black text-[11px] cursor-pointer">✕\x3c/button>' +
+                    '\x3c/div>' +
+                  '\x3c/div>')
+                : ('\x3cdiv class="space-y-2.5">' +
+                    '\x3cbutton type="button" onclick="document.getElementById(\'snbt-c-file\').click()" class="w-full sm:w-auto px-5 h-10 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-black text-xs shadow-xs cursor-pointer">📂 Pilih File PDF Sertifikat UTBK\x3c/button>' +
+                    '\x3cdiv class="text-[11px] text-slate-500 font-medium">Format wajib \x3cb class="text-indigo-700">PDF (.pdf)\x3c/b>, ukuran maksimal 6 MB.\x3c/div>' +
+                  '\x3c/div>')) +
             '\x3c/div>'
           ) : '') +
-          '\x3clabel class="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">' +
-            '\x3cinput type="checkbox" id="snbt-c-consent"' + (of.sertifikatConsent ? ' checked' : '') + ' class="mt-0.5 w-4 h-4 accent-indigo-600">' +
-            '\x3cspan class="font-bold text-slate-700 leading-relaxed">Saya memastikan data hasil SNBT &amp; Sertifikat UTBK yang diunggah adalah asli serta menyetujui penyimpanannya secara rahasia oleh Guru Bimbingan dan Konseling / Konselor SMA Negeri 10 Bekasi untuk kepentingan pendidikan.\x3c/span>' +
+          '\x3clabel class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">' +
+            '\x3cinput type="checkbox" id="snbt-c-consent"' + (of.sertifikatConsent ? ' checked' : '') + ' class="mt-0.5 w-5 h-5 shrink-0 accent-indigo-600">' +
+            '\x3cspan class="text-xs font-semibold text-slate-700 leading-relaxed">Saya memastikan data hasil SNBT &amp; Sertifikat UTBK yang diunggah adalah asli serta menyetujui penyimpanannya secara rahasia oleh Guru Bimbingan dan Konseling / Konselor SMA Negeri 10 Bekasi untuk kepentingan pendidikan.\x3c/span>' +
           '\x3c/label>' +
-          '\x3cbutton type="button" onclick="submitSnbtOutcomeAndCert()" class="w-full min-h-[48px] py-3 px-4 bg-indigo-700 hover:bg-indigo-800 text-white rounded-2xl font-black text-xs sm:text-sm shadow-md cursor-pointer">📤 Simpan Hasil &amp; Upload Sertifikat UTBK\x3c/button>' +
+          '\x3cbutton type="button" onclick="submitSnbtOutcomeAndCert()" class="w-full h-12 px-4 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl font-black text-sm shadow-md cursor-pointer">📤 Simpan &amp; Upload Sertifikat UTBK\x3c/button>' +
         '\x3c/div>'
       )) +
     '\x3c/div>';
@@ -16258,44 +16568,53 @@ function renderSnbtStudentPortalTabHtml() {
   var slotCard = function(n) {
     var pn = f['ptn' + n + 'Nama'] || '', prn = f['prodi' + n + 'Nama'] || '', prj = f['prodi' + n + 'Jenjang'] || '';
     var isReq = n === 1;
-    return '\x3cdiv class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">' +
-      '\x3cdiv class="flex items-center justify-between gap-2">' +
-        '\x3cspan class="font-black text-slate-800">Pilihan ' + n + (isReq ? ' \x3cspan class="text-rose-600">*\x3c/span>' : ' \x3cspan class="text-slate-400 font-bold">(Opsional)\x3c/span>') + '\x3c/span>' +
-        (!disChoice && pn ? '\x3cbutton type="button" onclick="clearSnbtChoiceSlot(' + n + ')" class="text-[10.5px] font-bold text-rose-600 hover:underline cursor-pointer">Hapus\x3c/button>' : '') +
+    return '\x3cdiv class="p-3.5 rounded-2xl border ' + (pn ? 'border-blue-300 bg-blue-50/40' : 'border-slate-200 bg-slate-50/70') + ' flex flex-col justify-between gap-2.5">' +
+      '\x3cdiv class="space-y-2">' +
+        '\x3cdiv class="flex items-center justify-between gap-2">' +
+          '\x3cspan class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase ' + (isReq ? 'bg-blue-100 text-blue-800' : 'bg-slate-200 text-slate-600') + '">Pilihan ' + n + (isReq ? ' • Wajib' : ' • Opsional') + '\x3c/span>' +
+          (!disChoice && pn ? '\x3cbutton type="button" onclick="clearSnbtChoiceSlot(' + n + ')" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">✕ Hapus\x3c/button>' : '') +
+        '\x3c/div>' +
+        (pn ? '\x3cdiv class="p-2.5 rounded-xl bg-white border border-blue-200 space-y-0.5">\x3cdiv class="font-black text-xs text-slate-900 leading-snug break-words">' + escHtml(pn) + '\x3c/div>\x3cdiv class="text-blue-700 font-bold text-xs leading-snug break-words">' + escHtml(prn) + (prj ? (' (' + escHtml(prj) + ')') : '') + '\x3c/div>\x3c/div>' : '\x3cdiv class="text-slate-400 text-xs py-1">Belum dipilih\x3c/div>') +
       '\x3c/div>' +
-      (pn ? '\x3cdiv class="p-2.5 rounded-lg bg-white border border-blue-200">\x3cdiv class="font-black text-slate-900">' + escHtml(pn) + '\x3c/div>\x3cdiv class="text-blue-700 font-bold">' + escHtml(prn) + (prj ? (' (' + escHtml(prj) + ')') : '') + '\x3c/div>\x3c/div>' : '\x3cdiv class="text-slate-400 text-[11px] italic">Belum dipilih\x3c/div>') +
-      (!disChoice ? '\x3cbutton type="button" onclick="openSnbtPtnPickerModal(' + (10 + n) + ')" class="w-full h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs cursor-pointer">🔍 ' + (pn ? ('Ubah Pilihan ' + n) : ('Pilih PTN & Prodi ' + n)) + '\x3c/button>' : '') +
+      (!disChoice ? '\x3cbutton type="button" onclick="openSnbtPtnPickerModal(' + (10 + n) + ')" class="w-full h-10 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs cursor-pointer shadow-xs">' + (pn ? ('🔄 Ganti Pilihan ' + n) : ('🔍 Pilih PTN & Prodi ' + n)) + '\x3c/button>' : '') +
     '\x3c/div>';
   };
 
-  return stepSwitch + '\x3cdiv class="bg-white rounded-2xl border shadow-sm p-4 sm:p-6 space-y-4 text-xs">' +
-    '\x3cdiv class="border-b pb-3 space-y-1">' +
-      '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">📘 Pendataan &amp; Finalisasi Pilihan UTBK-SNBT\x3c/h3>' +
-      '\x3cp class="text-slate-500">Tanpa surat pernyataan. Setelah ujian selesai dan Sertifikat UTBK terbit, Anda dapat mengunggahnya pada langkah 2.\x3c/p>' +
+  var ikutOpts =
+    '\x3coption value="IKUT"' + (isIkut ? ' selected' : '') + '>✅ Mengikuti UTBK-SNBT\x3c/option>' +
+    '\x3coption value="TIDAK_IKUT"' + (!isIkut ? ' selected' : '') + '>⏭️ Tidak Mengikuti UTBK-SNBT\x3c/option>';
+  var kipOpts =
+    '\x3coption value="TIDAK"' + (f.kipKuliah !== 'YA' ? ' selected' : '') + '>Tidak\x3c/option>' +
+    '\x3coption value="YA"' + (f.kipKuliah === 'YA' ? ' selected' : '') + '>Ya (Pelamar KIP-K)\x3c/option>';
+
+  return stepSwitch + '\x3cdiv class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">' +
+    '\x3cdiv class="border-b border-slate-100 pb-3 space-y-1">' +
+      '\x3ch3 class="font-black text-sm sm:text-base text-slate-900">📘 Pendataan &amp; Finalisasi Pilihan UTBK-SNBT\x3c/h3>' +
+      '\x3cp class="text-xs text-slate-500 leading-relaxed">Tanpa surat pernyataan. Setelah ujian selesai dan Sertifikat UTBK terbit, unggah PDF-nya di tab langkah 2.\x3c/p>' +
       (sa.deadline ? '\x3cdiv class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-black text-[10.5px]">⏰ Batas Waktu: ' + escHtml(formatSnbpDeadlineIndo(sa.deadline)) + '\x3c/div>' : '') +
     '\x3c/div>' +
-    (isFinal ? '\x3cdiv class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 flex flex-wrap items-center justify-between gap-2">\x3cspan class="font-black">✅ Pilihan SNBT sudah FINAL &amp; terkunci (' + escHtml(sub.finalizedAt || sub.updatedAt) + ')\x3c/span>\x3cbutton type="button" onclick="setSnbtStudentStep(\'cert\')" class="px-3.5 py-1.5 bg-indigo-700 text-white rounded-xl font-black text-xs cursor-pointer">Upload Sertifikat UTBK →\x3c/button>\x3c/div>' : '') +
-    '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
-      '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Nomor HP / WhatsApp Aktif\x3c/label>\x3cinput type="tel" id="snbt-f-hp" value="' + escHtml(f.noHp || '') + '"' + disChoice + ' placeholder="08xxxxxxxxxx" class="w-full h-10 px-3 border rounded-xl font-mono font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
-      '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Keikutsertaan UTBK-SNBT\x3c/label>\x3cselect id="snbt-f-ikut" onchange="onSnbtStatusIkutChange(this.value)"' + disChoice + ' class="w-full h-10 px-3 border rounded-xl font-bold bg-white">\x3coption value="IKUT"' + (isIkut ? ' selected' : '') + '>✅ Mengikuti UTBK-SNBT\x3c/option>\x3coption value="TIDAK_IKUT"' + (!isIkut ? ' selected' : '') + '>⏭️ Tidak Mengikuti UTBK-SNBT\x3c/option>\x3c/select>\x3c/div>' +
+    (isFinal ? '\x3cdiv class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 border-l-4 border-l-emerald-500 text-emerald-950 flex flex-wrap items-center justify-between gap-2 text-xs">\x3cspan class="font-black">✅ Pilihan SNBT sudah FINAL (' + escHtml(sub.finalizedAt || sub.updatedAt) + ')\x3c/span>\x3cbutton type="button" onclick="setSnbtStudentStep(\'cert\')" class="px-3.5 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl font-black text-xs cursor-pointer">Upload Sertifikat UTBK →\x3c/button>\x3c/div>' : '') +
+    '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">' +
+      '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Nomor HP / WhatsApp Aktif\x3c/label>\x3cinput type="tel" id="snbt-f-hp" value="' + escHtml(f.noHp || '') + '"' + disChoice + ' placeholder="08xxxxxxxxxx" class="el-p-input font-mono">\x3c/div>' +
+      '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Keikutsertaan UTBK-SNBT\x3c/label>' + renderSelectWithChevronHtml('snbt-f-ikut', 'onSnbtStatusIkutChange(this.value)', disChoice, ikutOpts) + '\x3c/div>' +
     '\x3c/div>' +
     (!isIkut ? (
-      '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Rencana / Alasan Tidak Mengikuti UTBK-SNBT \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>\x3ctextarea id="snbt-f-alasan" rows="2"' + disChoice + ' placeholder="Contoh: Kuliah PTS / Sekolah Kedinasan / Bekerja / Gap Year" class="w-full p-3 border rounded-xl bg-slate-50 focus:bg-white font-semibold">' + escHtml(f.alasanTidakIkut || '') + '\x3c/textarea>\x3c/div>'
+      '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Rencana / Alasan Tidak Mengikuti UTBK-SNBT \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>\x3ctextarea id="snbt-f-alasan" rows="2"' + disChoice + ' placeholder="Contoh: Kuliah PTS / Sekolah Kedinasan / Bekerja / Gap Year" class="el-p-textarea">' + escHtml(f.alasanTidakIkut || '') + '\x3c/textarea>\x3c/div>'
     ) : (
-      '\x3cdiv class="space-y-3">' +
-        '\x3cdiv class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
-          '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">No. Peserta UTBK ' + (sa.requireNoPeserta ? '\x3cspan class="text-rose-600">*\x3c/span>' : '(Opsional)') + '\x3c/label>\x3cinput id="snbt-f-nopes" value="' + escHtml(f.noPesertaSnbt || '') + '"' + disChoice + ' placeholder="126xxxxxxxx" class="w-full h-10 px-3 border rounded-xl font-mono font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
-          '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Pusat UTBK (Opsional)\x3c/label>\x3cinput id="snbt-f-pusat" value="' + escHtml(f.pusatUtbk || '') + '"' + disChoice + ' placeholder="Misal: UI Depok / UNJ" class="w-full h-10 px-3 border rounded-xl font-bold bg-slate-50 focus:bg-white">\x3c/div>' +
-          '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">KIP-Kuliah\x3c/label>\x3cselect id="snbt-f-kip"' + disChoice + ' class="w-full h-10 px-3 border rounded-xl font-bold bg-white">\x3coption value="TIDAK"' + (f.kipKuliah !== 'YA' ? ' selected' : '') + '>Tidak\x3c/option>\x3coption value="YA"' + (f.kipKuliah === 'YA' ? ' selected' : '') + '>Ya (Pelamar KIP-K)\x3c/option>\x3c/select>\x3c/div>' +
+      '\x3cdiv class="space-y-4">' +
+        '\x3cdiv class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">' +
+          '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">No. Peserta UTBK ' + (sa.requireNoPeserta ? '\x3cspan class="text-rose-600">*\x3c/span>' : '\x3cspan class="text-slate-400 font-semibold">(Opsional)\x3c/span>') + '\x3c/label>\x3cinput id="snbt-f-nopes" value="' + escHtml(f.noPesertaSnbt || '') + '"' + disChoice + ' placeholder="126xxxxxxxx" class="el-p-input font-mono">\x3c/div>' +
+          '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Pusat UTBK \x3cspan class="text-slate-400 font-semibold">(Opsional)\x3c/span>\x3c/label>\x3cinput id="snbt-f-pusat" value="' + escHtml(f.pusatUtbk || '') + '"' + disChoice + ' placeholder="Misal: UI Depok / UNJ" class="el-p-input">\x3c/div>' +
+          '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">KIP-Kuliah\x3c/label>' + renderSelectWithChevronHtml('snbt-f-kip', '', disChoice, kipOpts) + '\x3c/div>' +
         '\x3c/div>' +
-        '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">Jadwal / Sesi UTBK (Opsional)\x3c/label>\x3cinput id="snbt-f-sesi" value="' + escHtml(f.sesiUtbk || '') + '"' + disChoice + ' placeholder="Contoh: Gelombang 1 - 24 April Sesi Pagi" class="w-full h-10 px-3 border rounded-xl bg-slate-50 focus:bg-white font-semibold">\x3c/div>' +
+        '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Jadwal / Sesi UTBK \x3cspan class="text-slate-400 font-semibold">(Opsional)\x3c/span>\x3c/label>\x3cinput id="snbt-f-sesi" value="' + escHtml(f.sesiUtbk || '') + '"' + disChoice + ' placeholder="Contoh: Gelombang 1 - 24 April Sesi Pagi" class="el-p-input">\x3c/div>' +
         '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-3">' + slotCard(1) + slotCard(2) + slotCard(3) + slotCard(4) + '\x3c/div>' +
       '\x3c/div>'
     )) +
     (!disChoice ? (
       '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">' +
-        (isIkut ? '\x3cbutton type="button" onclick="saveStudentSnbtChoices(\'DRAFT\')" class="h-11 rounded-2xl border-2 border-blue-600 text-blue-700 hover:bg-blue-50 font-black text-xs cursor-pointer">💾 Simpan Draft\x3c/button>' : '') +
-        '\x3cbutton type="button" onclick="saveStudentSnbtChoices(\'FINAL\')" class="h-11 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-black text-xs shadow-md cursor-pointer ' + (!isIkut ? 'sm:col-span-2' : '') + '">' + (isIkut ? '✅ Finalisasi Pilihan SNBT' : '✅ Simpan Konfirmasi Tidak Ikut') + '\x3c/button>' +
+        (isIkut ? '\x3cbutton type="button" onclick="saveStudentSnbtChoices(\'DRAFT\')" class="h-12 rounded-xl border-2 border-blue-600 text-blue-700 hover:bg-blue-50 font-black text-xs sm:text-sm cursor-pointer">💾 Simpan Draft\x3c/button>' : '') +
+        '\x3cbutton type="button" onclick="saveStudentSnbtChoices(\'FINAL\')" class="h-12 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-black text-xs sm:text-sm shadow-md cursor-pointer ' + (!isIkut ? 'sm:col-span-2' : '') + '">' + (isIkut ? '✅ Finalisasi Pilihan SNBT' : '✅ Simpan Konfirmasi Tidak Ikut') + '\x3c/button>' +
       '\x3c/div>'
     ) : '') +
   '\x3c/div>';
@@ -16589,9 +16908,9 @@ window.saveSnbtConfigFromAdmin = async function() {
   cur.sertifikatPrivacyStatement = (document.getElementById('st-cfg-privacy') && document.getElementById('st-cfg-privacy').value.trim()) || DEFAULT_SNBT_CFG.sertifikatPrivacyStatement;
   cur.ptnSpreadsheetId = (document.getElementById('st-cfg-ptnss') && document.getElementById('st-cfg-ptnss').value.trim()) || DEFAULT_SNBT_CFG.ptnSpreadsheetId;
   cur.ptnSheetName = (document.getElementById('st-cfg-ptntab') && document.getElementById('st-cfg-ptntab').value.trim()) || 'SNBT_2026';
-  cur.shortLinkSnbt = (document.getElementById('st-cfg-shortlink') && document.getElementById('st-cfg-shortlink').value.trim()) || '';
+  if (document.getElementById('st-cfg-shortlink')) cur.shortLinkSnbt = document.getElementById('st-cfg-shortlink').value.trim();
   cur.closedMessage = (document.getElementById('st-cfg-closedmsg') && document.getElementById('st-cfg-closedmsg').value.trim()) || DEFAULT_SNBT_CFG.closedMessage;
-  cur.portalIsolateOtherTabs = Boolean(document.getElementById('st-cfg-isolate') && document.getElementById('st-cfg-isolate').checked);
+  if (document.getElementById('st-cfg-isolate')) cur.portalIsolateOtherTabs = Boolean(document.getElementById('st-cfg-isolate').checked);
 
   setLoader(true, 'Menyimpan pengaturan Finalisasi SNBT...');
   try {
@@ -16702,30 +17021,9 @@ function renderSnbtAdmin(c) {
 
     bodyHtml =
       '\x3cdiv class="space-y-4 text-xs">' +
+        buildCentralPortalLinkBannerHtml('snbt', '📂 Folder Drive Sertifikat UTBK: ELIGIO / Sertifikat UTBK SNBT / SNBT ' + (activeYear ? String(activeYear.tahunAjaran).split('/').pop() : 'Aktif')) +
         '\x3cdiv class="bg-white rounded-2xl border p-4 sm:p-5 space-y-4 shadow-sm">' +
-          '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">🔗 Link Portal Finalisasi SNBT &amp; QR Code\x3c/h3>' +
-          '\x3cdiv class="flex flex-col md:flex-row gap-4 items-center">' +
-            (shareUrl ? '\x3cdiv class="p-3 bg-white border-2 border-slate-200 rounded-2xl shrink-0">\x3cimg src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=' + encodeURIComponent(shareUrl) + '" alt="QR Portal SNBT" class="w-36 h-36">\x3c/div>' : '') +
-            '\x3cdiv class="flex-1 min-w-0 space-y-2.5 w-full">' +
-              '\x3cdiv class="p-2.5 rounded-xl bg-slate-100 border font-mono font-bold text-slate-800 break-all text-[11.5px]">' + escHtml(shareUrl || 'Atur GitHub Pages URL di Pengaturan Sistem → Link & QR terlebih dahulu.') + '\x3c/div>' +
-              '\x3cdiv class="flex flex-wrap gap-2">' +
-                (shareUrl ? '\x3cbutton type="button" onclick="copySimpleTextToast(\'' + escHtml(shareUrl) + '\',\'Link Portal SNBT\')" class="px-3.5 py-2 bg-blue-600 text-white rounded-xl font-black text-xs cursor-pointer">📋 Salin Link\x3c/button>\x3ca href="' + escHtml(shareUrl) + '" target="_blank" class="px-3.5 py-2 bg-indigo-600 text-white rounded-xl font-black text-xs inline-flex items-center">🔗 Buka Portal SNBT\x3c/a>' : '') +
-                (demoUrl ? '\x3ca href="' + escHtml(demoUrl) + '" target="_blank" class="px-3.5 py-2 bg-amber-500 text-white rounded-xl font-black text-xs inline-flex items-center">🧪 Uji Coba Simulasi\x3c/a>' : '') +
-              '\x3c/div>' +
-              '\x3cdiv class="pt-2 grid grid-cols-1 md:grid-cols-3 gap-2">' +
-                '\x3cdiv class="md:col-span-2 flex items-center gap-1.5">\x3cspan class="px-2.5 py-2 bg-slate-100 border rounded-xl font-mono font-bold text-slate-600">is.gd/\x3c/span>\x3cinput id="st-cfg-slug" placeholder="contoh: snbt-sman10bekasi" class="flex-1 h-9 px-3 border rounded-xl font-mono text-xs bg-slate-50">\x3c/div>' +
-                '\x3cbutton type="button" onclick="createSnbtShortLink()" class="h-9 px-3.5 bg-indigo-600 text-white rounded-xl font-black text-xs cursor-pointer">⚡ Buat Short Link\x3c/button>' +
-              '\x3c/div>' +
-              '\x3cinput id="st-cfg-shortlink" value="' + escHtml(cfg.shortLinkSnbt || '') + '" placeholder="https://is.gd/..." class="w-full h-9 px-3 border rounded-xl font-mono text-xs bg-slate-50">' +
-            '\x3c/div>' +
-          '\x3c/div>' +
-        '\x3c/div>' +
-        '\x3cdiv class="bg-white rounded-2xl border p-4 sm:p-5 space-y-4 shadow-sm">' +
-          '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">🛡️ Isolasi Fokus 1 Portal &amp; Kebijakan Sertifikat UTBK\x3c/h3>' +
-          '\x3clabel class="p-3.5 rounded-xl border-2 cursor-pointer flex items-center justify-between gap-2 ' + (snbtAdminState.portalIsolateOtherTabs ? 'border-emerald-500 bg-emerald-50/70' : 'border-slate-200 bg-slate-50') + '">' +
-            '\x3cdiv>\x3cdiv class="font-black text-slate-900">🔒 Sembunyikan Portal Lain Saat Murid Mengisi 1 Portal\x3c/div>\x3cdiv class="text-[11px] text-slate-600">Jika aktif, murid yang membuka ?portal=snbt hanya melihat form SNBT saja (Akun SNPMB &amp; SNBP disembunyikan &amp; tidak bisa diakses).\x3c/div>\x3c/div>' +
-            '\x3cinput type="checkbox" id="st-cfg-isolate" onchange="togglePortalIsolationFromAdmin(this.checked)"' + (snbtAdminState.portalIsolateOtherTabs ? ' checked' : '') + ' class="w-5 h-5 accent-emerald-600">' +
-          '\x3c/label>' +
+          '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">📄 Kebijakan Sertifikat UTBK, Jaminan Kerahasiaan &amp; Database PTN\x3c/h3>' +
           '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">' +
             certCard('required_all', '🔒', 'Wajib Semua', 'Semua peserta SNBT wajib upload PDF Sertifikat UTBK.') +
             certCard('required_accepted', '🏆', 'Wajib yang Lulus', 'Wajib PDF khusus murid yang diterima SNBT.') +
@@ -16753,7 +17051,7 @@ function renderSnbtAdmin(c) {
     '\x3cdiv class="flex flex-col gap-3.5 md:h-full md:min-h-0 pb-6">' +
       '\x3cdiv class="bg-white rounded-2xl border px-2.5 pt-1.5 mob-scroll-strip items-center gap-1 shrink-0">' +
         tabBtn('monitor', '📋', 'Monitoring & Sertifikat (' + cntFinal + '/' + cntTotal + ')') +
-        tabBtn('config', '⚙️', 'Pengaturan, Sertifikat & Isolasi Portal') +
+        tabBtn('config', '⚙️', 'Pengaturan & Sertifikat UTBK') +
       '\x3c/div>' +
       bodyHtml +
     '\x3c/div>';
