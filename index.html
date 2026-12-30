@@ -6,14 +6,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='38'%3EE%3C/text%3E%3C/svg%3E">
-  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.3.3-20261230-01";</script>
+  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.4.0-20261230-01";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="eligio-build" content="v2.3.3-20261230-01">
-  <title>ELIGIO v2.3.3 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <meta name="eligio-build" content="v2.4.0-20261230-01">
+  <title>ELIGIO v2.4.0 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -202,7 +202,7 @@
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" onclick="handleLockTitleTap(event)" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.3.3</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.4.0</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -248,7 +248,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 onclick="handleSidebarBrandTap(event)" class="font-black text-slate-100 leading-tight text-base tracking-tight select-none cursor-default">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.3.3</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.4.0</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -371,10 +371,19 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v2.3.3';
-var APP_BUILD_TAG = 'v2.3.3-20261230-01';
+var APP_VERSION = 'v2.4.0';
+var APP_BUILD_TAG = 'v2.4.0-20261230-01';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v2.4.0', date: 'Des 2026', title: 'Fitur Audit & Analisis Leger Terpadu (Deteksi Merge Cell, Error Rumus, Selisih Jumlah, Identitas, Laporan WA & Auto-Bersihkan Excel)',
+    items: [
+      'Menambahkan sub-tab baru "🩺 Audit & Analisis Leger" di menu Input & Smart Leger: memindai file leger Excel/CSV langsung di browser untuk mendeteksi merge cell di baris data maupun merge header bergeser, error rumus Excel (#REF!/#N/A/#DIV/0!/#VALUE!/#NAME?), kolom/baris tersembunyi, header kolom kosong sebelum ekskul, serta typo judul mapel.',
+      'Mendeteksi otomatis kesalahan nilai & identitas lintas semester: sel nilai kosong parsial, selisih antara kolom JUMLAH / RATA-RATA Excel dengan hitungan eksak (seperti nilai agama kosong yang terhitung di total), angka di luar rentang/non-numerik, baris nilai kembar antar murid berbeda, duplikat NISN/NIS/nama, murid hilang di salah satu semester, kelas tertukar lintas semester, NIS tertukar dengan NISN, perbedaan ejaan/potongan nama, lonjakan nilai ekstrem, serta rekap murid mutasi masuk.',
+      'Menambahkan 3 alat aksi instan langsung dari hasil Audit: 📋 Generator Laporan Chat WhatsApp siap kirim ke Admin Rapor, 📊 Export Laporan Audit Excel, dan ✨ Auto-Perbaiki & Download Leger Excel Bersih (memperbaiki nama, kelas tertukar, NIS tertukar, NISN/NIS mutasi, typo header, dan judul kolom kosong otomatis + menyertakan sheet catatan verifikasi rapor asli).',
+      'Menambahkan mode "🔎 Audit Database ELIGIO Saat Ini" untuk memeriksa kebersihan data yang sudah masuk, serta menyempurnakan Smart Leger Reader agar otomatis berhenti sebelum subheader Sakit/Izin/Alpa meski judul kolom Jumlah/Ketidakhadiran kosong.'
+    ]
+  },
   {
     ver: 'v2.3.3', date: 'Des 2026', title: 'Pemilih Tahun Ajaran Rapi (Modal Scroll + Cari), Urutan Link ELIGIO Teratas & Panduan PDF Simpel Tanpa Header/Footer',
     items: [
@@ -738,6 +747,7 @@ var THEME_PRESETS = [
   { id: 'slate', name: 'Slate Minimalis', primary: '#334155', secondary: '#0f766e', tabColor: '#334155', headerTitle: '#0f172a', sidebarBg: '#0f172a', sidebarActive: '#e2e8f0', gridHighlightColor: '#38bdf8', gridHighlightOpacity: 26 }
 ];
 var appState = { students:[], classes:[], subjects:JSON.parse(JSON.stringify(MASTER_SUBJECTS)), curriculum:{name:'Kurikulum Merdeka',labelFaseE:'Fase E (Kelas X)',labelFaseF:'Fase F (Kelas XI–XII)',faseESemLimit:2,faseE:[],faseFWajib:[],faseFPilihan:{}}, settings:{quotaPercent:40,quotaRounding:'floor',rankingScheme:'direct_parallel',extraSlotMode:'pick_student',rumpunExtraSlots:{},manualEligibleIds:[],eligibleSwaps:[],uiLayout:null,eligibleFinalization:null,calcMethod:'pure',semMode:'auto',appAcronym:APP_ACRONYM_DEFAULT,themeConfig:JSON.parse(JSON.stringify(DEFAULT_THEME_CONFIG)),rumpunList:JSON.parse(JSON.stringify(DEFAULT_RUMPUN_LIST))}, sortConfig:{key:null,direction:'asc'}, skConfig:JSON.parse(JSON.stringify(DEFAULT_SK_CONFIG)) };
+var gradesSubTab = 'import', legerAuditState = null;
 var currentTab = 'dashboard', dashFilterRumpun = 'PARALEL', dashShowAllMissing = false, rankingSubTab = 'ranking', rankingShowTakeOut = true, rankingOnlyStage1Eligible = false, takeOutFilter = 'ALL', studentMutasiFilter = 'ALL', settingsSubTab = 'calc', currSubTab = 'core', currClassFilter = 'ALL', gridSubTab = 'single', gridParallelFilter = 'ALL', gridParallelSort = 'RANK', gridParallelShowLegend = false, gridFullScreen = false, eligibleFullScreen = false, skModalFullScreen = false, showHighlightNotes = false, showClassBreakdown = false, studentFullScreen = false, legerParseState = null, tempStudentData = [], currentQuotaCount = 0;
 var gridCrosshair = { enabled: true, mode: 'click', singleRow: '', singleCol: -1, parRow: '', parCol: -1, genTableId: '', genRowIdx: -1, genColIdx: -1 };
 var mobileViewMode = (function() {
@@ -761,6 +771,7 @@ window.setMobileViewMode = function(mode) {
   else if (currentTab === 'snpmb_akun') renderSnpmbAccountsAdmin(document.getElementById('main-content'));
   else if (currentTab === 'snbp') renderSnbpAdmin(document.getElementById('main-content'));
   else if (currentTab === 'snbt') renderSnbtAdmin(document.getElementById('main-content'));
+  else if (currentTab === 'grades') renderGrades(document.getElementById('main-content'));
 };
 function buildMobileViewToggleHtml() {
   var isCard = mobileViewMode !== 'table';
@@ -3379,11 +3390,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.3.3\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.4.0\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.3.3",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.4.0",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv class="grid grid-cols-2 gap-2">' +
           '\x3cbutton type="button" onclick="Swal.close();checkStandaloneForUpdate({manual:true})" class="py-2 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg font-black text-[11px] cursor-pointer">🔍 Cek Pembaruan\x3c/button>' +
           '\x3cbutton type="button" onclick="Swal.close();forceBustCacheNow()" class="py-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg font-black text-[11px] cursor-pointer">🔄 Paksa Segarkan\x3c/button>' +
@@ -4282,6 +4293,7 @@ window.handleLogout = async function() {
   activeYear = null;
   customAliases = {};
   legerParseState = null;
+  legerAuditState = null;
   tempStudentData = [];
   window.currentStudentData = [];
   window.currentRankingData = [];
@@ -5988,52 +6000,92 @@ window.handleStudentUpload = async function(e) {
   r.readAsArrayBuffer(f); document.getElementById('fileUploadStu').value = '';
 };
 
+window.setGradesSubTab = function(t) {
+  gradesSubTab = (t === 'audit') ? 'audit' : 'import';
+  renderGrades(document.getElementById('main-content'));
+};
+
 function renderGrades(c) {
-  c.innerHTML =
-    '\x3cdiv class="bg-white rounded-2xl border flex flex-col md:h-full md:overflow-hidden p-3.5 md:p-5 gap-3 md:gap-4 min-h-0">' +
-      '\x3cdiv class="bg-slate-50 border rounded-xl p-3.5 md:p-4 flex flex-col lg:flex-row gap-3 lg:justify-between lg:items-center shrink-0">' +
-        '\x3cdiv class="min-w-0">' +
-          '\x3cdiv class="flex flex-wrap items-center gap-1.5">' +
-            '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">Smart Leger Reader V5.0 AI-Smart\x3c/h3>' +
-            '\x3cspan class="px-2 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-200 rounded text-[9.5px] sm:text-[10px] font-black whitespace-nowrap">Excel • CSV • PDF • Multi-File\x3c/span>' +
-          '\x3c/div>' +
-          '\x3cp class="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed">Mendukung upload 1 file rekap, banyak file per kelas sekaligus, atau file Leger PDF (teks). Otomatis mengenali Semester 1–5, Kelas XII, multi-kolom agama, RATA-RATA IPA/IPS, serta legenda KETERANGAN MAPEL.\x3c/p>' +
-        '\x3c/div>' +
-        '\x3cdiv class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 sm:gap-2 items-center shrink-0 w-full lg:w-auto">' +
-          '\x3cselect id="tmplClass" class="h-9 px-2.5 border border-slate-300 rounded-lg text-xs font-bold bg-white cursor-pointer">' + appState.classes.map(function(k) { return '\x3coption value="' + escHtml(k.id) + '">' + escHtml(k.name) + '\x3c/option>'; }).join('') + '\x3c/select>' +
-          '\x3cselect id="tmplSem" class="h-9 px-2.5 border border-slate-300 rounded-lg text-xs font-bold bg-white cursor-pointer">\x3coption value="ALL">Sem 1–5\x3c/option>\x3coption value="1">Sem 1\x3c/option>\x3coption value="2">Sem 2\x3c/option>\x3coption value="3">Sem 3\x3c/option>\x3coption value="4">Sem 4\x3c/option>\x3coption value="5">Sem 5\x3c/option>\x3c/select>' +
-          '\x3cbutton type="button" onclick="downloadGradeTemplate()" class="h-9 px-3 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg text-xs font-black whitespace-nowrap cursor-pointer">⬇ Template\x3c/button>' +
-          '\x3cbutton type="button" onclick="runAutoHealAllData()" title="Satukan kode mapel sinonim, gabungkan murid duplikat, & sinkronkan kelas" class="h-9 px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-black whitespace-nowrap cursor-pointer">🩺 Rapikan Data\x3c/button>' +
-        '\x3c/div>' +
+  var isAudit = gradesSubTab === 'audit';
+  var audCrit = (legerAuditState && legerAuditState.summary) ? legerAuditState.summary.critical : 0;
+  var audWarn = (legerAuditState && legerAuditState.summary) ? legerAuditState.summary.warning : 0;
+  var audTot = (legerAuditState && legerAuditState.findings) ? legerAuditState.findings.length : 0;
+  var audBadge = audTot > 0
+    ? ('\x3cspan class="px-1.5 py-0.5 rounded-full text-[10px] font-black ' + (audCrit > 0 ? 'bg-rose-600 text-white' : (audWarn > 0 ? 'bg-amber-500 text-white' : 'bg-emerald-600 text-white')) + '">' + audTot + '\x3c/span>')
+    : '';
+
+  var tabBarHtml =
+    '\x3cdiv class="px-3 md:px-5 bg-white border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">' +
+      '\x3cdiv class="mob-scroll-strip items-center gap-1 flex-1 min-w-0">' +
+        '\x3cbutton type="button" onclick="setGradesSubTab(\'import\')" class="px-3.5 py-2.5 md:py-3 text-xs whitespace-nowrap -mb-px rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ' + (!isAudit ? 'el-tab-active' : 'el-tab-inactive') + '">📥 Import Smart Leger\x3c/button>' +
+        '\x3cbutton type="button" onclick="setGradesSubTab(\'audit\')" class="px-3.5 py-2.5 md:py-3 text-xs whitespace-nowrap -mb-px rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ' + (isAudit ? 'el-tab-active' : 'el-tab-inactive') + '">🩺 Audit &amp; Analisis Leger ' + audBadge + '\x3c/button>' +
       '\x3c/div>' +
-      '\x3cdiv class="border-2 border-dashed border-emerald-300 hover:bg-emerald-50 rounded-2xl p-5 md:p-6 text-center cursor-pointer shrink-0 transition-colors" onclick="document.getElementById(\'fileUploadGrade\').click()">' +
-        '\x3cp class="font-black text-slate-700 text-xs sm:text-sm">📊 Klik untuk Upload File Leger Excel / CSV / PDF (Bisa Pilih Banyak File Sekaligus)\x3c/p>' +
-        '\x3cp class="text-[10.5px] sm:text-[11px] text-slate-500 mt-1">Format didukung: .xlsx, .xls, .csv, dan .pdf (PDF teks hasil ekspor e-Rapor / Excel)\x3c/p>' +
-        '\x3cinput type="file" id="fileUploadGrade" class="hidden" multiple accept=".xlsx,.xls,.csv,.pdf" onchange="handleSmartLegerUpload(event)">' +
-      '\x3c/div>' +
-      '\x3cdiv id="gradePreviewArea" class="hidden flex-1 flex flex-col md:overflow-hidden min-h-[260px] gap-2.5 md:gap-3">' +
-        '\x3cdiv class="bg-slate-900 text-white p-3 md:p-3.5 rounded-xl flex flex-col lg:flex-row lg:flex-wrap lg:justify-between lg:items-center gap-2.5 shrink-0">' +
-          '\x3cdiv id="legerSummaryBadges" class="flex flex-wrap gap-1.5">\x3c/div>' +
-          '\x3cdiv class="flex flex-wrap items-center gap-1.5 sm:gap-2">' +
-            '\x3clabel class="text-[11px] sm:text-xs font-bold flex items-center gap-1 bg-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer">\x3cinput type="checkbox" id="autoCreateStudents" checked> Auto-tambah murid baru\x3c/label>' +
-            '\x3clabel class="text-[11px] sm:text-xs font-bold flex items-center gap-1 bg-teal-950 border border-teal-700 text-teal-200 px-2.5 py-1.5 rounded-lg cursor-pointer" title="Jika murid mutasi Sem 1–2 kolom Fis/Kim/Bio atau Sos/Eko/Sej/Geo kosong namun RATA-RATA IPA / IPS terisi, otomatis diisikan">\x3cinput type="checkbox" id="autoFillIpaIps" checked> Auto-isi IPA/IPS Terpadu\x3c/label>' +
-            '\x3clabel class="text-[11px] sm:text-xs font-bold flex items-center gap-1 bg-indigo-950 border border-indigo-700 text-indigo-200 px-2.5 py-1.5 rounded-lg cursor-pointer" title="Otomatis menyelaraskan daftar Mapel Fase E & Pilihan per kelas mengikuti kolom mapel di Leger ini">\x3cinput type="checkbox" id="autoSyncCurriculum"> Auto-sesuaikan Kurikulum\x3c/label>' +
-            '\x3cdiv class="flex items-center gap-1.5 w-full sm:w-auto">' +
-              '\x3cselect id="targetSemOverride" class="h-9 px-2.5 rounded-lg text-xs font-bold text-slate-800 bg-white flex-1 sm:flex-none">\x3coption value="AUTO">AUTO (Ikuti Deteksi)\x3c/option>\x3coption value="1">Paksa Sem 1\x3c/option>\x3coption value="2">Paksa Sem 2\x3c/option>\x3coption value="3">Paksa Sem 3\x3c/option>\x3coption value="4">Paksa Sem 4\x3c/option>\x3coption value="5">Paksa Sem 5\x3c/option>\x3c/select>' +
-              '\x3cbutton type="button" onclick="applyLegerToDatabase()" class="h-9 px-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-lg font-black text-xs whitespace-nowrap cursor-pointer">💾 Apply Nilai\x3c/button>' +
-            '\x3c/div>' +
-          '\x3c/div>' +
-        '\x3c/div>' +
-        '\x3cdiv class="flex items-center justify-between gap-2 shrink-0">' +
-          '\x3cspan class="text-[11px] font-bold text-slate-500">Pratinjau Nilai Terbaca (maks. 80 baris):\x3c/span>' +
-          buildCrosshairToolbarHtml() +
-        '\x3c/div>' +
-        '\x3cdiv id="unmappedBox" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 shrink-0">\x3c/div>' +
-        '\x3cdiv class="max-h-[55dvh] md:max-h-none md:flex-1 overflow-auto border rounded-xl bg-white custom-scrollbar mob-touch-scroll">\x3ctable id="tbl-leger-prev" class="el-hl-table w-full text-left whitespace-nowrap text-xs">\x3cthead class="bg-slate-100 sticky top-0 z-10 border-b" id="gradePrevHead">\x3c/thead>\x3ctbody id="gradePrevBody" class="divide-y">\x3c/tbody>\x3c/table>\x3c/div>' +
+      '\x3cdiv class="flex items-center gap-1.5 py-1.5 shrink-0">' +
+        (isAudit ? buildMobileViewToggleHtml() : '') +
       '\x3c/div>' +
     '\x3c/div>';
-}
 
+  if (isAudit) {
+    c.innerHTML =
+      '\x3cdiv class="bg-white rounded-2xl border border-slate-200 flex flex-col md:h-full md:overflow-hidden shadow-sm min-h-0">' +
+        tabBarHtml +
+        '\x3cdiv id="leger-audit-body" class="flex-1 flex flex-col md:overflow-hidden p-3.5 md:p-5 gap-3 md:gap-4 min-h-0">\x3c/div>' +
+      '\x3c/div>';
+    renderLegerAuditView();
+    return;
+  }
+
+  c.innerHTML =
+    '\x3cdiv class="bg-white rounded-2xl border border-slate-200 flex flex-col md:h-full md:overflow-hidden shadow-sm min-h-0">' +
+      tabBarHtml +
+      '\x3cdiv class="flex-1 flex flex-col md:overflow-hidden p-3.5 md:p-5 gap-3 md:gap-4 min-h-0">' +
+        '\x3cdiv class="bg-slate-50 border rounded-xl p-3.5 md:p-4 flex flex-col lg:flex-row gap-3 lg:justify-between lg:items-center shrink-0">' +
+          '\x3cdiv class="min-w-0">' +
+            '\x3cdiv class="flex flex-wrap items-center gap-1.5">' +
+              '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">Smart Leger Reader V5.0 AI-Smart\x3c/h3>' +
+              '\x3cspan class="px-2 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-200 rounded text-[9.5px] sm:text-[10px] font-black whitespace-nowrap">Excel • CSV • PDF • Multi-File\x3c/span>' +
+            '\x3c/div>' +
+            '\x3cp class="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed">Mendukung upload 1 file rekap, banyak file per kelas sekaligus, atau file Leger PDF (teks). Setiap file Excel/CSV yang diunggah juga \x3cb class="text-slate-700">otomatis diaudit\x3c/b> (cek merge cell, error rumus, selisih jumlah, nama &amp; kelas tertukar).\x3c/p>' +
+          '\x3c/div>' +
+          '\x3cdiv class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 sm:gap-2 items-center shrink-0 w-full lg:w-auto">' +
+            '\x3cselect id="tmplClass" class="h-9 px-2.5 border border-slate-300 rounded-lg text-xs font-bold bg-white cursor-pointer">' + appState.classes.map(function(k) { return '\x3coption value="' + escHtml(k.id) + '">' + escHtml(k.name) + '\x3c/option>'; }).join('') + '\x3c/select>' +
+            '\x3cselect id="tmplSem" class="h-9 px-2.5 border border-slate-300 rounded-lg text-xs font-bold bg-white cursor-pointer">\x3coption value="ALL">Sem 1–5\x3c/option>\x3coption value="1">Sem 1\x3c/option>\x3coption value="2">Sem 2\x3c/option>\x3coption value="3">Sem 3\x3c/option>\x3coption value="4">Sem 4\x3c/option>\x3coption value="5">Sem 5\x3c/option>\x3c/select>' +
+            '\x3cbutton type="button" onclick="downloadGradeTemplate()" class="h-9 px-3 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg text-xs font-black whitespace-nowrap cursor-pointer">⬇ Template\x3c/button>' +
+            '\x3cbutton type="button" onclick="runAutoHealAllData()" title="Satukan kode mapel sinonim, gabungkan murid duplikat, & sinkronkan kelas" class="h-9 px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-black whitespace-nowrap cursor-pointer">🩺 Rapikan Data\x3c/button>' +
+          '\x3c/div>' +
+        '\x3c/div>' +
+        '\x3cdiv class="border-2 border-dashed border-emerald-300 hover:bg-emerald-50 rounded-2xl p-5 md:p-6 text-center cursor-pointer shrink-0 transition-colors" onclick="document.getElementById(\'fileUploadGrade\').click()">' +
+          '\x3cp class="font-black text-slate-700 text-xs sm:text-sm">📊 Klik untuk Upload File Leger Excel / CSV / PDF (Bisa Pilih Banyak File Sekaligus)\x3c/p>' +
+          '\x3cp class="text-[10.5px] sm:text-[11px] text-slate-500 mt-1">Format didukung: .xlsx, .xls, .csv, dan .pdf (PDF teks hasil ekspor e-Rapor / Excel)\x3c/p>' +
+          '\x3cinput type="file" id="fileUploadGrade" class="hidden" multiple accept=".xlsx,.xls,.csv,.pdf" onchange="handleSmartLegerUpload(event)">' +
+        '\x3c/div>' +
+        '\x3cdiv id="gradePreviewArea" class="hidden flex-1 flex flex-col md:overflow-hidden min-h-[260px] gap-2.5 md:gap-3">' +
+          '\x3cdiv id="legerAuditQuickBanner" class="hidden shrink-0">\x3c/div>' +
+          '\x3cdiv class="bg-slate-900 text-white p-3 md:p-3.5 rounded-xl flex flex-col lg:flex-row lg:flex-wrap lg:justify-between lg:items-center gap-2.5 shrink-0">' +
+            '\x3cdiv id="legerSummaryBadges" class="flex flex-wrap gap-1.5">\x3c/div>' +
+            '\x3cdiv class="flex flex-wrap items-center gap-1.5 sm:gap-2">' +
+              '\x3clabel class="text-[11px] sm:text-xs font-bold flex items-center gap-1 bg-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer">\x3cinput type="checkbox" id="autoCreateStudents" checked> Auto-tambah murid baru\x3c/label>' +
+              '\x3clabel class="text-[11px] sm:text-xs font-bold flex items-center gap-1 bg-teal-950 border border-teal-700 text-teal-200 px-2.5 py-1.5 rounded-lg cursor-pointer" title="Jika murid mutasi Sem 1–2 kolom Fis/Kim/Bio atau Sos/Eko/Sej/Geo kosong namun RATA-RATA IPA / IPS terisi, otomatis diisikan">\x3cinput type="checkbox" id="autoFillIpaIps" checked> Auto-isi IPA/IPS Terpadu\x3c/label>' +
+              '\x3clabel class="text-[11px] sm:text-xs font-bold flex items-center gap-1 bg-indigo-950 border border-indigo-700 text-indigo-200 px-2.5 py-1.5 rounded-lg cursor-pointer" title="Otomatis menyelaraskan daftar Mapel Fase E & Pilihan per kelas mengikuti kolom mapel di Leger ini">\x3cinput type="checkbox" id="autoSyncCurriculum"> Auto-sesuaikan Kurikulum\x3c/label>' +
+              '\x3cdiv class="flex items-center gap-1.5 w-full sm:w-auto">' +
+                '\x3cselect id="targetSemOverride" class="h-9 px-2.5 rounded-lg text-xs font-bold text-slate-800 bg-white flex-1 sm:flex-none">\x3coption value="AUTO">AUTO (Ikuti Deteksi)\x3c/option>\x3coption value="1">Paksa Sem 1\x3c/option>\x3coption value="2">Paksa Sem 2\x3c/option>\x3coption value="3">Paksa Sem 3\x3c/option>\x3coption value="4">Paksa Sem 4\x3c/option>\x3coption value="5">Paksa Sem 5\x3c/option>\x3c/select>' +
+                '\x3cbutton type="button" onclick="applyLegerToDatabase()" class="h-9 px-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-lg font-black text-xs whitespace-nowrap cursor-pointer">💾 Apply Nilai\x3c/button>' +
+              '\x3c/div>' +
+            '\x3c/div>' +
+          '\x3c/div>' +
+          '\x3cdiv class="flex items-center justify-between gap-2 shrink-0">' +
+            '\x3cspan class="text-[11px] font-bold text-slate-500">Pratinjau Nilai Terbaca (maks. 80 baris):\x3c/span>' +
+            buildCrosshairToolbarHtml() +
+          '\x3c/div>' +
+          '\x3cdiv id="unmappedBox" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 shrink-0">\x3c/div>' +
+          '\x3cdiv class="max-h-[55dvh] md:max-h-none md:flex-1 overflow-auto border rounded-xl bg-white custom-scrollbar mob-touch-scroll">\x3ctable id="tbl-leger-prev" class="el-hl-table w-full text-left whitespace-nowrap text-xs">\x3cthead class="bg-slate-100 sticky top-0 z-10 border-b" id="gradePrevHead">\x3c/thead>\x3ctbody id="gradePrevBody" class="divide-y">\x3c/tbody>\x3c/table>\x3c/div>' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+  if (legerParseState && legerParseState.records && legerParseState.records.length) {
+    renderLegerPreview();
+  }
+}
 window.downloadGradeTemplate = async function() {
   await ensureXlsxLoaded();
   var sv = document.getElementById('tmplSem').value, cls = document.getElementById('tmplClass').value, wb = XLSX.utils.book_new();
@@ -6283,6 +6335,22 @@ function parseLegerMatrix(rows, sheetLabel, fileName, acc) {
           stopCol = Math.min(stopCol, idx);
         }
       });
+      for (var subR = 1; 2 >= subR; subR++) {
+        var subRow = rows[i + subR];
+        if (!subRow) continue;
+        var sNumCnt = 0;
+        for (var skc = maxIdCol + 1; Math.min(subRow.length, stopCol) > skc; skc++) {
+          var svNum = parseFloat(String(subRow[skc] || '').replace(',', '.').trim());
+          if (!isNaN(svNum) && svNum >= 40 && 100 >= svNum) sNumCnt++;
+        }
+        if (sNumCnt >= 4) break;
+        for (var sc = maxIdCol + 1; Math.min(subRow.length, stopCol) > sc; sc++) {
+          var sck = cleanKey(subRow[sc]);
+          if (sck && STOP_HEADERS.some(function(st) { return sck === st || sck.indexOf(st) === 0; })) {
+            stopCol = Math.min(stopCol, sc);
+          }
+        }
+      }
 
       var mh = buildMergedHeaderRow(rows, i, stopCol);
       var tr = mh.merged;
@@ -6531,38 +6599,50 @@ function findMatchingStudent(rec) {
   return null;
 }
 
-window.handleSmartLegerUpload = async function(e) {
-  var files = Array.from(e.target.files || []);
+window.handleSmartLegerUpload = async function(e, openAuditAfter) {
+  var inpEl = e && e.target ? e.target : null;
+  var files = Array.from((inpEl && inpEl.files) || []);
   if (!files.length) return;
-  document.getElementById('fileUploadGrade').value = '';
+  if (inpEl) inpEl.value = '';
 
-  setLoader(true, 'Membaca ' + files.length + ' file leger...');
+  setLoader(true, 'Membaca & mengaudit ' + files.length + ' file leger...');
   var acc = { records: [], unmappedMap: {}, sheetStats: {} };
+  var rawWorkbooks = [];
   var errs = [];
 
   try {
     for (var fi = 0; files.length > fi; fi++) {
       var f = files[fi];
-      setLoader(true, 'Membaca (' + (fi + 1) + '/' + files.length + '): ' + f.name + '...');
+      setLoader(true, 'Membaca & Audit (' + (fi + 1) + '/' + files.length + '): ' + f.name + '...');
       try {
         var buf = await f.arrayBuffer();
         if (/\.pdf$/i.test(f.name)) {
           await parseLegerPdfFile(buf, f.name, acc);
         } else {
           await ensureXlsxLoaded();
-          var wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
+          var u8 = new Uint8Array(buf);
+          var wb = XLSX.read(u8, { type: 'array', cellFormula: true, cellNF: true });
+          rawWorkbooks.push({ fileName: f.name, wb: wb, rawBytes: u8 });
           parseLegerWorkbook(wb, f.name, acc);
         }
       } catch (fileErr) {
         errs.push(f.name + ': ' + (fileErr && fileErr.message ? fileErr.message : String(fileErr)));
       }
     }
+    if (rawWorkbooks.length > 0 && typeof runLegerWorkbookAudit === 'function') {
+      legerAuditState = runLegerWorkbookAudit(rawWorkbooks);
+    }
     setLoader(false);
-    if (!acc.records.length) {
+    if (!acc.records.length && !(legerAuditState && legerAuditState.findings && legerAuditState.findings.length)) {
       return showAlert('Tidak Ada Data Terbaca', errs.length ? errs.join('\n') : 'Tidak ditemukan tabel nilai yang valid pada file yang diunggah.', 'warning');
     }
-    legerParseState = acc;
-    renderLegerPreview();
+    if (acc.records.length) legerParseState = acc;
+    if (openAuditAfter || gradesSubTab === 'audit') {
+      gradesSubTab = 'audit';
+      renderGrades(document.getElementById('main-content'));
+    } else {
+      renderGrades(document.getElementById('main-content'));
+    }
     if (errs.length) {
       showAlert('Sebagian File Gagal Dibaca', errs.join('\n'), 'warning');
     }
@@ -6574,6 +6654,27 @@ window.handleSmartLegerUpload = async function(e) {
 
 function renderLegerPreview() {
   var st = legerParseState;
+  if (!st || !document.getElementById('legerSummaryBadges')) return;
+  var qBan = document.getElementById('legerAuditQuickBanner');
+  if (qBan) {
+    if (legerAuditState && legerAuditState.summary) {
+      var smA = legerAuditState.summary;
+      var hasCrit = smA.critical > 0;
+      var hasWarn = smA.warning > 0;
+      qBan.className = 'p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs shrink-0 ' + (hasCrit ? 'bg-rose-50 border-rose-300 text-rose-950' : (hasWarn ? 'bg-amber-50 border-amber-300 text-amber-950' : 'bg-emerald-50 border-emerald-300 text-emerald-950'));
+      qBan.innerHTML =
+        '\x3cdiv class="flex flex-wrap items-center gap-2 min-w-0">' +
+          '\x3cspan class="font-black">' + (hasCrit ? '🚨 Audit Leger Menemukan Kesalahan:' : (hasWarn ? '⚠️ Audit Leger Menemukan Peringatan:' : '✅ Audit Leger: File Bersih!')) + '\x3c/span>' +
+          (smA.critical > 0 ? '\x3cspan class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10.5px] font-black">' + smA.critical + ' Kritis\x3c/span>' : '') +
+          (smA.warning > 0 ? '\x3cspan class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10.5px] font-black">' + smA.warning + ' Peringatan\x3c/span>' : '') +
+          (smA.mutasiCount > 0 ? '\x3cspan class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-200 text-[10.5px] font-black">' + smA.mutasiCount + ' Mutasi\x3c/span>' : '') +
+        '\x3c/div>' +
+        '\x3cbutton type="button" onclick="setGradesSubTab(\'audit\')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-black text-[11px] cursor-pointer whitespace-nowrap">🩺 Lihat Detail Audit &amp; Laporan WA →\x3c/button>';
+      qBan.classList.remove('hidden');
+    } else {
+      qBan.classList.add('hidden');
+    }
+  }
   document.getElementById('legerSummaryBadges').innerHTML = Object.entries(st.sheetStats).map(function(p) { var info = p[1]; var extra = (info.clsLabel ? ' • ' + info.clsLabel : '') + (info.mapelMax ? ' • ' + info.mapelMax + ' mapel' : ''); return '\x3cspan class="px-2 py-0.5 bg-slate-800 border border-slate-700 text-emerald-400 rounded text-[11px] font-bold">' + escHtml(p[0]) + ' → Sem ' + info.sem + escHtml(extra) + ' (' + info.count + ' murid)\x3c/span>'; }).join('');
   var unm = Object.entries(st.unmappedMap), uBox = document.getElementById('unmappedBox');
   if (unm.length) {
@@ -6828,6 +6929,1385 @@ window.switchManualSemMob = function(semNum) {
     }
     if (panel) panel.classList.toggle('hidden', i !== semNum);
   }
+};
+
+// ==================== MODUL AUDIT & ANALISIS LEGER TERPADU (ELIGIO v2.4.0) ====================
+
+var AUDIT_TYPO_HEADERS = {
+  'BINDP': { canonical: 'B.INDO', label: 'Typo B.INDP → B.INDO' },
+  'PJODK': { canonical: 'PJOK', label: 'Typo PJODK → PJOK' },
+  'PENBUNDHA': { canonical: 'P.AGAMA', label: 'Typo PEN.BUNDHA → P.AGAMA' }
+};
+
+function auditNormalizeRawStr(v) {
+  if (v === null || v === undefined) return '';
+  var s = String(v).trim();
+  if (/^\d+\.0$/.test(s)) s = s.slice(0, -2);
+  return s;
+}
+
+function auditStripMutasiTag(name) {
+  return String(name || '').replace(/\s*\([^)]*MUTASI[^)]*\)\s*/gi, ' ').replace(/\s+/g, ' ').trim().toUpperCase();
+}
+
+function auditColLetter(cIdx) {
+  if (typeof XLSX !== 'undefined' && XLSX.utils && XLSX.utils.encode_col) return XLSX.utils.encode_col(cIdx);
+  var s = '', n = cIdx + 1;
+  while (n > 0) {
+    var m = (n - 1) % 26;
+    s = String.fromCharCode(65 + m) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
+}
+
+function auditEncodeCell(rIdx, cIdx) {
+  return auditColLetter(cIdx) + (rIdx + 1);
+}
+
+function runLegerWorkbookAudit(rawWorkbooks) {
+  var sysMapels = getAllSystemMapels();
+  var findings = [];
+  var allRecords = [];
+  var semClassMapels = {};
+  var sheetSummaries = [];
+  var autoFixPlan = {
+    nameFixes: [],
+    classSwaps: [],
+    nisFixes: [],
+    mutasiIdFills: [],
+    headerTypos: [],
+    blankHeaders: [],
+    shiftedMerges: [],
+    dupBlankFixes: [],
+    manualCheckItems: []
+  };
+
+  var addFinding = function(sev, cat, loc, entity, title, detail, suggestion, eligioStatus) {
+    findings.push({
+      id: 'AUD_' + (findings.length + 1),
+      severity: sev,
+      category: cat,
+      sheet: (loc && loc.sheet) || '-',
+      row: (loc && loc.row) || '',
+      cell: (loc && loc.cell) || '',
+      classId: (loc && loc.classId) || '',
+      entity: entity || '-',
+      title: title || '',
+      detail: detail || '',
+      suggestion: suggestion || '',
+      eligioStatus: eligioStatus || 'PERLU_CEK'
+    });
+  };
+
+  rawWorkbooks.forEach(function(item, wbIdx) {
+    var wb = item.wb;
+    var fileName = item.fileName || ('File ' + (wbIdx + 1));
+    var multiSheet = wb.SheetNames.length > 1;
+
+    wb.SheetNames.forEach(function(sName) {
+      var ws = wb.Sheets[sName];
+      if (!ws || !ws['!ref']) return;
+      var sheetLabel = multiSheet ? sName : (fileName.replace(/\.[^.]+$/, '') + (sName && sName !== 'Worksheet' && sName !== 'Sheet1' ? ' (' + sName + ')' : ''));
+      var range = XLSX.utils.decode_range(ws['!ref']);
+      var rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: true });
+      var semNum = detectLegerSemester(sheetLabel, fileName, rows);
+      var legendMap = extractLegendMapFromRows(rows);
+
+      var errCells = [];
+      Object.keys(ws).forEach(function(addr) {
+        if (addr.charAt(0) === '!') return;
+        var cell = ws[addr];
+        if (!cell) return;
+        var isErr = cell.t === 'e' || (typeof cell.v === 'string' && /^#(REF!|N\/A|DIV\/0!|VALUE!|NAME\?|NUM!|NULL!)$/i.test(cell.v.trim()));
+        if (isErr) {
+          var dec = XLSX.utils.decode_cell(addr);
+          errCells.push({ addr: addr, row: dec.r + 1, val: cell.w || cell.v || '#ERROR' });
+        }
+      });
+      errCells.slice(0, 30).forEach(function(ec) {
+        addFinding('KRITIS', 'STRUKTUR', { sheet: sName, row: ec.row, cell: ec.addr }, 'Error Rumus Excel',
+          'Sel Error Rumus (' + ec.val + ')',
+          'Sel ' + ec.addr + ' pada sheet ' + sName + ' menghasilkan error rumus Excel (' + ec.val + ').',
+          'Perbaiki referensi rumus pada sel ' + ec.addr + ' di file Excel sumber.',
+          'PERLU_CEK');
+      });
+      if (errCells.length > 30) {
+        addFinding('KRITIS', 'STRUKTUR', { sheet: sName }, 'Error Rumus Excel',
+          '+' + (errCells.length - 30) + ' Sel Error Rumus Lainnya',
+          'Total terdapat ' + errCells.length + ' sel error rumus pada sheet ' + sName + '.',
+          'Periksa rumus Excel yang rusak sebelum mengimpor nilai.',
+          'PERLU_CEK');
+      }
+
+      var hiddenRows = [];
+      if (Array.isArray(ws['!rows'])) {
+        ws['!rows'].forEach(function(rd, rIdx) {
+          if (rd && rd.hidden && range.e.r >= rIdx) hiddenRows.push(rIdx + 1);
+        });
+      }
+      if (hiddenRows.length > 0) {
+        addFinding('PERINGATAN', 'STRUKTUR', { sheet: sName, row: hiddenRows[0] }, 'Baris Tersembunyi',
+          hiddenRows.length + ' Baris Tersembunyi (Hidden Rows)',
+          'Terdapat baris tersembunyi di sheet ' + sName + ': baris ' + hiddenRows.slice(0, 10).join(', ') + (hiddenRows.length > 10 ? ', ...' : '') + '. Baris tersembunyi tetap terbaca saat import Excel.',
+          'Tampilkan (Unhide) atau hapus baris tersembunyi jika bukan murid aktif agar tidak ikut terhitung.',
+          'PERLU_CEK');
+      }
+      var hiddenCols = [];
+      if (Array.isArray(ws['!cols'])) {
+        ws['!cols'].forEach(function(cd, cIdx) {
+          if (cd && cd.hidden && range.e.c >= cIdx) hiddenCols.push(auditColLetter(cIdx));
+        });
+      }
+      if (hiddenCols.length > 0) {
+        addFinding('INFO', 'STRUKTUR', { sheet: sName, cell: hiddenCols.join(', ') }, 'Kolom Tersembunyi',
+          hiddenCols.length + ' Kolom Tersembunyi (Hidden Columns)',
+          'Kolom tersembunyi pada sheet ' + sName + ': ' + hiddenCols.join(', ') + ' (umumnya kolom ekstrakurikuler).',
+          'Pastikan tidak ada kolom mata pelajaran wajib/pilihan yang tidak sengaja disembunyikan.',
+          'AUTO_ELIGIO');
+      }
+
+      var curHdr = null, curBlkCls = '', i = 0;
+      var dataRowSet = {};
+      var sheetStudentCount = 0;
+      var merges = Array.isArray(ws['!merges']) ? ws['!merges'] : [];
+
+      while (rows.length > i) {
+        var rw = rows[i] || [];
+        var joined = rw.map(function(v) { return String(v || '').trim(); }).filter(Boolean).join(' ').toUpperCase();
+
+        if (joined.indexOf('KELAS') !== -1 && joined.indexOf('NAMA SISWA') === -1 && joined.indexOf('NAMA MURID') === -1 && joined.indexOf('NISN') === -1) {
+          var m12 = joined.match(/XII\s*\.?\s*(\d+)/), mAny = joined.match(/(XII|XI|X)\s*\.?\s*(\d+)/);
+          if (m12) curBlkCls = 'XII.' + m12[1]; else if (mAny) curBlkCls = mAny[1] + '.' + mAny[2];
+        }
+
+        var rCl = rw.map(function(v) { return cleanKey(v); });
+        var hasNama = rCl.some(function(x) { return x.indexOf('NAMA') !== -1; });
+        var hasId = rCl.some(function(x) { return x.indexOf('NISN') !== -1 || x.indexOf('MATAPELAJARAN') !== -1 || x === 'NO' || x === 'NIS' || x === 'NIPD'; });
+
+        if (hasNama && hasId) {
+          var noI = rCl.findIndex(function(x) { return x === 'NO'; });
+          var nisnI = rCl.findIndex(function(x) { return x.indexOf('NISN') !== -1; });
+          var nisI = rCl.findIndex(function(x) { return x === 'NIS' || x === 'NIPD'; });
+          var nameI = rCl.findIndex(function(x) { return x.indexOf('NAMA') !== -1; });
+          var clsCols = [];
+          rCl.forEach(function(x, idx) {
+            if (x === 'KELASSEKARANG' || x === 'KELASXII' || x === 'KELASAKHIR' || x === 'KELASSAATINI' || x === 'KELAS' || x === 'ROMBEL') clsCols.push(idx);
+          });
+          clsCols.sort(function(a, b) {
+            var pa = (rCl[a].indexOf('SEKARANG') !== -1 || rCl[a].indexOf('XII') !== -1 || rCl[a].indexOf('AKHIR') !== -1) ? 0 : 1;
+            var pb = (rCl[b].indexOf('SEKARANG') !== -1 || rCl[b].indexOf('XII') !== -1 || rCl[b].indexOf('AKHIR') !== -1) ? 0 : 1;
+            return (pa - pb) || (b - a);
+          });
+          var maxIdCol = Math.max(nameI, nisnI, nisI, clsCols.length ? Math.max.apply(null, clsCols) : -1);
+
+          var stopCol = rw.length;
+          var jmlCol = -1, avgCol = -1, sakitCol = -1;
+          var rawHeaderStopFound = false;
+          rCl.forEach(function(c, idx) {
+            if (idx > maxIdCol) {
+              if (c === 'JUMLAH' || c === 'TOTAL') { if (jmlCol === -1) jmlCol = idx; }
+              if (c === 'RATARATA' || c === 'RERATA') { if (avgCol === -1) avgCol = idx; }
+              if (STOP_HEADERS.some(function(st) { return c === st || c.indexOf(st) === 0; })) {
+                stopCol = Math.min(stopCol, idx);
+                rawHeaderStopFound = true;
+              }
+            }
+          });
+          for (var sr = 1; 2 >= sr; sr++) {
+            var sRow = rows[i + sr];
+            if (!sRow) continue;
+            var numLook = 0;
+            for (var sc0 = maxIdCol + 1; Math.min(sRow.length, stopCol) > sc0; sc0++) {
+              var nv0 = parseFloat(String(sRow[sc0] || '').replace(',', '.').trim());
+              if (!isNaN(nv0) && nv0 >= 40 && 100 >= nv0) numLook++;
+            }
+            if (numLook >= 4) break;
+            for (var sc = maxIdCol + 1; sRow.length > sc; sc++) {
+              var sck = cleanKey(sRow[sc]);
+              if (sck === 'SAKIT' && sakitCol === -1) sakitCol = sc;
+              if (sck && STOP_HEADERS.some(function(st) { return sck === st || sck.indexOf(st) === 0; })) {
+                stopCol = Math.min(stopCol, sc);
+              }
+            }
+          }
+
+          var mh = buildMergedHeaderRow(rows, i, stopCol);
+          var tr = mh.merged;
+          var subj = {}, rawSubjHeaders = {}, unm = [];
+          var totalOcc = {}, seenOcc = {};
+          for (var c0 = maxIdCol + 1; tr.length > c0; c0++) {
+            var ck0 = cleanKey(tr[c0]);
+            if (ck0) totalOcc[ck0] = (totalOcc[ck0] || 0) + 1;
+          }
+          var lastSubjCol = -1;
+          for (var col = maxIdCol + 1; tr.length > col; col++) {
+            var rawH = String(tr[col] || '').trim();
+            if (!rawH) continue;
+            var ck = cleanKey(rawH);
+            var occIdx = seenOcc[ck] || 0;
+            seenOcc[ck] = occIdx + 1;
+            var res = resolveSubjectHeader(rawH, sysMapels, legendMap, occIdx, totalOcc[ck] || 1);
+            if (res === '__IPA_AVG__' || res === '__IPS_AVG__' || res === '__SKIP__' || !res) continue;
+            if (res === '__UNMAPPED__') {
+              unm.push({ col: col, raw: rawH, ck: ck });
+            } else {
+              subj[col] = res;
+              rawSubjHeaders[col] = rawH;
+              if (col > lastSubjCol) lastSubjCol = col;
+              if (AUDIT_TYPO_HEADERS[ck]) {
+                var hRowExact = (rows[i + 1] && String(rows[i + 1][col] || '').trim() === rawH) ? (i + 1) : i;
+                autoFixPlan.headerTypos.push({ wbIdx: wbIdx, sheet: sName, r: hRowExact, c: col, oldVal: rawH, newVal: AUDIT_TYPO_HEADERS[ck].canonical });
+                addFinding('INFO', 'STRUKTUR', { sheet: sName, row: hRowExact + 1, cell: auditEncodeCell(hRowExact, col), classId: curBlkCls },
+                  'Header Mapel (' + rawH + ')',
+                  'Typo Judul Kolom Mapel (' + AUDIT_TYPO_HEADERS[ck].label + ')',
+                  'Kolom ' + auditEncodeCell(hRowExact, col) + ' tertulis "' + rawH + '". ELIGIO sudah mengenalinya sebagai ' + AUDIT_TYPO_HEADERS[ck].canonical + ', namun sebaiknya tetap dirapikan.',
+                  'Ubah "' + rawH + '" menjadi "' + AUDIT_TYPO_HEADERS[ck].canonical + '" (bisa Auto-Fix Excel).',
+                  'AUTO_FIX');
+              }
+            }
+          }
+
+          if (Object.keys(subj).length >= 2) {
+            if (jmlCol > -1 && lastSubjCol > -1 && jmlCol > lastSubjCol + 1) {
+              var spillMerge = merges.find(function(m) {
+                return m.s.r === i && m.e.r === i && m.s.c >= maxIdCol + 1 && m.e.c >= lastSubjCol + 1;
+              });
+              var probeRow = rows[mh.usedRow + 2] || rows[mh.usedRow + 1] || [];
+              var probeAtGap = parseFloat(String(probeRow[lastSubjCol + 1] || '').replace(',', '.'));
+              if (!isNaN(probeAtGap) && probeAtGap > 200) {
+                var actualJmlCol = lastSubjCol + 1;
+                var actualAvgCol = lastSubjCol + 2;
+                var mDesc = spillMerge ? (auditEncodeCell(spillMerge.s.r, spillMerge.s.c) + ':' + auditEncodeCell(spillMerge.e.r, spillMerge.e.c)) : auditEncodeCell(i, jmlCol);
+                autoFixPlan.shiftedMerges.push({
+                  wbIdx: wbIdx, sheet: sName, hdrRow: i, endSubHdrRow: mh.usedRow + 1,
+                  subjStartCol: maxIdCol + 1, lastSubjCol: lastSubjCol, oldJmlCol: jmlCol
+                });
+                addFinding('PERINGATAN', 'STRUKTUR', { sheet: sName, row: i + 1, cell: mDesc, classId: curBlkCls },
+                  'Header Tabel ' + (curBlkCls || sName),
+                  'Merge Cell Header Bergeser (Kolom JUMLAH/RATA-RATA Tidak Sejajar)',
+                  'Judul JUMLAH berada di kolom ' + auditColLetter(jmlCol) + (i + 1) + ', padahal angka JUMLAH sebenarnya ada di kolom ' + auditColLetter(actualJmlCol) + ' (karena merge ' + mDesc + ' kelebihan 1 kolom).',
+                  'Rapikan merge MATA PELAJARAN sampai kolom ' + auditColLetter(lastSubjCol) + ' saja agar judul JUMLAH/RATA-RATA/RANK sejajar dengan datanya (bisa Auto-Fix Excel).',
+                  'AUTO_FIX');
+                jmlCol = actualJmlCol;
+                avgCol = actualAvgCol;
+              }
+            }
+
+            if (!rawHeaderStopFound && sakitCol > -1 && sakitCol > lastSubjCol) {
+              var probeDataR = rows[mh.usedRow + 2] || rows[mh.usedRow + 1] || [];
+              var estJmlC = -1, estAvgC = -1;
+              for (var pc = sakitCol + 2; Math.min(probeDataR.length, sakitCol + 8) > pc; pc++) {
+                var pv = parseFloat(String(probeDataR[pc] || '').replace(',', '.'));
+                if (estJmlC === -1 && !isNaN(pv) && pv > 200) { estJmlC = pc; estAvgC = pc + 1; break; }
+              }
+              if (estJmlC > -1) {
+                jmlCol = estJmlC;
+                avgCol = estAvgC;
+                if (!String(rw[estJmlC] || '').trim()) {
+                  autoFixPlan.blankHeaders.push({
+                    wbIdx: wbIdx, sheet: sName, hdrRow: i,
+                    ketCol: sakitCol, jmlCol: estJmlC, avgCol: estAvgC, rankCol: estAvgC + 1
+                  });
+                  addFinding('PERINGATAN', 'STRUKTUR', { sheet: sName, row: i + 1, cell: auditEncodeCell(i, estJmlC) + ':' + auditEncodeCell(i, estAvgC + 1), classId: curBlkCls },
+                    'Header Sheet ' + sName,
+                    'Judul Kolom Ketidakhadiran / JUMLAH / RATA-RATA Kosong',
+                    'Baris judul ' + (i + 1) + ' tidak memiliki teks label pada kolom Ketidakhadiran (' + auditColLetter(sakitCol) + ') dan JUMLAH/RATA-RATA/RANK (' + auditColLetter(estJmlC) + '–' + auditColLetter(estAvgC + 1) + '). Ini sering menyebabkan kolom ekstrakurikuler di sebelah kanan terbaca sebagai kolom tak dikenal.',
+                    'Isi judul Ketidakhadiran, JUMLAH, RATA-RATA, dan RANK pada baris ' + (i + 1) + ' (bisa Auto-Fix Excel).',
+                    'AUTO_FIX');
+                }
+              }
+            }
+
+            if (unm.length > 0) {
+              addFinding('PERINGATAN', 'STRUKTUR', { sheet: sName, row: i + 1, cell: auditEncodeCell(i, unm[0].col), classId: curBlkCls },
+                'Kolom Belum Dikenali',
+                unm.length + ' Judul Kolom Mapel Belum Dikenali',
+                'Kolom belum dikenali di sistem: ' + unm.map(function(u) { return '"' + u.raw + '"'; }).join(', ') + '.',
+                'Petakan kolom tersebut pada kotak Alias di tab Import Smart Leger atau perbaiki judul kolomnya di Excel.',
+                'PERLU_CEK');
+            }
+
+            var hdrEndRow = mh.usedRow;
+            if (rows[hdrEndRow + 1] && rows[hdrEndRow + 1].some(function(x) { return cleanKey(x) === 'SAKIT' || cleanKey(x) === 'IZIN'; })) {
+              hdrEndRow++;
+            }
+            curHdr = {
+              hdrStartRow: i, hdrEndRow: hdrEndRow, noI: noI, nisnI: nisnI, nisI: nisI, nameI: nameI,
+              clsCols: clsCols, subjects: subj, rawSubjHeaders: rawSubjHeaders, jmlCol: jmlCol, avgCol: avgCol,
+              classId: curBlkCls
+            };
+            i = hdrEndRow + 1;
+            continue;
+          }
+        }
+
+        if (curHdr && curHdr.nameI > -1) {
+          var rawNo = curHdr.noI > -1 ? auditNormalizeRawStr(rw[curHdr.noI]) : '';
+          var rawName = auditNormalizeRawStr(rw[curHdr.nameI]);
+          var up = rawName.toUpperCase();
+          var isLegendRow = /^[A-Z0-9.\s\/_-]{1,16}\s*:\s*.+/.test(up);
+          var noiseKeys = ['KETERANGAN','JUMLAH','RATA-RATA','NAMA SISWA','NAMA MURID','NAMA LENGKAP','KEPALA SEKOLAH','WALI KELAS','SAKIT','IZIN','MENGETAHUI','NIP.','LEGER NILAI'];
+          var looksStudentRow = rawName.length > 1 && !isLegendRow && !noiseKeys.some(function(k) { return up.indexOf(k) !== -1; });
+          if (looksStudentRow) {
+            dataRowSet[i] = true;
+            sheetStudentCount++;
+            var chosenCls = '';
+            for (var ci = 0; curHdr.clsCols.length > ci; ci++) {
+              var ncXII = normalizeClassId(rw[curHdr.clsCols[ci]]);
+              if (ncXII && ncXII.indexOf('XII.') === 0) { chosenCls = ncXII; break; }
+            }
+            if (!chosenCls && curBlkCls && curBlkCls.indexOf('XII.') === 0) chosenCls = normalizeClassId(curBlkCls);
+            if (!chosenCls) {
+              for (var ci2 = 0; curHdr.clsCols.length > ci2; ci2++) {
+                var ncAny = normalizeClassId(rw[curHdr.clsCols[ci2]]);
+                if (ncAny) { chosenCls = ncAny; break; }
+              }
+            }
+            if (!chosenCls) chosenCls = normalizeClassId(curBlkCls);
+
+            var nisnStr = curHdr.nisnI > -1 ? auditNormalizeRawStr(rw[curHdr.nisnI]) : '';
+            var nisStr = curHdr.nisI > -1 ? auditNormalizeRawStr(rw[curHdr.nisI]) : '';
+            var grades = {};
+            var blankSubjs = [];
+            var numVals = [];
+            var subjEntries = Object.entries(curHdr.subjects);
+
+            subjEntries.forEach(function(pair) {
+              var cIdx = Number(pair[0]);
+              var mp = pair[1];
+              var cellVal = rw[cIdx];
+              var cellAddr = auditEncodeCell(i, cIdx);
+              if (cellVal === '' || cellVal === null || cellVal === undefined) {
+                blankSubjs.push({ mp: mp, col: cIdx, addr: cellAddr });
+                grades[mp] = null;
+              } else {
+                var vStr = String(cellVal).replace(',', '.').trim();
+                var vNum = parseFloat(vStr);
+                if (isNaN(vNum)) {
+                  addFinding('KRITIS', 'NILAI', { sheet: sName, row: i + 1, cell: cellAddr, classId: chosenCls },
+                    rawName,
+                    'Teks Non-Angka di Kolom Nilai (' + mp + ')',
+                    'Sel ' + cellAddr + ' berisi "' + String(cellVal).trim() + '" (bukan angka) pada mapel ' + mp + '.',
+                    'Periksa & ganti dengan nilai angka rapor asli (0–100).',
+                    'PERLU_CEK');
+                  grades[mp] = null;
+                } else {
+                  grades[mp] = vNum;
+                  numVals.push(vNum);
+                  if (0 >= vNum || vNum > 100) {
+                    addFinding('KRITIS', 'NILAI', { sheet: sName, row: i + 1, cell: cellAddr, classId: chosenCls },
+                      rawName,
+                      'Nilai Di Luar Batas 1–100 (' + mp + ' = ' + vNum + ')',
+                      'Nilai mapel ' + mp + ' pada sel ' + cellAddr + ' bernilai ' + vNum + ' (tidak valid).',
+                      'Koreksi angka nilai sesuai rapor asli.',
+                      'PERLU_CEK');
+                  } else if (60 > vNum) {
+                    addFinding('PERINGATAN', 'NILAI', { sheet: sName, row: i + 1, cell: cellAddr, classId: chosenCls },
+                      rawName,
+                      'Nilai Sangat Rendah (' + mp + ' = ' + vNum + ')',
+                      'Nilai ' + mp + ' = ' + vNum + ' di sel ' + cellAddr + ' di bawah 60 — patut dicek apakah salah ketik.',
+                      'Verifikasi ulang nilai terhadap rapor asli.',
+                      'PERLU_CEK');
+                  }
+                  if (Math.abs(vNum - Math.round(vNum)) > 0.001) {
+                    addFinding('PERINGATAN', 'NILAI', { sheet: sName, row: i + 1, cell: cellAddr, classId: chosenCls },
+                      rawName,
+                      'Nilai Desimal Tidak Lazim (' + mp + ' = ' + vNum + ')',
+                      'Nilai rapor mapel ' + mp + ' di sel ' + cellAddr + ' berbentuk desimal (' + vNum + ').',
+                      'Pastikan apakah nilai memang desimal atau hasil rumus/salah ketik.',
+                      'PERLU_CEK');
+                  }
+                }
+              }
+            });
+
+            var calcSum = numVals.reduce(function(a, b) { return a + b; }, 0);
+            var calcAvg = numVals.length > 0 ? (calcSum / numVals.length) : 0;
+            var sheetJml = (curHdr.jmlCol > -1 && rw[curHdr.jmlCol] !== '' && rw[curHdr.jmlCol] !== null && rw[curHdr.jmlCol] !== undefined)
+              ? parseFloat(String(rw[curHdr.jmlCol]).replace(',', '.')) : NaN;
+            var sheetAvg = (curHdr.avgCol > -1 && rw[curHdr.avgCol] !== '' && rw[curHdr.avgCol] !== null && rw[curHdr.avgCol] !== undefined)
+              ? parseFloat(String(rw[curHdr.avgCol]).replace(',', '.')) : NaN;
+
+            if (numVals.length > 0 && blankSubjs.length > 0) {
+              var deltaTxt = '';
+              if (!isNaN(sheetJml)) {
+                var diffJ = Math.round((sheetJml - calcSum) * 100) / 100;
+                if (Math.abs(diffJ) > 0.05) {
+                  deltaTxt = ' — JUMLAH di Excel (' + sheetJml + ') berselisih ' + (diffJ > 0 ? '+' : '') + diffJ + ' dari jumlah ' + numVals.length + ' mapel terisi (' + calcSum + ')!';
+                }
+              }
+              var missListTxt = blankSubjs.map(function(b) { return b.mp + ' (' + b.addr + ')'; }).join(', ');
+              autoFixPlan.manualCheckItems.push({
+                sheet: sName, row: i + 1, classId: chosenCls, name: rawName, nisn: nisnStr,
+                issue: 'Nilai kosong: ' + missListTxt + deltaTxt
+              });
+              addFinding('KRITIS', 'NILAI', { sheet: sName, row: i + 1, cell: blankSubjs[0].addr, classId: chosenCls },
+                rawName,
+                'Nilai Kosong Parsial: ' + blankSubjs.map(function(b) { return b.mp; }).join(', '),
+                'Terdapat ' + blankSubjs.length + ' mapel kosong (' + missListTxt + ') dari ' + subjEntries.length + ' mapel' + deltaTxt,
+                'Cek rapor asli murid ini lalu lengkapi nilai pada sel ' + blankSubjs.map(function(b) { return b.addr; }).join(', ') + '.',
+                'PERLU_CEK');
+            } else if (numVals.length > 0 && !isNaN(sheetJml) && Math.abs(sheetJml - calcSum) > 0.05) {
+              var diffOnly = Math.round((sheetJml - calcSum) * 100) / 100;
+              addFinding('KRITIS', 'NILAI', { sheet: sName, row: i + 1, cell: auditEncodeCell(i, curHdr.jmlCol), classId: chosenCls },
+                rawName,
+                'Selisih Kolom JUMLAH (' + (diffOnly > 0 ? '+' : '') + diffOnly + ')',
+                'Kolom JUMLAH di Excel tertulis ' + sheetJml + ', sedangkan jumlah aktual ' + numVals.length + ' mapel adalah ' + calcSum + '.',
+                'Periksa rumus SUM di Excel atau verifikasi apakah ada nilai mapel yang berubah tanpa memperbarui JUMLAH.',
+                'AUTO_ELIGIO');
+            } else if (numVals.length > 0 && !isNaN(sheetAvg) && Math.abs(sheetAvg - calcAvg) > 0.1) {
+              addFinding('PERINGATAN', 'NILAI', { sheet: sName, row: i + 1, cell: auditEncodeCell(i, curHdr.avgCol), classId: chosenCls },
+                rawName,
+                'Selisih Kolom RATA-RATA',
+                'Kolom RATA-RATA di Excel tertulis ' + sheetAvg.toFixed(2) + ', sedangkan rata-rata aktual adalah ' + calcAvg.toFixed(2) + '.',
+                'ELIGIO menghitung rata-rata ulang langsung dari nilai tiap mapel, namun sebaiknya rumus RATA-RATA di Excel juga diperbaiki.',
+                'AUTO_ELIGIO');
+            }
+
+            if (nisnStr && !/^\d{10}$/.test(nisnStr)) {
+              addFinding('PERINGATAN', 'IDENTITAS', { sheet: sName, row: i + 1, cell: auditEncodeCell(i, curHdr.nisnI), classId: chosenCls },
+                rawName,
+                'Format NISN Tidak Standar (' + nisnStr + ')',
+                'NISN pada baris ' + (i + 1) + ' bukan 10 digit angka (' + nisnStr + ').',
+                'Pastikan NISN terdiri dari 10 digit angka (termasuk angka 0 di depan jika terpotong Excel).',
+                'PERLU_CEK');
+            }
+            if (nisStr && nisnStr && cleanNisn(nisStr) === cleanNisn(nisnStr)) {
+              addFinding('PERINGATAN', 'IDENTITAS', { sheet: sName, row: i + 1, cell: auditEncodeCell(i, curHdr.nisI), classId: chosenCls },
+                rawName,
+                'Kolom NIS Terisi Nomor NISN (' + nisStr + ')',
+                'Pada sheet ' + sName + ' baris ' + (i + 1) + ', kolom NIS terisi sama persis dengan NISN (' + nisnStr + ').',
+                'Ganti NIS dengan nomor induk sekolah yang benar (bisa Auto-Fix jika tersedia di semester lain).',
+                'AUTO_FIX');
+            }
+
+            if (chosenCls && numVals.length > 0) {
+              var scmKey = chosenCls + '|S' + semNum;
+              if (!semClassMapels[scmKey]) semClassMapels[scmKey] = Object.values(curHdr.subjects).slice().sort();
+            }
+
+            allRecords.push({
+              wbIdx: wbIdx, sheet: sName, sem: semNum, rowIdx: i, rowNum: i + 1,
+              nameCol: curHdr.nameI, nisnCol: curHdr.nisnI, nisCol: curHdr.nisI,
+              clsCol: curHdr.clsCols.length ? curHdr.clsCols[0] : -1,
+              rawNo: rawNo, name: rawName, cleanName: cleanName(rawName), strippedName: auditStripMutasiTag(rawName),
+              classId: chosenCls, nisn: nisnStr, cleanNisn: cleanNisn(nisnStr), nis: nisStr, cleanNis: cleanNisn(nisStr),
+              grades: grades, filledCount: numVals.length, expectedCount: subjEntries.length,
+              calcSum: calcSum, calcAvg: calcAvg, sheetJml: sheetJml, sheetAvg: sheetAvg,
+              hasMutasiTag: /MUTASI|PINDAHAN/i.test(rawName),
+              maxCol: range.e.c
+            });
+          }
+        }
+        i++;
+      }
+
+      var dataRowMerges = [];
+      merges.forEach(function(m) {
+        var hitsData = false;
+        for (var mr = m.s.r; m.e.r >= mr; mr++) {
+          if (dataRowSet[mr]) { hitsData = true; break; }
+        }
+        if (hitsData) {
+          dataRowMerges.push({ range: auditEncodeCell(m.s.r, m.s.c) + ':' + auditEncodeCell(m.e.r, m.e.c), row: m.s.r + 1 });
+        }
+      });
+      if (dataRowMerges.length > 0) {
+        addFinding('KRITIS', 'STRUKTUR', { sheet: sName, row: dataRowMerges[0].row, cell: dataRowMerges.slice(0, 5).map(function(x) { return x.range; }).join(', ') },
+          'Merge Cell Baris Data',
+          dataRowMerges.length + ' Merge Cell Ditemukan di Area Data Murid',
+          'Terdapat sel yang digabung (merged) di area baris nilai murid: ' + dataRowMerges.slice(0, 8).map(function(x) { return x.range; }).join(', ') + (dataRowMerges.length > 8 ? ' (+' + (dataRowMerges.length - 8) + ' lagi)' : '') + '. Merge di baris data dapat menggeser nilai ke kolom yang salah.',
+          'Unmerge semua sel di baris data murid lalu pastikan setiap sel nilai sejajar dengan kolom mapelnya.',
+          'PERLU_CEK');
+      }
+
+      sheetSummaries.push({ fileName: fileName, sheet: sName, sem: semNum, students: sheetStudentCount, mergesTotal: merges.length, dataMerges: dataRowMerges.length });
+    });
+  });
+
+  var semsPresent = Array.from(new Set(allRecords.map(function(r) { return r.sem; }))).sort(function(a, b) { return a - b; });
+  var latestSem = semsPresent.length ? semsPresent[semsPresent.length - 1] : 1;
+
+  semsPresent.forEach(function(sem) {
+    var sub = allRecords.filter(function(r) { return r.sem === sem; });
+    var byNisnS = {}, byNameS = {}, bySigS = {};
+    sub.forEach(function(r) {
+      if (r.cleanNisn) { (byNisnS[r.cleanNisn] = byNisnS[r.cleanNisn] || []).push(r); }
+      if (r.cleanName) { (byNameS[r.cleanName] = byNameS[r.cleanName] || []).push(r); }
+      if (r.filledCount >= 8) {
+        var sig = Object.keys(r.grades).sort().map(function(k) { return k + ':' + (r.grades[k] === null ? '' : r.grades[k]); }).join('|');
+        (bySigS[sig] = bySigS[sig] || []).push(r);
+      }
+    });
+
+    Object.keys(byNisnS).forEach(function(k) {
+      var arr = byNisnS[k];
+      if (arr.length > 1) {
+        addFinding('KRITIS', 'IDENTITAS', { sheet: arr[0].sheet, row: arr[0].rowNum, classId: arr[0].classId },
+          arr[0].name,
+          'NISN Duplikat di Sem ' + sem + ' (' + arr[0].nisn + ')',
+          'NISN ' + arr[0].nisn + ' muncul ' + arr.length + ' kali di Sem ' + sem + ': ' + arr.map(function(x) { return x.name + ' (' + x.classId + ' B' + x.rowNum + ')'; }).join(' vs ') + '.',
+          'Periksa apakah baris ganda atau NISN tertukar dengan murid lain.',
+          'PERLU_CEK');
+      }
+    });
+
+    Object.keys(byNameS).forEach(function(k) {
+      var arr = byNameS[k];
+      if (arr.length > 1) {
+        var distinctNisns = Array.from(new Set(arr.map(function(x) { return x.cleanNisn; }).filter(Boolean)));
+        if (distinctNisns.length !== arr.length) {
+          var blankRec = arr.find(function(x) { return !x.cleanNisn && x.filledCount === 0; });
+          var realRec = arr.find(function(x) { return Boolean(x.cleanNisn); }) || arr[0];
+          var extraHint = '';
+          if (blankRec && realRec && blankRec.classId !== realRec.classId) {
+            extraHint = ' Kemungkinan salah nama / salah paste dari kelas ' + realRec.classId + ' pada baris kosong murid mutasi di ' + blankRec.classId + '.';
+          }
+          addFinding('KRITIS', 'IDENTITAS', { sheet: (blankRec || arr[0]).sheet, row: (blankRec || arr[0]).rowNum, classId: (blankRec || arr[0]).classId },
+            arr[0].name,
+            'Nama Murid Ganda di Sem ' + sem,
+            'Nama "' + arr[0].strippedName + '" muncul ' + arr.length + ' kali di Sem ' + sem + ': ' + arr.map(function(x) { return x.classId + ' Baris ' + x.rowNum + (x.nisn ? (' (NISN ' + x.nisn + ')') : ' (tanpa NISN/nilai)'); }).join(' & ') + '.' + extraHint,
+            'Cek nama murid yang seharusnya berada pada baris kosong tersebut (sering kali murid mutasi masuk).',
+            blankRec ? 'AUTO_ELIGIO' : 'PERLU_CEK');
+        }
+      }
+    });
+
+    Object.keys(bySigS).forEach(function(sig) {
+      var arr = bySigS[sig];
+      if (arr.length > 1) {
+        var namesU = Array.from(new Set(arr.map(function(x) { return x.cleanName; })));
+        if (namesU.length > 1) {
+          addFinding('KRITIS', 'NILAI', { sheet: arr[0].sheet, row: arr[0].rowNum, classId: arr[0].classId },
+            arr.map(function(x) { return x.name; }).join(' & '),
+            'Rangkaian Nilai Identik 100% di Sem ' + sem,
+            'Murid ' + arr.map(function(x) { return x.name + ' (' + x.classId + ' B' + x.rowNum + ')'; }).join(' dan ') + ' memiliki seluruh nilai mapel yang 100% sama persis di Sem ' + sem + '.',
+            'Indikasi kuat salah copy-paste baris nilai. Wajib cocokkan dengan rapor asli keduanya!',
+            'PERLU_CEK');
+        }
+      }
+    });
+  });
+
+  var latestRoster = allRecords.filter(function(r) { return r.sem === latestSem && r.cleanNisn; });
+  var groups = {};
+  var groupKeysByNisn = {};
+
+  allRecords.forEach(function(r) {
+    if (r.cleanNisn) {
+      var k = 'N:' + r.cleanNisn;
+      (groups[k] = groups[k] || []).push(r);
+      groupKeysByNisn[r.cleanNisn] = k;
+    }
+  });
+
+  var unmatchedBlankRecs = [];
+  allRecords.forEach(function(r) {
+    if (r.cleanNisn) return;
+    var bestKey = '';
+    var exactSame = latestRoster.find(function(lr) { return lr.cleanName === r.cleanName && (!r.classId || lr.classId === r.classId); });
+    if (exactSame) {
+      bestKey = 'N:' + exactSame.cleanNisn;
+    } else {
+      var prefHit = latestRoster.find(function(lr) {
+        if (r.classId && lr.classId !== r.classId) return false;
+        if (r.cleanName.length >= 12 && lr.cleanName.length >= 12) {
+          var shorter = r.cleanName.length > lr.cleanName.length ? lr.cleanName : r.cleanName;
+          var longer = r.cleanName.length > lr.cleanName.length ? r.cleanName : lr.cleanName;
+          if (longer.indexOf(shorter.slice(0, shorter.length - 1)) === 0) return true;
+        }
+        return nameSimilarity(r.strippedName, lr.strippedName) >= 0.78;
+      });
+      if (prefHit) bestKey = 'N:' + prefHit.cleanNisn;
+    }
+    if (bestKey && groups[bestKey]) {
+      var alreadyInSem = groups[bestKey].some(function(ex) { return ex.sem === r.sem; });
+      if (!alreadyInSem) {
+        groups[bestKey].push(r);
+        return;
+      }
+    }
+    unmatchedBlankRecs.push(r);
+    var uk = 'U:' + r.classId + ':' + r.cleanName;
+    (groups[uk] = groups[uk] || []).push(r);
+  });
+
+  var mutasiStudents = [];
+  var allGroupKeys = Object.keys(groups);
+  var canonicalRosterCount = Object.keys(groupKeysByNisn).length;
+
+  var nisPrefCnt = {};
+  allRecords.forEach(function(r) {
+    if (r.nis && /^\d{8,}$/.test(r.nis)) {
+      var pf = r.nis.slice(0, 4);
+      nisPrefCnt[pf] = (nisPrefCnt[pf] || 0) + 1;
+    }
+  });
+  var majNisPref = '', majNisMax = 0;
+  Object.keys(nisPrefCnt).forEach(function(pf) {
+    if (nisPrefCnt[pf] > majNisMax) { majNisMax = nisPrefCnt[pf]; majNisPref = pf; }
+  });
+
+  allGroupKeys.forEach(function(gk) {
+    var recs = groups[gk].slice().sort(function(a, b) { return a.sem - b.sem; });
+    var latestRec = recs[recs.length - 1];
+    if (gk.indexOf('N:') !== 0) return;
+
+    var canonicalName = latestRec.strippedName;
+    recs.forEach(function(r) {
+      if (r.strippedName.length > canonicalName.length && r.strippedName.indexOf('.') === -1) {
+        canonicalName = r.strippedName;
+      }
+    });
+    var clsCnt = {};
+    recs.forEach(function(r) { if (r.classId) clsCnt[r.classId] = (clsCnt[r.classId] || 0) + 1; });
+    var majorityCls = latestRec.classId, majClsN = 0;
+    Object.keys(clsCnt).forEach(function(cl) {
+      if (clsCnt[cl] > majClsN) { majClsN = clsCnt[cl]; majorityCls = cl; }
+    });
+    var validNis = '';
+    for (var ri = recs.length - 1; ri >= 0; ri--) {
+      if (recs[ri].nis && cleanNisn(recs[ri].nis) !== cleanNisn(recs[ri].nisn)) {
+        validNis = recs[ri].nis;
+        break;
+      }
+    }
+
+    if (semsPresent.length > 1) {
+      var presentSems = recs.map(function(r) { return r.sem; });
+      var missingSems = semsPresent.filter(function(s) { return presentSems.indexOf(s) === -1; });
+      if (missingSems.length > 0) {
+        var orphanInSlot = unmatchedBlankRecs.find(function(u) { return missingSems.indexOf(u.sem) !== -1 && u.classId === majorityCls; });
+        var extraNote = orphanInSlot ? (' (Catatan: di Sem ' + orphanInSlot.sem + ' Baris ' + orphanInSlot.rowNum + ' kelas ' + majorityCls + ' ada baris kosong bernama "' + orphanInSlot.name + '" yang diduga salah ketik nama murid ini.)') : '';
+        if (orphanInSlot) {
+          autoFixPlan.dupBlankFixes.push({
+            wbIdx: orphanInSlot.wbIdx, sheet: orphanInSlot.sheet, r: orphanInSlot.rowIdx,
+            nameCol: orphanInSlot.nameCol, nisnCol: orphanInSlot.nisnCol, nisCol: orphanInSlot.nisCol,
+            oldName: orphanInSlot.name, newName: canonicalName, nisn: latestRec.nisn, nis: validNis
+          });
+        }
+        addFinding('KRITIS', 'IDENTITAS', { sheet: 'Sem ' + missingSems.join(', '), classId: majorityCls },
+          canonicalName,
+          'Murid Tidak Tercatat di Sem ' + missingSems.join(', '),
+          'Murid ' + canonicalName + ' (NISN ' + latestRec.nisn + ', ' + majorityCls + ') ada di Sem ' + presentSems.join(', ') + ', namun tidak memiliki baris sama sekali di Sem ' + missingSems.join(', ') + '.' + extraNote,
+          'Tambahkan baris murid ini pada sheet Sem ' + missingSems.join(', ') + ' (atau perbaiki nama baris duplikat jika tertukar).',
+          'PERLU_CEK');
+      }
+    }
+
+    var uniqueClasses = Array.from(new Set(recs.map(function(r) { return r.classId; }).filter(Boolean)));
+    if (uniqueClasses.length > 1) {
+      var badClsRecs = recs.filter(function(r) { return r.classId !== majorityCls; });
+      badClsRecs.forEach(function(br) {
+        autoFixPlan.classSwaps.push({
+          wbIdx: br.wbIdx, sheet: br.sheet, sem: br.sem, r: br.rowIdx,
+          wrongCls: br.classId, rightCls: majorityCls, name: canonicalName, nisn: latestRec.nisn,
+          clsCol: br.clsCol, maxCol: br.maxCol
+        });
+        addFinding('KRITIS', 'IDENTITAS', { sheet: br.sheet, row: br.rowNum, classId: br.classId },
+          canonicalName,
+          'Kelas Tertukar di ' + br.sheet + ' (' + br.classId + ' ≠ ' + majorityCls + ')',
+          'Pada ' + br.sheet + ' baris ' + br.rowNum + ', murid ini tertulis di kelas ' + br.classId + ', padahal di semester lain berada di kelas ' + majorityCls + ' (' + recs.map(function(x) { return 'S' + x.sem + ':' + x.classId; }).join(', ') + ').',
+          'Kembalikan posisi & label kelas murid ini ke ' + majorityCls + ' (bisa Auto-Fix Excel).',
+          'AUTO_FIX');
+      });
+    }
+
+    var validNisSet = Array.from(new Set(recs.map(function(r) { return r.nis; }).filter(Boolean)));
+    if (validNisSet.length > 1 && validNis) {
+      recs.forEach(function(r) {
+        if (r.nis && r.nis !== validNis) {
+          autoFixPlan.nisFixes.push({
+            wbIdx: r.wbIdx, sheet: r.sheet, r: r.rowIdx, nisCol: r.nisCol,
+            oldNis: r.nis, newNis: validNis, name: canonicalName
+          });
+          if (cleanNisn(r.nis) !== cleanNisn(r.nisn)) {
+            addFinding('PERINGATAN', 'IDENTITAS', { sheet: r.sheet, row: r.rowNum, cell: auditEncodeCell(r.rowIdx, r.nisCol), classId: r.classId },
+              canonicalName,
+              'Perbedaan NIS Lintas Semester (' + r.nis + ' ≠ ' + validNis + ')',
+              'NIS murid berbeda antar semester: ' + recs.filter(function(x) { return x.nis; }).map(function(x) { return 'S' + x.sem + ':' + x.nis; }).join(', ') + '.',
+              'Seragamkan NIS menjadi ' + validNis + ' (bisa Auto-Fix Excel).',
+              'AUTO_FIX');
+          }
+        }
+      });
+    }
+
+    var uniqueStripped = Array.from(new Set(recs.map(function(r) { return r.strippedName; })));
+    if (uniqueStripped.length > 1) {
+      var detailStr = recs.map(function(r) { return 'S' + r.sem + ': "' + r.strippedName + '"'; }).join(' | ');
+      recs.forEach(function(r) {
+        if (r.strippedName !== canonicalName) {
+          autoFixPlan.nameFixes.push({
+            wbIdx: r.wbIdx, sheet: r.sheet, r: r.rowIdx, nameCol: r.nameCol,
+            oldName: r.name, newName: canonicalName
+          });
+        }
+      });
+      var hasBlankLinked = recs.some(function(r) { return !r.cleanNisn; });
+      addFinding('PERINGATAN', 'IDENTITAS', { sheet: recs.map(function(r) { return r.sheet; }).join('/'), classId: majorityCls },
+        canonicalName,
+        'Perbedaan Ejaan / Potongan Nama Lintas Semester',
+        'Penulisan nama berbeda antar semester: ' + detailStr + '.',
+        'Seragamkan seluruh semester menjadi "' + canonicalName + '" (bisa Auto-Fix Excel).' + (hasBlankLinked ? ' Rawan terpecah jadi 2 murid jika NISN kosong!' : ''),
+        hasBlankLinked ? 'AUTO_FIX' : 'AUTO_ELIGIO');
+    }
+
+    var emptySems = recs.filter(function(r) { return r.filledCount === 0; });
+    var isMutasi = emptySems.length > 0 || recs.some(function(r) { return r.hasMutasiTag; }) || (majNisPref && validNis && validNis.length >= 8 && validNis.slice(0, 4) !== majNisPref && Number(validNis.slice(0, 4)) > Number(majNisPref));
+    if (isMutasi) {
+      emptySems.forEach(function(er) {
+        if (!er.cleanNisn) {
+          autoFixPlan.mutasiIdFills.push({
+            wbIdx: er.wbIdx, sheet: er.sheet, r: er.rowIdx,
+            nameCol: er.nameCol, nisnCol: er.nisnCol, nisCol: er.nisCol,
+            name: canonicalName, nisn: latestRec.nisn, nis: validNis
+          });
+        }
+      });
+      mutasiStudents.push({
+        name: canonicalName, classId: majorityCls, nisn: latestRec.nisn, nis: validNis,
+        emptySems: emptySems.map(function(x) { return 'Sem ' + x.sem; }),
+        filledSems: recs.filter(function(x) { return x.filledCount > 0; }).map(function(x) { return 'Sem ' + x.sem; })
+      });
+    }
+
+    var bySem = {};
+    recs.forEach(function(r) { if (r.filledCount > 0) bySem[r.sem] = r; });
+    for (var sPair = 1; 4 >= sPair; sPair++) {
+      var rA = bySem[sPair], rB = bySem[sPair + 1];
+      if (!rA || !rB) continue;
+      var dAvg = rB.calcAvg - rA.calcAvg;
+      if (Math.abs(dAvg) >= 5.0) {
+        addFinding('PERINGATAN', 'NILAI', { sheet: rB.sheet, row: rB.rowNum, classId: majorityCls },
+          canonicalName,
+          'Lonjakan/Penurunan Rata-Rata Ekstrem (' + (dAvg > 0 ? '+' : '') + dAvg.toFixed(2) + ')',
+          'Rata-rata berubah signifikan dari Sem ' + sPair + ' (' + rA.calcAvg.toFixed(2) + ') ke Sem ' + (sPair + 1) + ' (' + rB.calcAvg.toFixed(2) + ').',
+          'Cek kembali nilai rapor untuk memastikan bukan salah geser baris atau salah input.',
+          'PERLU_CEK');
+      }
+      if (sPair === 1 || sPair === 3 || sPair === 4) {
+        Object.keys(rA.grades).forEach(function(mp) {
+          var v1 = rA.grades[mp], v2 = rB.grades[mp];
+          if (typeof v1 === 'number' && typeof v2 === 'number' && Math.abs(v2 - v1) >= 15) {
+            var dSub = v2 - v1;
+            addFinding('PERINGATAN', 'NILAI', { sheet: rB.sheet, row: rB.rowNum, classId: majorityCls },
+              canonicalName,
+              'Lonjakan/Penurunan Nilai ' + mp + ' (' + (dSub > 0 ? '+' : '') + dSub + ')',
+              'Nilai ' + mp + ' berubah drastis dari ' + v1 + ' (Sem ' + sPair + ') menjadi ' + v2 + ' (Sem ' + (sPair + 1) + ').',
+              'Verifikasi ulang nilai mapel ' + mp + ' terhadap rapor asli.',
+              'PERLU_CEK');
+          }
+        });
+      }
+    }
+  });
+
+  var classesChecked = {};
+  Object.keys(semClassMapels).forEach(function(k) { classesChecked[k.split('|')[0]] = true; });
+  Object.keys(classesChecked).forEach(function(cls) {
+    var m3 = semClassMapels[cls + '|S3'];
+    var m4 = semClassMapels[cls + '|S4'];
+    if (m3 && m4) {
+      var diff34 = m3.filter(function(x) { return m4.indexOf(x) === -1; }).concat(m4.filter(function(x) { return m3.indexOf(x) === -1; }));
+      if (diff34.length > 0) {
+        addFinding('PERINGATAN', 'STRUKTUR', { sheet: 'SEM 3 / SEM 4', classId: cls },
+          'Kurikulum ' + cls,
+          'Daftar Mapel ' + cls + ' Berbeda Antara Sem 3 & Sem 4',
+          'Mapel yang tidak sama antara Sem 3 & Sem 4: ' + diff34.join(', ') + '.',
+          'Pastikan tidak ada kolom mapel yang salah nama atau terlewat di salah satu semester.',
+          'PERLU_CEK');
+      }
+    }
+  });
+
+  if (mutasiStudents.length > 0) {
+    mutasiStudents.sort(function(a, b) { return a.classId.localeCompare(b.classId, 'id', { numeric: true }) || a.name.localeCompare(b.name); });
+    addFinding('INFO', 'MUTASI', { sheet: 'Lintas Semester' },
+      mutasiStudents.length + ' Murid Mutasi Masuk',
+      mutasiStudents.length + ' Murid Mutasi Terdeteksi (Nilai Semester Awal Kosong)',
+      mutasiStudents.map(function(m) { return m.name + ' (' + m.classId + ': kosong ' + (m.emptySems.join(', ') || '-') + ')'; }).join('; '),
+      'Lengkapi nilai rapor sekolah asal di Excel atau langsung lewat tombol ✏️ di menu Data Murid ELIGIO.',
+      'AUTO_ELIGIO');
+  }
+
+  var sevRank = { 'KRITIS': 0, 'PERINGATAN': 1, 'INFO': 2 };
+  findings.sort(function(a, b) { return (sevRank[a.severity] - sevRank[b.severity]) || a.category.localeCompare(b.category); });
+
+  var critCnt = findings.filter(function(f) { return f.severity === 'KRITIS'; }).length;
+  var warnCnt = findings.filter(function(f) { return f.severity === 'PERINGATAN'; }).length;
+  var infoCnt = findings.filter(function(f) { return f.severity === 'INFO'; }).length;
+  var autoFixableCount = autoFixPlan.nameFixes.length + autoFixPlan.classSwaps.length + autoFixPlan.nisFixes.length +
+    autoFixPlan.mutasiIdFills.length + autoFixPlan.headerTypos.length + autoFixPlan.blankHeaders.length +
+    autoFixPlan.shiftedMerges.length + autoFixPlan.dupBlankFixes.length;
+
+  return {
+    source: 'WORKBOOK',
+    auditAt: formatLocalDateTimeWib(),
+    fileNames: rawWorkbooks.map(function(x) { return x.fileName; }),
+    rawWorkbooks: rawWorkbooks,
+    sheetSummaries: sheetSummaries,
+    findings: findings,
+    mutasiStudents: mutasiStudents,
+    autoFixPlan: autoFixPlan,
+    filterCat: 'ALL',
+    search: '',
+    summary: {
+      filesCount: rawWorkbooks.length,
+      sheetsCount: sheetSummaries.length,
+      uniqueStudents: canonicalRosterCount || allRecords.length,
+      totalRows: allRecords.length,
+      sems: semsPresent,
+      critical: critCnt,
+      warning: warnCnt,
+      info: infoCnt,
+      mutasiCount: mutasiStudents.length,
+      autoFixableCount: autoFixableCount
+    }
+  };
+}
+
+window.runAuditOnCurrentDatabase = function() {
+  var stus = appState.students || [];
+  if (!stus.length) return showAlert('Data Kosong', 'Belum ada data murid di ELIGIO untuk diaudit.', 'info');
+  calculateGlobal(false);
+  var findings = [];
+  var mutasiList = [];
+  var addF = function(sev, cat, cls, entity, title, detail, sug) {
+    findings.push({ id: 'DBA_' + (findings.length + 1), severity: sev, category: cat, sheet: 'Database ELIGIO', row: '', cell: '', classId: cls || '', entity: entity, title: title, detail: detail, suggestion: sug, eligioStatus: 'PERLU_CEK' });
+  };
+  var byNisn = {}, byName = {};
+  var si = getActiveSemesterInfo();
+  stus.forEach(function(s) {
+    var cn = cleanNisn(s.nisn), cnm = cleanName(s.name);
+    if (cn) (byNisn[cn] = byNisn[cn] || []).push(s);
+    else addF('PERINGATAN', 'IDENTITAS', s.classId, s.name, 'NISN Kosong', 'Murid belum memiliki NISN.', 'Lengkapi NISN di Data Murid atau import ulang leger.');
+    if (cnm) (byName[cnm] = byName[cnm] || []).push(s);
+    if (s.nisn && !/^\d{10}$/.test(String(s.nisn).trim())) {
+      addF('PERINGATAN', 'IDENTITAS', s.classId, s.name, 'Format NISN Bukan 10 Digit (' + s.nisn + ')', 'NISN tercatat "' + s.nisn + '".', 'Pastikan NISN tepat 10 digit.');
+    }
+    if (s.mutasiType === 'MASUK') {
+      mutasiList.push({ name: s.name, classId: s.classId, nisn: s.nisn, nis: s.nis || '', emptySems: (s.calc && s.calc.missingSemesters || []).map(function(x) { return 'Sem ' + x; }), filledSems: [] });
+    }
+    if (!isStudentLeftSchool(s) && s.calc && s.calc.missingCount > 0 && s.mutasiType !== 'MASUK') {
+      addF('KRITIS', 'NILAI', s.classId, s.name, 'Nilai Kosong (' + s.calc.missingCount + ' Mapel)', (s.calc.missingDetails || []).join(' | ') || ('Kosong Sem ' + (s.calc.missingSemesters || []).join(', ')), 'Klik tombol ✏️ di Data Murid untuk melengkapi nilai rapor.');
+    }
+    for (var sm = 1; si.activeSem > sm; sm++) {
+      var a1 = s.calc && s.calc.sem ? s.calc.sem[sm] : 0;
+      var a2 = s.calc && s.calc.sem ? s.calc.sem[sm + 1] : 0;
+      if (a1 > 0 && a2 > 0 && Math.abs(a2 - a1) >= 5.0) {
+        addF('PERINGATAN', 'NILAI', s.classId, s.name, 'Perubahan Rata-Rata Ekstrem (' + (a2 - a1 > 0 ? '+' : '') + (a2 - a1).toFixed(2) + ')', 'Sem ' + sm + ' (' + a1.toFixed(2) + ') → Sem ' + (sm + 1) + ' (' + a2.toFixed(2) + ').', 'Verifikasi nilai rapor murid ini.');
+      }
+    }
+  });
+  Object.keys(byNisn).forEach(function(k) {
+    if (byNisn[k].length > 1) addF('KRITIS', 'IDENTITAS', byNisn[k][0].classId, byNisn[k][0].name, 'NISN Duplikat (' + byNisn[k][0].nisn + ')', 'Muncul pada ' + byNisn[k].map(function(x) { return x.name + ' (' + x.classId + ')'; }).join(' & '), 'Jalankan 🩺 Rapikan Data atau hapus duplikat.');
+  });
+  Object.keys(byName).forEach(function(k) {
+    if (byName[k].length > 1) addF('PERINGATAN', 'IDENTITAS', byName[k][0].classId, byName[k][0].name, 'Nama Duplikat di Database', 'Terdapat ' + byName[k].length + ' entri: ' + byName[k].map(function(x) { return x.classId + ' (' + (x.nisn || 'tanpa NISN') + ')'; }).join(' & '), 'Periksa apakah murid berbeda atau data ganda.');
+  });
+  if (mutasiList.length > 0) {
+    addF('INFO', 'MUTASI', '', mutasiList.length + ' Murid Mutasi Masuk', mutasiList.length + ' Murid Mutasi Terdata', mutasiList.map(function(m) { return m.name + ' (' + m.classId + ')'; }).join(', '), 'Lengkapi nilai semester awal dari sekolah asal.');
+  }
+  var sevRank = { 'KRITIS': 0, 'PERINGATAN': 1, 'INFO': 2 };
+  findings.sort(function(a, b) { return sevRank[a.severity] - sevRank[b.severity]; });
+  legerAuditState = {
+    source: 'DATABASE',
+    auditAt: formatLocalDateTimeWib(),
+    fileNames: ['Database ELIGIO TA ' + (activeYear ? activeYear.tahunAjaran : '-')],
+    rawWorkbooks: [],
+    sheetSummaries: [{ fileName: 'Database ELIGIO', sheet: 'Sem 1–' + si.activeSem, sem: si.activeSem, students: stus.length, mergesTotal: 0, dataMerges: 0 }],
+    findings: findings,
+    mutasiStudents: mutasiList,
+    autoFixPlan: null,
+    filterCat: 'ALL',
+    search: '',
+    summary: {
+      filesCount: 1, sheetsCount: si.activeSem, uniqueStudents: stus.length, totalRows: stus.length,
+      sems: [1, 2, 3, 4, 5].slice(0, si.activeSem),
+      critical: findings.filter(function(f) { return f.severity === 'KRITIS'; }).length,
+      warning: findings.filter(function(f) { return f.severity === 'PERINGATAN'; }).length,
+      info: findings.filter(function(f) { return f.severity === 'INFO'; }).length,
+      mutasiCount: mutasiList.length,
+      autoFixableCount: 0
+    }
+  };
+  gradesSubTab = 'audit';
+  renderGrades(document.getElementById('main-content'));
+};
+
+window.setLegerAuditFilter = function(cat) {
+  if (!legerAuditState) return;
+  legerAuditState.filterCat = cat || 'ALL';
+  renderLegerAuditView();
+};
+
+window.onLegerAuditSearch = function(val) {
+  if (!legerAuditState) return;
+  legerAuditState.search = String(val || '');
+  renderLegerAuditTableBody();
+};
+
+function getFilteredAuditFindings() {
+  if (!legerAuditState) return [];
+  var cat = legerAuditState.filterCat || 'ALL';
+  var q = String(legerAuditState.search || '').toLowerCase().trim();
+  return (legerAuditState.findings || []).filter(function(f) {
+    if (cat === 'KRITIS' && f.severity !== 'KRITIS') return false;
+    if (cat !== 'ALL' && cat !== 'KRITIS' && f.category !== cat) return false;
+    if (!q) return true;
+    var hay = (f.sheet + ' ' + f.classId + ' ' + f.entity + ' ' + f.title + ' ' + f.detail + ' ' + f.cell + ' ' + f.row).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+}
+
+function renderLegerAuditTableBody() {
+  var list = getFilteredAuditFindings();
+  var tb = document.getElementById('auditFindingsTbody');
+  var cards = document.getElementById('auditFindingsCards');
+  var cntEl = document.getElementById('auditShownCount');
+  if (cntEl) cntEl.textContent = 'Menampilkan ' + list.length + ' temuan';
+
+  var sevBadge = function(sev) {
+    if (sev === 'KRITIS') return '\x3cspan class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 text-[10px] font-black whitespace-nowrap">🔴 KRITIS\x3c/span>';
+    if (sev === 'PERINGATAN') return '\x3cspan class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-black whitespace-nowrap">🟠 PERINGATAN\x3c/span>';
+    return '\x3cspan class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200 text-[10px] font-black whitespace-nowrap">🔵 INFO\x3c/span>';
+  };
+  var catBadge = function(cat) {
+    var m = { STRUKTUR: '📐 Struktur', NILAI: '📊 Nilai/Rumus', IDENTITAS: '👤 Identitas', MUTASI: '🔄 Mutasi' };
+    return '\x3cspan class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-bold whitespace-nowrap">' + (m[cat] || cat) + '\x3c/span>';
+  };
+  var stBadge = function(st) {
+    if (st === 'AUTO_FIX') return '\x3cspan class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9.5px] font-black whitespace-nowrap">✨ Bisa Auto-Fix Excel\x3c/span>';
+    if (st === 'AUTO_ELIGIO') return '\x3cspan class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9.5px] font-black whitespace-nowrap">🤖 Auto-Ditangani ELIGIO\x3c/span>';
+    return '\x3cspan class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[9.5px] font-black whitespace-nowrap">📝 Verifikasi Rapor Asli\x3c/span>';
+  };
+
+  if (tb) {
+    tb.innerHTML = list.length ? list.map(function(f, idx) {
+      var locStr = escHtml(f.sheet) + (f.row ? (' • B' + f.row) : '') + (f.cell ? (' • ' + escHtml(f.cell)) : '');
+      var rowBg = f.severity === 'KRITIS' ? 'bg-rose-50/40 hover:bg-rose-50/80' : (f.severity === 'PERINGATAN' ? 'bg-amber-50/30 hover:bg-amber-50/70' : 'hover:bg-slate-50');
+      return '\x3ctr class="' + rowBg + ' transition-colors">' +
+        '\x3ctd class="px-3 py-2.5 text-center font-bold text-slate-400 align-top">' + (idx + 1) + '\x3c/td>' +
+        '\x3ctd class="px-3 py-2.5 align-top space-y-1">\x3cdiv>' + sevBadge(f.severity) + '\x3c/div>\x3cdiv>' + catBadge(f.category) + '\x3c/div>\x3c/td>' +
+        '\x3ctd class="px-3 py-2.5 align-top">\x3cdiv class="font-mono text-[11px] font-bold text-slate-700">' + locStr + '\x3c/div>' + (f.classId ? '\x3cspan class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-slate-800 text-white text-[10px] font-black">' + escHtml(f.classId) + '\x3c/span>' : '') + '\x3c/td>' +
+        '\x3ctd class="px-3 py-2.5 align-top font-bold text-slate-800 whitespace-normal min-w-[150px] max-w-[210px]">' + escHtml(f.entity) + '\x3c/td>' +
+        '\x3ctd class="px-3 py-2.5 align-top whitespace-normal min-w-[240px] max-w-[380px]">\x3cdiv class="font-black text-slate-900 text-xs">' + escHtml(f.title) + '\x3c/div>\x3cdiv class="text-[11px] text-slate-600 mt-0.5 leading-snug">' + escHtml(f.detail) + '\x3c/div>\x3c/td>' +
+        '\x3ctd class="px-3 py-2.5 align-top whitespace-normal min-w-[200px] max-w-[280px]">\x3cdiv class="mb-1">' + stBadge(f.eligioStatus) + '\x3c/div>\x3cdiv class="text-[11px] text-slate-600 leading-snug">' + escHtml(f.suggestion) + '\x3c/div>\x3c/td>' +
+      '\x3c/tr>';
+    }).join('') : '\x3ctr>\x3ctd colspan="6" class="p-10 text-center text-emerald-700 font-black">🎉 Tidak ada temuan pada filter ini — data terlihat bersih!\x3c/td>\x3c/tr>';
+  }
+
+  if (cards) {
+    cards.innerHTML = list.length ? list.map(function(f, idx) {
+      var locStr = escHtml(f.sheet) + (f.row ? (' • Baris ' + f.row) : '') + (f.cell ? (' • ' + escHtml(f.cell)) : '');
+      var borderCls = f.severity === 'KRITIS' ? 'border-rose-300 bg-rose-50/40' : (f.severity === 'PERINGATAN' ? 'border-amber-300 bg-amber-50/35' : 'border-slate-200 bg-white');
+      return '\x3cdiv class="rounded-xl border p-3 shadow-xs space-y-2 ' + borderCls + '">' +
+        '\x3cdiv class="flex flex-wrap items-center justify-between gap-1.5">' +
+          '\x3cdiv class="flex flex-wrap items-center gap-1">' + sevBadge(f.severity) + catBadge(f.category) + (f.classId ? '\x3cspan class="px-1.5 py-0.5 rounded bg-slate-800 text-white text-[10px] font-black">' + escHtml(f.classId) + '\x3c/span>' : '') + '\x3c/div>' +
+          '\x3cspan class="font-mono text-[10.5px] font-bold text-slate-500">' + locStr + '\x3c/span>' +
+        '\x3c/div>' +
+        '\x3cdiv>\x3cdiv class="font-black text-slate-900 text-xs">' + escHtml(f.title) + '\x3c/div>\x3cdiv class="text-[11.5px] font-bold text-indigo-800 mt-0.5">' + escHtml(f.entity) + '\x3c/div>\x3c/div>' +
+        '\x3cp class="text-[11px] text-slate-600 leading-relaxed">' + escHtml(f.detail) + '\x3c/p>' +
+        '\x3cdiv class="pt-1.5 border-t border-slate-200/80 flex flex-col gap-1">' +
+          '\x3cdiv>' + stBadge(f.eligioStatus) + '\x3c/div>' +
+          '\x3cp class="text-[11px] text-slate-700 font-semibold">' + escHtml(f.suggestion) + '\x3c/p>' +
+        '\x3c/div>' +
+      '\x3c/div>';
+    }).join('') : '\x3cdiv class="p-8 text-center text-emerald-700 font-black text-xs bg-emerald-50 rounded-xl border border-emerald-200">🎉 Tidak ada temuan pada filter ini — data terlihat bersih!\x3c/div>';
+  }
+}
+
+function renderLegerAuditView() {
+  var body = document.getElementById('leger-audit-body');
+  if (!body) return;
+  var st = legerAuditState;
+
+  if (!st) {
+    body.innerHTML =
+      '\x3cdiv class="bg-slate-50 border rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shrink-0">' +
+        '\x3cdiv class="min-w-0">' +
+          '\x3cdiv class="flex flex-wrap items-center gap-1.5">' +
+            '\x3ch3 class="font-black text-sm sm:text-base text-slate-800">🩺 Audit &amp; Analisis Kualitas Leger Nilai\x3c/h3>' +
+            '\x3cspan class="px-2 py-0.5 bg-indigo-100 text-indigo-800 border border-indigo-200 rounded text-[10px] font-black">100% Lokal di Browser • Privat\x3c/span>' +
+          '\x3c/div>' +
+          '\x3cp class="text-xs text-slate-500 mt-1 leading-relaxed">Deteksi otomatis \x3cb>merge cell bermasalah\x3c/b>, \x3cb>error rumus Excel\x3c/b>, \x3cb>selisih JUMLAH/RATA-RATA\x3c/b>, \x3cb>nilai kosong parsial\x3c/b>, \x3cb>kelas tertukar\x3c/b>, \x3cb>duplikat/salah nama\x3c/b>, \x3cb>NIS tertukar NISN\x3c/b>, \x3cb>baris nilai kembar\x3c/b>, serta hasilkan \x3cb>Laporan Chat WA Admin Rapor\x3c/b> &amp; \x3cb>Excel Bersih\x3c/b>.\x3c/p>' +
+        '\x3c/div>' +
+        '\x3cbutton type="button" onclick="runAuditOnCurrentDatabase()" class="h-9 px-3.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-black whitespace-nowrap cursor-pointer shrink-0">🔎 Audit Database ELIGIO Saat Ini\x3c/button>' +
+      '\x3c/div>' +
+      '\x3cdiv class="border-2 border-dashed border-indigo-300 hover:bg-indigo-50/70 rounded-2xl p-8 md:p-10 text-center cursor-pointer transition-colors" onclick="document.getElementById(\'fileUploadAudit\').click()">' +
+        '\x3cdiv class="text-3xl mb-2">🩺📊\x3c/div>' +
+        '\x3cp class="font-black text-slate-800 text-sm">Klik untuk Upload File Leger Excel / CSV untuk Diaudit\x3c/p>' +
+        '\x3cp class="text-xs text-slate-500 mt-1">Bisa upload 1 file multi-sheet (SEM 1–5) atau banyak file sekaligus (.xlsx, .xls, .csv). File diproses lokal di browser &amp; tidak disimpan ke server mana pun.\x3c/p>' +
+        '\x3cinput type="file" id="fileUploadAudit" class="hidden" multiple accept=".xlsx,.xls,.csv" onchange="handleSmartLegerUpload(event, true)">' +
+      '\x3c/div>' +
+      '\x3cdiv class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">' +
+        '\x3cdiv class="p-3.5 rounded-xl bg-slate-50 border space-y-1">\x3cdiv class="font-black text-slate-800">📐 Struktur &amp; Rumus Excel\x3c/div>\x3cp class="text-slate-500 leading-relaxed">Cek merge cell di baris data, merge header bergeser, error rumus (#REF!/#N/A/#VALUE!), baris/kolom hidden, &amp; judul kolom kosong.\x3c/p>\x3c/div>' +
+        '\x3cdiv class="p-3.5 rounded-xl bg-slate-50 border space-y-1">\x3cdiv class="font-black text-slate-800">📊 Nilai &amp; Konsistensi Hitungan\x3c/div>\x3cp class="text-slate-500 leading-relaxed">Cek nilai kosong parsial yang masuk total JUMLAH, selisih rata-rata, teks nyasar, baris nilai kembar 100%, &amp; lonjakan nilai ekstrem.\x3c/p>\x3c/div>' +
+        '\x3cdiv class="p-3.5 rounded-xl bg-slate-50 border space-y-1">\x3cdiv class="font-black text-slate-800">👤 Identitas Lintas Semester\x3c/div>\x3cp class="text-slate-500 leading-relaxed">Cek kelas tertukar, duplikat nama/NISN, murid hilang di 1 semester, NIS tertukar NISN, ejaan/potongan nama, &amp; rekap mutasi.\x3c/p>\x3c/div>' +
+      '\x3c/div>';
+    return;
+  }
+
+  var sm = st.summary;
+  var isWorkbook = st.source === 'WORKBOOK' && st.rawWorkbooks && st.rawWorkbooks.length > 0;
+  var healthTxt = sm.critical === 0 ? (sm.warning === 0 ? '✅ Sangat Bersih' : '⚠️ Perlu Cek Ringan') : '🚨 Perlu Perbaikan';
+  var healthCls = sm.critical === 0 ? (sm.warning === 0 ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-amber-50 border-amber-200 text-amber-800') : 'bg-rose-50 border-rose-200 text-rose-800';
+  var isMobCard = mobileViewMode !== 'table';
+  var tblWrapCls = isMobCard ? 'hidden md:block' : 'block';
+  var cardWrapCls = isMobCard ? 'md:hidden space-y-2.5' : 'hidden';
+
+  var catPill = function(key, label, count) {
+    var act = (st.filterCat || 'ALL') === key;
+    return '\x3cbutton type="button" onclick="setLegerAuditFilter(\'' + key + '\')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-black whitespace-nowrap cursor-pointer transition-colors shrink-0 ' +
+      (act ? 'bg-slate-900 text-white shadow-xs' : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-300') + '">' + label + ' (' + count + ')\x3c/button>';
+  };
+  var cStr = st.findings.filter(function(f) { return f.category === 'STRUKTUR'; }).length;
+  var cNil = st.findings.filter(function(f) { return f.category === 'NILAI'; }).length;
+  var cIdn = st.findings.filter(function(f) { return f.category === 'IDENTITAS'; }).length;
+  var cMut = st.findings.filter(function(f) { return f.category === 'MUTASI'; }).length;
+
+  body.innerHTML =
+    '\x3cdiv class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 p-3 rounded-xl bg-slate-50 border shrink-0">' +
+      '\x3cdiv class="min-w-0">' +
+        '\x3cdiv class="flex flex-wrap items-center gap-1.5">' +
+          '\x3cspan class="font-black text-xs sm:text-sm text-slate-800 truncate">📄 ' + escHtml(st.fileNames.join(', ')) + '\x3c/span>' +
+          '\x3cspan class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">' + sm.sheetsCount + ' sheet • ' + sm.uniqueStudents + ' murid\x3c/span>' +
+        '\x3c/div>' +
+        '\x3cdiv class="flex flex-wrap gap-1.5 mt-1">' +
+          st.sheetSummaries.map(function(ss) {
+            return '\x3cspan class="px-2 py-0.5 rounded bg-white border text-[10px] font-bold text-slate-600">' + escHtml(ss.sheet) + ' (Sem ' + ss.sem + ' • ' + ss.students + ' murid' + (ss.dataMerges > 0 ? ' • ⚠️ ' + ss.dataMerges + ' merge data' : '') + ')\x3c/span>';
+          }).join('') +
+        '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+        '\x3cinput type="file" id="fileUploadAudit" class="hidden" multiple accept=".xlsx,.xls,.csv" onchange="handleSmartLegerUpload(event, true)">' +
+        '\x3cbutton type="button" onclick="document.getElementById(\'fileUploadAudit\').click()" class="h-8 px-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-[11px] font-black cursor-pointer">📁 Audit File Lain\x3c/button>' +
+        '\x3cbutton type="button" onclick="runAuditOnCurrentDatabase()" class="h-8 px-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-[11px] font-bold cursor-pointer">🔎 Audit DB ELIGIO\x3c/button>' +
+      '\x3c/div>' +
+    '\x3c/div>' +
+
+    '\x3cdiv class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">' +
+      '\x3cdiv class="p-3 rounded-xl border bg-rose-50/70 border-rose-200">\x3cdiv class="text-[10px] font-black text-rose-700 uppercase">🔴 Kritis\x3c/div>\x3cdiv class="text-2xl font-black text-rose-700 leading-tight">' + sm.critical + '\x3c/div>\x3c/div>' +
+      '\x3cdiv class="p-3 rounded-xl border bg-amber-50/70 border-amber-200">\x3cdiv class="text-[10px] font-black text-amber-800 uppercase">🟠 Peringatan\x3c/div>\x3cdiv class="text-2xl font-black text-amber-700 leading-tight">' + sm.warning + '\x3c/div>\x3c/div>' +
+      '\x3cdiv class="p-3 rounded-xl border bg-purple-50/70 border-purple-200">\x3cdiv class="text-[10px] font-black text-purple-800 uppercase">🔄 Murid Mutasi\x3c/div>\x3cdiv class="text-2xl font-black text-purple-700 leading-tight">' + sm.mutasiCount + '\x3c/div>\x3c/div>' +
+      '\x3cdiv class="p-3 rounded-xl border ' + healthCls + '">\x3cdiv class="text-[10px] font-black uppercase opacity-80">Status Leger\x3c/div>\x3cdiv class="text-sm sm:text-base font-black mt-1 leading-tight">' + healthTxt + '\x3c/div>\x3c/div>' +
+    '\x3c/div>' +
+
+    '\x3cdiv class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900 text-white shrink-0">' +
+      '\x3cdiv class="flex flex-wrap items-center gap-1.5">' +
+        '\x3cbutton type="button" onclick="openLegerAuditWaModal()" class="h-9 px-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-lg text-xs font-black cursor-pointer whitespace-nowrap">📋 Laporan Chat WA Admin Rapor\x3c/button>' +
+        (isWorkbook ? '\x3cbutton type="button" onclick="downloadAutoCleanedLegerExcel()" class="h-9 px-3.5 bg-indigo-500 hover:bg-indigo-400 text-white rounded-lg text-xs font-black cursor-pointer whitespace-nowrap">✨ Auto-Perbaiki &amp; Download Excel' + (sm.autoFixableCount > 0 ? (' (' + sm.autoFixableCount + ')') : '') + '\x3c/button>' : '') +
+        '\x3cbutton type="button" onclick="exportLegerAuditReportExcel()" class="h-9 px-3 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap">📊 Export Laporan Audit\x3c/button>' +
+      '\x3c/div>' +
+      (legerParseState && legerParseState.records && legerParseState.records.length
+        ? '\x3cbutton type="button" onclick="setGradesSubTab(\'import\')" class="h-9 px-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-lg text-xs font-black cursor-pointer whitespace-nowrap">📥 Lanjut Import Nilai →\x3c/button>'
+        : '') +
+    '\x3c/div>' +
+
+    '\x3cdiv class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 shrink-0">' +
+      '\x3cdiv class="mob-scroll-strip items-center gap-1.5">' +
+        catPill('ALL', 'Semua', st.findings.length) +
+        catPill('KRITIS', '🔴 Kritis', sm.critical) +
+        catPill('STRUKTUR', '📐 Struktur &amp; Merge', cStr) +
+        catPill('NILAI', '📊 Nilai &amp; Rumus', cNil) +
+        catPill('IDENTITAS', '👤 Identitas &amp; Nama', cIdn) +
+        catPill('MUTASI', '🔄 Mutasi', cMut) +
+      '\x3c/div>' +
+      '\x3cdiv class="flex items-center gap-2 shrink-0">' +
+        '\x3cinput type="text" value="' + escHtml(st.search || '') + '" oninput="onLegerAuditSearch(this.value)" placeholder="🔍 Cari nama / kelas / sheet..." class="h-8 px-3 bg-white border border-slate-300 rounded-lg text-xs flex-1 md:w-52">' +
+        '\x3cspan id="auditShownCount" class="hidden lg:inline text-[11px] font-bold text-slate-400 whitespace-nowrap">\x3c/span>' +
+        buildCrosshairToolbarHtml() +
+      '\x3c/div>' +
+    '\x3c/div>' +
+
+    '\x3cdiv class="md:flex-1 md:min-h-0 overflow-auto border rounded-xl bg-white custom-scrollbar mob-touch-scroll p-2.5 md:p-0">' +
+      '\x3cdiv id="auditFindingsCards" class="' + cardWrapCls + '">\x3c/div>' +
+      '\x3cdiv class="' + tblWrapCls + '">' +
+        '\x3ctable id="tbl-leger-audit" class="el-hl-table w-full text-left border-collapse whitespace-nowrap text-xs">' +
+          '\x3cthead class="bg-slate-800 text-[11px] uppercase text-slate-200 font-black sticky top-0 z-10">' +
+            '\x3ctr>' +
+              '\x3cth class="px-3 py-2.5 text-center w-10 !pr-3">NO\x3c/th>' +
+              '\x3cth class="px-3 py-2.5 !pr-3">TINGKAT / KATEGORI\x3c/th>' +
+              '\x3cth class="px-3 py-2.5 !pr-3">LOKASI\x3c/th>' +
+              '\x3cth class="px-3 py-2.5 !pr-3">MURID / OBJEK\x3c/th>' +
+              '\x3cth class="px-3 py-2.5 !pr-3">TEMUAN KESALAHAN\x3c/th>' +
+              '\x3cth class="px-3 py-2.5 !pr-3">SARAN &amp; STATUS ELIGIO\x3c/th>' +
+            '\x3c/tr>' +
+          '\x3c/thead>' +
+          '\x3ctbody id="auditFindingsTbody" class="divide-y divide-slate-100 bg-white">\x3c/tbody>' +
+        '\x3c/table>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+
+  renderLegerAuditTableBody();
+}
+
+function buildLegerAuditWaText(opts) {
+  opts = opts || {};
+  var st = legerAuditState;
+  if (!st) return '';
+  var incCrit = opts.crit !== false;
+  var incWarn = opts.warn !== false;
+  var incMut = opts.mut !== false;
+  var taLbl = (activeYear && activeYear.tahunAjaran) ? ('TA ' + activeYear.tahunAjaran) : '';
+  var lines = [
+    "Assalamu'alaikum Wr. Wb. / Selamat pagi Bapak/Ibu Admin Rapor,",
+    'Mohon izin menyampaikan hasil verifikasi/audit leger nilai (' + st.fileNames.join(', ') + (taLbl ? (' — ' + taLbl) : '') + ') untuk persiapan pemeringkatan SNBP.',
+    ''
+  ];
+  var secNum = 1;
+  var critList = incCrit ? st.findings.filter(function(f) { return f.severity === 'KRITIS'; }) : [];
+  if (critList.length) {
+    lines.push('*' + secNum + '. TEMUAN KRITIS (' + critList.length + ' Poin — Mohon Verifikasi Rapor Asli):*');
+    critList.forEach(function(f) {
+      var loc = f.sheet + (f.row ? (' B' + f.row) : '') + (f.classId ? (' ' + f.classId) : '');
+      lines.push('- [' + loc + '] *' + f.entity + '*: ' + f.title + ' — ' + f.detail);
+    });
+    lines.push('');
+    secNum++;
+  }
+  var warnList = incWarn ? st.findings.filter(function(f) { return f.severity === 'PERINGATAN'; }) : [];
+  if (warnList.length) {
+    lines.push('*' + secNum + '. PERINGATAN IDENTITAS & STRUKTUR (' + warnList.length + ' Poin):*');
+    warnList.slice(0, 25).forEach(function(f) {
+      var loc = f.sheet + (f.row ? (' B' + f.row) : '') + (f.classId ? (' ' + f.classId) : '');
+      lines.push('- [' + loc + '] ' + f.entity + ': ' + f.title);
+    });
+    if (warnList.length > 25) lines.push('- ...dan ' + (warnList.length - 25) + ' poin lainnya (terlampir di Excel laporan audit).');
+    lines.push('');
+    secNum++;
+  }
+  if (incMut && st.mutasiStudents && st.mutasiStudents.length) {
+    lines.push('*' + secNum + '. CATATAN MURID MUTASI MASUK (' + st.mutasiStudents.length + ' Murid):*');
+    lines.push('Nilai semester awal masih kosong untuk: ' + st.mutasiStudents.map(function(m) { return m.name + ' (' + m.classId + ')'; }).join(', ') + '.');
+    lines.push('');
+  }
+  if (!critList.length && !warnList.length) {
+    lines.push('Hasil pengecekan menunjukkan seluruh struktur dan data nilai leger sudah bersih serta konsisten.');
+    lines.push('');
+  }
+  lines.push('Terima kasih banyak atas bantuan dan kerja samanya Bapak/Ibu 🙏');
+  return lines.join('\n');
+}
+
+window.refreshLegerAuditWaPreview = function() {
+  var cEl = document.getElementById('wa-aud-crit');
+  var wEl = document.getElementById('wa-aud-warn');
+  var mEl = document.getElementById('wa-aud-mut');
+  var ta = document.getElementById('wa-aud-text');
+  if (!ta) return;
+  ta.value = buildLegerAuditWaText({
+    crit: cEl ? cEl.checked : true,
+    warn: wEl ? wEl.checked : true,
+    mut: mEl ? mEl.checked : true
+  });
+};
+
+window.openLegerAuditWaModal = function() {
+  if (!legerAuditState) return;
+  var txt = buildLegerAuditWaText({ crit: true, warn: true, mut: true });
+  document.getElementById('modal-container').innerHTML =
+    '\x3cdiv class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl flex flex-col overflow-hidden" style="max-height:90dvh;">' +
+      '\x3cdiv class="bg-emerald-900 px-4 py-3.5 flex items-center justify-between gap-2 text-white shrink-0">' +
+        '\x3cdiv>\x3ch3 class="font-black text-sm sm:text-base">📋 Laporan Chat WhatsApp untuk Admin Rapor\x3c/h3>\x3cp class="text-[11px] text-emerald-200 mt-0.5">Otomatis merangkum hasil audit leger agar siap salin &amp; kirim.\x3c/p>\x3c/div>' +
+        '\x3cbutton type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg bg-emerald-800 hover:bg-emerald-700 font-bold flex items-center justify-center cursor-pointer">✕\x3c/button>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-4 space-y-3 bg-slate-50 flex-1 overflow-y-auto text-xs">' +
+        '\x3cdiv class="flex flex-wrap gap-3 bg-white p-3 rounded-xl border">' +
+          '\x3clabel class="inline-flex items-center gap-1.5 font-bold cursor-pointer">\x3cinput type="checkbox" id="wa-aud-crit" checked onchange="refreshLegerAuditWaPreview()" class="accent-emerald-600"> Sertakan Temuan Kritis\x3c/label>' +
+          '\x3clabel class="inline-flex items-center gap-1.5 font-bold cursor-pointer">\x3cinput type="checkbox" id="wa-aud-warn" checked onchange="refreshLegerAuditWaPreview()" class="accent-emerald-600"> Sertakan Peringatan\x3c/label>' +
+          '\x3clabel class="inline-flex items-center gap-1.5 font-bold cursor-pointer">\x3cinput type="checkbox" id="wa-aud-mut" checked onchange="refreshLegerAuditWaPreview()" class="accent-emerald-600"> Sertakan Catatan Mutasi\x3c/label>' +
+        '\x3c/div>' +
+        '\x3ctextarea id="wa-aud-text" rows="13" class="w-full p-3 border border-slate-300 rounded-xl font-mono text-[11.5px] bg-white leading-relaxed">' + escHtml(txt) + '\x3c/textarea>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-3.5 bg-white border-t flex flex-wrap items-center justify-between gap-2 shrink-0">' +
+        '\x3cbutton type="button" onclick="closeModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs cursor-pointer">Tutup\x3c/button>' +
+        '\x3cdiv class="flex gap-2">' +
+          '\x3cbutton type="button" onclick="copyTextQuick(document.getElementById(\'wa-aud-text\').value)" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs cursor-pointer">📋 Salin Teks WA\x3c/button>' +
+          '\x3cbutton type="button" onclick="window.open(\'https://wa.me/?text=\' + encodeURIComponent(document.getElementById(\'wa-aud-text\').value), \'_blank\')" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-black text-xs cursor-pointer">💬 Buka WhatsApp\x3c/button>' +
+        '\x3c/div>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+  document.getElementById('modal-container').classList.remove('hidden');
+};
+
+window.exportLegerAuditReportExcel = async function() {
+  if (!legerAuditState) return;
+  await ensureXlsxLoaded();
+  var st = legerAuditState;
+  var wb = XLSX.utils.book_new();
+  var sumRows = [
+    ['LAPORAN AUDIT & ANALISIS LEGER NILAI — ELIGIO ' + APP_VERSION],
+    ['Waktu Audit', st.auditAt],
+    ['Sumber File', st.fileNames.join(', ')],
+    ['Total Murid Unik', st.summary.uniqueStudents],
+    ['Temuan Kritis', st.summary.critical],
+    ['Temuan Peringatan', st.summary.warning],
+    ['Temuan Info', st.summary.info],
+    ['Murid Mutasi Terdeteksi', st.summary.mutasiCount],
+    [],
+    ['RINGKASAN PER SHEET', 'SEMESTER', 'JUMLAH MURID', 'TOTAL MERGE', 'MERGE DI BARIS DATA']
+  ].concat(st.sheetSummaries.map(function(ss) {
+    return [ss.sheet, 'Sem ' + ss.sem, ss.students, ss.mergesTotal, ss.dataMerges];
+  }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sumRows), 'Ringkasan_Audit');
+
+  var findRows = [['NO', 'TINGKAT', 'KATEGORI', 'SHEET', 'BARIS', 'SEL', 'KELAS', 'MURID / OBJEK', 'JUDUL TEMUAN', 'DETAIL', 'SARAN PERBAIKAN']].concat(
+    st.findings.map(function(f, idx) {
+      return [idx + 1, f.severity, f.category, f.sheet, f.row || '-', f.cell || '-', f.classId || '-', f.entity, f.title, f.detail, f.suggestion];
+    })
+  );
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(findRows), 'Semua_Temuan');
+
+  if (st.mutasiStudents && st.mutasiStudents.length) {
+    var mutRows = [['NO', 'NAMA MURID', 'KELAS', 'NISN', 'NIS', 'SEMESTER KOSONG', 'SEMESTER TERISI']].concat(
+      st.mutasiStudents.map(function(m, idx) {
+        return [idx + 1, m.name, m.classId, m.nisn, m.nis, (m.emptySems || []).join(', '), (m.filledSems || []).join(', ')];
+      })
+    );
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(mutRows), 'Daftar_Mutasi');
+  }
+
+  XLSX.writeFile(wb, 'Laporan_Audit_Leger_ELIGIO_' + Date.now() + '.xlsx');
+};
+
+window.downloadAutoCleanedLegerExcel = async function() {
+  if (!legerAuditState || !legerAuditState.rawWorkbooks || !legerAuditState.rawWorkbooks.length) {
+    return showAlert('Info', 'Upload file Excel leger terlebih dahulu untuk membuat versi bersih.', 'info');
+  }
+  await ensureXlsxLoaded();
+  var st = legerAuditState;
+  var plan = st.autoFixPlan || {};
+  var targetItem = st.rawWorkbooks[0];
+  var wbClean = XLSX.read(targetItem.rawBytes, { type: 'array', cellFormula: true, cellNF: true });
+  var appliedLogs = [];
+
+  var setStrCell = function(ws, r, c, val, asTextFmt) {
+    if (0 > r || 0 > c) return;
+    var addr = auditEncodeCell(r, c);
+    ws[addr] = { t: 's', v: String(val), z: asTextFmt ? '@' : undefined };
+  };
+
+  (plan.headerTypos || []).forEach(function(h) {
+    if (h.wbIdx !== 0) return;
+    var ws = wbClean.Sheets[h.sheet]; if (!ws) return;
+    setStrCell(ws, h.r, h.c, h.newVal, false);
+    appliedLogs.push([h.sheet, h.r + 1, auditEncodeCell(h.r, h.c), 'Typo Header Mapel', h.oldVal + ' → ' + h.newVal]);
+  });
+
+  (plan.blankHeaders || []).forEach(function(bh) {
+    if (bh.wbIdx !== 0) return;
+    var ws = wbClean.Sheets[bh.sheet]; if (!ws) return;
+    if (bh.ketCol > -1) setStrCell(ws, bh.hdrRow, bh.ketCol, 'Ketidakhadiran', false);
+    if (bh.jmlCol > -1) setStrCell(ws, bh.hdrRow, bh.jmlCol, 'JUMLAH', false);
+    if (bh.avgCol > -1) setStrCell(ws, bh.hdrRow, bh.avgCol, 'RATA-RATA', false);
+    if (bh.rankCol > -1) setStrCell(ws, bh.hdrRow, bh.rankCol, 'RANK', false);
+    appliedLogs.push([bh.sheet, bh.hdrRow + 1, auditEncodeCell(bh.hdrRow, bh.jmlCol), 'Isi Judul Kolom Kosong', 'Menambahkan Ketidakhadiran, JUMLAH, RATA-RATA, RANK']);
+  });
+
+  (plan.shiftedMerges || []).forEach(function(smg) {
+    if (smg.wbIdx !== 0) return;
+    var ws = wbClean.Sheets[smg.sheet]; if (!ws) return;
+    var merges = Array.isArray(ws['!merges']) ? ws['!merges'] : [];
+    ws['!merges'] = merges.filter(function(m) {
+      return !(m.s.r === smg.hdrRow && m.s.c >= smg.subjStartCol && m.e.c >= smg.lastSubjCol + 1);
+    });
+    ws['!merges'].push({ s: { r: smg.hdrRow, c: smg.subjStartCol }, e: { r: smg.hdrRow, c: smg.lastSubjCol } });
+    for (var cc = smg.lastSubjCol + 1; smg.oldJmlCol + 6 >= cc; cc++) {
+      delete ws[auditEncodeCell(smg.hdrRow, cc)];
+    }
+    setStrCell(ws, smg.hdrRow, smg.lastSubjCol + 1, 'JUMLAH', false);
+    setStrCell(ws, smg.hdrRow, smg.lastSubjCol + 2, 'RATA-RATA', false);
+    setStrCell(ws, smg.hdrRow, smg.lastSubjCol + 3, 'PERINGKAT', false);
+    setStrCell(ws, smg.hdrRow, smg.lastSubjCol + 4, 'Ketidakhadiran', false);
+    appliedLogs.push([smg.sheet, smg.hdrRow + 1, auditEncodeCell(smg.hdrRow, smg.lastSubjCol + 1), 'Perbaiki Merge Header Bergeser', 'Menyelaraskan JUMLAH/RATA-RATA/PERINGKAT']);
+  });
+
+  // 4. Pairwise swapped classes in same sheet (e.g. Adinda XII.1 ↔ Adib XII.8 in SEM 2)
+  var swappedDone = {};
+  var swaps = (plan.classSwaps || []).filter(function(x) { return x.wbIdx === 0; });
+  swaps.forEach(function(swA, idxA) {
+    if (swappedDone[idxA]) return;
+    var partnerIdx = swaps.findIndex(function(swB, idxB) {
+      return !swappedDone[idxB] && idxB !== idxA && swB.sheet === swA.sheet && swB.wrongCls === swA.rightCls && swB.rightCls === swA.wrongCls;
+    });
+    var ws = wbClean.Sheets[swA.sheet]; if (!ws) return;
+    if (partnerIdx !== -1) {
+      var swB = swaps[partnerIdx];
+      swappedDone[idxA] = true; swappedDone[partnerIdx] = true;
+      for (var c = 1; swA.maxCol >= c; c++) {
+        if (c === swA.clsCol) continue;
+        var aA = auditEncodeCell(swA.r, c), aB = auditEncodeCell(swB.r, c);
+        var tmp = ws[aA];
+        if (ws[aB] !== undefined) ws[aA] = ws[aB]; else delete ws[aA];
+        if (tmp !== undefined) ws[aB] = tmp; else delete ws[aB];
+      }
+      appliedLogs.push([swA.sheet, (swA.r + 1) + ' & ' + (swB.r + 1), '-', 'Tukar Balik Kelas Tertukar', swA.name + ' → ' + swA.rightCls + ' | ' + swB.name + ' → ' + swB.rightCls]);
+    } else if (swA.clsCol > -1) {
+      swappedDone[idxA] = true;
+      setStrCell(ws, swA.r, swA.clsCol, swA.rightCls, false);
+      appliedLogs.push([swA.sheet, swA.r + 1, auditEncodeCell(swA.r, swA.clsCol), 'Koreksi Label Kelas', swA.name + ': ' + swA.wrongCls + ' → ' + swA.rightCls]);
+    }
+  });
+
+  (plan.dupBlankFixes || []).forEach(function(df) {
+    if (df.wbIdx !== 0) return;
+    var ws = wbClean.Sheets[df.sheet]; if (!ws) return;
+    setStrCell(ws, df.r, df.nameCol, df.newName, false);
+    if (df.nisnCol > -1 && df.nisn) setStrCell(ws, df.r, df.nisnCol, df.nisn, true);
+    if (df.nisCol > -1 && df.nis) setStrCell(ws, df.r, df.nisCol, df.nis, true);
+    appliedLogs.push([df.sheet, df.r + 1, auditEncodeCell(df.r, df.nameCol), 'Perbaiki Nama Baris Duplikat', df.oldName + ' → ' + df.newName]);
+  });
+
+  (plan.nameFixes || []).forEach(function(nf) {
+    if (nf.wbIdx !== 0) return;
+    var ws = wbClean.Sheets[nf.sheet]; if (!ws) return;
+    setStrCell(ws, nf.r, nf.nameCol, nf.newName, false);
+    appliedLogs.push([nf.sheet, nf.r + 1, auditEncodeCell(nf.r, nf.nameCol), 'Seragamkan Nama', nf.oldName + ' → ' + nf.newName]);
+  });
+
+  (plan.nisFixes || []).forEach(function(nfx) {
+    if (nfx.wbIdx !== 0) return;
+    var ws = wbClean.Sheets[nfx.sheet]; if (!ws) return;
+    setStrCell(ws, nfx.r, nfx.nisCol, nfx.newNis, true);
+    appliedLogs.push([nfx.sheet, nfx.r + 1, auditEncodeCell(nfx.r, nfx.nisCol), 'Perbaiki NIS', nfx.name + ': ' + nfx.oldNis + ' → ' + nfx.newNis]);
+  });
+
+  (plan.mutasiIdFills || []).forEach(function(mf) {
+    if (mf.wbIdx !== 0) return;
+    var ws = wbClean.Sheets[mf.sheet]; if (!ws) return;
+    setStrCell(ws, mf.r, mf.nameCol, mf.name, false);
+    if (mf.nisnCol > -1 && mf.nisn) setStrCell(ws, mf.r, mf.nisnCol, mf.nisn, true);
+    if (mf.nisCol > -1 && mf.nis) setStrCell(ws, mf.r, mf.nisCol, mf.nis, true);
+    appliedLogs.push([mf.sheet, mf.r + 1, auditEncodeCell(mf.r, mf.nisnCol), 'Lengkapi ID Murid Mutasi', mf.name + ' (NISN ' + mf.nisn + ')']);
+  });
+
+  var noteRows = [
+    ['CATATAN AUTO-PERBAIKAN & VERIFIKASI MANUAL — ELIGIO ' + APP_VERSION],
+    ['Waktu', formatLocalDateTimeWib()],
+    [],
+    ['A. PERLU VERIFIKASI MANUAL TERHADAP RAPOR ASLI (' + (plan.manualCheckItems || []).length + ' Poin)'],
+    ['SHEET', 'BARIS', 'KELAS', 'NAMA MURID', 'NISN', 'KETERANGAN']
+  ].concat((plan.manualCheckItems || []).map(function(m) {
+    return [m.sheet, m.row, m.classId, m.name, m.nisn, m.issue];
+  })).concat([
+    [],
+    ['B. PERBAIKAN OTOMATIS YANG SUDAH DITERAPKAN (' + appliedLogs.length + ' Perubahan)'],
+    ['SHEET', 'BARIS', 'SEL', 'JENIS PERBAIKAN', 'DETAIL']
+  ]).concat(appliedLogs);
+
+  var noteSheetName = 'Catatan_Audit_ELIGIO';
+  if (wbClean.SheetNames.indexOf(noteSheetName) !== -1) {
+    wbClean.Sheets[noteSheetName] = XLSX.utils.aoa_to_sheet(noteRows);
+  } else {
+    XLSX.utils.book_append_sheet(wbClean, XLSX.utils.aoa_to_sheet(noteRows), noteSheetName);
+  }
+
+  var baseOut = targetItem.fileName.replace(/\.[^.]+$/, '') + '_BERSIH_ELIGIO.xlsx';
+  XLSX.writeFile(wbClean, baseOut);
+  showAlert('File Bersih Diunduh!', appliedLogs.length + ' perbaikan otomatis berhasil diterapkan pada "' + baseOut + '". Cek tab "Catatan_Audit_ELIGIO" untuk daftar poin yang tetap perlu diverifikasi ke rapor asli.', 'success');
 };
 
 window.editStudentManual = function(id) {
