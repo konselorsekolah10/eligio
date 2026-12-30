@@ -6,14 +6,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='38'%3EE%3C/text%3E%3C/svg%3E">
-  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.4.0-20261230-01";</script>
+  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.4.1-20261230-01";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="eligio-build" content="v2.4.0-20261230-01">
-  <title>ELIGIO v2.4.0 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <meta name="eligio-build" content="v2.4.1-20261230-01">
+  <title>ELIGIO v2.4.1 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -202,7 +202,7 @@
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" onclick="handleLockTitleTap(event)" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.4.0</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.4.1</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -248,7 +248,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 onclick="handleSidebarBrandTap(event)" class="font-black text-slate-100 leading-tight text-base tracking-tight select-none cursor-default">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.4.0</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.4.1</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -281,7 +281,7 @@
       <a href="#" onclick="switchTab('curriculum');toggleSidebar(false);return false;" id="nav-curriculum" class="sidebar-menu flex items-center px-5 py-2.5 mb-1 gap-2.5"><span class="w-5 h-5 rounded-md bg-slate-800 text-slate-400 text-[10px] font-black flex items-center justify-center shrink-0">1</span><span>📚</span><span class="font-semibold text-sm truncate">Kurikulum &amp; Mapel</span></a>
       <a href="#" onclick="switchTab('classes');toggleSidebar(false);return false;" id="nav-classes" class="sidebar-menu flex items-center px-5 py-2.5 mb-1 gap-2.5"><span class="w-5 h-5 rounded-md bg-slate-800 text-slate-400 text-[10px] font-black flex items-center justify-center shrink-0">2</span><span>🏛️</span><span class="font-semibold text-sm truncate">Master Kelas</span></a>
       <a href="#" onclick="switchTab('students');toggleSidebar(false);return false;" id="nav-students" class="sidebar-menu flex items-center px-5 py-2.5 mb-1 gap-2.5"><span class="w-5 h-5 rounded-md bg-slate-800 text-slate-400 text-[10px] font-black flex items-center justify-center shrink-0">3</span><span>👥</span><span class="font-semibold text-sm truncate">Data Murid</span></a>
-      <a href="#" onclick="switchTab('grades');toggleSidebar(false);return false;" id="nav-grades" class="sidebar-menu flex items-center px-5 py-2.5 mb-5 gap-2.5"><span class="w-5 h-5 rounded-md bg-slate-800 text-slate-400 text-[10px] font-black flex items-center justify-center shrink-0">4</span><span>📝</span><span class="font-semibold text-sm truncate">Input &amp; Smart Leger</span></a>
+      <a href="#" onclick="switchTab('grades');toggleSidebar(false);return false;" id="nav-grades" class="sidebar-menu flex items-center px-5 py-2.5 mb-5 gap-2.5"><span class="w-5 h-5 rounded-md bg-slate-800 text-slate-400 text-[10px] font-black flex items-center justify-center shrink-0">4</span><span>📝</span><span class="font-semibold text-sm truncate">Input Nilai</span></a>
       <p class="px-5 text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Analisis &amp; Hasil</p>
       <a href="#" onclick="switchTab('ranking');toggleSidebar(false);return false;" id="nav-ranking" class="sidebar-menu flex items-center px-5 py-2.5 mb-1 gap-3"><span>🏆</span><span class="font-semibold text-sm">Pemeringkatan</span></a>
       <a href="#" onclick="switchTab('eligible');toggleSidebar(false);return false;" id="nav-eligible" class="sidebar-menu flex items-center px-5 py-2.5 mb-1 gap-3"><span>🎯</span><span class="font-semibold text-sm">Murid Eligible &amp; SK</span></a>
@@ -371,10 +371,18 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v2.4.0';
-var APP_BUILD_TAG = 'v2.4.0-20261230-01';
+var APP_VERSION = 'v2.4.1';
+var APP_BUILD_TAG = 'v2.4.1-20261230-01';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v2.4.1', date: 'Des 2026', title: 'Label Sidebar "Input Nilai", Download Leger Bersih Gabung Sem 1–5 (Termasuk Sem 5 Susulan) & Kolom Tempat/Tanggal Ujian SNBT',
+    items: [
+      'Menyederhanakan tulisan menu sidebar "Input & Smart Leger" menjadi "Input Nilai" (seluruh fungsi Smart Leger Reader & Audit Leger di dalamnya tetap utuh).',
+      'Meningkatkan fitur Audit & Analisis Leger: menambahkan tombol "➕ Gabung File (mis. Sem 5)" untuk menggabungkan & mengaudit file Semester 5 susulan bersama Sem 1–4, serta modal "✨ Download Leger Bersih & Gabung (Sem 1–5)" yang mendukung penyatuan lintas file maupun penggabungan otomatis dengan semester yang sudah tersimpan di Database ELIGIO (Format Standar Rapi bebas merge bug + Rekap 5 Semester, maupun pertahankan format asli + auto-fix).',
+      'Menambahkan kolom "Tempat / Lokasi Ujian" dan "Tanggal Ujian" pada bagian Jadwal & Lokasi UTBK di Form Finalisasi SNBT murid, tersimpan di Google Sheets (Finalisasi_SNBT), tampil di Monitoring Admin SNBT, dan ikut terekspor ke Excel Rekap SNBT.'
+    ]
+  },
   {
     ver: 'v2.4.0', date: 'Des 2026', title: 'Fitur Audit & Analisis Leger Terpadu (Deteksi Merge Cell, Error Rumus, Selisih Jumlah, Identitas, Laporan WA & Auto-Bersihkan Excel)',
     items: [
@@ -2301,7 +2309,7 @@ var NAV_MENU_ORDER = [
   { id: 'curriculum', icon: '📚', label: 'Kurikulum & Mapel' },
   { id: 'classes', icon: '🏛️', label: 'Master Kelas' },
   { id: 'students', icon: '👥', label: 'Data Murid' },
-  { id: 'grades', icon: '📝', label: 'Input & Smart Leger' },
+  { id: 'grades', icon: '📝', label: 'Input Nilai' },
   { id: 'ranking', icon: '🏆', label: 'Pemeringkatan' },
   { id: 'eligible', icon: '🎯', label: 'Murid Eligible & SK' },
   { id: 'gridmapel', icon: '📊', label: 'Rekap Grid Mapel' },
@@ -2345,7 +2353,7 @@ window.updateUiLayoutPref = function(key, val, rerenderModal) {
   applyUiLayoutPrefs();
   scheduleCloudSave(false);
   if (key === 'headerHistory') {
-    var titles = { dashboard:'Dashboard Analisis', students:'Master Data Murid', grades:'Input & Smart Leger Reader', ranking:'Pemeringkatan Murid', eligible:'Murid Eligible & SK', gridmapel:'Rekap Grid Mapel', snpmb_akun:'Akun SNPMB', snbp:'Finalisasi SNBP', snbt:'Finalisasi SNBT', curriculum:'Konfigurasi Kurikulum', classes:'Master Kelas', settings:'Pengaturan Sistem' };
+    var titles = { dashboard:'Dashboard Analisis', students:'Master Data Murid', grades:'Input Nilai', ranking:'Pemeringkatan Murid', eligible:'Murid Eligible & SK', gridmapel:'Rekap Grid Mapel', snpmb_akun:'Akun SNPMB', snbp:'Finalisasi SNBP', snbt:'Finalisasi SNBT', curriculum:'Konfigurasi Kurikulum', classes:'Master Kelas', settings:'Pengaturan Sistem' };
     if (document.getElementById('top-header') && document.getElementById('top-header').innerHTML) renderHeader(titles[currentTab] || 'ELIGIO');
   }
   if (rerenderModal) openLayoutPrefsModal();
@@ -3390,11 +3398,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.4.0\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.4.1\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.4.0",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.4.1",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv class="grid grid-cols-2 gap-2">' +
           '\x3cbutton type="button" onclick="Swal.close();checkStandaloneForUpdate({manual:true})" class="py-2 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg font-black text-[11px] cursor-pointer">🔍 Cek Pembaruan\x3c/button>' +
           '\x3cbutton type="button" onclick="Swal.close();forceBustCacheNow()" class="py-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg font-black text-[11px] cursor-pointer">🔄 Paksa Segarkan\x3c/button>' +
@@ -4847,7 +4855,7 @@ window.switchTab = function(tabId, skipHistory) {
   var c = document.getElementById('main-content');
   if (tabId === 'dashboard') { renderHeader('Dashboard Analisis'); renderDashboard(c); }
   else if (tabId === 'students') { renderHeader('Master Data Murid'); renderStudents(c); }
-  else if (tabId === 'grades') { renderHeader('Input & Smart Leger Reader'); renderGrades(c); }
+  else if (tabId === 'grades') { renderHeader('Input Nilai'); renderGrades(c); }
   else if (tabId === 'ranking') { renderHeader('Pemeringkatan Murid'); renderRanking(c); }
   else if (tabId === 'eligible') { renderHeader('Murid Eligible & SK'); renderEligible(c); }
   else if (tabId === 'gridmapel') { renderHeader('Rekap Grid Mapel'); renderGridMapel(c); }
@@ -7747,6 +7755,7 @@ function runLegerWorkbookAudit(rawWorkbooks) {
     auditAt: formatLocalDateTimeWib(),
     fileNames: rawWorkbooks.map(function(x) { return x.fileName; }),
     rawWorkbooks: rawWorkbooks,
+    allRecords: allRecords,
     sheetSummaries: sheetSummaries,
     findings: findings,
     mutasiStudents: mutasiStudents,
@@ -7983,7 +7992,9 @@ function renderLegerAuditView() {
       '\x3c/div>' +
       '\x3cdiv class="flex flex-wrap items-center gap-1.5 shrink-0">' +
         '\x3cinput type="file" id="fileUploadAudit" class="hidden" multiple accept=".xlsx,.xls,.csv" onchange="handleSmartLegerUpload(event, true)">' +
-        '\x3cbutton type="button" onclick="document.getElementById(\'fileUploadAudit\').click()" class="h-8 px-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-[11px] font-black cursor-pointer">📁 Audit File Lain\x3c/button>' +
+        '\x3cinput type="file" id="fileAppendAudit" class="hidden" multiple accept=".xlsx,.xls,.csv" onchange="handleAppendAuditFiles(event)">' +
+        (isWorkbook ? '\x3cbutton type="button" onclick="document.getElementById(\'fileAppendAudit\').click()" title="Tambahkan file leger semester susulan (misalnya Semester 5) untuk diaudit &amp; digabung jadi 1 file bersih" class="h-8 px-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-lg text-[11px] font-black cursor-pointer">➕ Gabung File (mis. Sem 5)\x3c/button>' : '') +
+        '\x3cbutton type="button" onclick="document.getElementById(\'fileUploadAudit\').click()" class="h-8 px-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-[11px] font-black cursor-pointer">📁 Audit File Baru\x3c/button>' +
         '\x3cbutton type="button" onclick="runAuditOnCurrentDatabase()" class="h-8 px-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-[11px] font-bold cursor-pointer">🔎 Audit DB ELIGIO\x3c/button>' +
       '\x3c/div>' +
     '\x3c/div>' +
@@ -7998,8 +8009,8 @@ function renderLegerAuditView() {
     '\x3cdiv class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900 text-white shrink-0">' +
       '\x3cdiv class="flex flex-wrap items-center gap-1.5">' +
         '\x3cbutton type="button" onclick="openLegerAuditWaModal()" class="h-9 px-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-lg text-xs font-black cursor-pointer whitespace-nowrap">📋 Laporan Chat WA Admin Rapor\x3c/button>' +
-        (isWorkbook ? '\x3cbutton type="button" onclick="downloadAutoCleanedLegerExcel()" class="h-9 px-3.5 bg-indigo-500 hover:bg-indigo-400 text-white rounded-lg text-xs font-black cursor-pointer whitespace-nowrap">✨ Auto-Perbaiki &amp; Download Excel' + (sm.autoFixableCount > 0 ? (' (' + sm.autoFixableCount + ')') : '') + '\x3c/button>' : '') +
-        '\x3cbutton type="button" onclick="exportLegerAuditReportExcel()" class="h-9 px-3 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap">📊 Export Laporan Audit\x3c/button>' +
+        '\x3cbutton type="button" onclick="openDownloadCleanLegerModal()" class="h-9 px-3.5 bg-indigo-500 hover:bg-indigo-400 text-white rounded-lg text-xs font-black cursor-pointer whitespace-nowrap">✨ Download Leger Bersih &amp; Gabung Sem 1–5' + (sm.autoFixableCount > 0 ? (' (' + sm.autoFixableCount + ' fix)') : '') + '\x3c/button>' +
+        '\x3cbutton type="button" onclick="exportLegerAuditReportExcel()" class="h-9 px-3 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap">📊 Laporan Audit\x3c/button>' +
       '\x3c/div>' +
       (legerParseState && legerParseState.records && legerParseState.records.length
         ? '\x3cbutton type="button" onclick="setGradesSubTab(\'import\')" class="h-9 px-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-lg text-xs font-black cursor-pointer whitespace-nowrap">📥 Lanjut Import Nilai →\x3c/button>'
@@ -8173,33 +8184,423 @@ window.exportLegerAuditReportExcel = async function() {
   XLSX.writeFile(wb, 'Laporan_Audit_Leger_ELIGIO_' + Date.now() + '.xlsx');
 };
 
-window.downloadAutoCleanedLegerExcel = async function() {
+window.handleAppendAuditFiles = async function(e) {
+  var inpEl = e && e.target ? e.target : null;
+  var files = Array.from((inpEl && inpEl.files) || []);
+  if (!files.length) return;
+  if (inpEl) inpEl.value = '';
+  await ensureXlsxLoaded();
+  setLoader(true, 'Menggabungkan ' + files.length + ' file tambahan & mengaudit ulang...');
+  try {
+    var existingWbs = (legerAuditState && Array.isArray(legerAuditState.rawWorkbooks)) ? legerAuditState.rawWorkbooks.slice() : [];
+    for (var fi = 0; files.length > fi; fi++) {
+      var f = files[fi];
+      var buf = await f.arrayBuffer();
+      var u8 = new Uint8Array(buf);
+      var wb = XLSX.read(u8, { type: 'array', cellFormula: true, cellNF: true });
+      existingWbs.push({ fileName: f.name, wb: wb, rawBytes: u8 });
+    }
+    var acc = { records: [], unmappedMap: {}, sheetStats: {} };
+    existingWbs.forEach(function(item) { parseLegerWorkbook(item.wb, item.fileName, acc); });
+    if (acc.records.length) legerParseState = acc;
+    legerAuditState = runLegerWorkbookAudit(existingWbs);
+    setLoader(false);
+    gradesSubTab = 'audit';
+    renderGrades(document.getElementById('main-content'));
+    showAlert('File Digabungkan!', 'Sekarang mengaudit gabungan ' + existingWbs.length + ' file (' + (legerAuditState.summary.sems || []).map(function(s) { return 'Sem ' + s; }).join(', ') + ').', 'success');
+  } catch (err) {
+    setLoader(false);
+    showAlert('Gagal Gabung File', err.message, 'error');
+  }
+};
+
+function getDatabaseFilledSemesters() {
+  var semSet = {};
+  (appState.students || []).forEach(function(s) {
+    if (isStudentLeftSchool(s) || !s.grades) return;
+    for (var sm = 1; 5 >= sm; sm++) {
+      var g = s.grades['sem' + sm];
+      if (g && Object.keys(g).some(function(k) { var v = parseFloat(g[k]); return !isNaN(v) && v > 0; })) {
+        semSet[sm] = true;
+      }
+    }
+  });
+  return Object.keys(semSet).map(Number).sort(function(a, b) { return a - b; });
+}
+
+function buildUnifiedCleanStudentMap(includeAuditFiles, includeDbEligio, preferAuditOverDb) {
+  var rosterByKey = {};
+  var keyByNisn = {};
+  var keyByClsName = {};
+
+  var resolveOrCreate = function(nisn, nis, name, classId, gender) {
+    var cn = cleanNisn(nisn);
+    var nmUp = auditStripMutasiTag(name || '');
+    var clsNorm = normalizeClassId(classId || '');
+    var cnm = cleanName(nmUp);
+    var k = '';
+    if (cn && keyByNisn[cn]) k = keyByNisn[cn];
+    else if (clsNorm && cnm && keyByClsName[clsNorm + '|' + cnm]) k = keyByClsName[clsNorm + '|' + cnm];
+    else if (!cn && cnm) {
+      var prefHit = Object.keys(rosterByKey).find(function(rk) {
+        var ex = rosterByKey[rk];
+        if (clsNorm && ex.classId && ex.classId !== clsNorm) return false;
+        var exCn = cleanName(ex.name);
+        if (cnm.length >= 12 && exCn.length >= 12) {
+          var sh = cnm.length > exCn.length ? exCn : cnm;
+          var lg = cnm.length > exCn.length ? cnm : exCn;
+          if (lg.indexOf(sh.slice(0, sh.length - 1)) === 0) return true;
+        }
+        return nameSimilarity(nmUp, ex.name) >= 0.85;
+      });
+      if (prefHit) k = prefHit;
+    }
+    if (!k) {
+      k = cn ? ('N:' + cn) : ('U:' + clsNorm + ':' + cnm);
+      rosterByKey[k] = {
+        nisn: nisn || '', nis: nis || '', name: nmUp || name || '',
+        classId: clsNorm, gender: gender || '', sems: {}
+      };
+    }
+    var rec = rosterByKey[k];
+    if (cn) keyByNisn[cn] = k;
+    if (clsNorm && cnm) keyByClsName[clsNorm + '|' + cnm] = k;
+    if (!rec.nisn && nisn) rec.nisn = nisn;
+    if (!rec.nis && nis && cleanNisn(nis) !== cleanNisn(rec.nisn)) rec.nis = nis;
+    if (nmUp && nmUp.length > rec.name.length && nmUp.indexOf('.') === -1) rec.name = nmUp;
+    if (clsNorm && (!rec.classId || clsNorm.indexOf('XII.') === 0)) rec.classId = clsNorm;
+    if (!rec.gender && gender && gender !== '-') rec.gender = gender;
+    return rec;
+  };
+
+  if (includeDbEligio && Array.isArray(appState.students) && appState.students.length) {
+    appState.students.forEach(function(s) {
+      if (isStudentLeftSchool(s)) return;
+      var rec = resolveOrCreate(s.nisn || '', s.nis || '', s.name || '', s.classId || '', s.gender || '');
+      if (s.grades) {
+        for (var sm = 1; 5 >= sm; sm++) {
+          var g = s.grades['sem' + sm];
+          if (!g) continue;
+          var cleaned = {};
+          Object.keys(g).forEach(function(mp) {
+            var v = parseFloat(g[mp]);
+            if (!isNaN(v) && v > 0 && 100 >= v) cleaned[canonicalizeSubjectCode(mp)] = v;
+          });
+          if (Object.keys(cleaned).length > 0) rec.sems[sm] = cleaned;
+        }
+      }
+    });
+  }
+
+  if (includeAuditFiles && legerAuditState && Array.isArray(legerAuditState.allRecords) && legerAuditState.allRecords.length) {
+    var plan = legerAuditState.autoFixPlan || {};
+    var swapLookup = {};
+    (plan.classSwaps || []).forEach(function(sw) {
+      swapLookup[sw.wbIdx + '|' + sw.sheet + '|' + sw.r] = sw.rightCls;
+    });
+    var dupLookup = {};
+    (plan.dupBlankFixes || []).forEach(function(df) {
+      dupLookup[df.wbIdx + '|' + df.sheet + '|' + df.r] = df;
+    });
+    var nameLookup = {};
+    (plan.nameFixes || []).forEach(function(nf) {
+      nameLookup[nf.wbIdx + '|' + nf.sheet + '|' + nf.r] = nf.newName;
+    });
+    var nisLookup = {};
+    (plan.nisFixes || []).forEach(function(nfx) {
+      nisLookup[nfx.wbIdx + '|' + nfx.sheet + '|' + nfx.r] = nfx.newNis;
+    });
+    var mutLookup = {};
+    (plan.mutasiIdFills || []).forEach(function(mf) {
+      mutLookup[mf.wbIdx + '|' + mf.sheet + '|' + mf.r] = mf;
+    });
+
+    var sortedRecs = legerAuditState.allRecords.slice().sort(function(a, b) { return b.sem - a.sem; });
+    sortedRecs.forEach(function(r) {
+      var rk = r.wbIdx + '|' + r.sheet + '|' + r.rowIdx;
+      var nm = nameLookup[rk] || r.strippedName || r.name;
+      var cls = swapLookup[rk] || r.classId;
+      var nisn = r.nisn;
+      var nis = nisLookup[rk] || r.nis;
+      if (dupLookup[rk]) {
+        nm = dupLookup[rk].newName;
+        if (dupLookup[rk].nisn) nisn = dupLookup[rk].nisn;
+        if (dupLookup[rk].nis) nis = dupLookup[rk].nis;
+      }
+      if (mutLookup[rk]) {
+        nm = mutLookup[rk].name;
+        if (mutLookup[rk].nisn) nisn = mutLookup[rk].nisn;
+        if (mutLookup[rk].nis) nis = mutLookup[rk].nis;
+      }
+      if (nis && nisn && cleanNisn(nis) === cleanNisn(nisn)) nis = '';
+      var rec = resolveOrCreate(nisn, nis, nm, cls, '');
+      var cleaned = {};
+      Object.keys(r.grades || {}).forEach(function(mp) {
+        var v = r.grades[mp];
+        if (typeof v === 'number' && v > 0 && 100 >= v) cleaned[canonicalizeSubjectCode(mp)] = v;
+      });
+      if (Object.keys(cleaned).length > 0) {
+        if (preferAuditOverDb || !rec.sems[r.sem]) rec.sems[r.sem] = cleaned;
+      }
+    });
+  }
+
+  var list = Object.values(rosterByKey).filter(function(r) { return Boolean(r.name); });
+  list.sort(function(a, b) {
+    return (a.classId || 'ZZZ').localeCompare(b.classId || 'ZZZ', 'id', { numeric: true }) || (a.name || '').localeCompare(b.name || '', 'id');
+  });
+  return list;
+}
+
+function buildCleanStandardSemesterSheet(students, semNum) {
+  var fLim = getFaseESemLimit();
+  var orderBase = [];
+  if (fLim >= semNum) {
+    orderBase = (appState.curriculum && appState.curriculum.faseE || []).slice();
+  } else {
+    orderBase = (appState.curriculum && appState.curriculum.faseFWajib || []).slice();
+    Object.values((appState.curriculum && appState.curriculum.faseFPilihan) || {}).forEach(function(arr) {
+      (arr || []).forEach(function(mp) { if (orderBase.indexOf(mp) === -1) orderBase.push(mp); });
+    });
+  }
+  var presentSet = {};
+  students.forEach(function(s) {
+    var g = s.sems && s.sems[semNum];
+    if (g) Object.keys(g).forEach(function(mp) { presentSet[mp] = true; });
+  });
+  var mapelCols = orderBase.filter(function(mp) { return presentSet[mp]; });
+  Object.keys(presentSet).sort().forEach(function(mp) {
+    if (mapelCols.indexOf(mp) === -1) mapelCols.push(mp);
+  });
+
+  var statsByIdx = students.map(function(s) {
+    var g = (s.sems && s.sems[semNum]) || {};
+    var sum = 0, cnt = 0;
+    mapelCols.forEach(function(mp) {
+      if (typeof g[mp] === 'number' && g[mp] > 0) { sum += g[mp]; cnt++; }
+    });
+    return { sum: sum, cnt: cnt, avg: cnt > 0 ? (sum / cnt) : 0, rank: '' };
+  });
+  var clsBuckets = {};
+  students.forEach(function(s, idx) {
+    var cid = s.classId || 'UMUM';
+    if (!clsBuckets[cid]) clsBuckets[cid] = [];
+    if (statsByIdx[idx].cnt > 0) clsBuckets[cid].push(idx);
+  });
+  Object.keys(clsBuckets).forEach(function(cid) {
+    clsBuckets[cid].sort(function(ia, ib) { return (statsByIdx[ib].avg - statsByIdx[ia].avg) || (statsByIdx[ib].sum - statsByIdx[ia].sum); });
+    clsBuckets[cid].forEach(function(idx, rPos) { statsByIdx[idx].rank = rPos + 1; });
+  });
+
+  var taLbl = (activeYear && activeYear.tahunAjaran) ? ('TAHUN PELAJARAN ' + activeYear.tahunAjaran) : '';
+  var rows = [
+    ['LEGER NILAI RAPOR BERSIH — SEMESTER ' + semNum + (taLbl ? (' (' + taLbl + ')') : '')],
+    ['Diekspor & Dirapikan Otomatis oleh ELIGIO ' + APP_VERSION + ' — ' + formatLocalDateTimeWib()],
+    [],
+    ['NO', 'NAMA SISWA', 'KELAS', 'NISN', 'NIS'].concat(mapelCols).concat(['JUMLAH', 'RATA-RATA', 'PERINGKAT'])
+  ];
+  students.forEach(function(s, idx) {
+    var g = (s.sems && s.sems[semNum]) || {};
+    var st = statsByIdx[idx];
+    var row = [idx + 1, s.name, s.classId || '-', s.nisn || '', s.nis || ''];
+    mapelCols.forEach(function(mp) {
+      row.push(typeof g[mp] === 'number' ? g[mp] : '');
+    });
+    row.push(st.cnt > 0 ? Math.round(st.sum * 100) / 100 : '');
+    row.push(st.cnt > 0 ? Number(st.avg.toFixed(2)) : '');
+    row.push(st.rank);
+    rows.push(row);
+  });
+
+  var ws = XLSX.utils.aoa_to_sheet(rows);
+  for (var r = 4; rows.length > r; r++) {
+    ['D', 'E'].forEach(function(colL) {
+      var addr = colL + (r + 1);
+      if (ws[addr] && ws[addr].v !== '') { ws[addr].t = 's'; ws[addr].z = '@'; }
+    });
+  }
+  ws['!cols'] = [{ wch: 5 }, { wch: 34 }, { wch: 9 }, { wch: 14 }, { wch: 13 }]
+    .concat(mapelCols.map(function(m) { return { wch: Math.max(8, m.length + 2) }; }))
+    .concat([{ wch: 10 }, { wch: 11 }, { wch: 10 }]);
+  return ws;
+}
+
+window.openDownloadCleanLegerModal = function() {
+  var st = legerAuditState;
+  var hasWb = Boolean(st && st.source === 'WORKBOOK' && st.rawWorkbooks && st.rawWorkbooks.length > 0);
+  var fileSems = (hasWb && st.summary && st.summary.sems) ? st.summary.sems.slice() : [];
+  var dbSems = getDatabaseFilledSemesters();
+  var combinedSems = Array.from(new Set(fileSems.concat(dbSems))).sort(function(a, b) { return a - b; });
+  var hasExtraDbSems = dbSems.some(function(s) { return fileSems.indexOf(s) === -1; });
+  var defaultMergeDb = !hasWb || hasExtraDbSems;
+
+  var semBadgeList = function(arr, cls) {
+    if (!arr.length) return '\x3cspan class="text-slate-400 italic">Belum ada\x3c/span>';
+    return arr.map(function(s) { return '\x3cspan class="px-2 py-0.5 rounded-full text-[10.5px] font-black ' + cls + '">SEM ' + s + '\x3c/span>'; }).join(' ');
+  };
+
+  document.getElementById('modal-container').innerHTML =
+    '\x3cdiv class="bg-white rounded-2xl shadow-2xl w-full max-w-xl flex flex-col overflow-hidden" style="max-height:90dvh;">' +
+      '\x3cdiv class="bg-indigo-950 px-4 py-3.5 flex items-center justify-between gap-2 text-white shrink-0">' +
+        '\x3cdiv>\x3ch3 class="font-black text-sm sm:text-base">✨ Download Leger Bersih &amp; Gabung (Sem 1–5)\x3c/h3>\x3cp class="text-[11px] text-indigo-200 mt-0.5">Ekspor leger Excel bersih siap arsip, cetak, atau impor ulang — termasuk menyatukan Semester 5 susulan.\x3c/p>\x3c/div>' +
+        '\x3cbutton type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg bg-indigo-900 hover:bg-indigo-800 font-bold flex items-center justify-center cursor-pointer">✕\x3c/button>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-4 space-y-3.5 bg-slate-50 flex-1 overflow-y-auto text-xs">' +
+        '\x3cdiv class="p-3 rounded-xl bg-white border space-y-2">' +
+          (hasWb ? '\x3cdiv class="flex flex-wrap items-center justify-between gap-2">\x3cspan class="font-bold text-slate-600">📄 Semester dari File Audit (' + st.rawWorkbooks.length + ' file):\x3c/span>\x3cdiv class="flex flex-wrap gap-1">' + semBadgeList(fileSems, 'bg-indigo-100 text-indigo-800') + '\x3c/div>\x3c/div>' : '') +
+          '\x3cdiv class="flex flex-wrap items-center justify-between gap-2">\x3cspan class="font-bold text-slate-600">☁️ Semester di Database ELIGIO:\x3c/span>\x3cdiv class="flex flex-wrap gap-1">' + semBadgeList(dbSems, 'bg-emerald-100 text-emerald-800') + '\x3c/div>\x3c/div>' +
+          '\x3cdiv class="pt-2 border-t flex flex-wrap items-center justify-between gap-2">\x3cspan class="font-black text-slate-800">📦 Hasil Gabungan Tersedia:\x3c/span>\x3cdiv class="flex flex-wrap gap-1">' + semBadgeList(combinedSems, 'bg-slate-900 text-white') + '\x3c/div>\x3c/div>' +
+        '\x3c/div>' +
+
+        (dbSems.length > 0 && hasWb
+          ? '\x3clabel class="p-3 rounded-xl border-2 border-emerald-300 bg-emerald-50/70 flex items-start gap-2.5 cursor-pointer">' +
+              '\x3cinput type="checkbox" id="cln-merge-db"' + (defaultMergeDb ? ' checked' : '') + ' class="mt-0.5 w-4 h-4 accent-emerald-600">' +
+              '\x3cdiv>\x3cdiv class="font-black text-emerald-950">➕ Satukan dengan Semester Lain dari Database ELIGIO\x3c/div>' +
+              '\x3cp class="text-[11px] text-emerald-800 mt-0.5">Cocok saat Semester 5 baru diinput belakangan (misalnya Sem 1–4 dari Database ELIGIO + Sem 5 dari file baru, atau sebaliknya) agar otomatis menjadi 1 file Excel utuh SEM 1–5.\x3c/p>\x3c/div>' +
+            '\x3c/label>'
+          : '') +
+
+        '\x3cdiv class="space-y-2">' +
+          '\x3cdiv class="font-black text-slate-700">Pilih Format Excel Bersih:\x3c/div>' +
+          '\x3clabel class="p-3 rounded-xl border-2 border-indigo-500 bg-white flex items-start gap-2.5 cursor-pointer shadow-xs">' +
+            '\x3cinput type="radio" name="clnLegerMode" value="standard" checked class="mt-0.5 accent-indigo-600">' +
+            '\x3cdiv>\x3cdiv class="font-black text-slate-900">✨ Leger Standar Rapi &amp; Seragam (Direkomendasikan)\x3c/div>' +
+            '\x3cp class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">Membangun ulang 1 sheet rapi per semester (SEM 1 s.d. SEM 5), 0 merge cell rusak, nama/kelas/NISN/NIS seragam, kolom mapel kanonis, otomatis hitung JUMLAH, RATA-RATA, PERINGKAT + tab \x3cb>Rekap_Semester\x3c/b> &amp; \x3cb>Catatan_Audit_ELIGIO\x3c/b>.\x3c/p>\x3c/div>' +
+          '\x3c/label>' +
+          (hasWb
+            ? '\x3clabel class="p-3 rounded-xl border border-slate-300 bg-white flex items-start gap-2.5 cursor-pointer">' +
+                '\x3cinput type="radio" name="clnLegerMode" value="preserve" class="mt-0.5 accent-indigo-600">' +
+                '\x3cdiv>\x3cdiv class="font-black text-slate-900">📄 Pertahankan Tata Letak File Asli + Auto-Fix &amp; Gabung Sheet\x3c/div>' +
+                '\x3cp class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">Mempertahankan struktur asli file yang diunggah, menerapkan seluruh perbaikan otomatis (kelas tertukar, nama, NIS, typo header, merge bergeser) ke semua file yang diunggah, lalu menyatukan sheet SEM 1–5 ke dalam 1 workbook.\x3c/p>\x3c/div>' +
+              '\x3c/label>'
+            : '') +
+        '\x3c/div>' +
+      '\x3c/div>' +
+      '\x3cdiv class="p-3.5 bg-white border-t flex items-center justify-between gap-2 shrink-0">' +
+        '\x3cbutton type="button" onclick="closeModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs cursor-pointer">Batal\x3c/button>' +
+        '\x3cbutton type="button" onclick="executeCleanLegerDownload()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-black text-xs shadow-sm cursor-pointer">⬇️ Download Excel Bersih Sekarang\x3c/button>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+  document.getElementById('modal-container').classList.remove('hidden');
+};
+
+window.executeCleanLegerDownload = async function() {
+  var modeEl = document.querySelector('input[name="clnLegerMode"]:checked');
+  var mode = modeEl ? modeEl.value : 'standard';
+  var mergeDbEl = document.getElementById('cln-merge-db');
+  var hasWb = Boolean(legerAuditState && legerAuditState.source === 'WORKBOOK' && legerAuditState.rawWorkbooks && legerAuditState.rawWorkbooks.length > 0);
+  var includeDb = !hasWb || Boolean(mergeDbEl && mergeDbEl.checked);
+  closeModal();
+  if (mode === 'preserve' && hasWb) {
+    await downloadAutoCleanedLegerExcel(includeDb);
+  } else {
+    await downloadStandardUnifiedLegerExcel(hasWb, includeDb);
+  }
+};
+
+window.downloadStandardUnifiedLegerExcel = async function(includeAuditFiles, includeDbEligio) {
+  await ensureXlsxLoaded();
+  var students = buildUnifiedCleanStudentMap(includeAuditFiles, includeDbEligio, true);
+  if (!students.length) return showAlert('Data Kosong', 'Belum ada data murid untuk diekspor.', 'warning');
+
+  var semsPresent = [];
+  for (var sm = 1; 5 >= sm; sm++) {
+    if (students.some(function(s) { return s.sems && s.sems[sm] && Object.keys(s.sems[sm]).length > 0; })) {
+      semsPresent.push(sm);
+    }
+  }
+  if (!semsPresent.length) return showAlert('Nilai Kosong', 'Tidak ditemukan nilai semester yang terisi.', 'warning');
+
+  var wb = XLSX.utils.book_new();
+  semsPresent.forEach(function(semNum) {
+    var ws = buildCleanStandardSemesterSheet(students, semNum);
+    XLSX.utils.book_append_sheet(wb, ws, 'SEM ' + semNum);
+  });
+
+  var rekapHead = ['NO', 'NAMA SISWA', 'KELAS', 'NISN', 'NIS'].concat(semsPresent.map(function(s) { return 'RATA SEM ' + s; })).concat(['RATA-RATA AKHIR']);
+  var rekapRows = [rekapHead];
+  students.forEach(function(s, idx) {
+    var row = [idx + 1, s.name, s.classId || '-', s.nisn || '', s.nis || ''];
+    var sumA = 0, cntA = 0;
+    semsPresent.forEach(function(sm) {
+      var g = (s.sems && s.sems[sm]) || {};
+      var vals = Object.values(g).filter(function(v) { return typeof v === 'number' && v > 0; });
+      if (vals.length) {
+        var avg = vals.reduce(function(a, b) { return a + b; }, 0) / vals.length;
+        row.push(Number(avg.toFixed(2)));
+        sumA += avg; cntA++;
+      } else {
+        row.push('');
+      }
+    });
+    row.push(cntA > 0 ? Number((sumA / cntA).toFixed(2)) : '');
+    rekapRows.push(row);
+  });
+  var wsRek = XLSX.utils.aoa_to_sheet(rekapRows);
+  for (var rr = 1; rekapRows.length > rr; rr++) {
+    ['D', 'E'].forEach(function(colL) {
+      var addr = colL + (rr + 1);
+      if (wsRek[addr] && wsRek[addr].v !== '') { wsRek[addr].t = 's'; wsRek[addr].z = '@'; }
+    });
+  }
+  wsRek['!cols'] = [{ wch: 5 }, { wch: 34 }, { wch: 9 }, { wch: 14 }, { wch: 13 }].concat(semsPresent.map(function() { return { wch: 12 }; })).concat([{ wch: 16 }]);
+  XLSX.utils.book_append_sheet(wb, wsRek, 'Rekap_Semester');
+
+  var plan = (legerAuditState && legerAuditState.autoFixPlan) || {};
+  var manualItems = plan.manualCheckItems || [];
+  var noteRows = [
+    ['CATATAN LEGER BERSIH & GABUNGAN — ELIGIO ' + APP_VERSION],
+    ['Waktu Ekspor', formatLocalDateTimeWib()],
+    ['Semester Digabung', semsPresent.map(function(s) { return 'SEM ' + s; }).join(', ')],
+    ['Total Murid', students.length],
+    ['Sumber', (includeAuditFiles ? 'File Audit' : '') + (includeAuditFiles && includeDbEligio ? ' + ' : '') + (includeDbEligio ? 'Database ELIGIO' : '')],
+    []
+  ];
+  if (manualItems.length) {
+    noteRows.push(['PERLU VERIFIKASI MANUAL TERHADAP RAPOR ASLI (' + manualItems.length + ' Poin)']);
+    noteRows.push(['SHEET', 'BARIS', 'KELAS', 'NAMA MURID', 'NISN', 'KETERANGAN']);
+    manualItems.forEach(function(m) { noteRows.push([m.sheet, m.row, m.classId, m.name, m.nisn, m.issue]); });
+  } else {
+    noteRows.push(['Status', 'Seluruh data telah dirapikan, diseragamkan, dan disatukan per semester.']);
+  }
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(noteRows), 'Catatan_Audit_ELIGIO');
+
+  var semSpan = semsPresent.length > 1 ? ('SEM_' + semsPresent[0] + '-' + semsPresent[semsPresent.length - 1]) : ('SEM_' + semsPresent[0]);
+  var taClean = (activeYear && activeYear.tahunAjaran) ? ('_' + String(activeYear.tahunAjaran).replace(/[\/\\]+/g, '_')) : '';
+  var outName = 'LEGER_' + semSpan + taClean + '_BERSIH_RAPI.xlsx';
+  XLSX.writeFile(wb, outName);
+  showAlert('Leger Bersih Diunduh!', 'File "' + outName + '" berhasil dibuat dengan ' + semsPresent.length + ' sheet (' + semsPresent.map(function(s) { return 'SEM ' + s; }).join(', ') + ') untuk ' + students.length + ' murid.', 'success');
+};
+
+window.downloadAutoCleanedLegerExcel = async function(mergeMissingFromDb) {
   if (!legerAuditState || !legerAuditState.rawWorkbooks || !legerAuditState.rawWorkbooks.length) {
-    return showAlert('Info', 'Upload file Excel leger terlebih dahulu untuk membuat versi bersih.', 'info');
+    return downloadStandardUnifiedLegerExcel(false, true);
   }
   await ensureXlsxLoaded();
   var st = legerAuditState;
   var plan = st.autoFixPlan || {};
-  var targetItem = st.rawWorkbooks[0];
-  var wbClean = XLSX.read(targetItem.rawBytes, { type: 'array', cellFormula: true, cellNF: true });
+  var clonedWbs = st.rawWorkbooks.map(function(item) {
+    return { fileName: item.fileName, wb: XLSX.read(item.rawBytes, { type: 'array', cellFormula: true, cellNF: true }) };
+  });
   var appliedLogs = [];
 
+  var getWs = function(wbIdx, sheetName) {
+    return clonedWbs[wbIdx] && clonedWbs[wbIdx].wb ? clonedWbs[wbIdx].wb.Sheets[sheetName] : null;
+  };
   var setStrCell = function(ws, r, c, val, asTextFmt) {
-    if (0 > r || 0 > c) return;
+    if (!ws || 0 > r || 0 > c) return;
     var addr = auditEncodeCell(r, c);
     ws[addr] = { t: 's', v: String(val), z: asTextFmt ? '@' : undefined };
   };
 
   (plan.headerTypos || []).forEach(function(h) {
-    if (h.wbIdx !== 0) return;
-    var ws = wbClean.Sheets[h.sheet]; if (!ws) return;
+    var ws = getWs(h.wbIdx, h.sheet); if (!ws) return;
     setStrCell(ws, h.r, h.c, h.newVal, false);
     appliedLogs.push([h.sheet, h.r + 1, auditEncodeCell(h.r, h.c), 'Typo Header Mapel', h.oldVal + ' → ' + h.newVal]);
   });
 
   (plan.blankHeaders || []).forEach(function(bh) {
-    if (bh.wbIdx !== 0) return;
-    var ws = wbClean.Sheets[bh.sheet]; if (!ws) return;
+    var ws = getWs(bh.wbIdx, bh.sheet); if (!ws) return;
     if (bh.ketCol > -1) setStrCell(ws, bh.hdrRow, bh.ketCol, 'Ketidakhadiran', false);
     if (bh.jmlCol > -1) setStrCell(ws, bh.hdrRow, bh.jmlCol, 'JUMLAH', false);
     if (bh.avgCol > -1) setStrCell(ws, bh.hdrRow, bh.avgCol, 'RATA-RATA', false);
@@ -8208,8 +8609,7 @@ window.downloadAutoCleanedLegerExcel = async function() {
   });
 
   (plan.shiftedMerges || []).forEach(function(smg) {
-    if (smg.wbIdx !== 0) return;
-    var ws = wbClean.Sheets[smg.sheet]; if (!ws) return;
+    var ws = getWs(smg.wbIdx, smg.sheet); if (!ws) return;
     var merges = Array.isArray(ws['!merges']) ? ws['!merges'] : [];
     ws['!merges'] = merges.filter(function(m) {
       return !(m.s.r === smg.hdrRow && m.s.c >= smg.subjStartCol && m.e.c >= smg.lastSubjCol + 1);
@@ -8225,15 +8625,14 @@ window.downloadAutoCleanedLegerExcel = async function() {
     appliedLogs.push([smg.sheet, smg.hdrRow + 1, auditEncodeCell(smg.hdrRow, smg.lastSubjCol + 1), 'Perbaiki Merge Header Bergeser', 'Menyelaraskan JUMLAH/RATA-RATA/PERINGKAT']);
   });
 
-  // 4. Pairwise swapped classes in same sheet (e.g. Adinda XII.1 ↔ Adib XII.8 in SEM 2)
   var swappedDone = {};
-  var swaps = (plan.classSwaps || []).filter(function(x) { return x.wbIdx === 0; });
+  var swaps = plan.classSwaps || [];
   swaps.forEach(function(swA, idxA) {
     if (swappedDone[idxA]) return;
     var partnerIdx = swaps.findIndex(function(swB, idxB) {
-      return !swappedDone[idxB] && idxB !== idxA && swB.sheet === swA.sheet && swB.wrongCls === swA.rightCls && swB.rightCls === swA.wrongCls;
+      return !swappedDone[idxB] && idxB !== idxA && swB.wbIdx === swA.wbIdx && swB.sheet === swA.sheet && swB.wrongCls === swA.rightCls && swB.rightCls === swA.wrongCls;
     });
-    var ws = wbClean.Sheets[swA.sheet]; if (!ws) return;
+    var ws = getWs(swA.wbIdx, swA.sheet); if (!ws) return;
     if (partnerIdx !== -1) {
       var swB = swaps[partnerIdx];
       swappedDone[idxA] = true; swappedDone[partnerIdx] = true;
@@ -8253,8 +8652,7 @@ window.downloadAutoCleanedLegerExcel = async function() {
   });
 
   (plan.dupBlankFixes || []).forEach(function(df) {
-    if (df.wbIdx !== 0) return;
-    var ws = wbClean.Sheets[df.sheet]; if (!ws) return;
+    var ws = getWs(df.wbIdx, df.sheet); if (!ws) return;
     setStrCell(ws, df.r, df.nameCol, df.newName, false);
     if (df.nisnCol > -1 && df.nisn) setStrCell(ws, df.r, df.nisnCol, df.nisn, true);
     if (df.nisCol > -1 && df.nis) setStrCell(ws, df.r, df.nisCol, df.nis, true);
@@ -8262,26 +8660,61 @@ window.downloadAutoCleanedLegerExcel = async function() {
   });
 
   (plan.nameFixes || []).forEach(function(nf) {
-    if (nf.wbIdx !== 0) return;
-    var ws = wbClean.Sheets[nf.sheet]; if (!ws) return;
+    var ws = getWs(nf.wbIdx, nf.sheet); if (!ws) return;
     setStrCell(ws, nf.r, nf.nameCol, nf.newName, false);
     appliedLogs.push([nf.sheet, nf.r + 1, auditEncodeCell(nf.r, nf.nameCol), 'Seragamkan Nama', nf.oldName + ' → ' + nf.newName]);
   });
 
   (plan.nisFixes || []).forEach(function(nfx) {
-    if (nfx.wbIdx !== 0) return;
-    var ws = wbClean.Sheets[nfx.sheet]; if (!ws) return;
+    var ws = getWs(nfx.wbIdx, nfx.sheet); if (!ws) return;
     setStrCell(ws, nfx.r, nfx.nisCol, nfx.newNis, true);
     appliedLogs.push([nfx.sheet, nfx.r + 1, auditEncodeCell(nfx.r, nfx.nisCol), 'Perbaiki NIS', nfx.name + ': ' + nfx.oldNis + ' → ' + nfx.newNis]);
   });
 
   (plan.mutasiIdFills || []).forEach(function(mf) {
-    if (mf.wbIdx !== 0) return;
-    var ws = wbClean.Sheets[mf.sheet]; if (!ws) return;
+    var ws = getWs(mf.wbIdx, mf.sheet); if (!ws) return;
     setStrCell(ws, mf.r, mf.nameCol, mf.name, false);
     if (mf.nisnCol > -1 && mf.nisn) setStrCell(ws, mf.r, mf.nisnCol, mf.nisn, true);
     if (mf.nisCol > -1 && mf.nis) setStrCell(ws, mf.r, mf.nisCol, mf.nis, true);
     appliedLogs.push([mf.sheet, mf.r + 1, auditEncodeCell(mf.r, mf.nisnCol), 'Lengkapi ID Murid Mutasi', mf.name + ' (NISN ' + mf.nisn + ')']);
+  });
+
+  var wbOut = XLSX.utils.book_new();
+  var sheetPool = [];
+  var fileSemSet = {};
+  clonedWbs.forEach(function(cw) {
+    cw.wb.SheetNames.forEach(function(sn) {
+      var ws = cw.wb.Sheets[sn];
+      var ssInfo = (st.sheetSummaries || []).find(function(x) { return x.fileName === cw.fileName && x.sheet === sn; });
+      var semN = ssInfo ? ssInfo.sem : 99;
+      if (semN >= 1 && 5 >= semN) fileSemSet[semN] = true;
+      sheetPool.push({ sem: semN, name: sn, ws: ws });
+    });
+  });
+
+  if (mergeMissingFromDb) {
+    var dbSems = getDatabaseFilledSemesters();
+    var missingDbSems = dbSems.filter(function(s) { return !fileSemSet[s]; });
+    if (missingDbSems.length) {
+      var dbStudents = buildUnifiedCleanStudentMap(true, true, true);
+      missingDbSems.forEach(function(ms) {
+        sheetPool.push({ sem: ms, name: 'SEM ' + ms, ws: buildCleanStandardSemesterSheet(dbStudents, ms) });
+        appliedLogs.push(['SEM ' + ms, '-', '-', 'Gabung Semester dari Database ELIGIO', 'Sheet SEM ' + ms + ' otomatis disatukan dari data ELIGIO']);
+      });
+    }
+  }
+
+  sheetPool.sort(function(a, b) { return a.sem - b.sem; });
+  var usedNames = {};
+  sheetPool.forEach(function(sp) {
+    var nm = String(sp.name || ('SEM ' + sp.sem)).slice(0, 28);
+    if (usedNames[nm]) {
+      var k = 2;
+      while (usedNames[nm + '_' + k]) k++;
+      nm = nm + '_' + k;
+    }
+    usedNames[nm] = true;
+    XLSX.utils.book_append_sheet(wbOut, sp.ws, nm);
   });
 
   var noteRows = [
@@ -8294,22 +8727,15 @@ window.downloadAutoCleanedLegerExcel = async function() {
     return [m.sheet, m.row, m.classId, m.name, m.nisn, m.issue];
   })).concat([
     [],
-    ['B. PERBAIKAN OTOMATIS YANG SUDAH DITERAPKAN (' + appliedLogs.length + ' Perubahan)'],
+    ['B. PERBAIKAN & PENGGABUNGAN OTOMATIS (' + appliedLogs.length + ' Perubahan)'],
     ['SHEET', 'BARIS', 'SEL', 'JENIS PERBAIKAN', 'DETAIL']
   ]).concat(appliedLogs);
+  XLSX.utils.book_append_sheet(wbOut, XLSX.utils.aoa_to_sheet(noteRows), 'Catatan_Audit_ELIGIO');
 
-  var noteSheetName = 'Catatan_Audit_ELIGIO';
-  if (wbClean.SheetNames.indexOf(noteSheetName) !== -1) {
-    wbClean.Sheets[noteSheetName] = XLSX.utils.aoa_to_sheet(noteRows);
-  } else {
-    XLSX.utils.book_append_sheet(wbClean, XLSX.utils.aoa_to_sheet(noteRows), noteSheetName);
-  }
-
-  var baseOut = targetItem.fileName.replace(/\.[^.]+$/, '') + '_BERSIH_ELIGIO.xlsx';
-  XLSX.writeFile(wbClean, baseOut);
-  showAlert('File Bersih Diunduh!', appliedLogs.length + ' perbaikan otomatis berhasil diterapkan pada "' + baseOut + '". Cek tab "Catatan_Audit_ELIGIO" untuk daftar poin yang tetap perlu diverifikasi ke rapor asli.', 'success');
+  var baseOut = (st.rawWorkbooks[0].fileName || 'LEGER').replace(/\.[^.]+$/, '') + '_BERSIH_GABUNG_ELIGIO.xlsx';
+  XLSX.writeFile(wbOut, baseOut);
+  showAlert('File Bersih Diunduh!', appliedLogs.length + ' perbaikan/penggabungan otomatis diterapkan pada "' + baseOut + '". Cek tab "Catatan_Audit_ELIGIO" untuk daftar verifikasi rapor asli.', 'success');
 };
-
 window.editStudentManual = function(id) {
   if (guardIfEligibleLocked('Edit Nilai Rapor')) return;
   var s = appState.students.find(function(x) { return x.id === id; }); if (!s) return;
@@ -14765,7 +15191,7 @@ window.enterSnbpDemoMode = function(startSvc) {
   snbpStudentState.snbtCertFile = null;
   snbpStudentState.snbtForm = {
     noHp: '081200000000', statusIkut: 'IKUT', alasanTidakIkut: '',
-    noPesertaSnbt: '1260000000', pusatUtbk: 'UI DEPOK', sesiUtbk: 'Gelombang 1 - Sesi Pagi', kipKuliah: 'TIDAK',
+    noPesertaSnbt: '1260000000', pusatUtbk: 'UI DEPOK', tempatUjian: 'Gedung RIK UI - Ruang Lab 3', tanggalUjian: '2027-04-24', sesiUtbk: 'Gelombang 1 - Sesi Pagi', kipKuliah: 'TIDAK',
     ptn1Kode: '', ptn1Nama: '', prodi1Kode: '', prodi1Nama: '', prodi1Jenjang: '',
     ptn2Kode: '', ptn2Nama: '', prodi2Kode: '', prodi2Nama: '', prodi2Jenjang: '',
     ptn3Kode: '', ptn3Nama: '', prodi3Kode: '', prodi3Nama: '', prodi3Jenjang: '',
@@ -14852,6 +15278,8 @@ window.handleSnbpStudentLogin = async function() {
       alasanTidakIkut: snbtSub.alasanTidakIkut || '',
       noPesertaSnbt: snbtSub.noPesertaSnbt || '',
       pusatUtbk: snbtSub.pusatUtbk || '',
+      tempatUjian: snbtSub.tempatUjian || '',
+      tanggalUjian: snbtSub.tanggalUjian || '',
       sesiUtbk: snbtSub.sesiUtbk || '',
       kipKuliah: snbtSub.kipKuliah || 'TIDAK',
       ptn1Kode: snbtSub.ptn1Kode || '', ptn1Nama: snbtSub.ptn1Nama || '', prodi1Kode: snbtSub.prodi1Kode || '', prodi1Nama: snbtSub.prodi1Nama || '', prodi1Jenjang: snbtSub.prodi1Jenjang || '',
@@ -18361,7 +18789,7 @@ window.syncSnbtInputsFromDom = function() {
   var f = snbpStudentState.snbtForm || {};
   var mapF = {
     noHp: 'snbt-f-hp', statusIkut: 'snbt-f-ikut', alasanTidakIkut: 'snbt-f-alasan',
-    noPesertaSnbt: 'snbt-f-nopes', pusatUtbk: 'snbt-f-pusat', sesiUtbk: 'snbt-f-sesi', kipKuliah: 'snbt-f-kip'
+    noPesertaSnbt: 'snbt-f-nopes', pusatUtbk: 'snbt-f-pusat', tempatUjian: 'snbt-f-tempat', tanggalUjian: 'snbt-f-tanggal', sesiUtbk: 'snbt-f-sesi', kipKuliah: 'snbt-f-kip'
   };
   Object.keys(mapF).forEach(function(k) {
     var el = document.getElementById(mapF[k]);
@@ -18577,12 +19005,19 @@ function renderSnbtStudentPortalTabHtml() {
       '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Rencana / Alasan Tidak Mengikuti UTBK-SNBT \x3cspan class="text-rose-600">*\x3c/span>\x3c/label>\x3ctextarea id="snbt-f-alasan" rows="2"' + disChoice + ' placeholder="Contoh: Kuliah PTS / Sekolah Kedinasan / Bekerja / Gap Year" class="el-p-textarea">' + escHtml(f.alasanTidakIkut || '') + '\x3c/textarea>\x3c/div>'
     ) : (
       '\x3cdiv class="space-y-4">' +
-        '\x3cdiv class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">' +
+        '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">' +
           '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">No. Peserta UTBK ' + (sa.requireNoPeserta ? '\x3cspan class="text-rose-600">*\x3c/span>' : '\x3cspan class="text-slate-400 font-semibold">(Opsional)\x3c/span>') + '\x3c/label>\x3cinput id="snbt-f-nopes" value="' + escHtml(f.noPesertaSnbt || '') + '"' + disChoice + ' placeholder="126xxxxxxxx" class="el-p-input font-mono">\x3c/div>' +
-          '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Pusat UTBK \x3cspan class="text-slate-400 font-semibold">(Opsional)\x3c/span>\x3c/label>\x3cinput id="snbt-f-pusat" value="' + escHtml(f.pusatUtbk || '') + '"' + disChoice + ' placeholder="Misal: UI Depok / UNJ" class="el-p-input">\x3c/div>' +
           '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">KIP-Kuliah\x3c/label>' + renderSelectWithChevronHtml('snbt-f-kip', '', disChoice, kipOpts) + '\x3c/div>' +
         '\x3c/div>' +
-        '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Jadwal / Sesi UTBK \x3cspan class="text-slate-400 font-semibold">(Opsional)\x3c/span>\x3c/label>\x3cinput id="snbt-f-sesi" value="' + escHtml(f.sesiUtbk || '') + '"' + disChoice + ' placeholder="Contoh: Gelombang 1 - 24 April Sesi Pagi" class="el-p-input">\x3c/div>' +
+        '\x3cdiv class="p-3.5 sm:p-4 rounded-xl bg-slate-50/90 border border-slate-200 space-y-3">' +
+          '\x3cdiv class="text-xs font-black text-slate-800">📅 Jadwal &amp; Lokasi Ujian UTBK \x3cspan class="text-slate-400 font-semibold">(Opsional)\x3c/span>\x3c/div>' +
+          '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+            '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Pusat UTBK\x3c/label>\x3cinput id="snbt-f-pusat" value="' + escHtml(f.pusatUtbk || '') + '"' + disChoice + ' placeholder="Misal: UI Depok / UNJ" class="el-p-input bg-white">\x3c/div>' +
+            '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Tempat / Lokasi Ujian\x3c/label>\x3cinput id="snbt-f-tempat" value="' + escHtml(f.tempatUjian || '') + '"' + disChoice + ' placeholder="Misal: Gedung RIK UI / Ruang Lab 3" class="el-p-input bg-white">\x3c/div>' +
+            '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Ujian\x3c/label>\x3cinput type="date" id="snbt-f-tanggal" value="' + escHtml(f.tanggalUjian || '') + '"' + disChoice + ' class="el-p-input bg-white">\x3c/div>' +
+            '\x3cdiv>\x3clabel class="block text-xs font-bold text-slate-700 mb-1.5">Jadwal / Sesi UTBK\x3c/label>\x3cinput id="snbt-f-sesi" value="' + escHtml(f.sesiUtbk || '') + '"' + disChoice + ' placeholder="Contoh: Gelombang 1 - Sesi Pagi" class="el-p-input bg-white">\x3c/div>' +
+          '\x3c/div>' +
+        '\x3c/div>' +
         '\x3cdiv class="grid grid-cols-1 sm:grid-cols-2 gap-3">' + slotCard(1) + slotCard(2) + slotCard(3) + slotCard(4) + '\x3c/div>' +
       '\x3c/div>'
     )) +
@@ -18765,7 +19200,9 @@ function renderSnbtMonitorBodyOnly() {
   if (tb) {
     tb.innerHTML = filtered.map(function(r) {
       var st = r.student, sb = r.sub || {};
-      var pilTxt = sb.prodi1Nama ? ('\x3cdiv class="font-bold text-slate-800">' + escHtml(sb.ptn1Nama) + '\x3c/div>\x3cdiv class="text-[10.5px] text-blue-700">' + escHtml(sb.prodi1Nama) + (sb.prodi2Nama ? (' (+' + [2,3,4].filter(function(n){return sb['prodi'+n+'Nama'];}).length + ' pil)') : '') + '\x3c/div>') : (r.snbpAccepted ? ('\x3cdiv class="text-[10.5px] text-emerald-800 font-bold">' + escHtml(r.snbpAccepted.ptnNama + ' — ' + r.snbpAccepted.prodiNama) + '\x3c/div>') : (sb.alasanTidakIkut ? '\x3cspan class="text-[10.5px] text-slate-500 italic">' + escHtml(sb.alasanTidakIkut) + '\x3c/span>' : '\x3cspan class="text-slate-300">-\x3c/span>'));
+      var utbkInfoParts = [sb.pusatUtbk, sb.tempatUjian, sb.tanggalUjian, sb.sesiUtbk].filter(Boolean);
+      var utbkSubHtml = utbkInfoParts.length ? ('\x3cdiv class="text-[10px] text-slate-500 mt-0.5">📅 ' + escHtml(utbkInfoParts.join(' • ')) + '\x3c/div>') : '';
+      var pilTxt = sb.prodi1Nama ? ('\x3cdiv class="font-bold text-slate-800">' + escHtml(sb.ptn1Nama) + '\x3c/div>\x3cdiv class="text-[10.5px] text-blue-700">' + escHtml(sb.prodi1Nama) + (sb.prodi2Nama ? (' (+' + [2,3,4].filter(function(n){return sb['prodi'+n+'Nama'];}).length + ' pil)') : '') + '\x3c/div>' + utbkSubHtml) : (r.snbpAccepted ? ('\x3cdiv class="text-[10.5px] text-emerald-800 font-bold">' + escHtml(r.snbpAccepted.ptnNama + ' — ' + r.snbpAccepted.prodiNama) + '\x3c/div>') : (sb.alasanTidakIkut ? '\x3cspan class="text-[10.5px] text-slate-500 italic">' + escHtml(sb.alasanTidakIkut) + '\x3c/span>' : '\x3cspan class="text-slate-300">-\x3c/span>'));
       var certHtml = sb.sertifikatUrl ? '\x3ca href="' + escHtml(sb.sertifikatUrl) + '" target="_blank" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-black text-[10.5px]">📄 PDF\x3c/a>' : '\x3cspan class="text-slate-300">-\x3c/span>';
       return '\x3ctr class="hover:bg-slate-50">' +
         '\x3ctd class="px-3 py-2.5 text-center text-slate-400 font-bold">' + r.no + '\x3c/td>' +
@@ -18858,10 +19295,10 @@ window.exportSnbtExcel = async function() {
   await ensureXlsxLoaded();
   var rows = buildSnbtMergedRows();
   var wb = XLSX.utils.book_new();
-  var data = [['No','NISN','Nama Murid','Kelas','Status SNBT','No Peserta','KIP-K','Pilihan 1 PTN','Pilihan 1 Prodi','Pilihan 2 PTN','Pilihan 2 Prodi','Pilihan 3 PTN','Pilihan 3 Prodi','Pilihan 4 PTN','Pilihan 4 Prodi','Skor UTBK','Hasil','Diterima PTN','Diterima Prodi','Link Sertifikat UTBK']].concat(
+  var data = [['No','NISN','Nama Murid','Kelas','Status SNBT','No Peserta','KIP-K','Pusat UTBK','Tempat Ujian','Tanggal Ujian','Jadwal / Sesi UTBK','Pilihan 1 PTN','Pilihan 1 Prodi','Pilihan 2 PTN','Pilihan 2 Prodi','Pilihan 3 PTN','Pilihan 3 Prodi','Pilihan 4 PTN','Pilihan 4 Prodi','Skor UTBK','Hasil','Diterima PTN','Diterima Prodi','Link Sertifikat UTBK']].concat(
     rows.map(function(r) {
       var st = r.student, sb = r.sub || {};
-      return [r.no, st.nisn||'', st.name||'', st.classId||'', r.status, sb.noPesertaSnbt||'', sb.kipKuliah||'', sb.ptn1Nama||'', sb.prodi1Nama||'', sb.ptn2Nama||'', sb.prodi2Nama||'', sb.ptn3Nama||'', sb.prodi3Nama||'', sb.ptn4Nama||'', sb.prodi4Nama||'', sb.skorUtbk||'', sb.hasilStatus||'', sb.diterimaPtnNama||'', sb.diterimaProdiNama||'', sb.sertifikatUrl||''];
+      return [r.no, st.nisn||'', st.name||'', st.classId||'', r.status, sb.noPesertaSnbt||'', sb.kipKuliah||'', sb.pusatUtbk||'', sb.tempatUjian||'', sb.tanggalUjian||'', sb.sesiUtbk||'', sb.ptn1Nama||'', sb.prodi1Nama||'', sb.ptn2Nama||'', sb.prodi2Nama||'', sb.ptn3Nama||'', sb.prodi3Nama||'', sb.ptn4Nama||'', sb.prodi4Nama||'', sb.skorUtbk||'', sb.hasilStatus||'', sb.diterimaPtnNama||'', sb.diterimaProdiNama||'', sb.sertifikatUrl||''];
     })
   );
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(data), 'Rekap SNBT');
