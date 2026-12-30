@@ -6,14 +6,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='38'%3EE%3C/text%3E%3C/svg%3E">
-  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.3.2-20261230-01";</script>
+  <script>window.ELIGIO_API_URL = "https://script.google.com/macros/s/AKfycbzAHEEg0u95Tcf2mUmfI6RHqsXmw7cVvjPY4SGDKcuUmIRWlWezgxggsf7T0-tK4_yb/exec"; window.ELIGIO_BUILD_TAG = "v2.3.3-20261230-01";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="eligio-build" content="v2.3.2-20261230-01">
-  <title>ELIGIO v2.3.2 — Eligible SNBP Analytics &amp; Governance | onnino</title>
+  <meta name="eligio-build" content="v2.3.3-20261230-01">
+  <title>ELIGIO v2.3.3 — Eligible SNBP Analytics &amp; Governance | onnino</title>
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; }
     #eligio-app-shell { position: fixed; inset: 0; display: flex; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; z-index: 10; }
@@ -202,7 +202,7 @@
       <div style="width:68px;height:68px;background:#d1fae5;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;">🔒</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;">
         <h2 id="lock-title" onclick="handleLockTitleTap(event)" style="font-size:22px;font-weight:900;color:#1e293b;margin:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default;">Eligio</h2>
-        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.3.2</span>
+        <span id="lock-version-badge" style="font-size:10px;font-weight:900;background:#fef3c7;color:#b45309;padding:2px 7px;border-radius:9999px;border:1px solid #fde68a;">v2.3.3</span>
       </div>
       <p id="lock-acronym" style="font-size:11px;font-weight:700;color:#059669;margin:0 0 10px;line-height:1.35;">Eligible SNBP Analytics &amp; Governance</p>
       <p id="lock-desc" style="font-size:12.5px;color:#64748b;margin:0 0 16px;">Memuat status keamanan...</p>
@@ -248,7 +248,7 @@
           <div class="overflow-hidden">
             <div class="flex items-center gap-1.5">
               <h1 onclick="handleSidebarBrandTap(event)" class="font-black text-slate-100 leading-tight text-base tracking-tight select-none cursor-default">ELIGIO</h1>
-              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.3.2</button>
+              <button type="button" onclick="showChangelogModal()" id="sidebar-version-badge" title="Klik untuk melihat Riwayat Perubahan Versi" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/40 rounded text-[10px] font-black cursor-pointer">v2.3.3</button>
             </div>
             <p id="sidebar-acronym" class="text-[9.5px] text-emerald-300/90 font-semibold leading-tight mt-0.5 line-clamp-2">Eligible SNBP Analytics &amp; Governance</p>
             <p class="text-[8.5px] text-slate-400 font-bold tracking-widest mt-0.5 truncate">SMAN 10 BEKASI</p>
@@ -266,7 +266,13 @@
           <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Tahun Ajaran</span>
           <button onclick="openNewYearModal()" class="el-btn-primary text-[10px] px-2 py-0.5 rounded font-bold">+ Baru</button>
         </div>
-        <select id="year-selector" onchange="handleSwitchYear(this.value)" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 text-slate-100 rounded-lg text-xs font-black outline-none cursor-pointer"></select>
+        <button type="button" id="year-selector-btn" onclick="openYearSwitcherModal()" title="Pilih atau cari Tahun Ajaran" class="w-full px-3 py-2 bg-slate-800 hover:bg-slate-700/90 border border-slate-700 text-slate-100 rounded-lg text-xs font-black flex items-center justify-between gap-2 cursor-pointer transition-colors">
+          <span class="flex items-center gap-1.5 min-w-0 truncate"><span>📅</span><span id="year-selector-label" class="truncate">TA -</span></span>
+          <span class="flex items-center gap-1 shrink-0 text-slate-400">
+            <span id="year-selector-count" class="hidden px-1.5 py-0.5 rounded bg-slate-700 text-[9.5px] font-black text-slate-200"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </button>
       </div>
       <a id="btn-open-sheet" href="#" target="_blank" class="w-full py-1.5 bg-slate-800/90 hover:bg-emerald-900/60 text-emerald-400 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 border border-slate-700/80 transition-colors"><span>📗</span> Buka Spreadsheet Tahun Ini</a>
     </div>
@@ -365,10 +371,18 @@ var GROUP_BANNER_HEADERS = ['MATAPELAJARAN','MAPEL','MAPELUMUM','MAPELPILIHAN','
 var STOP_HEADERS = ['JUMLAH','RATARATA','RERATA','RANK','PERINGKAT','KETIDAKHADIRAN','SAKIT','IZIN','ALPA','EKSTRAKURIKULER','EKSTRA','EKSKUL','CATATAN','ABSENSI'];
 var SKIP_SUBHEADERS = ['RATARATAIPA','RATARATAIPS','RATARATA','RERATA','JUMLAH','TOTAL','NILAI','PENGETAHUAN','KETERAMPILAN','PREDIKAT','DESKRIPSI','HURUF','KKM','KKTP','RANK','PERINGKAT','SAKIT','IZIN','ALPA','KETIDAKHADIRAN','EKSTRAKURIKULER','EKSTRA','EKSKUL','SIKAP','SPIRITUAL','SOSIAL'];
 var IDENTITY_HEADERS = ['NO','NAMA','NAMASISWA','NAMALENGKAP','NAMAMURID','NISN','NIS','NIPD','KELAS','KELASSEKARANG','KELASLAMA','KELASXII','KELASAKHIR','KELASSAATINI','ROMBEL','LP','JK','JENISKELAMIN','RUMPUN','JURUSAN','MATAPELAJARAN','MAPEL'];
-var APP_VERSION = 'v2.3.2';
-var APP_BUILD_TAG = 'v2.3.2-20261230-01';
+var APP_VERSION = 'v2.3.3';
+var APP_BUILD_TAG = 'v2.3.3-20261230-01';
 var APP_ACRONYM_DEFAULT = 'Eligible SNBP Analytics & Governance';
 var APP_CHANGELOG = [
+  {
+    ver: 'v2.3.3', date: 'Des 2026', title: 'Pemilih Tahun Ajaran Rapi (Modal Scroll + Cari), Urutan Link ELIGIO Teratas & Panduan PDF Simpel Tanpa Header/Footer',
+    items: [
+      'Mengganti dropdown native Tahun Ajaran di sidebar menjadi tombol pemilih Tahun Ajaran bergaya modal rapi dengan batas tinggi + scroll internal dan pencarian cepat, sehingga tetap bersih dan tidak mengganggu visibilitas menu sidebar meski tahun ajaran terus bertambah.',
+      'Mengubah urutan tab Pengaturan Sistem → 🔗 Link, QR & Portal Murid sehingga bagian Link Aplikasi ELIGIO (Admin & Guru BK — Laptop/HP) berada di paling atas, diikuti Pusat Link & Kontrol Portal Murid dan Panduan PDF di bawahnya.',
+      'Menyederhanakan tampilan Panduan Pengisian Portal Murid (PDF A4): menghapus header banner gelap, menghapus footer bawah, serta menghilangkan kata-kata "resmi" agar dokumen lebih bersih, simpel, dan langsung ke langkah pengisian.'
+    ]
+  },
   {
     ver: 'v2.3.2', date: 'Des 2026', title: 'Urutan Sidebar Dashboard Teratas, Label Hasil SNBT & Panduan PDF Portal Terpadu di Pengaturan Sistem',
     items: [
@@ -3365,11 +3379,11 @@ window.openApiDiagnosticsModal = async function() {
         '\x3cdiv class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">' +
           '\x3cdiv class="font-black">Syarat Wajib Login lewat GitHub Pages:\x3c/div>' +
           '\x3col class="list-decimal pl-4 space-y-0.5">' +
-            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.3.2\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
+            '\x3cli>Di Apps Script, tempel \x3cb>Kode.gs v2.3.3\x3c/b> lalu klik \x3cb>Terapkan → Kelola deployment → Edit → Versi baru → Terapkan\x3c/b>.\x3c/li>' +
             '\x3cli>Pastikan \x3cb>Yang memiliki akses\x3c/b> disetel ke \x3cb>"Siapa saja" (Anyone)\x3c/b>.\x3c/li>' +
           '\x3c/ol>' +
         '\x3c/div>' +
-        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.3.2",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
+        (pingUrl ? '\x3cdiv>\x3ca href="' + escHtml(pingUrl) + '" target="_blank" class="inline-block w-full text-center py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-black">🧪 Tes Buka Server di Tab Baru (?ping=1)\x3c/a>\x3cp class="text-[10.5px] text-slate-500 mt-1">Jika berhasil, tab baru akan menampilkan tulisan \x3cb>{"ok":true,"appVersion":"v2.3.3",...}\x3c/b>. Jika muncul halaman login Google, berarti akses deployment belum disetel ke "Siapa saja".\x3c/p>\x3c/div>' : '') +
         '\x3cdiv class="grid grid-cols-2 gap-2">' +
           '\x3cbutton type="button" onclick="Swal.close();checkStandaloneForUpdate({manual:true})" class="py-2 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg font-black text-[11px] cursor-pointer">🔍 Cek Pembaruan\x3c/button>' +
           '\x3cbutton type="button" onclick="Swal.close();forceBustCacheNow()" class="py-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg font-black text-[11px] cursor-pointer">🔄 Paksa Segarkan\x3c/button>' +
@@ -3467,13 +3481,76 @@ function applyYearData(yd) {
 }
 
 function renderYearSelector() {
-  var sel = document.getElementById('year-selector');
-  if (sel) sel.innerHTML = yearsList.map(function(y) {
-    return '\x3coption value="' + escHtml(y.spreadsheetId) + '"' + (activeYear && y.spreadsheetId === activeYear.spreadsheetId ? ' selected' : '') + '>TA ' + escHtml(y.tahunAjaran) + '\x3c/option>';
-  }).join('');
+  var lbl = document.getElementById('year-selector-label');
+  if (lbl) lbl.textContent = activeYear ? ('TA ' + activeYear.tahunAjaran) : 'Pilih TA';
+  var cnt = document.getElementById('year-selector-count');
+  if (cnt) {
+    if (yearsList && yearsList.length > 1) {
+      cnt.textContent = String(yearsList.length);
+      cnt.classList.remove('hidden');
+    } else {
+      cnt.classList.add('hidden');
+    }
+  }
   var link = document.getElementById('btn-open-sheet');
   if (link && activeYear) link.href = activeYear.spreadsheetUrl;
 }
+
+window.openYearSwitcherModal = function() {
+  toggleSidebar(false);
+  var sortedYears = (yearsList || []).slice().sort(function(a, b) {
+    return String(b.tahunAjaran || '').localeCompare(String(a.tahunAjaran || ''), 'id', { numeric: true });
+  });
+  var showSearch = sortedYears.length >= 5;
+  var buildYearRows = function(list) {
+    if (!list.length) return '\x3cp class="text-center text-xs text-slate-400 py-6">Tahun ajaran tidak ditemukan.\x3c/p>';
+    return list.map(function(y) {
+      var isAct = Boolean(activeYear && y.spreadsheetId === activeYear.spreadsheetId);
+      return '\x3cbutton type="button" data-yr-lbl="' + escHtml(String(y.tahunAjaran || '').toLowerCase()) + '" onclick="pickAcademicYearFromModal(\'' + escHtml(y.spreadsheetId) + '\')" class="w-full px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ' +
+        (isAct ? 'bg-emerald-50 border-emerald-400 text-emerald-950 ring-1 ring-emerald-200' : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700') + '">' +
+        '\x3cdiv class="min-w-0">' +
+          '\x3cdiv class="font-black text-xs sm:text-sm truncate">📅 TA ' + escHtml(y.tahunAjaran) + '\x3c/div>' +
+          (y.createdAt ? '\x3cdiv class="text-[10px] text-slate-400 mt-0.5">Dibuat: ' + escHtml(String(y.createdAt).slice(0, 10)) + '\x3c/div>' : '') +
+        '\x3c/div>' +
+        (isAct
+          ? '\x3cspan class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black shrink-0">✅ AKTIF\x3c/span>'
+          : '\x3cspan class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[10.5px] font-bold shrink-0">Pilih →\x3c/span>') +
+      '\x3c/button>';
+    }).join('');
+  };
+
+  document.getElementById('modal-container').innerHTML =
+    '\x3cdiv class="bg-white rounded-2xl shadow-2xl w-full max-w-md flex flex-col overflow-hidden" style="max-height:86dvh;">' +
+      '\x3cdiv class="bg-slate-900 px-4 py-3.5 flex items-center justify-between gap-2 text-white shrink-0">' +
+        '\x3cdiv>\x3ch3 class="font-black text-sm sm:text-base">📅 Pilih Tahun Ajaran\x3c/h3>\x3cp class="text-[11px] text-slate-300 mt-0.5">' + sortedYears.length + ' Tahun Ajaran terdaftar di ELIGIO\x3c/p>\x3c/div>' +
+        '\x3cbutton type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold flex items-center justify-center cursor-pointer">✕\x3c/button>' +
+      '\x3c/div>' +
+      (showSearch
+        ? '\x3cdiv class="p-3 bg-slate-50 border-b border-slate-200 shrink-0">\x3cinput type="text" oninput="filterYearSwitcherList(this.value)" placeholder="🔍 Cari tahun ajaran (misal: 2026)..." class="w-full h-9 px-3 bg-white border border-slate-300 rounded-xl text-xs font-semibold focus:outline-none focus:border-emerald-500">\x3c/div>'
+        : '') +
+      '\x3cdiv id="year-switcher-list" class="flex-1 overflow-y-auto p-3 space-y-1.5 bg-slate-50/60 custom-scrollbar" style="max-height:52dvh;">' +
+        buildYearRows(sortedYears) +
+      '\x3c/div>' +
+      '\x3cdiv class="p-3 bg-white border-t flex items-center justify-between gap-2 shrink-0">' +
+        '\x3cbutton type="button" onclick="closeModal();openNewYearModal()" class="el-btn-primary h-9 px-3.5 rounded-xl font-black text-xs cursor-pointer">+ Buat TA Baru\x3c/button>' +
+        '\x3cbutton type="button" onclick="closeModal()" class="h-9 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs cursor-pointer">Tutup\x3c/button>' +
+      '\x3c/div>' +
+    '\x3c/div>';
+  document.getElementById('modal-container').classList.remove('hidden');
+};
+
+window.filterYearSwitcherList = function(q) {
+  var term = String(q || '').toLowerCase().trim();
+  document.querySelectorAll('#year-switcher-list [data-yr-lbl]').forEach(function(btn) {
+    var txt = btn.getAttribute('data-yr-lbl') || '';
+    btn.style.display = (!term || txt.indexOf(term) !== -1) ? 'flex' : 'none';
+  });
+};
+
+window.pickAcademicYearFromModal = function(ssId) {
+  closeModal();
+  handleSwitchYear(ssId);
+};
 
 function isAntiInspectActive() {
   return !(securityConfig && securityConfig.antiInspect === false);
@@ -4220,7 +4297,7 @@ window.handleLogout = async function() {
   syncStatus = 'synced';
   lastSavedTime = '';
 
-  var idsToClear = ['main-content', 'top-header', 'modal-container', 'year-selector'];
+  var idsToClear = ['main-content', 'top-header', 'modal-container', 'year-selector-label'];
   idsToClear.forEach(function(elId) {
     var el = document.getElementById(elId);
     if (el) el.innerHTML = '';
@@ -11199,6 +11276,38 @@ function renderSettings(c) {
         '\x3cdiv class="bg-white rounded-2xl border p-3.5 sm:p-5 md:p-6 space-y-4 shadow-sm">' +
           '\x3cdiv class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">' +
             '\x3cdiv class="min-w-0">' +
+              '\x3ch3 class="font-black text-base sm:text-lg text-slate-800">📱 Link Aplikasi ELIGIO (Admin &amp; Guru BK — Laptop / HP)\x3c/h3>' +
+              '\x3cp class="text-xs text-slate-500">Mode Standalone GitHub Pages anti error multi-akun Google + Auto-Update tanpa hapus cache.\x3c/p>' +
+            '\x3c/div>' +
+            '\x3cspan class="px-2.5 py-1 rounded-full text-[11px] font-black border ' + (isStandaloneApiMode() ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-blue-50 text-blue-700 border-blue-200') + '">' +
+              (isStandaloneApiMode() ? '🛡️ Anti Multi-Akun Aktif' : '🌐 Mode Apps Script') +
+            '\x3c/span>' +
+          '\x3c/div>' +
+          '\x3cdiv class="p-4 rounded-xl border bg-slate-50/80 space-y-3 text-xs">' +
+            '\x3cdiv class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+              '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">URL Web App Deployment Apps Script (/exec):\x3c/label>\x3cinput id="lnk-webapp" value="' + escHtml(wUrl) + '" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 border rounded-xl font-mono text-[11px] bg-white">\x3c/div>' +
+              '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">URL GitHub Pages Anda:\x3c/label>\x3cinput id="lnk-github" value="' + escHtml(gUrl) + '" placeholder="https://username.github.io/eligio/" class="w-full p-2.5 border rounded-xl font-mono text-[11px] bg-white">\x3c/div>' +
+            '\x3c/div>' +
+            '\x3cdiv class="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-1">' +
+              '\x3cbutton type="button" onclick="downloadStandaloneAntiMultiAccHtml()" class="el-btn-primary px-4 py-2.5 rounded-xl text-xs font-black shadow-sm cursor-pointer w-full sm:w-auto">⬇️ Download index.html GitHub\x3c/button>' +
+              '\x3cbutton type="button" onclick="saveLinkConfigSettings()" class="el-btn-secondary px-4 py-2.5 rounded-xl text-xs font-black shadow-sm cursor-pointer w-full sm:w-auto">💾 Simpan Alamat Link\x3c/button>' +
+              (isStandaloneApiMode() ? '\x3cbutton type="button" onclick="checkStandaloneForUpdate({manual:true})" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-xl text-xs font-black shadow-xs cursor-pointer w-full sm:w-auto">🔄 Cek Pembaruan\x3c/button>' : '') +
+            '\x3c/div>' +
+            '\x3cp class="text-[10.5px] text-emerald-700 font-bold">✨ Build aktif: \x3cspan class="font-mono">' + escHtml(getCurrentBuildTag()) + '\x3c/span>\x3c/p>' +
+          '\x3c/div>' +
+          '\x3cdiv class="p-4 rounded-xl border bg-slate-50/80 space-y-2.5 text-xs">' +
+            '\x3cdiv class="font-black text-slate-700">⚡ Short Link Aplikasi ELIGIO Admin (is.gd)\x3c/div>' +
+            '\x3cdiv class="grid grid-cols-1 md:grid-cols-3 gap-2 items-center">' +
+              '\x3cdiv class="md:col-span-2 flex items-center gap-1.5">\x3cspan class="px-2.5 py-2 bg-slate-200 rounded-xl font-mono font-bold text-slate-600 shrink-0">is.gd/\x3c/span>\x3cinput id="lnk-slug" placeholder="contoh: eligio-sman10" class="flex-1 min-w-0 h-9 px-3 border rounded-xl font-mono text-xs bg-white">\x3c/div>' +
+              '\x3cbutton type="button" onclick="generateShortLinkNow()" class="h-9 px-4 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-black cursor-pointer">⚡ Buat Short Link Admin\x3c/button>' +
+            '\x3c/div>' +
+          '\x3c/div>' +
+          qrAdminHtml +
+        '\x3c/div>' +
+
+        '\x3cdiv class="bg-white rounded-2xl border p-3.5 sm:p-5 md:p-6 space-y-4 shadow-sm">' +
+          '\x3cdiv class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">' +
+            '\x3cdiv class="min-w-0">' +
               '\x3ch3 class="font-black text-base sm:text-lg text-slate-800">🎓 Pusat Link &amp; Kontrol Portal Murid SNPMB (Terintegrasi)\x3c/h3>' +
               '\x3cp class="text-xs text-slate-500 mt-0.5">Kelola \x3cb>1 Link Portal Murid Terpadu\x3c/b>, QR Code, Short Link, serta status tampil/nonaktif/sembunyi untuk \x3cb>Akun SNPMB, SNBP, &amp; SNBT\x3c/b> dari satu tempat.\x3c/p>' +
             '\x3c/div>' +
@@ -11218,7 +11327,7 @@ function renderSettings(c) {
                   '\x3c/div>' +
                 '\x3c/div>' +
               '\x3c/div>'
-            : '\x3cdiv class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-bold">Simpan URL GitHub Pages terlebih dahulu pada bagian Aplikasi ELIGIO di bawah agar Link &amp; QR Portal Murid terbentuk otomatis.\x3c/div>') +
+            : '\x3cdiv class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-bold">Simpan URL GitHub Pages terlebih dahulu pada bagian Aplikasi ELIGIO di atas agar Link &amp; QR Portal Murid terbentuk otomatis.\x3c/div>') +
 
           '\x3cdiv class="p-3.5 rounded-xl border bg-slate-50/80 space-y-2.5 text-xs">' +
             '\x3cdiv class="font-black text-slate-700">⚡ Short Link Portal Murid Terpadu (is.gd)\x3c/div>' +
@@ -11274,7 +11383,7 @@ function renderSettings(c) {
           '\x3cdiv class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">' +
             '\x3cdiv class="min-w-0">' +
               '\x3ch3 class="font-black text-base sm:text-lg text-slate-800">📘 Panduan Pengisian Portal Murid (PDF Bergambar A4)\x3c/h3>' +
-              '\x3cp class="text-xs text-slate-500 mt-0.5">Mencakup \x3cb>Akun SNPMB, Finalisasi SNBP, &amp; Finalisasi SNBT (Sertifikat UTBK)\x3c/b>. Otomatis memuat Link Terpadu, QR Code, PIN, ilustrasi langkah, &amp; batas waktu.\x3c/p>' +
+              '\x3cp class="text-xs text-slate-500 mt-0.5">Mencakup \x3cb>Akun SNPMB, Finalisasi SNBP, &amp; Finalisasi SNBT (Sertifikat UTBK)\x3c/b>. Tampilan simpel tanpa header &amp; footer.\x3c/p>' +
             '\x3c/div>' +
             '\x3cbutton type="button" onclick="openUnifiedPortalPanduanPdfWindow()" class="h-10 px-4 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-black text-xs shadow-sm cursor-pointer whitespace-nowrap">📥 Download / Cetak Panduan PDF Murid\x3c/button>' +
           '\x3c/div>' +
@@ -11301,38 +11410,6 @@ function renderSettings(c) {
               '\x3cbutton type="button" onclick="savePortalHubConfigFromSettings()" class="el-btn-primary h-9 px-4 rounded-xl font-black text-xs shadow-sm cursor-pointer">💾 Simpan Pengaturan Panduan\x3c/button>' +
             '\x3c/div>' +
           '\x3c/div>' +
-        '\x3c/div>' +
-
-        '\x3cdiv class="bg-white rounded-2xl border p-3.5 sm:p-5 md:p-6 space-y-4 shadow-sm">' +
-          '\x3cdiv class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">' +
-            '\x3cdiv class="min-w-0">' +
-              '\x3ch3 class="font-black text-base sm:text-lg text-slate-800">📱 Link Aplikasi ELIGIO (Admin &amp; Guru BK — Laptop / HP)\x3c/h3>' +
-              '\x3cp class="text-xs text-slate-500">Mode Standalone GitHub Pages anti error multi-akun Google + Auto-Update tanpa hapus cache.\x3c/p>' +
-            '\x3c/div>' +
-            '\x3cspan class="px-2.5 py-1 rounded-full text-[11px] font-black border ' + (isStandaloneApiMode() ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-blue-50 text-blue-700 border-blue-200') + '">' +
-              (isStandaloneApiMode() ? '🛡️ Anti Multi-Akun Aktif' : '🌐 Mode Apps Script') +
-            '\x3c/span>' +
-          '\x3c/div>' +
-          '\x3cdiv class="p-4 rounded-xl border bg-slate-50/80 space-y-3 text-xs">' +
-            '\x3cdiv class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
-              '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">URL Web App Deployment Apps Script (/exec):\x3c/label>\x3cinput id="lnk-webapp" value="' + escHtml(wUrl) + '" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 border rounded-xl font-mono text-[11px] bg-white">\x3c/div>' +
-              '\x3cdiv>\x3clabel class="block font-bold text-slate-700 mb-1">URL GitHub Pages Anda:\x3c/label>\x3cinput id="lnk-github" value="' + escHtml(gUrl) + '" placeholder="https://username.github.io/eligio/" class="w-full p-2.5 border rounded-xl font-mono text-[11px] bg-white">\x3c/div>' +
-            '\x3c/div>' +
-            '\x3cdiv class="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-1">' +
-              '\x3cbutton type="button" onclick="downloadStandaloneAntiMultiAccHtml()" class="el-btn-primary px-4 py-2.5 rounded-xl text-xs font-black shadow-sm cursor-pointer w-full sm:w-auto">⬇️ Download index.html GitHub\x3c/button>' +
-              '\x3cbutton type="button" onclick="saveLinkConfigSettings()" class="el-btn-secondary px-4 py-2.5 rounded-xl text-xs font-black shadow-sm cursor-pointer w-full sm:w-auto">💾 Simpan Alamat Link\x3c/button>' +
-              (isStandaloneApiMode() ? '\x3cbutton type="button" onclick="checkStandaloneForUpdate({manual:true})" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-xl text-xs font-black shadow-xs cursor-pointer w-full sm:w-auto">🔄 Cek Pembaruan\x3c/button>' : '') +
-            '\x3c/div>' +
-            '\x3cp class="text-[10.5px] text-emerald-700 font-bold">✨ Build aktif: \x3cspan class="font-mono">' + escHtml(getCurrentBuildTag()) + '\x3c/span>\x3c/p>' +
-          '\x3c/div>' +
-          '\x3cdiv class="p-4 rounded-xl border bg-slate-50/80 space-y-2.5 text-xs">' +
-            '\x3cdiv class="font-black text-slate-700">⚡ Short Link Aplikasi ELIGIO Admin (is.gd)\x3c/div>' +
-            '\x3cdiv class="grid grid-cols-1 md:grid-cols-3 gap-2 items-center">' +
-              '\x3cdiv class="md:col-span-2 flex items-center gap-1.5">\x3cspan class="px-2.5 py-2 bg-slate-200 rounded-xl font-mono font-bold text-slate-600 shrink-0">is.gd/\x3c/span>\x3cinput id="lnk-slug" placeholder="contoh: eligio-sman10" class="flex-1 min-w-0 h-9 px-3 border rounded-xl font-mono text-xs bg-white">\x3c/div>' +
-              '\x3cbutton type="button" onclick="generateShortLinkNow()" class="h-9 px-4 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-black cursor-pointer">⚡ Buat Short Link Admin\x3c/button>' +
-            '\x3c/div>' +
-          '\x3c/div>' +
-          qrAdminHtml +
         '\x3c/div>' +
       '\x3c/div>';
   } else if (settingsSubTab === 'security') {
@@ -14486,7 +14563,7 @@ window.openUnifiedPortalPanduanPdfWindow = async function(overrideScope) {
       stepCard(3, 'Lapor Hasil SNBT & Upload PDF Sertifikat UTBK', '#4338ca', svgSnbt, [
         'Setelah pengumuman SNBT & Sertifikat UTBK terbit, buka tab \x3cb>2. Sertifikat UTBK\x3c/b>.',
         'Pilih status \x3cb>Diterima SNBT &amp; Upload Sertifikat UTBK\x3c/b> (pilih PTN/Prodi diterima) atau \x3cb>Belum Diterima SNBT &amp; Upload Sertifikat UTBK\x3c/b>, isi skor UTBK (opsional).',
-        'Unggah \x3cb>file PDF (.pdf, maks. 6 MB)\x3c/b> Sertifikat UTBK resmi, centang pernyataan kerahasiaan, lalu klik \x3cb>Simpan &amp; Upload Sertifikat UTBK\x3c/b>.'
+        'Unggah \x3cb>file PDF (.pdf, maks. 6 MB)\x3c/b> Sertifikat UTBK, centang pernyataan kerahasiaan, lalu klik \x3cb>Simpan &amp; Upload Sertifikat UTBK\x3c/b>.'
       ]);
   } else {
     // ALL: Lengkap mencakup Akun SNPMB, SNBP, & SNBT dalam 1 Panduan Terpadu
@@ -14508,73 +14585,69 @@ window.openUnifiedPortalPanduanPdfWindow = async function(overrideScope) {
       ]) +
       stepCard(4, 'Tahap 3 — Finalisasi SNBT & Upload Sertifikat UTBK (PDF)', '#1d4ed8', svgSnbt, [
         'Di tab \x3cb>1. Pilihan SNBT\x3c/b>, isi keikutsertaan, No. Peserta UTBK, KIP-K, &amp; hingga \x3cb>4 Pilihan PTN/Prodi\x3c/b> lalu klik \x3cb>Finalisasi Pilihan SNBT\x3c/b> (tanpa surat pernyataan cetak).',
-        'Di tab \x3cb>2. Sertifikat UTBK\x3c/b>, pilih status \x3cb>Diterima SNBT &amp; Upload Sertifikat UTBK\x3c/b> (atau Belum Diterima), lalu unggah \x3cb>file PDF (.pdf, maks. 6 MB)\x3c/b> Sertifikat UTBK resmi.',
+        'Di tab \x3cb>2. Sertifikat UTBK\x3c/b>, pilih status \x3cb>Diterima SNBT &amp; Upload Sertifikat UTBK\x3c/b> (atau Belum Diterima), lalu unggah \x3cb>file PDF (.pdf, maks. 6 MB)\x3c/b> Sertifikat UTBK.',
         (dlSnbt ? ('\x3cb style="color:#b45309;">⏰ Batas Waktu SNBT: ' + escHtml(dlSnbt) + '\x3c/b> • ') : '') + 'Sertifikat UTBK tersimpan \x3cb>sangat rahasia\x3c/b> khusus arsip internal Guru BK/Konselor.'
       ]);
   }
 
+  var simpleQrHtml = pCfg.tampilkanQr
+    ? '\x3cdiv style="text-align:center;background:#fff;padding:5px;border-radius:8px;border:1px solid #cbd5e1;width:82px;flex-shrink:0;">' +
+        '\x3cimg src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=' + encodeURIComponent(shareUrl) + '" style="width:70px;height:70px;display:block;margin:0 auto;">' +
+      '\x3c/div>'
+    : '';
+
   var docHtml =
     '\x3c!DOCTYPE html>\x3chtml lang="id">\x3chead>\x3cmeta charset="UTF-8">' +
-    '\x3ctitle>Panduan_Portal_Murid_SNPMB_SMAN10_Bekasi_' + escHtml(taLabel.replace(/[^0-9A-Za-z]+/g, '-')) + '\x3c/title>' +
+    '\x3ctitle>Panduan_Portal_Murid_' + escHtml(taLabel.replace(/[^0-9A-Za-z]+/g, '-')) + '\x3c/title>' +
     '\x3cstyle>' +
       '@page{size:A4 portrait;margin:0;}' +
       '*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}' +
-      'body{font-family:"Segoe UI",Arial,sans-serif;font-size:9pt;color:#1e293b;margin:0;padding:0;line-height:1.38;}' +
-      '.banner{background:' + bannerGrad + ';color:#fff;padding:13px 16px;border-radius:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px;}' +
-      '.banner h1{margin:0;font-size:14pt;font-weight:900;letter-spacing:.2px;}' +
-      '.banner .sub{margin:3px 0 0;font-size:8.4pt;color:#e2e8f0;font-weight:600;}' +
-      '.meta-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}' +
-      '.pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);padding:2.5px 8px;border-radius:999px;font-size:7.6pt;font-weight:700;color:#fff;}' +
-      '.link-box{background:#eef2ff;border:1.4px solid #a5b4fc;border-radius:11px;padding:8px 12px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:10px;}' +
-      '.step-card{border:1.2px solid #cbd5e1;border-radius:11px;padding:9px 11px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:11px;background:#fff;page-break-inside:avoid;}' +
+      'body{font-family:"Segoe UI",Arial,sans-serif;font-size:9pt;color:#1e293b;margin:0;padding:0;line-height:1.4;}' +
+      '.doc-title-wrap{padding-bottom:8px;margin-bottom:10px;border-bottom:1.5px solid #cbd5e1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;}' +
+      '.doc-title{margin:0;font-size:13.5pt;font-weight:900;color:#0f172a;letter-spacing:.15px;}' +
+      '.doc-sub{margin:2px 0 0;font-size:8.4pt;color:#475569;font-weight:600;}' +
+      '.doc-meta{font-size:8pt;color:#334155;font-weight:700;text-align:right;flex-shrink:0;}' +
+      '.link-box{background:#f8fafc;border:1.2px solid #cbd5e1;border-radius:10px;padding:8px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;}' +
+      '.step-card{border:1px solid #cbd5e1;border-radius:10px;padding:9px 11px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:11px;background:#fff;page-break-inside:avoid;}' +
       '.step-left{flex:1;min-width:0;}' +
       '.step-head{display:flex;align-items:center;gap:7px;margin-bottom:4px;}' +
-      '.step-num{width:20px;height:20px;border-radius:999px;color:#fff;font-weight:900;font-size:9.2pt;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}' +
-      '.step-title{font-weight:900;font-size:9.8pt;color:#0f172a;}' +
+      '.step-num{width:20px;height:20px;border-radius:999px;color:#fff;font-weight:900;font-size:9pt;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}' +
+      '.step-title{font-weight:900;font-size:9.6pt;color:#0f172a;}' +
       '.step-ul{margin:0;padding-left:16px;}' +
       '.step-ul li{margin-bottom:2.5px;font-size:8.4pt;color:#334155;}' +
       '.step-illus{flex-shrink:0;}' +
-      '.tips-box{background:#fffbeb;border:1.4px solid #f59e0b;border-radius:11px;padding:9px 12px;margin-top:6px;page-break-inside:avoid;}' +
-      '.foot{margin-top:8px;padding-top:6px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:7.6pt;color:#64748b;font-weight:700;}' +
-      '@media screen{body{background:#cbd5e1;padding:18px;}.page-sheet{background:#fff;width:210mm;min-height:297mm;margin:0 auto;padding:9mm 12mm;box-shadow:0 12px 32px rgba(0,0,0,.22);border-radius:6px;}.no-print-bar{width:210mm;margin:0 auto 12px;background:#0f172a;color:#fff;padding:10px 14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;}}' +
-      '@media print{html,body{background:#fff;margin:0;padding:0;}.no-print-bar{display:none!important;}.page-sheet{width:210mm;min-height:auto;margin:0;padding:9mm 12mm;box-shadow:none;border-radius:0;}}' +
+      '.tips-box{background:#fffbeb;border:1.2px solid #f59e0b;border-radius:10px;padding:9px 12px;margin-top:8px;page-break-inside:avoid;}' +
+      '@media screen{body{background:#cbd5e1;padding:18px;}.page-sheet{background:#fff;width:210mm;min-height:297mm;margin:0 auto;padding:11mm 13mm;box-shadow:0 12px 32px rgba(0,0,0,.22);border-radius:6px;}.no-print-bar{width:210mm;margin:0 auto 12px;background:#0f172a;color:#fff;padding:10px 14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;}}' +
+      '@media print{html,body{background:#fff;margin:0;padding:0;}.no-print-bar{display:none!important;}.page-sheet{width:210mm;min-height:auto;margin:0;padding:11mm 13mm;box-shadow:none;border-radius:0;}}' +
     '\x3c/style>\x3c/head>\x3cbody>' +
     '\x3cdiv class="no-print-bar">' +
-      '\x3cdiv>\x3cdiv style="font-weight:900;font-size:12.5px;">📘 Pratinjau Panduan Portal Murid SNPMB (Siap Simpan PDF)\x3c/div>\x3cdiv style="font-size:10.5px;color:#cbd5e1;">Pilih Tujuan: \x3cb>Simpan sebagai PDF\x3c/b> • Kertas: \x3cb>A4\x3c/b> • Centang \x3cb>Grafis Latar Belakang\x3c/b>.\x3c/div>\x3c/div>' +
+      '\x3cdiv>\x3cdiv style="font-weight:900;font-size:12.5px;">📘 Pratinjau Panduan Portal Murid (Siap Simpan PDF)\x3c/div>\x3cdiv style="font-size:10.5px;color:#cbd5e1;">Pilih Tujuan: \x3cb>Simpan sebagai PDF\x3c/b> • Kertas: \x3cb>A4\x3c/b> • Centang \x3cb>Grafis Latar Belakang\x3c/b>.\x3c/div>\x3c/div>' +
       '\x3cdiv style="display:flex;gap:8px;flex-shrink:0;">' +
         '\x3cbutton type="button" onclick="window.print()" style="padding:8px 14px;background:#10b981;color:#fff;border:none;border-radius:8px;font-weight:900;font-size:12px;cursor:pointer;">📥 Simpan PDF / Cetak (A4)\x3c/button>' +
         '\x3cbutton type="button" onclick="window.close()" style="padding:8px 12px;background:#334155;color:#fff;border:none;border-radius:8px;font-weight:800;font-size:12px;cursor:pointer;">Tutup\x3c/button>' +
       '\x3c/div>' +
     '\x3c/div>' +
     '\x3cdiv class="page-sheet">' +
-      '\x3cdiv class="banner">' +
-        '\x3cdiv style="flex:1;min-width:0;">' +
-          '\x3cdiv style="font-size:7.6pt;font-weight:800;color:#a7f3d0;letter-spacing:.9px;">SMA NEGERI 10 BEKASI • ' + escHtml(scopeBadgeTxt) + '\x3c/div>' +
-          '\x3ch1>' + escHtml(pCfg.judul || pDef.judul) + '\x3c/h1>' +
-          '\x3cdiv class="sub">' + escHtml(subHeading) + '\x3c/div>' +
-          '\x3cdiv class="meta-strip">' +
-            '\x3cspan class="pill">📅 TA ' + escHtml(taLabel) + '\x3c/span>' +
-            '\x3cspan class="pill">🔐 Login: ' + escHtml(loginHint) + '\x3c/span>' +
-          '\x3c/div>' +
+      '\x3cdiv class="doc-title-wrap">' +
+        '\x3cdiv style="min-width:0;">' +
+          '\x3ch1 class="doc-title">' + escHtml(pCfg.judul || pDef.judul) + '\x3c/h1>' +
+          '\x3cdiv class="doc-sub">' + escHtml(subHeading) + '\x3c/div>' +
         '\x3c/div>' +
-        qrHtml +
+        '\x3cdiv class="doc-meta">TA ' + escHtml(taLabel) + '\x3c/div>' +
       '\x3c/div>' +
       '\x3cdiv class="link-box">' +
-        '\x3cdiv style="min-width:0;">' +
-          '\x3cdiv style="font-size:7.6pt;font-weight:900;color:#312e81;text-transform:uppercase;">🔗 Alamat Resmi Portal Murid SNPMB (1 Pintu untuk HP &amp; Laptop):\x3c/div>' +
-          '\x3cdiv style="font-family:monospace;font-size:9.8pt;font-weight:900;color:#0f172a;margin-top:2px;word-break:break-all;">' + escHtml(shareUrl) + '\x3c/div>' +
+        '\x3cdiv style="min-width:0;flex:1;">' +
+          '\x3cdiv style="font-size:7.6pt;font-weight:800;color:#475569;text-transform:uppercase;">🔗 Link Portal Murid (Bisa lewat HP maupun Laptop)\x3c/div>' +
+          '\x3cdiv style="font-family:monospace;font-size:10pt;font-weight:900;color:#0f172a;margin-top:2px;word-break:break-all;">' + escHtml(shareUrl) + '\x3c/div>' +
+          '\x3cdiv style="font-size:8pt;color:#334155;margin-top:4px;">\x3cb>Cara Masuk:\x3c/b> ' + escHtml(loginHint) + '\x3c/div>' +
         '\x3c/div>' +
-        '\x3cdiv style="font-size:7.6pt;color:#4338ca;font-weight:700;text-align:right;flex-shrink:0;">Scan QR atau ketik\x3cbr>link di browser HP\x3c/div>' +
+        simpleQrHtml +
       '\x3c/div>' +
       stepsHtml +
       '\x3cdiv class="tips-box">' +
-        '\x3cdiv style="font-weight:900;color:#92400e;font-size:8.8pt;margin-bottom:3px;">📌 CATATAN PENTING &amp; JAMINAN KERAHASIAAN\x3c/div>' +
-        '\x3cdiv style="font-size:8.1pt;color:#78350f;">' + escHtml(pCfg.catatanTambahan || pDef.catatanTambahan) + '\x3c/div>' +
-        (pCfg.kontakBk ? '\x3cdiv style="font-size:8.2pt;color:#0f172a;font-weight:800;margin-top:4px;">🏫 Lokasi Bantuan &amp; Pengumpulan Berkas: ' + escHtml(pCfg.kontakBk) + '\x3c/div>' : '') +
-      '\x3c/div>' +
-      '\x3cdiv class="foot">' +
-        '\x3cspan>Panduan Resmi Portal Murid SNPMB — SMA Negeri 10 Bekasi\x3c/span>' +
-        '\x3cspan>ELIGIO ' + escHtml(APP_VERSION) + ' • by onnino © 2026\x3c/span>' +
+        '\x3cdiv style="font-weight:900;color:#92400e;font-size:8.6pt;margin-bottom:3px;">📌 Catatan\x3c/div>' +
+        '\x3cdiv style="font-size:8.2pt;color:#78350f;">' + escHtml(pCfg.catatanTambahan || pDef.catatanTambahan) + '\x3c/div>' +
+        (pCfg.kontakBk ? '\x3cdiv style="font-size:8.2pt;color:#0f172a;font-weight:700;margin-top:4px;">Bantuan: ' + escHtml(pCfg.kontakBk) + '\x3c/div>' : '') +
       '\x3c/div>' +
     '\x3c/div>' +
     '\x3c/body>\x3c/html>';
